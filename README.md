@@ -8,6 +8,10 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+**1.9.1** · Barricade orders now compare the routes to both banks and keep the chosen approach all the way through. Rematches reuse painted terrain and reset all six outposts and both barricades. Loading a map updates the web address.
+
+**1.9.1**　部队会比较两岸的实际路程，固定破障方向。原图再战复用地形绘制结果，复原六座哨站和两道石障。载入编号后刷新网页也能回到该图。
+
 ### 1.9 · The royal atlas
 
 [Try GPT on map 147](https://kevinyao0901.github.io/Pinned-Realms/?seed=147&hero=gpt&lang=en). Open **Atlas** before a free battle to enter a map number or save up to six favorites on this device. Your capital bears a star. The same map gives you the same terrain, starting cities, ferry route and weather sequence for this version. Rival decisions and battle outcomes can change.
