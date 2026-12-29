@@ -1,0 +1,46 @@
+const fs=require('fs'),{createCanvas,Image}=require('@napi-rs/canvas'),assert=require('node:assert/strict')
+const html=fs.readFileSync('dist/Pinned-Mobile.html','utf8')
+const mobile=''
+let next
+const noop=()=>{},els={},el=()=>({children:[],style:{setProperty:noop},classList:{toggle:noop},setAttribute:noop,append(...nodes){this.children.push(...nodes)},replaceChildren(...items){this.children=items},prepend(n){this.children.unshift(n)},insertAdjacentHTML:noop,insertBefore(n){if(n.id)els[n.id]=n},querySelector:()=>({}),click(){if(!this.disabled)this.onclick()},showModal(){if(this.open)throw Error('already open');this.open=true},close(){this.open=false}})
+let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},parentElement:{},setPointerCapture:noop,setAttribute:noop,getBoundingClientRect(){return {left:0,top:0,width:w,height:h}}})
+global.document={body:{dataset:{}},querySelector:()=>Object.values(els).find(e=>e.open),getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
+let listeners={}
+global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f;global.addEventListener=(e,f)=>listeners[e]=f
+els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+let w0=362,h0=402
+els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
+for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
+let code=html.split('<script>')[1].split('</script>')[0]
+let tests=async()=>{
+const down=(x,y,i=5)=>map.onpointerdown({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40,preventDefault:noop})
+const move=(x,y,i=5)=>map.onpointermove({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40})
+const up=(x,y,i=5)=>map.onpointerup({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40})
+const tap=(x,y)=>{down(x,y);up(x,y)}
+init();$('plot').checked=false;go.click();draw(35)
+assert.equal(els.pan.textContent,'框选部队')
+assert.equal(document.body.dataset.phase,'play')
+assert.equal(map.width,w0);assert.equal(map.height,h0)
+let U=mine(),toScreen=u=>[(u.x-cam.x)*cam.k,(u.y-cam.y)*cam.k]
+let pos=toScreen(U[0]);let [x,y]=pos
+$('pan').click()
+down(x+6,y+6);move(x-6,y-6);draw(50);up(x-6,y-6)
+assert(selected.includes(U[0]));assert(!pan);assert(els.pan.textContent.includes('取消'))
+let count=selected.length
+down(140,150);move(100,100);up(100,100);assert.equal(selected.length,count)
+let k=cam.k
+down(120,130,1);down(220,130,2);move(265,130,2);up(265,130,2);up(120,130,1)
+assert(cam.k>k);assert.equal(selected.length,count)
+tap(225,130);assert(!selected.length);assert(Math.abs(U[0].tx-U[0].x)>3||Math.abs(U[0].y-U[0].ty)>3)
+$('home').click();pos=toScreen(U[5]);down(...pos);await new Promise(resolve=>setTimeout(resolve,350));up(...pos);assert(selected.includes(U[5]))
+$('pan').click();assert(!selected.length)
+go.click();assert.equal(selected.length,20);$('half').click();let old=U.map(u=>u.tx);tap(23,123);assert.equal(U.filter((u,j)=>u.tx!==old[j]).length,10)
+$('full').click();draw(70);assert(mini.hidden);assert(Math.abs(cam.k-w0/W)<.0001)
+$('plus').click();assert(!mini.hidden)
+w0=543;h0=262;listeners.resize();draw(90);assert.equal(map.width,543);assert.equal(map.height,262)
+$('home').click();$('pan').click();let oldX=cam.x,s=cam.x>W/2?1:0
+down(w0/2,h0/2);move(s?0:w0,h0/2);draw(150);assert(Math.abs(cam.x-oldX)>0);up(s?0:w0,h0/2)
+$('help').click();assert(panel.open);panel.close()
+console.log('mobile controls tested')
+}
+eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')

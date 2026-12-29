@@ -1,0 +1,282 @@
+// Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
+// Keep the same world coordinates at every aspect ratio and after rotation.
+if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
+  const touchMap={w:0,h:0,ratio:1,fit:fit,dirty:true}
+  const getViewport=()=>map.getBoundingClientRect()
+  const originalDraw=draw, originalWeather=drawWeather, originalHud=hud
+  const half=document.createElement('button'),selection=$('pan')
+  half.id='half';half.textContent='半数';half.title='下一次下令派出一半兵力'
+  $('tools').insertBefore(half,selection)
+  const tips='轻点下令 · 单指移图 · 长按拖框 · 双指缩放'
+  let splitNext=false
+  const fingers=new Map()
+  let startTouch=null,pair=null,longPress=null
+  function blockInput(){return !!document.querySelector('dialog[open]')}
+  function clearTouches(){
+    clearTimeout(longPress);fingers.clear();startTouch=pair=drag=panning=null
+  }
+  function syncButtons(){
+    selection.textContent=aim?'取消瞄准':pan?'取消框选':selected.length?'取消 · '+selected.length:'框选部队'
+    document.body.dataset.box=pan||startTouch?.box?'on':'off'
+    selection.setAttribute('aria-pressed',String(pan||aim||!!selected.length))
+    half.setAttribute('aria-pressed',String(splitNext))
+    mini.hidden=mode!=='play'||cam.k<=(touchMap.fit+.002)
+  }
+  function setPhase(){
+    if(document.body.dataset.phase===mode)return
+    document.body.dataset.phase=mode
+    touchMap.dirty=true
+    pan=splitNext=false;clearTouches()
+  }
+  $('skin').textContent='换装'
+  $('help').textContent='玩法'
+  $('pause').textContent='暂停'
+  $('album').textContent='相册'
+  if($('bonds'))$('bonds').textContent='好感'
+  hud=function(){
+    originalHud()
+    setPhase()
+    $('grid').textContent=grid?'收网格':'网格'
+    if(mode==='play'){
+      $('hold').textContent=$('hold').textContent.replace(/^H · /,'')
+      $('hint').textContent=pan?'任意方向拖框，靠边自动滚屏 · 抬手选中，轻点下令':selected.length?'已选 '+selected.length+' 人 · 轻点地图下令或就地驻守':tips
+      if($('home').textContent==='主城受袭')$('home').textContent='受袭!'
+      $('radio').textContent=$('radio').textContent.replace('群聊剧场','群聊')
+      $('spell').textContent=$('spell').textContent.replace('右键取消','点技能取消')
+      $('cast').textContent=$('cast').textContent.replace(/^Q · /,'')
+    }
+    syncButtons()
+  }
+  function centerView(x,y){
+    cam.x=x-touchMap.w/(2*cam.k);cam.y=y-touchMap.h/(2*cam.k);clampCam()
+  }
+  function resizeMap(force=false){
+    if(!force&&!touchMap.dirty)return
+    let r=getViewport()
+    if(r.width<2||r.height<2)return
+    touchMap.dirty=false
+    let old=touchMap
+    let cx=cam.x+old.w/(2*cam.k),cy=cam.y+old.h/(2*cam.k)
+    let wasFull=!old.w||cam.k<=old.fit+.002
+    let ratio=Math.max(1,Math.min(2.5,window.devicePixelRatio||1,Math.sqrt(1550000/(r.width*r.height))))
+    Object.assign(touchMap,{w:r.width,h:r.height,ratio,fit:Math.min(r.width/W,r.height/H)})
+    let w=Math.round(r.width*ratio),h=Math.round(r.height*ratio)
+    if(map.width!==w||map.height!==h){map.width=w;map.height=h;clearTouches()}
+    if(wasFull){cam.k=touchMap.fit;centerView(W/2,H/2)}
+    else{cam.k=Math.max(touchMap.fit,cam.k);centerView(cx,cy)}
+    syncButtons()
+  }
+  const dirty=()=>touchMap.dirty=true
+  window.addEventListener('resize',dirty)
+  window.addEventListener('orientationchange',dirty)
+  window.addEventListener('blur',clearTouches)
+  if(typeof ResizeObserver==='function')new ResizeObserver(dirty).observe(map)
+  clampCam=function(){
+    function constrain(v,span,world){
+      let edge=world-span/cam.k
+      return edge<0?edge/2:Math.max(0,Math.min(v,edge))
+    }
+    cam.x=constrain(cam.x,touchMap.w,W);cam.y=constrain(cam.y,touchMap.h,H)
+  }
+  function mapZoom(k,p){
+    let prev=cam.k
+    p=p||{x:cam.x+touchMap.w/(2*prev),y:cam.y+touchMap.h/(2*prev)}
+    cam.k=Math.max(touchMap.fit,Math.min(2.45,k))
+    cam.x=p.x-(p.x-cam.x)*prev/cam.k;cam.y=p.y-(p.y-cam.y)*prev/cam.k
+    clampCam();syncButtons()
+  }
+  // The shared map reset calls zoom(fit) with the desktop constant.
+  zoom=(k,p)=>{resizeMap();mapZoom(k===fit&&!p?touchMap.fit:k,p)}
+  $('plus').onclick=()=>mapZoom(cam.k*1.42)
+  $('minus').onclick=()=>mapZoom(cam.k/1.42)
+  $('full').onclick=()=>{resizeMap();mapZoom(touchMap.fit)}
+  $('home').onclick=()=>{
+    setPhase();resizeMap(true)
+    const t=teams[me]
+    cam.k=Math.max(touchMap.fit,Math.min(1.18,touchMap.w/520,touchMap.h/305))
+    centerView(t.x+(t.x<mid.x?70:-70),t.y-20)
+    syncButtons()
+  }
+  point=function(e){
+    let r=getViewport()
+    return {x:cam.x+(e.clientX-r.left)/cam.k,y:cam.y+(e.clientY-r.top)/cam.k}
+  }
+  drawWeather=function(){
+    if(!climate||mode!=='play')return
+    c.save();c.scale(touchMap.w/1000,touchMap.h/480);originalWeather();c.restore()
+  }
+  function boxMembers(a,p){
+    const margin=Math.min(23,8/cam.k)
+    return mine().filter(u=>u.x>=Math.min(a.x,p.x)-margin&&u.x<=Math.max(a.x,p.x)+margin&&u.y>=Math.min(a.y,p.y)-margin&&u.y<=Math.max(a.y,p.y)+margin)
+  }
+  let mobileFrameTime=0
+  function advanceBox(ms){
+    let dt=Math.max(0,Math.min(.05,(ms-mobileFrameTime)/1000))
+    mobileFrameTime=ms
+    if(!drag||!startTouch?.box||!startTouch.moved||fingers.size!==1)return
+    const r=getViewport(),finger=fingers.get(startTouch.id)
+    if(!finger)return
+    let dx=finger.x-r.left,dy=finger.y-r.top
+    function edge(offset,size){
+      const band=Math.min(32,size*.13)
+      return Math.max(-1,Math.min(1,offset<band?(offset-band)/band:offset>size-band?(offset-size+band)/band:0))
+    }
+    cam.x+=dt*220*edge(dx,r.width)/cam.k
+    cam.y+=dt*220*edge(dy,r.height)/cam.k
+    clampCam()
+    drag.q={x:cam.x+dx/cam.k,y:cam.y+dy/cam.k}
+    return boxMembers(drag.p,drag.q)
+  }
+  draw=function(ms){
+    resizeMap()
+    if(!touchMap.w)return
+    if(fingers.size&&blockInput())clearTouches()
+    let w=touchMap.w,h=touchMap.h,group=advanceBox(ms)
+    c.save();c.setTransform(map.width/w,0,0,map.height/h,0,0)
+    c.clearRect(0,0,w,h)
+    c.beginPath();c.rect(-cam.x*cam.k,-cam.y*cam.k,W*cam.k,H*cam.k);c.clip()
+    originalDraw(ms)
+    if(group){
+      const {p,q}=drag
+      c.strokeStyle='#84ffe2';c.lineWidth=2
+      c.strokeRect((p.x-cam.x)*cam.k,(p.y-cam.y)*cam.k,(q.x-p.x)*cam.k,(q.y-p.y)*cam.k)
+      for(let u of group){
+        c.beginPath();c.arc((u.x-cam.x)*cam.k,(u.y-cam.y)*cam.k,Math.max(6,18*cam.k),0,2*PI);c.stroke()
+      }
+      $('formation').textContent='框选 '+group.length+' 人'
+    }
+    c.restore()
+  }
+  miniCamera=function(e){
+    if(mode!=='play')return
+    let r=mini.getBoundingClientRect()
+    if(r.width>0&&r.height>0)centerView((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)
+  }
+  radar=function(seen){
+    if(mode!=='play')return
+    let scale=mini.width/W
+    mc.setTransform(scale,0,0,scale,0,0);mc.drawImage(land,0,0,W,H)
+    mc.fillStyle='#0e182c92';mc.fillRect(0,0,W,H)
+    for(let u of units)if(!u.post&&seen(u)){
+      mc.fillStyle=teams[u.team].light;mc.fillRect(u.x-11,u.y-11,22,22)
+    }
+    for(let p of camps){
+      mc.fillStyle=seen(p)&&p.owner>=0?teams[p.owner].light:'#d5ac67';mc.fillRect(p.x-20,p.y-20,40,40)
+    }
+    for(let t of teams){
+      if(seen(t)&&!t.hp)continue
+      mc.fillStyle=t.light;mc.fillRect(t.x-44,t.y-44,88,88)
+      mc.strokeStyle=t.i===me&&time-underFire<4?'#ff5638':'#132131'
+      mc.lineWidth=11;mc.strokeRect(t.x-44,t.y-44,88,88)
+      if(t.i===me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-60,t.y-60,120,120)}
+    }
+    let x=Math.max(cam.x,0),y=Math.max(cam.y,0)
+    mc.lineWidth=16;mc.strokeStyle='#ffedbc'
+    mc.strokeRect(x,y,Math.min(W,touchMap.w/cam.k),Math.min(H,touchMap.h/cam.k))
+  }
+  half.onclick=()=>{
+    splitNext=!splitNext
+    say(splitNext?'下一次下令派出半数兵力':'已取消半数出击');syncButtons()
+  }
+  selection.onclick=()=>{
+    if(aim||pan||selected.length){pan=false;selected=[];cancel()}
+    else{pan=true;say('单指拖框选兵，双指仍可移图')}
+    hud()
+  }
+  const playActive=()=>mode==='play'&&!blockInput()
+  const screenPos=e=>({x:e.clientX,y:e.clientY})
+  const inWorld=p=>p.x>=0&&p.y>=0&&p.x<=W&&p.y<=H
+  function getPair(){
+    let [a,b]=fingers.values()
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,len:Math.max(1,dist(a,b))}
+  }
+  function pinch(){
+    clearTimeout(longPress);drag=startTouch=null
+    let p=getPair()
+    pair={...p,k:cam.k,anchor:point({clientX:p.x,clientY:p.y})}
+  }
+  function movePinch(){
+    if(!pair||fingers.size<2)return
+    let p=getPair(),r=getViewport()
+    cam.k=Math.max(touchMap.fit,Math.min(2.45,pair.k*p.len/pair.len))
+    cam.x=pair.anchor.x-(p.x-r.left)/cam.k
+    cam.y=pair.anchor.y-(p.y-r.top)/cam.k
+    clampCam();syncButtons()
+  }
+  function beginBox(){
+    if(!startTouch||!playActive()||aim||fingers.size!==1)return
+    startTouch.box=true
+    drag={p:startTouch.world,q:startTouch.world}
+    map.style.cursor='crosshair'
+    syncButtons()
+  }
+  map.onpointerdown=e=>{
+    if(e.button!==0&&e.button!==1||blockInput())return
+    e.preventDefault();map.setPointerCapture(e.pointerId);resizeMap()
+    fingers.set(e.pointerId,screenPos(e))
+    if(fingers.size>1){pinch();return}
+    let world=point(e)
+    startTouch={id:e.pointerId,...screenPos(e),world,x0:cam.x,y0:cam.y,moved:false,box:false}
+    hover=world
+    if(playActive()&&!aim&&e.button===0){
+      if(pan||e.pointerType==='mouse')beginBox()
+      else longPress=setTimeout(beginBox,310)
+    }
+  }
+  map.onpointermove=e=>{
+    if(!fingers.has(e.pointerId)){if(e.pointerType==='mouse')hover=point(e);return}
+    fingers.set(e.pointerId,screenPos(e))
+    if(fingers.size>1){movePinch();return}
+    if(!startTouch)return
+    let d=dist(startTouch,screenPos(e))
+    if(d>7){startTouch.moved=true;clearTimeout(longPress)}
+    if(startTouch.box&&drag)drag.q=point(e)
+    else if(aim&&playActive())hover=point(e)
+    else if(startTouch.moved){
+      cam.x=startTouch.x0+(startTouch.x-e.clientX)/cam.k
+      cam.y=startTouch.y0+(startTouch.y-e.clientY)/cam.k
+      clampCam()
+    }
+  }
+  const normalRelease=map.onpointerup
+  map.onpointerup=e=>{
+    if(!fingers.has(e.pointerId))return
+    clearTimeout(longPress);fingers.delete(e.pointerId)
+    if(pair){if(fingers.size>=2)pinch();else if(!fingers.size)pair=null;return}
+    let first=startTouch;startTouch=null;drag=null
+    if(!first||e.button!==0||blockInput())return
+    let p=point(e)
+    if(first.box&&playActive()&&!aim&&(first.moved||pan||e.pointerType!=='mouse')){
+      selected=boxMembers(first.world,p)
+      pan=false;say(selected.length?'已选 '+selected.length+' 人 · 点击目标':'没有选中部队');hud();return
+    }
+    if((first.moved&&!aim)||!inWorld(p))return
+    if(mode==='pick'){
+      let target=teams.find(t=>dist(t,p)<Math.max(86,16/cam.k))
+      if(target){me=target.i;hud()}
+      return
+    }
+    if(!playActive())return
+    // Short taps should not accidentally become rectangular selections when zoomed out.
+    let wasAim=aim
+    drag={p,q:p}
+    normalRelease({clientX:e.clientX,clientY:e.clientY,button:0,shiftKey:splitNext||e.shiftKey})
+    if(!wasAim)splitNext=false
+    syncButtons()
+  }
+  map.onpointercancel=clearTouches
+  map.onlostpointercapture=e=>{if(fingers.has(e.pointerId))clearTouches()}
+  map.oncontextmenu=e=>{
+    e.preventDefault()
+    if(e.pointerType==='touch'||fingers.size)return
+    pan=splitNext=false;selected=[];cancel()
+  }
+  const defaultHelp=$('help').onclick
+  $('help').onclick=()=>{
+    defaultHelp()
+    const note=document.createElement('p')
+    note.innerHTML='<strong>触屏指挥</strong>　轻点目标下令，单指拖动地图，双指捏合缩放或平移。长按再拖框选兵，也可点「框选」后拖动。点「半数」让下一次指令只派一半兵力。点「取消」解除框选或瞄准。点小地图快速定位。手机横屏时，指挥区移到地图右边。'
+    $('detail').prepend(note)
+  }
+  setPhase();resizeMap(true)
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>四境城邦 · 唯一置顶</title>
+<meta name="description" content="四位 AI 娘争夺你的唯一置顶。随机地图与战术交锋，聊天和战场选择共同决定结局。点开即玩。">
+<meta property="og:title" content="四境城邦 · 唯一置顶">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png">
+<style>body{font-family:system-ui;text-align:center;background:#101929;color:#fce8b7;margin:25vh auto}a{color:#fff;padding:1rem}</style>
+</head><body>
+<h1>四境城邦 · 唯一置顶</h1>
+<p>正在进入战场…</p>
+<a href="mobile.html">触屏版</a><a href="desktop.html">电脑版</a>
+<script>
+const requested=new URLSearchParams(location.search).get('device')
+const touch=navigator.maxTouchPoints>0
+const handheld=navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+ (touch && (/Macintosh/.test(navigator.userAgent)||matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<=700))
+const mobile=requested==='mobile'||requested!=='desktop'&&handheld
+location.replace(mobile?'mobile.html':'desktop.html')
+</script>
+</body></html>
+
