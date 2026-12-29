@@ -483,8 +483,47 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   teams[0].el.click();assert(!parley.isOpen())
   console.log('Bridge truce · 12 delegations, fog, siege cancellation, immunity, contested sites, timers and trust passed')
 }
+{
+  init()
+  assert.equal(causeways.lanes.length,0)
+  const originalRand=seed
+  causeways.build()
+  assert.equal(seed,originalRand)
+  assert.equal(causeways.lanes.length,14)
+  for(const road of causeways.lanes){
+    assert(road.length>1)
+    road.slice(1).forEach((b,i)=>{
+      assert(clearLine(road[i],b,1))
+      const p=squadCenter([road[i],b])
+      assert(causeways.on(p))
+      assert.equal(causeways.marchSpeed(p),78.2)
+    })
+  }
+  assert.equal(causeways.marchSpeed({...mid,post:true}),43)
+  const way=causeways.lanes[0].at(-1)
+  const runner={x:way.x,y:way.y,rushUntil:10,team:me}
+  assert.equal(causeways.marchSpeed(runner),102)
+  const open=cells.find(v=>!v.wall&&!causeways.on(v))
+  assert.equal(causeways.marchSpeed({x:open.x,y:open.y}),68)
+  causeways.paint(ctx);causeways.overlay(ctx)
+  $('grid').click();assert(grid);draw(138)
+  $('grid').click();assert(!grid)
+  init();assert.equal(causeways.lanes.length,0)
+  // Exercise the actual terrain drawing code once on a flat base. This also
+  // catches differences between the DOM-canvas and non-DOM fallback paths.
+  ground=surface(2,2)
+  drawTerrain()
+  const sample=(x,y)=>land.getContext('2d').getImageData(Math.floor(x*1.25),Math.floor(y*1.25),1,1).data
+  const bridgePixel=sample(river(bridges[0]),bridges[0])
+  assert.equal(bridgePixel[3],255)
+  const pool=sample(river(65),65)
+  assert(pool[3]===255&&pool[2]>pool[0])
+  assert(causeways.lanes.length>=10)
+  assert.equal(c,ctx)
+  console.log('Fourteen passable roads, shared speed, recall, guards, grid and rendered bridge passed')
 }
-eval(code.split('go.disabled=true;')[0]+'paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
+}
+eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
 for(const edition of ['desktop','mobile']){
  const page=fs.readFileSync(edition+'.html','utf8')
  const oldCopy=page.match(/恋爱|亲爱的|挚爱|心动手账|我喜欢你|[♥❤♡]\s*[+\d'"]/)
