@@ -7,6 +7,7 @@ let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},parentElement:{},setPo
 global.document={body:{dataset:{}},querySelector:()=>Object.values(els).find(e=>e.open),getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 let listeners={}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f;global.addEventListener=(e,f)=>listeners[e]=f
+for(let i=0;i<3;i++)els['workArt'+i]=canv(272,196)
 els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 let w0=362,h0=402
 els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
@@ -176,6 +177,35 @@ console.log('Mobile campaign, mission camera and half-army escort passed')
   $('pause').click();assert(panel.open);$('reset').click()
   assert.equal(mode,'pick');assert(!daily.active());assert(!selected.length)
   console.log('Mobile Gazette · switch chancellor, find objective, pause and preserve the selection passed')
+}
+{
+  init(147);me=0;$('plot').checked=false;go.click()
+  const site=camps[0],army=mine()
+  watch.claim(site,me)
+  focusField(site);draw(1700)
+  // A pointer held across a frame can still tap the hammer.
+  const size=Math.max(1,Math.min(2.15,1/cam.k))
+  const place=toScreen({x:site.x,y:site.y-60-size*10})
+  down(...place);draw(1716);up(...place);assert(engineers.isOpen())
+  $('work1').click();$('worksBuild').click()
+  assert(!engineers.isOpen());assert.equal(engineers.get(site).kind,'palisade')
+  draw(1780);go.click();assert.deepEqual(selected,army)
+  $('formation').click();assert(!$('worksDrill').hidden)
+  $('worksDrill').click();assert(engineers.isOpen());assert(!drillPanel.open)
+  assert.equal(selected.length,20)
+  frame(1860);assert.equal(time,0)
+  $('worksFind').click();assert(!engineers.isOpen())
+  assert.deepEqual(selected,army)
+  $('pause').click()
+  $('detail').children.find(b=>b.className==='open-works').click()
+  assert(engineers.isOpen());assert(!panel.open)
+  $('worksMenu').oncancel({preventDefault:noop});assert(!engineers.isOpen())
+  assert.deepEqual(selected,army)
+  engineers.update(6);draw(1940)
+  const project=engineers.get(site)
+  const mark=toScreen({x:project.x,y:project.y-60-size*10})
+  tap(...mark);assert(!engineers.isOpen());assert.equal(selected.length,0)
+  console.log('Mobile Engineers · tap markers, construct, open from squads or pause, preserve selection and resume passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')

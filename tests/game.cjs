@@ -12,6 +12,7 @@ const noop=()=>{},els={},el=()=>({children:[],classList:{toggle:noop},style:{set
 let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},setPointerCapture:noop,setAttribute:noop,getBoundingClientRect(){return {left:0,top:0,width:w,height:h}}})
 global.document={getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
+for(let i=0;i<3;i++)els['workArt'+i]=canv(272,196)
 els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
 assert.equal(Object.keys(els).filter(k=>/^(asset|ending)/.test(k)).length,13)
@@ -734,6 +735,90 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
     $('dailyExit').click()
     console.log('Daily Gazette · 12 tales, 3 objectives, 55s bonus, 90s defense, midnight, replay, defeat and free-battle isolation passed')
   }finally{Date.now=clock}
+}
+{
+  const stories=JSON.parse(fs.readFileSync('src/works-story.json','utf8'))[en?'en':'zh']
+  for(const [hero,kind] of ['tower','palisade','tent','tower'].entries()){
+    me=hero;init(147);$('plot').checked=true;go.click();press(0)
+    const [a,b,d]=camps,team=teams[me],rival=(me+1)%4
+    assert(engineers.active())
+    assert(!engineers.start(a,kind,me))
+    const neutral=mine(4).filter(u=>u.post===a||u.post===b||u.post===d)
+    units=units.filter(u=>!neutral.includes(u))
+    for(const u of units)if(!u.post){u.x=1300;u.y=624}
+    watch.claim(a,me);watch.claim(b,me);watch.claim(d,me)
+    window.onkeydown({code:'KeyE',preventDefault:noop})
+    assert(engineers.isOpen())
+    window.onkeydown({code:'Space',preventDefault:noop});assert(!panel.open)
+    $('worksClose').click()
+    assert(engineers.start(a,kind,me));assert(!engineers.start(a,kind,me))
+    assert(engineers.start(b,'tower',me));assert(!engineers.start(d,'tent',me))
+    const w=engineers.get(a),initial=a.timer,prior=affinity[me]
+    assert(!blocked(w.x,w.y)&&dist(a,w)>=85&&dist(a,w)<=113)
+    assert(engineers.constructing(a));updateSites(.1);assert.equal(a.timer,initial)
+    engineers.update(5.9);assert(engineers.constructing(a))
+    engineers.update(.1);assert(!engineers.constructing(a))
+    assert.equal(affinity[me],prior+3)
+    updateSites(.1);assert(Math.abs(a.timer-initial+.1)<1e-5)
+    assert.equal(w.kind,kind);assert(w.record)
+    const tale=stories[hero][hero%3]
+    assert(engineers.epilogue().includes(tale.held))
+    const at=(u,p,hp=4)=>Object.assign(u,{x:p.x,y:p.y,tx:p.x,ty:p.y,hp})
+    const enemy=at(mine(rival)[0],w)
+    if(kind==='tower'){
+      climate=2
+      const lens=ownEyes(me).find(q=>q.x===w.x&&q.y===w.y&&q.r===310)
+      assert(lens);assert(sees({x:w.x+309,y:w.y},[lens]))
+      assert(!sees({x:w.x+311,y:w.y},[lens]))
+    }else if(kind==='palisade'){
+      assert.equal(engineers.pace(enemy),.72)
+      assert.equal(engineers.pace(at(mine()[0],w)),1)
+      assert.equal(engineers.pace({x:w.x+118,y:w.y,team:rival}),1)
+    }else{
+      const squad=mine().slice(0,4)
+      squad.forEach((u,i)=>at(u,w,i===3?2:1))
+      engineers.update(3.9);assert.equal(squad[0].hp,1)
+      engineers.update(.1);assert.equal(squad[0].hp,2)
+      assert(squad.every(u=>u.hp===2));assert.equal(enemy.hp,4)
+    }
+    parley.open(rival);$('treatySeal').click();$('treatyBack').click()
+    assert(parley.friends(me,rival))
+    assert.equal(engineers.pace(enemy),1)
+    const hp=w.hp;engineers.update(1);assert.equal(w.hp,hp)
+    if(hero===0){
+      engineers.open(a);$('worksBuild').click();assert(engineers.get(a))
+      $('worksBuild').click();assert(!engineers.get(a));assert(engineers.isOpen())
+      assert(engineers.epilogue().includes(tale.retired));$('worksClose').click()
+    }else if(hero===1){
+      watch.claim(a,(me+2)%4);assert(!engineers.get(a))
+      assert(engineers.epilogue().includes(tale.lost))
+      watch.claim(a,me)
+    }else{
+      for(const u of mine((me+2)%4).slice(0,4))at(u,w)
+      const hp=w.hp
+      engineers.update(1);assert.equal(w.hp,hp-3)
+      for(let i=0;i<3;i++)engineers.update(1)
+      assert(!engineers.get(a));assert(engineers.epilogue().includes(tale.lost))
+    }
+    assert(!engineers.start(a,kind,me))
+    assert(engineers.start(d,'tent',me))
+    time=21;assert(!engineers.start(a,kind,me))
+    watch.claim(d,rival)
+    assert(engineers.start(a,kind,me))
+    init(147);assert(!engineers.get(a));assert.equal(engineers.epilogue(),'')
+  }
+  me=0;$('plot').checked=false;go.click()
+  const post=camps[0]
+  watch.claim(post,1);time=1.9;engineers.update(.01);assert(!engineers.get(post))
+  time=2;engineers.update(.01);assert(engineers.constructing(post))
+  engineers.update(6);assert.equal(engineers.epilogue(),'')
+  init();$('dailyBadge').click();$('dailyRun').click()
+  assert(!engineers.active());watch.claim(camps[1],me)
+  assert(!engineers.start(camps[1],'tent',me));assert($('worksDrill').hidden)
+  $('pause').click();$('reset').click()
+  $('campaign').click();$('campaignActions').children[0].click()
+  assert(campaign.active());assert(!engineers.active());assert($('worksDrill').hidden)
+  console.log('Engineers · 4 factions, 3 fieldworks, siege, truce, cooling, rival construction, letters and mode isolation passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
