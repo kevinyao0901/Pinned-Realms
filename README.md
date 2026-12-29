@@ -8,9 +8,15 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
-### New in 1.3 · Lantern Ferry
+### 1.4 · Beacons and reserves
 
-A courier boat visits the north, central and south bridges in a random direction. Follow the lantern button to find its next stop. While the boat is docked, hold the gold ring with at least three soldiers and no rivals for three seconds. The boat waits twelve seconds at each crossing.
+Pause to open the **War table**. Select a site to jump there. The banks each have a granary (recruit every 10 seconds), a beacon (extended sight at the tower and capital) and a forge (a six-hit gate shield that refills after 20 seconds without a hit). Standard recruitment at a beacon or forge takes 14 seconds. Losing a forge immediately removes its remaining shield.
+
+Watch the signal above your capital. Four visible hostiles near the walls or a hit on the gate triggers an alarm. Press **R** or tap **Recall** for up to eight nearby mobile soldiers to hurry home at 1.5× speed for up to 8 seconds. New orders end the sprint. Troops on Hold stay in place. The horn has a 24-second cooldown.
+
+### Lantern Ferry
+
+A courier boat visits the north, central and south bridges in a random direction. Follow the lantern button to find its next stop. While the boat is docked, hold the gold ring with at least three soldiers and no rivals for two seconds. The boat waits twelve seconds at each crossing.
 
 On the first successful landing you gain 4 trust with your chancellor. Open the cargo when you need it. Medicine restores 2 HP to each soldier. Signal lanterns reveal all three crossings for 20 seconds. At later landings three couriers join your army, up to the cap of 50. Each chancellor has her own letter and its postscript changes when you meet the boat again.
 
@@ -53,9 +59,15 @@ Run `node build.mjs` with Node.js 20 or later to build both web pages and both o
 
 从 [Releases](https://github.com/kevinyao0901/Pinned-Realms/releases) 选择 v1.2.0 或更新的 Mobile 或 Desktop，下载单个 HTML 文件后用浏览器打开。手机系统若只显示文件预览，请使用上方在线入口。默认资源内嵌，只有主动选择联网加载社区图集时才需要外部连接。
 
-## 1.3 渡口来信
+## 1.4 烽火守城
 
-河灯驿船每局从北方或南方出发，依次在三座桥各停 12 秒。点左上角的河灯定位下一站，趁停船时派至少 3 人在金圈内独守 3 秒。敌军也会来接船。
+暂停可查阅**军情舆图**，点地标就能跳转。两岸各有一座风车粮仓、烽火台和铁工坊。粮仓每 10 秒增援一人，另两种每 14 秒增援一人。烽火台扩大驻地和主城的视野。每座铁工坊能替主城挡住 6 击，脱战 20 秒后充能，工坊失守时剩余护盾随之消失。
+
+主城附近发现至少 4 名可见敌兵或城门受击时，烽火示警。按 **R** 或点「回防」，最近的至多 8 名机动兵将以 1.5 倍速度赶回城门，最长 8 秒，冷却 24 秒。新军令会结束急行，已驻守的兵留在原地。
+
+## 渡口来信
+
+河灯驿船每局从北方或南方出发，依次在三座桥各停 12 秒。点左上角的河灯定位下一站，趁停船时派至少 3 人在金圈内独守 2 秒。敌军也会来接船。
 
 首次接船获相国信任 +4。点船货可选择分发伤药，让全军回复 2 点生命，或点亮引灯，照亮三桥 20 秒。可以留到用得上时再拆。之后每次接船都有 3 名信使就地投军，最多 50 人。四位相国各有一封信，战后展开本局记录，还能读到随决定和接船次数而变的回信。
 

@@ -49,6 +49,8 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* FERRY */', () => read('ferry-art.js')+'\n'+read('ferry.js')
       .replace('/* TEXT */', () => localizedData('ferry-ui',lang))
       .replace('/* STORY */', () => localizedData('ferry-story',lang)))
+    .replace('/* WATCH */', () => [read('post-art.js'),read('watch-art.js'),
+      read('watch.js').replace('/* TEXT */', () => localizedData('watch-ui',lang))].join('\n'))
     .replace('/* MOBILE */', () => mobile ? translate(read('mobile8.js')) : '')
     .replace('go.disabled=true;', () =>
       "$('language').onclick=()=>modelWars.switchLanguage(mode==='play')\ngo.disabled=true;")
@@ -60,7 +62,7 @@ function buildLanguage(english, mobile, offline) {
     ? '<button id="language" lang="zh-CN" title="Switch to Chinese">中文</button>'
     : '<button id="language" lang="en" title="切换到英文">EN</button>'
   let markup = read(english ? 'en-layout.html' : 'layout.html').replace('<!-- SWITCH -->', link)
-  markup = markup.replace('<article>', () => '<article>'+read('ferry.html'))
+  markup = markup.replace('<article>', () => '<article>'+read('ferry.html')+read('watch.html'))
   if (english) {
     checkEnglish(markup, 'layout')
     checkEnglish(js, mobile ? 'mobile' : 'desktop')
@@ -75,7 +77,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)
