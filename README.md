@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.7 · [The Appeal](https://kevinyao0901.github.io/Pinned-Realms/?mode=appeal&lang=en)
+
+Take eight petitions from the four cities. Each has two possible rulings. An animated exhibit and a different eyewitness account accompany every case. See what happened to the first four petitioners when their advisers return in the afternoon. Use two royal seals to soften hard choices, balance Goodwill and Trust against the cost and discover five public verdicts with twenty personal notes. Progress is stored in the browser separately for each chancellor when available. The appeal is untimed and independent of your armies.
+
+**[御前听证](https://kevinyao0901.github.io/Pinned-Realms/?mode=appeal&lang=zh)**　八案、八件动态证物、十六种裁断。晨间听取百姓陈情，暮审听见前案回音。两枚御印可以弥补判词的不足，动用前请留意府库。五种任末评议，四位相国共二十封落款。每位相国的听证进度分别保存在当前浏览器，不占用战局时间或兵力。
+
 ### 3.6.1 · Field notes
 
 Conquest now shows its own objective and crossed swords. A sticky button keeps the way back to the map in reach. Lamp orders explain which troops will move on narrow screens and name each bank for screen readers.

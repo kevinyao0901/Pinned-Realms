@@ -23,7 +23,7 @@ const handheld=navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobi
 const mobile=requested==='mobile'||requested!=='desktop'&&handheld
 const target=new URL(document.getElementById(mobile?'mobile':'desktop').href)
 if(['zh','en'].includes(params.get('lang')))target.searchParams.set('lang',params.get('lang'))
-if(['campaign','daily','practice','market','backup'].includes(params.get('mode')))target.searchParams.set('mode',params.get('mode'))
+if(['campaign','daily','practice','market','backup','appeal'].includes(params.get('mode')))target.searchParams.set('mode',params.get('mode'))
 if(['rush','conquest'].includes(params.get('rule')))target.searchParams.set('rule',params.get('rule'))
 const hero=(params.get('hero')||'').toLowerCase()
 if(['deepseek','gpt','claude','gemini'].includes(hero))target.searchParams.set('hero',hero)

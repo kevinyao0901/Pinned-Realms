@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.6.1">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.7.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1846,6 +1846,135 @@ body[data-court] main #openHonors{
 }
 @media(max-height:500px) and (orientation:landscape){#panel .lamp-pref{grid-column:1/-1}}
 
+#hearOpen{display:none}
+body[data-court] #hearOpen{
+ display:flex;flex:none;justify-content:center;gap:5px;min-height:35px;
+ padding:5px 10px;font:650 13px/1.2 system-ui,sans-serif;color:#fff0c2;letter-spacing:0;
+ background:linear-gradient(130deg,#79332a,#522537);border:1px solid #dca764;border-radius:6px;box-shadow:none
+}
+body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
+#hearing{
+ --gold:#f8d593;--ink:#142033;--brass:#a87f4a;--line:#b386514e;
+ width:min(880px,96vw);max-width:96vw;max-height:95dvh;overflow:auto;
+ margin:auto;padding:0;border:1px solid #c49256;border-radius:17px;
+ background:radial-gradient(ellipse at 17% 0%,#32404e00 0,#08142680 88%),linear-gradient(150deg,#1b324a,#151b32);
+ box-shadow:0 26px 99px #040812cc,inset 0 1px #fff3;
+ color:#e1eaf3;text-align:left;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:0;overscroll-behavior:contain
+}
+#hearing[open]{display:block}
+#hearing::backdrop{background:#06101ce0;backdrop-filter:blur(6px)}
+#hearing *{box-sizing:border-box;letter-spacing:0}
+#hearing button{
+ position:static;display:flex;align-items:center;justify-content:center;
+ gap:8px;min-height:43px;margin:0;padding:9px 15px;max-width:100%;
+ background:#24374c;border:1px solid #627590;border-radius:9px;box-shadow:none;
+ color:#e9f2ff;font:650 15px/1.3 system-ui,sans-serif;white-space:normal;
+ text-align:center;cursor:pointer;touch-action:manipulation
+}
+#hearing button:hover{border-color:#ffdfa2;background-color:#334c64;filter:brightness(1.05)}
+#hearing button:focus-visible,#hearing summary:focus-visible{outline:3px solid #fbe3a7;outline-offset:2px}
+#hearing button:disabled{opacity:.53;cursor:default}
+#hearing button.appeal-primary{background:linear-gradient(120deg,#ffe5a0,#ecb861);border-color:#fff3bf;color:#412614}
+#hearing .appeal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px 12px;background:linear-gradient(110deg,#382637,#192439);border-bottom:1px solid #bd9259}
+#hearing .appeal-bar h2{margin:2px 0 0;font:700 clamp(20px,2.2vw,29px)/1.18 Georgia,"Songti SC",serif;color:#fff1ca;outline:none}
+#hearing .appeal-tag{font-size:12px;color:var(--gold);font-weight:650;letter-spacing:1.5px}
+#hearing .appeal-close{min-width:77px;font-size:14px;flex:none;border-color:var(--line);background:#08162966}
+#hearing .appeal-page{display:grid;gap:14px;padding:18px 24px 22px}
+#hearing:is([data-scene=lobby],[data-scene=end]) .appeal-page{padding:0;gap:0}
+#hearing .appeal-scene{
+ position:relative;isolation:isolate;padding:0;border:0;border-radius:0;
+ width:100%;height:clamp(142px,31dvh,324px);overflow:hidden;background:#321d1c
+}
+#hearing .appeal-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+#hearing .appeal-scene span{position:absolute;right:10px;bottom:8px;color:#ffebc3;font-size:12px;padding:5px 9px;background:#09142bde;border:1px solid #ffe2a977;border-radius:20px}
+#hearing .appeal-full{width:100%;height:auto;display:block;border-radius:9px}
+#hearing .appeal-card,#hearing .appeal-hearing,#hearing .appeal-rulings,#hearing .appeal-options{display:grid;gap:13px;align-content:center;min-width:0}
+#hearing:is([data-scene=lobby],[data-scene=end]) .appeal-card{padding:17px 24px 20px;gap:10px}
+#hearing .appeal-grid{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:23px}
+#hearing .appeal-voice,#hearing .appeal-claim{display:flex;align-items:center;gap:15px}
+#hearing .appeal-voice{background:linear-gradient(100deg,#172238,#0e192b);border:1px solid var(--line);border-left:3px solid var(--realm);border-radius:11px;padding:10px 15px 10px 10px}
+#hearing .appeal-voice strong{display:block;color:var(--realm);font-size:14px;margin-bottom:3px}
+#hearing canvas{position:static;display:block;flex:none;margin:0;height:auto;max-width:100%;border:0;border-radius:0;box-shadow:none;background:none}
+#hearing .appeal-voice canvas{width:72px;border-radius:10px}
+#hearing .appeal-claim canvas{width:34%;max-width:170px}
+#hearing .appeal-claim strong,#hearing .appeal-goal,#hearing .appeal-past b{display:block;color:var(--gold)}
+#hearing .appeal-controls{display:flex;align-items:center;gap:10px}
+#hearing .appeal-controls button{flex:1}
+#hearing .appeal-controls .appeal-primary{flex:1.8}
+#hearing .appeal-fine{font-size:12px;text-align:center;color:#afc2d4}
+#hearing .appeal-echo{font-size:14px;padding:9px 12px;border-left:2px solid #d6a34d;background:#0e1c318c}
+#hearing .appeal-echo b{color:var(--gold)}
+#hearing .appeal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#hearing .appeal-stats>div{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0a162b9c;
+ border-radius:8px;padding:7px 14px;color:#becfe0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums
+}
+#hearing .appeal-stats b{font-size:19px;color:var(--gold)}
+#hearing .appeal-stats .change{background:transparent;font-size:12px;padding:3px 0}
+#hearing .appeal-stats .change b{font-size:15px}
+#hearing .appeal-stats b.minus{color:#ffad99}
+#hearing .appeal-stats b.plus{color:#91e8c7}
+#hearing .appeal-choose{
+ display:grid;gap:6px;text-align:left;justify-content:stretch;border-color:#a88b63;padding:13px 16px;
+ background:linear-gradient(115deg,#26374a,#1d2a3f);line-height:1.4
+}
+#hearing .appeal-choose:hover{border-color:#ffdb8b;box-shadow:inset 0 0 0 1px #ffdb8b}
+#hearing .appeal-seal{background:#211e31;color:#ffd696;border-color:#bc956366}
+#hearing .appeal-seal[aria-pressed=true]{border-color:#efad73;background:linear-gradient(120deg,#90332d,#692135)}
+#hearing [data-seal] .appeal-choose{border-color:#edac77;background:linear-gradient(110deg,#47262b,#262b44)}
+#hearing .appeal-shelf{background:#08152766;border:1px solid var(--line);border-radius:10px;color:#dfe6f5}
+#hearing .appeal-shelf summary{padding:10px 14px;cursor:pointer;font-size:14px;color:var(--gold)}
+#hearing .appeal-past{padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+#hearing .appeal-past b{margin-bottom:4px}
+#hearing[data-scene=ruling] .appeal-claim{justify-content:center}
+#hearing[data-scene=ruling] .appeal-claim canvas{max-width:147px}
+@media(max-width:700px){
+ #hearing{width:min(96vw,540px);max-height:96dvh;font-size:14px;border-radius:13px}
+ #hearing .appeal-bar{gap:6px;padding:12px 14px}
+ #hearing .appeal-bar h2{font-size:20px}
+ #hearing .appeal-tag{font-size:11px;letter-spacing:.6px}
+ #hearing .appeal-page,#hearing:is([data-scene=lobby],[data-scene=end]) .appeal-card{gap:10px;padding:12px 14px}
+ #hearing .appeal-grid{grid-template-columns:1fr;gap:12px}
+ #hearing .appeal-hearing,#hearing .appeal-rulings,#hearing .appeal-options{gap:9px}
+ #hearing .appeal-voice{padding:8px;gap:9px}
+ #hearing .appeal-voice canvas{width:58px}
+ #hearing .appeal-claim{gap:10px}
+ #hearing .appeal-claim canvas{width:27%}
+ #hearing .appeal-seal,#hearing .appeal-choose,#hearing button{font-size:14px;min-height:43px;padding:8px 11px;line-height:1.3}
+ #hearing .appeal-close{min-width:62px}
+ #hearing .appeal-choose{gap:4px}
+ #hearing .appeal-stats{gap:6px}
+ #hearing .appeal-stats>div{padding:6px 8px;font-size:13px;gap:3px}
+ #hearing .appeal-stats b{font-size:16px}
+ #hearing .appeal-stats .change{padding:0}
+ #hearing .appeal-stats .change b{font-size:14px}
+ #hearing .appeal-scene{height:auto;aspect-ratio:16/8.2}
+ #hearing .appeal-echo,#hearing .appeal-shelf summary,#hearing .appeal-past{font-size:13px}
+ body[data-court] nav:has(#hearOpen){gap:5px;flex-wrap:wrap}
+ body[data-court] #hearOpen{font-size:12px;padding:5px 8px}
+}
+@media(max-width:380px){
+ #hearing .appeal-stats>div{font-size:12px;padding-inline:5px}
+ #hearing .appeal-page{padding:10px}
+ #hearing .appeal-voice canvas{width:45px}
+ body[data-court] #hearOpen::before{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #hearing .appeal-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+ #hearing{font-size:13px;width:96vw;max-height:96dvh}
+ #hearing .appeal-bar{padding:8px 14px}
+ #hearing .appeal-bar h2{font-size:19px}
+ #hearing .appeal-page{padding:10px 14px;gap:8px}
+ #hearing .appeal-voice canvas{width:43px}
+ #hearing .appeal-claim canvas{width:25%}
+ #hearing .appeal-controls button,#hearing .appeal-seal,#hearing .appeal-choose{min-height:38px;padding:6px 10px;font-size:13px}
+ #hearing .appeal-options,#hearing .appeal-hearing,#hearing .appeal-rulings{gap:6px}
+ #hearing .appeal-stats>div{padding-block:2px}
+ #hearing .appeal-stats b{font-size:15px}
+ #hearing .appeal-scene{height:142px}
+ body[data-court] #hearOpen{min-height:26px;font-size:12px;padding-block:3px}
+}
+
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -2044,7 +2173,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="cast"></button><span id="spell"></span><span id="life"></span>
   <label id="storyMode"><input type="checkbox" id="plot" checked> Story</label>
   <button id="campaign" hidden></button><button id="grid">Grid</button><button id="reroll">New map</button>
-<button id="ballotRules" hidden aria-haspopup="dialog"></button></nav>
+<button id="ballotRules" hidden aria-haspopup="dialog"></button><button id="hearOpen" aria-haspopup="dialog" aria-controls="hearing"></button></nav>
 <section id="bar"><button id="go">Appoint &amp; march</button><button id="lessonStart" hidden></button></section><aside id="classroom" hidden>
   <div id="lessonCoach"><canvas id="lessonFace" width="160" height="160" aria-hidden="true"></canvas>
     <div><strong id="lessonName"></strong><div id="lessonMessage" role="status"></div></div>
@@ -2060,7 +2189,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.6.1">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.7.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2358,7 +2487,7 @@ body[data-phase] #bar b{white-space:nowrap}
     <div class="bk-actions"><button id="bkHome"></button><button class="bk-gold" id="bkRetry"></button></div>
   </div>
 </dialog>
-
+<dialog id="hearing" aria-labelledby="hearTitle"></dialog>
 </template>
 <template id="layout-zh">
 <main><noscript>请先下载本文件，再用 Edge 或 Chrome 打开，并允许 JavaScript 运行。</noscript><header><div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>模型争霸</h1></div><div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="en" title="切换到英文">EN</button><button id="bonds">信任</button><button id="album">结局相册</button><button id="skin">换小人</button><button id="help">？ 玩法</button><button id="pause">Ⅱ 暂停</button></div></header>
@@ -2381,7 +2510,7 @@ body[data-phase] #bar b{white-space:nowrap}
  </svg>
  <span><small id="musterTitle"></small><b id="musterText"></b></span>
 </button>
-<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="courtRoll"></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button><button id="ballotRules" hidden aria-haspopup="dialog"></button></nav>
+<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="courtRoll"></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button><button id="ballotRules" hidden aria-haspopup="dialog"></button><button id="hearOpen" aria-haspopup="dialog" aria-controls="hearing"></button></nav>
 <section id="bar"><button id="go">拜相出征</button><button id="lessonStart" hidden></button></section><aside id="classroom" hidden>
   <div id="lessonCoach"><canvas id="lessonFace" width="160" height="160" aria-hidden="true"></canvas>
     <div><strong id="lessonName"></strong><div id="lessonMessage" role="status"></div></div>
@@ -2397,7 +2526,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.6.1">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.7.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2670,7 +2799,7 @@ body[data-phase] #bar b{white-space:nowrap}
     <div class="bk-actions"><button id="bkHome"></button><button class="bk-gold" id="bkRetry"></button></div>
   </div>
 </dialog>
-
+<dialog id="hearing" aria-labelledby="hearTitle"></dialog>
 </template>
 <img hidden id="asset0" src="assets/asset0.webp">
 <img hidden id="asset1" src="assets/asset1.webp">
@@ -2685,7 +2814,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <img hidden loading="lazy" id="ending6" src="assets/ending6.webp">
 <img hidden loading="lazy" id="ending7" src="assets/ending7.webp">
 <img hidden loading="lazy" id="ending8" src="assets/ending8.webp">
-<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span><span data-city="0" data-src="assets/citadel0.webp"></span><span data-city="1" data-src="assets/citadel1.webp"></span><span data-city="2" data-src="assets/citadel2.webp"></span><span data-city="3" data-src="assets/citadel3.webp"></span></template>
+<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span><span data-city="0" data-src="assets/citadel0.webp"></span><span data-city="1" data-src="assets/citadel1.webp"></span><span data-city="2" data-src="assets/citadel2.webp"></span><span data-city="3" data-src="assets/citadel3.webp"></span><span data-hall="0" data-src="assets/hall0.webp"></span></template>
 <script id="locale">
 // A URL override works for shared links and in browsers that block storage.
 const modelWars = (() => {
@@ -2697,6 +2826,7 @@ const modelWars = (() => {
   const daily=params.get('mode')==='daily'
   const practice=params.get('mode')==='practice'
   const backup=params.get('mode')==='backup'
+  const appeal=params.get('mode')==='appeal'
   const market=params.get('mode')==='market'
   let rule=['rush','conquest'].includes(params.get('rule'))?params.get('rule'):'standard'
   function setRule(value){
@@ -2717,7 +2847,7 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
-  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':''
+  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':appeal?'appeal':''
   let pinned=!!seed
   function preserveMap(url){
     if(rule==='standard')url.searchParams.delete('rule')
@@ -2768,7 +2898,7 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, daily, practice, market, backup, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
+  return { language, switchLanguage, campaign, daily, practice, market, backup, appeal, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
 })()
 
 </script>
@@ -4109,13 +4239,14 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
 if(chronicle.isOpen()){chronicle.animate(ms);requestAnimationFrame(frame);return}
 if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
+if(hearings.isOpen()){hearings.animate(ms);requestAnimationFrame(frame);return}
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
@@ -20866,7 +20997,8 @@ const lamps=(()=>{
     if(!plot||spoke[column])return
     spoke[column]=true
     last=letters[me][column]
-    broadcasts.unshift([$('clock').textContent,ui.name,[me,last]]);unread++
+    const stamp=[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    broadcasts.unshift([stamp,ui.name,[me,last]]);unread++
   }
   function settle(){
     if(!active())return ''
@@ -21030,6 +21162,626 @@ const lamps=(()=>{
   return {reset,active,settle,speed,sight,draw,radar,dispatch,settings,inspect,sync}
 })()
 
+// The Appeal. The choices, audience rotation and seals form a standalone term.
+// Each decision is keyed by docket number, independent of language and sort order.
+function openDocket(hero,history=[]){
+  const awards=[[[3,0,-2],[1,1,-1]],[[2,-1,1],[-1,3,0]],[[3,-1,0],[0,2,0]],[[2,-1,1],[1,2,-1]],[[2,-1,1],[0,3,-1]],[[2,-1,1],[-1,3,0]],[[2,0,-1],[1,1,0]],[[2,-1,1],[1,2,-1]]]
+  const lead=Number.isInteger(hero)&&hero>=0&&hero<4?hero:0
+  const order=[0,1,2,3].map(i=>(i+lead)%4*2)
+  order.push(...order.slice().reverse().map(i=>i+1))
+  const decisions=[]
+  let stats=[6,6,5],seals=2
+  function forecast(choice,seal=false){
+    if(decisions.length===8||choice!==0&&choice!==1)return null
+    const index=order[decisions.length],delta=awards[index][choice].slice()
+    if(seal){
+      if(!seals||stats[2]<2)return null
+      delta[delta[0]<delta[1]?0:1]+=2
+      delta[2]-=2
+    }
+    return {index,choice,seal:!!seal,delta,after:stats.map((x,i)=>x+delta[i])}
+  }
+  function rule(choice,seal){
+    const card=forecast(choice,seal)
+    if(!card)return false
+    stats=card.after.slice()
+    if(card.seal)seals--
+    decisions.push(card)
+    return true
+  }
+  function ending(){
+    if(decisions.length!==order.length)return -1
+    const [goodwill,trust,money]=stats
+    if(money<=0)return 3
+    if(Math.min(goodwill,trust)>=14&&money>=2)return 0
+    return goodwill>trust+3?1:trust>goodwill+3?2:4
+  }
+  function undo(){
+    const last=decisions.pop()
+    if(!last)return false
+    if(last.seal)seals++
+    stats=stats.map((x,i)=>x-last.delta[i])
+    return true
+  }
+  function log(){return decisions.map(r=>r.choice+(r.seal?2:0))}
+  for(const n of history){
+    if(!Number.isInteger(n)||n<0||n>3||!rule(n%2,n>=2))break
+  }
+  function state(){
+    const index=order[decisions.length],earlier=decisions.find(x=>x.index===index-1)
+    return {lead,index,n:decisions.length,stats:stats.slice(),seals,
+      echo:index%2?earlier?.choice:null,done:ending(),last:decisions.at(-1)}
+  }
+  return {state,forecast,rule,undo,log}
+}
+
+// The Appeal. Each item fits a 100 x 84 pixel grid centred on the origin.
+function drawExhibit(g,x,y,width,index,time) {
+  if (!(width>0)) return;
+  const {round,sin,cos,abs,min,max,PI}=Math;
+  const t=time||0, tick=Math.floor(t*8), sway=round(2*sin(t*2.5));
+  const ink='#171329', night='#2a2038', umber='#61313a', brown='#934735';
+  const copper='#ce7137', rim='#f3a448', gold='#ffce67', butter='#fff0ad';
+  const paper='#fff5d5', white='#fffdf0', red='#d52f39', wine='#811635';
+  const ice='#8ef3f4', aqua='#2cbcbf', sea='#176282', deep='#19365c';
+  const iris='#6b4cc9', lilac='#c599ff', plum='#41286f';
+
+  function box(c,a,b,w,h) { g.fillStyle=c; g.fillRect(a,b,w,h); }
+  // Stair-step edges, including diagonals, without a temporary bitmap.
+  function path(c,...v) {
+    g.beginPath();
+    let a=v[v.length-2], b=v[v.length-1];
+    g.moveTo(a,b);
+    for(let i=0;i<v.length;i+=2) {
+      const u=v[i], z=v[i+1], dx=u-a, dy=z-b;
+      if(dx && dy) {
+        const n=Math.ceil(min(abs(dx),abs(dy))/1.65);
+        for(let j=1;j<=n;j++) {
+          const m=round(a+dx*(j-.5)/n);
+          g.lineTo(m,round(b+dy*(j-1)/n)); g.lineTo(m,round(b+dy*j/n));
+        }
+      }
+      g.lineTo(u,z); a=u; b=z;
+    }
+    g.closePath(); g.fillStyle=c; g.fill();
+  }
+  function line(c,w,...v) {
+    const off=(w%2)*.5;
+    g.beginPath(); g.moveTo(v[0]+off,v[1]+off);
+    for(let i=2;i<v.length;i+=2) {
+      const a=v[i-2],b=v[i-1],dx=v[i]-a,dy=v[i+1]-b;
+      const n=max(1,min(abs(dx),abs(dy)));
+      for(let j=1;j<=n;j++) {
+        const m=round(a+dx*(j-.5)/n)+off;
+        g.lineTo(m,round(b+dy*(j-1)/n)+off);
+        g.lineTo(m,round(b+dy*j/n)+off);
+      }
+      g.lineTo(v[i]+off,v[i+1]+off);
+    }
+    g.lineWidth=w; g.strokeStyle=c; g.stroke();
+  }
+  function panel(c,a,b,w,h,k=2) {
+    box(c,a+k,b,w-k*2,h); box(c,a,b+k,k,h-2*k); box(c,a+w-k,b+k,k,h-2*k);
+  }
+  function disc(c,a,b,rx,ry=rx) {
+    const u=round(.45*rx),z=round(.45*ry),h=round(.8*rx),v=round(.8*ry);
+    box(c,a-u,b-ry,u*2,ry*2);
+    box(c,a-h,b-v,h*2,v*2);
+    box(c,a-rx,b-z,rx*2,z*2);
+  }
+  function bolt(a,b) {
+    disc(umber,a,b,3); disc(gold,a,b-1,2); box(white,a-1,b-3,2,2);
+  }
+  function glint(a,b,q) {
+    const r=round(2.6+2.1*sin(3*t+q));
+    if(r<2)return;
+    box(butter,a-r,b,2*r+1,1); box(butter,a,b-r,1,2*r+1);
+    box(white,a-1,b-1,3,3);
+  }
+  function mirror(s) { g.save(); g.scale(s,1); }
+  function tideTicket() {
+    // Punched blue-green passage ticket, with the weaver's flexible tape.
+    panel(ink,-43,-29,83,52,4); panel(sea,-40,-26,77,47,3);
+    panel(ice,-40,-26,76,42); panel(aqua,-38,-24,72,38);
+    panel(deep,-36,-22,49,34); panel('#116686',-34,-20,45,30);
+    box('#318fa3',-32,-18,41,13);
+    for(let i=-22;i<14;i+=6) box(deep,16,i,2,3);
+    for(let i=-20;i<11;i+=5) box(sea,38,i,3,2);
+    for(const a of [-40,37]) {
+      disc(ink,a,-5,4,5); disc(night,a,-5,2,3);
+    }
+    box(ink,21,-20,11,9); box(gold,22,-19,9,7);
+    box(white,23,-18,5,2);
+    for(let i=0;i<5;i++) box(deep,22+i*2,-8,1,i%2?11:15);
+    const u=round(sin(3*t));
+    g.save(); g.translate(0,u);
+    path(ink,-30,-3,7,-3,1,6,-24,6);
+    path(paper,-28,-2,4,-2,0,2,-25,2);
+    box(wine,-23,2,23,3); box(butter,-22,-8,21,6);
+    box(gold,-18,-12,12,4); box(red,-13,-16,5,5); box(ink,-14,-16,7,2);
+    for(let i=0;i<4;i++) box(deep,-20+i*5,-7,3,3);
+    g.restore();
+    for(let j=0;j<4;j++) {
+      const a=-32+10*j;
+      line(ice,2,a,6+u,a+4,8,a+9,6-u);
+    }
+    for(let i=0;i<3;i++){
+      const b=(i+tick%3)%3;
+      box(b===2?'#ffffff66':paper,-8+4*b,-18-b*3,3+b,2);
+    }
+    path(ink,-43,19,-12,22,23,13,33,27,-10,37,-44,32);
+    path(gold,-41,21,-12,24,24,15,30,25,-10,34,-41,30);
+    for(let j=0;j<14;j++) {
+      const a=-39+5*j,b=round(a<-12?22+(a+39)/10:25-(a+12)/4);
+      box(j%4?brown:wine,a,b,1,j%4?4:7);
+    }
+    disc(ink,29,21,16,15); disc(brown,29,21,14,13);
+    disc(gold,29,18,13,12); disc(copper,29,18,10,9);
+    disc(butter,29,18,8,7); disc(umber,29,18,5,4); box(gold,29,16,8,2);
+    glint(20,10,0);
+  }
+  function operaFan() {
+    // The silk drop swings below the brass pivot.
+    line(ink,5,0,20,4+sway,29,13+2*sway,32);
+    line(gold,2,0,20,4+sway,29,13+2*sway,32);
+    panel(wine,10+2*sway,30,15,9);
+    box(red,13+2*sway,30,13,5); box(gold,11+2*sway,30,3,8);
+    const tips=[[-45,-7],[-37,-20],[-27,-29],[-14,-34],[0,-37],
+                [14,-34],[27,-29],[37,-20],[45,-7]];
+    path(ink,0,25,-48,-5,-40,-22,-28,-32,0,-40,28,-32,40,-22,48,-5);
+    for(let j=0;j<8;j++) {
+      const [a,b]=tips[j], [u,v]=tips[j+1];
+      path(j%2?'#ae2437':'#ed4542',0,21,a,b,u,v);
+      path(j%2?copper:gold,0,22,round(a*.51),round((b+22)/2),
+           round(u*.51),round((v+22)/2));
+      line(gold,2,a,b,u,v);
+      line(umber,1,a,b,0,22);
+    }
+    for(const s of [-1,1]){
+      mirror(s);
+      line(ink,5,0,22,45,-6); line(rim,3,0,21,44,-7);
+      line(butter,1,0,20,42,-7);
+      path(ink,0,-29,12,-26,17,-17,13,-3,6,6,0,9);
+      path(paper,0,-27,10,-24,14,-17,11,-5,5,4,0,6);
+      path(ink,1,-10,4,-16,12,-21,10,-12,5,-9);
+      box(gold,5,-14,4,tick%31===30?1:3);
+      path(red,1,-8,5,-7,10,-10,7,-4,3,-3);
+      path(gold,21,-21,25,-17,21,-13,17,-17);
+      g.restore();
+    }
+    path(red,-4,-23,0,-26,4,-23,0,-12); box(ink,-4,0,8,3);
+    disc(ink,0,20,6); disc(gold,0,20,4); disc(brown,0,20,2);
+    glint(-29,-27,1);
+  }
+  function tripod() {
+    const patina='#538d7e', bronze='#986239', shadow='#304c4e';
+    box(ink,-6,11,12,20); box(bronze,-3,15,6,13); box(shadow,-6,28,12,4);
+    for(const s of [-1,1]) {
+      mirror(s);
+      line(ink,11,15,-17,15,-32,27,-32,27,-14);
+      line(bronze,7,15,-17,15,-32,27,-32,27,-14);
+      line(gold,2,13,-19,13,-34,28,-34,28,-17);
+      line(ink,12,16,10,22,30,24,31);
+      line(bronze,8,16,10,22,30,24,31);
+      line(patina,3,18,13,24,29); box(gold,17,33,10,2);
+      g.restore();
+    }
+    path(ink,-35,-17,35,-17,32,6,22,18,0,23,-22,18,-32,6);
+    path(bronze,-32,-15,32,-15,29,5,20,15,0,20,-20,15,-29,6);
+    path(shadow,-30,-10,30,-10,24,6,13,12,0,16,-19,11,-27,5);
+    for(const s of [-1,1]) {
+      mirror(s);
+      line(patina,4,3,-8,8,-3,19,-4,23,-8);
+      line(rim,2,4,2,13,7,21,0,17,-1);
+      line(gold,2,2,12,9,9,16,12,24,7);
+      box(gold,11,-2,5,4); box(ink,12,-1,3,3);
+      g.restore();
+    }
+    path(gold,-3,-7,3,-7,2,8,0,11,-2,8);
+    disc(ink,0,-16,37,9); disc(patina,0,-17,35,7);
+    disc(ink,0,-18,30,5); disc(shadow,0,-17,25,3);
+    box(gold,-27,-12,54,2); box(butter,-27,-14,17,2);
+    line(ink,3,25,-30,31,-23,34,-4); line(copper,1,25,-30,31,-23,34,-4);
+    g.save(); g.translate(34,-6); g.transform(1,0,sway/25,1,0,0);
+    path(ink,-10,5,-4,-2,4,-2,10,5,10,31,-10,31);
+    path(paper,-8,6,-3,0,3,0,8,6,8,29,-8,29);
+    box('#dfaa65',-8,26,16,3); disc(brown,0,5,3); disc(ink,0,5,1);
+    g.restore(); glint(-22,-34,2);
+  }
+  function phonograph() {
+    // The horn flares toward the viewer; a highlight travels with the disc.
+    line(ink,13,25,10,25,-6,15,-14,3,-14);
+    line(copper,9,25,10,25,-6,15,-14,3,-14);
+    line(gold,3,23,8,23,-5,14,-12,2,-12);
+    path(ink,-21,2,-34,-30,-10,-39,16,-18,22,-10,14,-4);
+    path(copper,-16,0,-32,-29,-11,-35,15,-17,18,-10,12,-7);
+    path(gold,-23,-25,-12,-35,15,-15,13,-12);
+    path(brown,-12,-7,10,-10,16,-7,-3,-3);
+    const bell=[[-38,-26],[-32,-35],[-22,-38],[-11,-36],[-3,-28],
+                [-2,-17],[-7,-7],[-16,-2],[-27,-4],[-36,-12]];
+    disc(ink,-20,-20,21,21);
+    for(let i=0;i<10;i++) {
+      const [a,b]=bell[i],[u,v]=bell[(i+1)%10];
+      path(i%2?copper:brown,-17,-18,a,b,u,v); line(gold,3,a,b,u,v);
+    }
+    disc(umber,-17,-18,10,9); disc(ink,-15,-17,6,6);
+    line(butter,2,-33,-34,-22,-38,-12,-36);
+    panel(ink,-39,7,76,29,4); panel(brown,-36,10,70,22,2);
+    box(umber,-33,18,63,9); box(gold,-35,29,68,2);
+    box(copper,-38,11,74,4); box(butter,-35,11,68,2);
+    for(let a=-17;a<=14;a+=5) box(ink,a,19,3,7);
+    bolt(-28,23); bolt(25,23);
+    disc(ink,-5,8,28,8); disc('#4e435c',-5,6,27,7); disc(ink,-5,5,25,6);
+    disc(red,-5,5,9,4); box(butter,-6,3,3,3);
+    const a=round(16*cos(t*4)),b=round(4*sin(t*4));
+    box('#a1adc6',a-8,b+4,7,2);
+    line(ink,5,25,0,15,0,8,6); line(gold,2,25,-1,15,-1,8,5);
+    line(ink,5,34,22,41,22,41,28); line(rim,3,34,22,41,22,41,28);
+    panel(gold,38,26,9,5,1); glint(-31,-35,0);
+  }
+  function umbrella() {
+    // The raised edge shows the bamboo ribs under the blue oiled paper.
+    line(ink,9,0,-34,0,30,-6,35,-13,32,-13,27);
+    line(copper,5,0,-34,0,30,-6,35,-13,32,-13,27);
+    line(gold,1,-1,-32,-1,29,-7,34);
+    path(ink,-47,0,-37,-15,-18,-28,0,-34,22,-28,40,-14,47,1,
+         36,9,13,13,-12,13,-35,9);
+    path('#302550',-44,0,0,-13,44,0,34,7,14,11,-14,11,-34,7);
+    const tips=[[-44,0],[-35,-4],[-20,-7],[0,-8],[20,-7],[35,-4],[44,0]];
+    for(let j=0;j<6;j++) {
+      const [a,b]=tips[j],[u,v]=tips[j+1];
+      const z=[-36,-26,-10,10,26,36][j],q=[-14,-22,-30,-30,-22,-14][j];
+      path(j%2?'#4656ab':'#30418f',0,-32,z,q,u,v,a,b);
+      line('#a8b7ff',1,0,-32,a,b);
+      line(butter,2,a,b,u,v);
+    }
+    for(const a of [-42,-29,-15,15,29,42]) {
+      const b=abs(a)>38?0:abs(a)>20?-4:-7;
+      line(copper,2,a,b,0,9);
+      line(gold,1,a,b,0,7); box(butter,a-1,b-1,3,3);
+    }
+    box(ink,-4,6,8,7); box(gold,-3,7,6,4);
+    for(const a of [-18,11,25]) {
+      const b=a===25?-12:-17;
+      box(paper,a-1,b-3,2,7); box(paper,a-3,b-1,7,2); box(red,a-1,b-1,3,3);
+    }
+    panel(ink,-5,-38,10,7); box(gold,-3,-36,6,3);
+    const u=31+sway;
+    line(ink,3,31,1,u,16); line(gold,1,31,1,u,16);
+    disc(gold,u,15,3); panel(wine,u-4,18,8,14); box(red,u-3,18,4,12);
+    box(rim,u-4,20,8,2);
+    for(let j=0;j<4;j++) {
+      const b=-36+(tick*2+j*7)%18,a=(j%2?1:-1)*(34+4*j);
+      line(ice,2,a,b,a-2,b+5);
+    }
+    glint(-32,-4,3);
+  }
+  function dossier() {
+    // A continuous folded petition escapes from beneath its seal.
+    const lift=sway;
+    path(ink,-34,-12,27,-12,37,14,43,21,41,32,9,37,-30,34,-41,25);
+    path('#bc7143',-31,4,34,7,40,20,37,30,8,34,-28,31,-38,24);
+    for(let j=0;j<4;j++) {
+      const a=j%2?4:-4,b=26-j*5;
+      path(umber,-33+a,b-3,33+a,b-3,37+a,b+3,-34+a,b+4);
+      path('#f7c37f',-33+a,b-4,33+a,b-4,36+a,b+2,-35+a,b+2);
+      box(paper,-31+a,b,60,2);
+    }
+    panel(ink,-35,-33,69,54,3); panel('#d8995a',-32,-30,63,48);
+    box(paper,-29,-26,56,41); box('#edc280',21,-25,6,40);
+    for(let i=0;i<6;i++) {
+      const b=-19+i*5;
+      box('#ab7253',-23,b,36+i%3*4,1); box('#e6b867',-24,b+1,18,1);
+    }
+    path(ink,-40,-29,-35,-37,-27,-37,34,-34,39,-29,35,-21,-31,-21);
+    path(butter,-38,-29,-34,-35,-28,-35,33,-32,36,-29,33,-24,-31,-24);
+    disc(brown,-32,-29,6); disc(gold,-32,-29,4); disc(umber,-32,-29,2);
+    box(white,-25,-32,49,3); box(copper,29,-32,4,8);
+    box(wine,-7,-35,13,55); box(red,-5,-35,6,55); box('#ff7a59',-4,-32,2,19);
+    box(wine,-32,-5,64,10); box(red,-32,-4,62,5);
+    path(ink,2,4,16,3,33,18+lift,22,19+lift,17,27+lift);
+    path(red,5,4,15,5,29,17+lift,21,17+lift,17,23+lift);
+    disc(ink,1,3,15,15); disc(wine,0,1,14,14); disc(red,0,0,12);
+    disc('#ff7054',-1,-2,9); disc('#ae1d31',0,-1,8);
+    path(gold,-6,-5,-2,-2,0,-7,3,-2,6,-5,5,3,-5,3);
+    box(butter,-4,4,8,1); glint(-8,-9,2);
+  }
+  function portrait() {
+    path(ink,18,4,24,4,42,33,29,33); path(brown,22,8,39,31,32,31);
+    panel(ink,-35,-38,70,76,4); panel(brown,-32,-35,64,70);
+    box(gold,-30,-33,60,65); box(butter,-29,-32,2,61);
+    panel(umber,-26,-29,52,58); box('#f9d096',-23,-26,46,52);
+    box('#ad836b',-21,-24,42,47); box('#775561',-21,6,42,17);
+    box('#e9c084',-21,8,42,2); box('#e9c084',-21,13,42,1);
+    // Old captain: brass cap badge, single eye patch and a grey beard.
+    path(ink,-21,23,-21,16,-12,11,-5,9,6,9,21,16,21,23);
+    path('#7d5450',-16,23,-16,15,-6,11,0,22,7,11,16,16,16,23);
+    panel(ink,-13,-13,26,27,4); panel('#b6754f',-11,-11,22,22,3);
+    box('#efb775',-10,-8,15,14);
+    path(paper,-11,2,-7,6,-1,5,5,6,11,1,9,12,1,18,-8,13);
+    line('#ad8062',2,-6,9,0,11,5,9);
+    box(ink,-8,-3,4,3); box(white,-7,-3,1,1);
+    line(ink,2,-9,-11,5,-3,12,-5); disc(ink,6,-2,6,5);
+    box('#655068',4,-5,4,2);
+    path(ink,-15,-10,-17,-17,-11,-22,7,-22,17,-17,15,-11,8,-7,-12,-7);
+    path(paper,-14,-16,-9,-20,8,-20,14,-16,12,-13,-12,-13);
+    box(copper,-13,-12,26,2); disc(gold,0,-15,3); box(umber,-1,-16,2,3);
+    for(const s of [-1,1]) {
+      mirror(s);
+      for(const b of [-31,30]) bolt(28,b);
+      line(umber,1,21,-26,16,-19,19,-17,16,-11);
+      g.restore();
+    }
+    path('#7554ad',-34,19,-29,16,-13,33,-18,37);
+    line(lilac,2,-31,19,-16,34);
+    // A glass reflection walks along the top brass bevel.
+    const a=(tick*2)%56-28;
+    box(white,a,-34,5,2); glint(27,-31,0); glint(-27,30,3);
+  }
+  function receiver() {
+    // A fluted purple conch fitted with a brass tuning dial and signal meter.
+    path(ink,-45,21,-31,8,-28,-8,-17,-16,-17,-30,-9,-24,
+         2,-35,8,-26,22,-29,22,-19,33,-11,38,4,32,20,17,30,-6,33,-27,30,-41,34);
+    path(plum,-41,22,-29,10,-25,-6,-13,-14,-14,-25,-8,-19,
+         1,-30,7,-21,19,-26,19,-17,30,-9,34,5,29,17,14,27,-7,30,-28,26,-39,31);
+    path(iris,-37,23,-27,13,-20,-2,-7,-16,7,-20,24,-12,31,-1,18,16,-12,24);
+    path('#7774ed',-29,18,-26,-4,-15,-12,3,-17,8,-11,-14,7);
+    for(let j=0;j<4;j++) {
+      const a=-32+j*7,b=9-j*7;
+      line(deep,4,a,b,a+5,b+9,a+4,22);
+      line(lilac,2,a-1,b+1,a+4,b+8,a+3,17);
+    }
+    line(ice,2,-17,-16,-10,-20,-1,-18,5,-23,17,-24);
+    disc(ink,13,3,23,24); disc(gold,13,2,21,22);
+    disc(lilac,12,1,19,20); disc(iris,13,3,17,18);
+    disc(plum,13,4,14,15); disc(deep,15,4,11,12);
+    line('#e3c9ff',3,0,-7,8,-13,18,-12,25,-4,26,6,21,13,11,14,6,9,6,2,11,-2,16,0,16,5,13,6);
+    bolt(13,4);
+    panel(ink,-32,18,41,17,3); panel(copper,-30,20,37,13);
+    box(night,-27,22,22,8);
+    for(let j=0;j<5;j++) {
+      const h=round(4+2.5*sin(t*5+j*1.7));
+      box(j<3?ice:gold,-25+j*4,29-h,2,h);
+    }
+    bolt(1,26);
+    for(let j=0;j<3;j++) {
+      const a=28+j*5,b=-23-3*j;
+      line((tick>>1)%3===j?white:ice,2,a,b,a+4,b+3,a+6,b+9);
+    }
+    glint(1,-14,2);
+  }
+  g.save(); g.translate(x,y); g.scale(width/100,width/100);
+  g.lineJoin='miter'; g.lineCap='butt';
+  panel('#080b2240',-39,33,78,6,3); panel('#08051c52',-31,33,62,4);
+  switch(index) {
+    case 0: tideTicket(); break;
+    case 1: operaFan(); break;
+    case 2: tripod(); break;
+    case 3: phonograph(); break;
+    case 4: umbrella(); break;
+    case 5: dossier(); break;
+    case 6: portrait(); break;
+    case 7: receiver(); break;
+  }
+  g.restore();
+}
+
+// A short, untimed court session. Keep this state independent of battle bonds.
+const hearings=(()=>{
+  const ui={"entry":"The Appeal","short":"Appeal","tag":"FOUR COURTS  ·  EIGHT PETITIONS","intro":"Eight petitioners have crossed the bridge. Each realm sends an adviser. Your chancellor opens the court and presents its final case.","walk":"Hear the petitioner and issue a ruling. Each adviser brings news of their first case when they return.","goal":"A perfect term needs 14 Goodwill, 14 Trust and 2 coins left.","sealTip":"You have two seals. Spend 2 coins to add 2 points to the smaller public benefit of either ruling.","metrics":["Goodwill","Trust","Coins"],"begin":"Open court","next":"Next case","finish":"Read the verdict","retry":"New term","resume":"Resume court","new":"Restart","close":"Leave","echo":"Word from town","outcome":"After the ruling","aside":"Between us","preside":"Counsel","private":"From your chancellor","unseal":"Withdraw seal","seal":"Use royal seal","undo":"Reconsider","record":"Endings seen","end":"The public verdict","review":"Review your rulings","save":"Rulings are saved in this browser.","noSave":"Storage unavailable. Progress lasts until you close this page.","reset":"Leave this unfinished term and open a new one?","alt":"Petitioners cross the bridge at sunset","stories":["Light in Every Window","Answers by Express","Every Word Certified","The Ninth Petition","An Ordinary Good Day"],"lines":["The ferry left on time and the ledger names every passenger. There is even enough left for a bowl of hot soup.","People have answers faster than ever. Across the bridge someone is still asking who wrote them.","Every word traces back to a source. By the time the directions were certified, the traveler had walked another mile.","As you closed the last case, the treasurer brought a ninth. A single page, marked IOU.","Some questions found answers today. Others will have to wait. Someone on the bridge has left a lantern burning for you."],"sealOff":"Out of seals or coins","note":"You may spend on credit. Finish with zero coins or less and the treasury calls in your debts.","first":"Morning","second":"Dusk","blank":"No previous verdicts","openArt":"View the four realms","returnArt":"Back to court","stamp":"Sealed"},files=[{"title":"One Voice for the Whole Mill","who":"Qing, apprentice weaver","petition":"The boss used up our shared terminal’s free questions checking cloth prices. We missed the change to the last ferry.","advice":"The quota goes by machine. Every bit of computing time I saved cost the weavers a walk home.","choices":[{"label":"Make ferry times free for everyone","outcome":"The whole street came to check sailings. The boss waited in line with a bolt of cloth until closing time.","aside":"He wants to charge a queue fee. I put his application at the back of the line."},{"label":"Give each worker on the roll a quota","outcome":"Qing caught the last ferry. Her night relief was a temp, still outside waiting for someone to read out the times.","aside":"Lend me the roll tonight, Your Majesty. There’s room on the back cover."}]},{"title":"The Fan That Spoiled the Ending","who":"Mrs. Liu, opera regular","petition":"I’m hard of hearing. I read the lyrics on my fan. The matchmaker had barely walked on when it told me the wedding was off.","advice":"The theater switched on auto-summary to save a few tokens. Three acts for the price of one spoiler.","choices":[{"label":"Show live captions and correct them later","outcome":"The heroine sang “My heart is steel.” Every fan read “My cart has wheels.” Mrs. Liu laughed first.","aside":"She wants me to hunt for typos with her tomorrow. There’s a spare seat in the back, Your Majesty."},{"label":"Show only lines verified against the script","outcome":"The clown improvised a joke. Everyone slapped their knees. Mrs. Liu’s fan still read “Enter clown.”","aside":"You laughed a beat late, too. I saw you waiting for her."}]},{"title":"The Missing Volume","who":"Museum apprentice","petition":"The audio guide named the smith who cast this bronze pot. Even gave his address. My teacher wants a source. I’ve spent weeks looking.","advice":"I tracked down the citation. Volume thirteen of our twelve-volume county history.","choices":[{"label":"Keep the smith’s story and label it fiction","outcome":"The children drew three apprentices for the smith. They asked to hang the drawings under the fiction label.","aside":"The little one with horns. That’s your contribution, isn’t it, Your Majesty?"},{"label":"Keep only claims with a source","outcome":"The label now reads “Maker unknown.” The children pressed up to the glass to count fingerprints in the clay mold.","aside":"All I said was “I don’t know.” They kept asking questions all afternoon."}]},{"title":"A Goodnight on Loan","who":"Ahe, a sailor","petition":"I recorded a goodnight for my daughter before sailing. The gramophone learned my voice. Now the neighbors want it for bedtime stories.","advice":"Voice saved to memory. The machine never asked her who could borrow it, or how often.","choices":[{"label":"Let her approve listeners and stories once","outcome":"She picked the whole courtyard. The night she came home, seven children lined up to hear her say goodnight in person.","aside":"She’s just recorded “Taking tonight off.” I’d like to pin that one, Your Majesty."},{"label":"Require permission for each loan","outcome":"Requests couldn’t reach her at sea. The neighbors took turns reading. Her daughter learned to say goodnight in six accents.","aside":"Was that how they say it back home, Your Majesty? Once more, please. I want to get it right."}]},{"title":"The Perils of an Umbrella","who":"Mei, umbrella maker","petition":"I asked how my apprentices should pick umbrella ribs. Another safety warning. How many declarations must I sign to teach a class?","advice":"I checked the log. It flagged “ribs” and refused before it could take “umbrella” into account.","choices":[{"label":"Approve one manual for the whole trade","outcome":"Half the street adopted the manual. Umbrellas from three different shops now have the very same crooked rib.","aside":"Your Majesty, I move that we put Mei back in charge of checking the diagrams."},{"label":"Have a clerk expedite each review","outcome":"The first permit arrived just as the rain stopped. An apprentice folded it into a sun hat.","aside":"I’ll make the next trip myself. Keep an eye on the sun and tell me how long I take."}]},{"title":"Three Hundred Pages of Pears","who":"Xu, fruit seller","petition":"The inn and I disagree over one bill for pears. Our writing assistants produced three hundred pages. Who’ll mind my stall while we read them?","advice":"That much fits in my context window, Your Majesty. It won’t keep Xu’s pears fresh.","choices":[{"label":"Agree on short summaries and settle today","outcome":"The inn paid on the spot. That evening Xu sent another note. “Could I have my baskets back, too?”","aside":"I’ll fetch the baskets. Next time, remind me to ask if anyone has a second sentence."},{"label":"Set another hearing and check every page","outcome":"Tucked inside page two hundred was an old receipt. Last year the inn had overpaid by a whole basket of pears.","aside":"Xu delivered a basket to settle up. As for the pear on your desk, I’ve kept my receipt."}]},{"title":"The Captain’s Other Eye","who":"Lan, the captain’s daughter","petition":"Dad always wore an eye patch. The photo restorer gave him another eye. Mum stared at the picture and asked who that nice man was.","advice":"It circled the patch as damage. Perhaps the family could tell us which bits are actually missing?","choices":[{"label":"Keep one-tap repair beside the original","outcome":"Lan put both versions on the mantel. Her son wanted to know if Grandpa’s twin had been a captain too.","aside":"Good thing I didn’t hit “Family portrait.” We nearly added another relative."},{"label":"Remove mildew only and let the family fill gaps","outcome":"His wife painted a crooked flower into the torn corner. She’d pinned it to his coat on their wedding day.","aside":"Leave that flower just as it is, Your Majesty. She says he wore it crooked."}]},{"title":"Hold That Boat","who":"Chun, ferry skipper","petition":"I shouted “Hold the boat!” The translating shell said “Pole the boat!” My deckhand pushed off without me.","advice":"I put sound and picture side by side. It sounded like an order to sail. Both her feet were still on the dock!","choices":[{"label":"Translate live and let people replay the original","outcome":"It got the words right. Then everyone on the dock wanted to try Replay. Chun yelled “Hold the boat!” for fifteen minutes.","aside":"Your Majesty, take your paw… your hand off Replay. We need to cross, too."},{"label":"Check uncertain orders with the speaker first","outcome":"Chun got tired of confirming. She sewed two flags. Red for hold, green for go. The shell reads out the lunch menu now.","aside":"I’ve yet to misread a flag. See, Your Majesty? These eyes can earn our fare."}]}],letters={"echo":[["The mill boss finally reached the terminal, but the weavers behind him called out the cloth price in chorus before he could ask.","We slipped a fresh page into the roll, and Qing handed the pen to her night relief to sign first."],["The little apprentice with horns now wears a name tag that reads “Trained under Master Niu, in stories only.”","After counting the prints in the mold, the children wrote back asking, “Who says only one person made that pot?”"],["The three crooked umbrellas nested so perfectly that I admitted them as a single exhibit.","I ran the express permit route myself, and by the time I got back I’d folded my receipt into a sun hat too."],["Lan put labels on the two pictures, “Grandpa” on the left and “The machine’s best guess at Grandpa” on the right.","The captain’s wife showed me the pin she used for that flower, Your Majesty, and even the pin was crooked!"]],"sign":[["The books balance and the neighbors have their answers. Let me buy you a bowl of sweet tofu, Your Majesty, out of my own pocket.","You could hear the cheers all the way across the bridge. The corrections we had to file afterward would pave half of it.","The accounts are accurate to the last copper. That young man waiting for our reply has been keeping the tea stall’s books for three days now.","I’ve budgeted down to the last drop of lamp oil. Slide your lamp a little closer, Your Majesty, and we can read by the same light.","We’ve put aside enough to open court tomorrow, with very little to spare. I did keep breakfast in the budget for you."],["Accounts, rulings and replies from the neighborhood, all filed. I saved one thing to memory, too, when you said “Join me again tomorrow.”","They’re still applauding outside, and I’ve circled a few promises we made in haste. Shall we revise them together tonight?","By draft seven of the ruling, the girl waiting to hear it had missed the last ferry. How do we get her home, Your Majesty?","I regenerated the budget three times, Your Majesty. Three beautifully presented deficits.","There’s still a little room for polish, but you can put down your pen, Your Majesty. I’ll remember where we left off."],["No long waits, every voice heard, every drop of lamp oil accounted for. I must object, however, to your skipping dinner again.","In all that applause I heard someone in the back say “But…” Shall we save them the front seat tomorrow, Your Majesty?","Every ruling would stand up on appeal. We can’t give people back the hours they spent on those steps, so I’d like to put a deadline in the law.","The stationer brought our last ream of paper and asked if the treasury would put its promise to pay in writing. I’ve left you pen and ink.","One last case came in after adjournment. The night watch charges us both with refusing to put out the lights, and I’ve pleaded guilty."],["I stitched a panorama of the whole court, all smiles right down to the bookkeeper. Zoom in and you can see your hand steadying my hat.","All smiles in today’s group photo. Swipe a little to the right, Your Majesty, and there’s half a face belonging to someone shouting “Wait!”","I left a time-lapse camera on the courthouse steps. Your Majesty, you can actually see that man’s beard grow while he waits.","I searched the whole treasury and found one copper. Yes, Your Majesty, I’ve already counted the one under my tail.","The case files are all stitched together and every seal is in place. Let’s call those little paw prints in the margin my editorial notes."]]}
+  const dialog=$('hearing'),entry=$('hearOpen')
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const key='PinnedRealms.appeal.v1.'
+  let hero=0,term=null,done=false,seen=[],writing=true,seal=false
+  let art=null,last=-100,stage='',receiving=false,picture=''
+  function node(tag,cls='',txt=''){
+    const el=document.createElement(tag)
+    el.className=cls
+    if(txt)el.textContent=txt
+    return el
+  }
+  function button(label,action,cls=''){
+    const z=node('button',cls,label);z.type='button';z.onclick=action
+    return z
+  }
+  function load(){
+    done=false;writing=true;seen=[]
+    let saved=[]
+    try{
+      const data=JSON.parse(localStorage.getItem(key+hero)||'{}')||{}
+      if(Array.isArray(data.seen))seen=[...new Set(data.seen.filter(n=>Number.isInteger(n)&&n>=0&&n<5))]
+      if(Array.isArray(data.log))saved=data.log.slice(0,8)
+      done=data.done===true
+      receiving=data.receiving===true
+    }catch{writing=false}
+    term=openDocket(hero,saved)
+    done=done&&term.state().done>=0
+  }
+  function save(){
+    try{
+      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving}))
+      writing=true
+    }catch{writing=false}
+  }
+  function leave(){
+    art=null;keys.clear();dialog.close()
+    modelWars.setRoute('');modelWars.rememberMap(mapSeed,me)
+    hud()
+  }
+  function open(){
+    if(mode!=='pick'||go.disabled||dialog.open)return
+    clearFieldInput();hero=me;load();seal=false
+    if(!picture)picture=$('printSources')?.content?.querySelector('[data-hall]')?.getAttribute('data-src')||''
+    modelWars.setRoute('appeal')
+    dialog.showModal();lobby()
+  }
+  function animate(ms,force=false){
+    if(!art||!dialog.open||!force&&(reduced?.matches||ms-last<105))return
+    last=ms
+    const g=art.tile.getContext('2d')
+    g.clearRect(0,0,400,336)
+    drawExhibit(g,200,168,391,art.index,reduced?.matches?0:ms*.001)
+  }
+  function sheet(page,heading,caption){
+    stage=page;art=null;last=-100
+    dialog.dataset.scene=page
+    const title=node('div','appeal-title')
+    const h=node('h2','',heading);h.id='hearTitle';h.tabIndex=-1
+    title.append(node('div','appeal-tag',caption),h)
+    const bar=node('div','appeal-bar')
+    bar.append(title,button(ui.close,leave,'appeal-close'))
+    const root=node('div','appeal-page')
+    dialog.replaceChildren(bar,root);dialog.scrollTop=0
+    h.focus?.({preventScroll:true})
+    return root
+  }
+  function scene(root){
+    if(!picture)return
+    const art=button('',()=>panorama(),'appeal-scene')
+    const image=node('img');image.alt=ui.alt
+    image.onerror=()=>art.remove()
+    image.src=picture;art.append(image,node('span','',ui.openArt));root.append(art)
+  }
+  function panorama(){
+    const from=stage
+    const root=sheet('art',ui.entry,teams[hero].name)
+    const photo=node('img','appeal-full');photo.alt=ui.alt;photo.src=picture
+    root.append(photo,button(ui.returnArt,()=>from==='end'?verdict():lobby(),'appeal-primary'))
+  }
+  function voice(i,txt,who=''){
+    const row=node('div','appeal-voice'),col=node('div')
+    row.style.setProperty('--realm',teams[i].light)
+    col.append(node('strong','',teams[i].name+(who?' · '+who:'')),node('div','',txt))
+    row.append(avatar(i),col);return row
+  }
+  function strip(vals,diff){
+    const row=node('div','appeal-stats')
+    vals.forEach((v,i)=>{
+      const chip=node('div',diff?'change':'')
+      const amount=(diff&&v>0?'+':'')+v
+      chip.append(node('span','',ui.metrics[i]),node('b',v<0?'minus':diff&&v>0?'plus':'',amount))
+      row.append(chip)
+    })
+    return row
+  }
+  function shelf(){
+    const file=node('details','appeal-shelf')
+    file.append(node('summary','',ui.record+' · '+seen.length+'/5'))
+    for(const i of seen){
+      const row=node('div','appeal-past')
+      row.append(node('b','',ui.stories[i]),node('div','',letters.sign[hero][i]))
+      file.append(row)
+    }
+    if(!seen.length)file.append(node('div','appeal-past',ui.blank))
+    return file
+  }
+  function begin(){
+    if(!done&&term.state().n&&!confirm(ui.reset))return
+    term=openDocket(hero);done=false;seal=false;save();ask()
+  }
+  function lobby(){
+    const s=term.state(),root=sheet('lobby',ui.entry,ui.tag)
+    scene(root)
+    const card=node('div','appeal-card')
+    card.append(voice(hero,ui.intro),node('div','',ui.walk),node('strong','appeal-goal',ui.goal))
+    const row=node('div','appeal-controls')
+    if(s.n){
+      row.append(button(ui.new,begin))
+      row.append(button((done?ui.review:ui.resume)+' · '+s.n+'/8',()=>done?verdict():receiving||s.n===8?aftermath():ask(),'appeal-primary'))
+    }else row.append(button(ui.begin,begin,'appeal-primary'))
+    card.append(row,shelf(),node('div','appeal-fine',writing?ui.save:ui.noSave))
+    root.append(card)
+  }
+  function exhibit(index,copy){
+    const tile=surface(400,336),row=node('div','appeal-claim'),col=node('div')
+    tile.setAttribute?.('aria-hidden','true')
+    col.append(node('strong','',files[index].who),node('div','',copy))
+    row.append(tile,col);art={tile,index}
+    return row
+  }
+  function ask(){
+    const s=term.state(),k=s.index,i=k>>1,card=files[k]
+    const root=sheet('case',card.title,(s.n<4?ui.first:ui.second)+' · '+(s.n+1)+'/8')
+    receiving=false;save()
+    root.append(strip(s.stats))
+    const columns=node('div','appeal-grid'),left=node('div','appeal-hearing'),right=node('div','appeal-rulings')
+    if(s.echo!=null){
+      const note=node('div','appeal-echo')
+      note.append(node('b','',ui.echo+' · '),node('span','',letters.echo[i][s.echo]))
+      left.append(note)
+    }
+    left.append(exhibit(k,card.petition),voice(i,card.advice,ui.preside))
+    const stamp=button('',()=>{seal=!seal;update()},'appeal-seal')
+    const actions=node('div','appeal-options')
+    const help=node('details','appeal-shelf')
+    help.append(node('summary','',ui.goal),node('div','appeal-past',ui.sealTip+' '+ui.note))
+    function update(){
+      const can=!!term.forecast(0,true)
+      if(!can)seal=false
+      stamp.textContent=(seal?ui.unseal:can?ui.seal:ui.sealOff)+' · '+s.seals+'/2'
+      stamp.disabled=!can;stamp.setAttribute('aria-pressed',String(seal))
+      if(seal)right.dataset.seal='yes'
+      else delete right.dataset.seal
+      actions.replaceChildren()
+      card.choices.forEach((choice,j)=>{
+        const result=term.forecast(j,seal)
+        const b=button('',()=>{
+          if(stage!=='case'||term.state().n!==s.n||!term.rule(j,seal))return
+          seal=false;receiving=true;save();aftermath()
+        },'appeal-choose')
+        b.append(node('strong','',choice.label),strip(result.delta,true))
+        actions.append(b)
+      })
+    }
+    right.append(stamp,actions,help);columns.append(left,right);root.append(columns)
+    update();animate(0,true)
+  }
+  function aftermath(){
+    const state=term.state(),last=state.last
+    if(!last){ask();return}
+    const card=files[last.index],pick=card.choices[last.choice]
+    const root=sheet('ruling',card.title,ui.outcome+' · '+state.n+'/8')
+    root.append(strip(state.stats))
+    const inner=node('div','appeal-card')
+    inner.append(node('b','appeal-goal',(last.seal?ui.stamp+' · ':'')+pick.label),
+      exhibit(last.index,pick.outcome),voice(last.index>>1,pick.aside,ui.aside))
+    const row=node('div','appeal-controls')
+    row.append(button(ui.undo,()=>{
+      if(stage!=='ruling'||done)return
+      term.undo();seal=last.seal;ask()
+    }),button(state.n===8?ui.finish:ui.next,()=>state.n===8?verdict():ask(),'appeal-primary'))
+    inner.append(row);root.append(inner);animate(0,true)
+  }
+  function verdict(){
+    const s=term.state(),e=s.done
+    if(e<0)return
+    done=true;receiving=false
+    if(!seen.includes(e))seen.push(e)
+    save()
+    const root=sheet('end',ui.stories[e],ui.end+' · '+ui.record+' '+seen.length+'/5')
+    scene(root)
+    const card=node('div','appeal-card')
+    card.append(strip(s.stats),node('div','',ui.lines[e]),voice(hero,letters.sign[hero][e],ui.private))
+    const d=node('details','appeal-shelf')
+    d.append(node('summary','',ui.review+' · 8/8'))
+    const review=openDocket(hero)
+    for(const n of term.log()){
+      review.rule(n%2,n>=2)
+      const a=review.state().last,c=files[a.index],decision=c.choices[a.choice]
+      const r=node('div','appeal-past')
+      r.append(node('b','',c.title+' · '+decision.label),node('div','',decision.outcome))
+      d.append(r)
+    }
+    const row=node('div','appeal-controls')
+    row.append(button(ui.retry,begin),button(ui.close,leave,'appeal-primary'))
+    card.append(d,row);root.append(card)
+  }
+  entry.textContent=ui.short;entry.title=ui.entry
+  entry.onclick=open
+  dialog.oncancel=e=>{e.preventDefault();leave()}
+  return {isOpen:()=>!!dialog.open,open,animate}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -21043,6 +21795,7 @@ if(modelWars.daily)daily.open()
 if(modelWars.practice)academy.open()
 if(modelWars.market)nightMarket.open()
 if(modelWars.backup)lastBackup.open()
+if(modelWars.appeal)hearings.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')
@@ -22395,13 +23148,14 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
 if(chronicle.isOpen()){chronicle.animate(ms);requestAnimationFrame(frame);return}
 if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
+if(hearings.isOpen()){hearings.animate(ms);requestAnimationFrame(frame);return}
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
@@ -39152,7 +39906,8 @@ const lamps=(()=>{
     if(!plot||spoke[column])return
     spoke[column]=true
     last=letters[me][column]
-    broadcasts.unshift([$('clock').textContent,ui.name,[me,last]]);unread++
+    const stamp=[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    broadcasts.unshift([stamp,ui.name,[me,last]]);unread++
   }
   function settle(){
     if(!active())return ''
@@ -39316,6 +40071,626 @@ const lamps=(()=>{
   return {reset,active,settle,speed,sight,draw,radar,dispatch,settings,inspect,sync}
 })()
 
+// The Appeal. The choices, audience rotation and seals form a standalone term.
+// Each decision is keyed by docket number, independent of language and sort order.
+function openDocket(hero,history=[]){
+  const awards=[[[3,0,-2],[1,1,-1]],[[2,-1,1],[-1,3,0]],[[3,-1,0],[0,2,0]],[[2,-1,1],[1,2,-1]],[[2,-1,1],[0,3,-1]],[[2,-1,1],[-1,3,0]],[[2,0,-1],[1,1,0]],[[2,-1,1],[1,2,-1]]]
+  const lead=Number.isInteger(hero)&&hero>=0&&hero<4?hero:0
+  const order=[0,1,2,3].map(i=>(i+lead)%4*2)
+  order.push(...order.slice().reverse().map(i=>i+1))
+  const decisions=[]
+  let stats=[6,6,5],seals=2
+  function forecast(choice,seal=false){
+    if(decisions.length===8||choice!==0&&choice!==1)return null
+    const index=order[decisions.length],delta=awards[index][choice].slice()
+    if(seal){
+      if(!seals||stats[2]<2)return null
+      delta[delta[0]<delta[1]?0:1]+=2
+      delta[2]-=2
+    }
+    return {index,choice,seal:!!seal,delta,after:stats.map((x,i)=>x+delta[i])}
+  }
+  function rule(choice,seal){
+    const card=forecast(choice,seal)
+    if(!card)return false
+    stats=card.after.slice()
+    if(card.seal)seals--
+    decisions.push(card)
+    return true
+  }
+  function ending(){
+    if(decisions.length!==order.length)return -1
+    const [goodwill,trust,money]=stats
+    if(money<=0)return 3
+    if(Math.min(goodwill,trust)>=14&&money>=2)return 0
+    return goodwill>trust+3?1:trust>goodwill+3?2:4
+  }
+  function undo(){
+    const last=decisions.pop()
+    if(!last)return false
+    if(last.seal)seals++
+    stats=stats.map((x,i)=>x-last.delta[i])
+    return true
+  }
+  function log(){return decisions.map(r=>r.choice+(r.seal?2:0))}
+  for(const n of history){
+    if(!Number.isInteger(n)||n<0||n>3||!rule(n%2,n>=2))break
+  }
+  function state(){
+    const index=order[decisions.length],earlier=decisions.find(x=>x.index===index-1)
+    return {lead,index,n:decisions.length,stats:stats.slice(),seals,
+      echo:index%2?earlier?.choice:null,done:ending(),last:decisions.at(-1)}
+  }
+  return {state,forecast,rule,undo,log}
+}
+
+// The Appeal. Each item fits a 100 x 84 pixel grid centred on the origin.
+function drawExhibit(g,x,y,width,index,time) {
+  if (!(width>0)) return;
+  const {round,sin,cos,abs,min,max,PI}=Math;
+  const t=time||0, tick=Math.floor(t*8), sway=round(2*sin(t*2.5));
+  const ink='#171329', night='#2a2038', umber='#61313a', brown='#934735';
+  const copper='#ce7137', rim='#f3a448', gold='#ffce67', butter='#fff0ad';
+  const paper='#fff5d5', white='#fffdf0', red='#d52f39', wine='#811635';
+  const ice='#8ef3f4', aqua='#2cbcbf', sea='#176282', deep='#19365c';
+  const iris='#6b4cc9', lilac='#c599ff', plum='#41286f';
+
+  function box(c,a,b,w,h) { g.fillStyle=c; g.fillRect(a,b,w,h); }
+  // Stair-step edges, including diagonals, without a temporary bitmap.
+  function path(c,...v) {
+    g.beginPath();
+    let a=v[v.length-2], b=v[v.length-1];
+    g.moveTo(a,b);
+    for(let i=0;i<v.length;i+=2) {
+      const u=v[i], z=v[i+1], dx=u-a, dy=z-b;
+      if(dx && dy) {
+        const n=Math.ceil(min(abs(dx),abs(dy))/1.65);
+        for(let j=1;j<=n;j++) {
+          const m=round(a+dx*(j-.5)/n);
+          g.lineTo(m,round(b+dy*(j-1)/n)); g.lineTo(m,round(b+dy*j/n));
+        }
+      }
+      g.lineTo(u,z); a=u; b=z;
+    }
+    g.closePath(); g.fillStyle=c; g.fill();
+  }
+  function line(c,w,...v) {
+    const off=(w%2)*.5;
+    g.beginPath(); g.moveTo(v[0]+off,v[1]+off);
+    for(let i=2;i<v.length;i+=2) {
+      const a=v[i-2],b=v[i-1],dx=v[i]-a,dy=v[i+1]-b;
+      const n=max(1,min(abs(dx),abs(dy)));
+      for(let j=1;j<=n;j++) {
+        const m=round(a+dx*(j-.5)/n)+off;
+        g.lineTo(m,round(b+dy*(j-1)/n)+off);
+        g.lineTo(m,round(b+dy*j/n)+off);
+      }
+      g.lineTo(v[i]+off,v[i+1]+off);
+    }
+    g.lineWidth=w; g.strokeStyle=c; g.stroke();
+  }
+  function panel(c,a,b,w,h,k=2) {
+    box(c,a+k,b,w-k*2,h); box(c,a,b+k,k,h-2*k); box(c,a+w-k,b+k,k,h-2*k);
+  }
+  function disc(c,a,b,rx,ry=rx) {
+    const u=round(.45*rx),z=round(.45*ry),h=round(.8*rx),v=round(.8*ry);
+    box(c,a-u,b-ry,u*2,ry*2);
+    box(c,a-h,b-v,h*2,v*2);
+    box(c,a-rx,b-z,rx*2,z*2);
+  }
+  function bolt(a,b) {
+    disc(umber,a,b,3); disc(gold,a,b-1,2); box(white,a-1,b-3,2,2);
+  }
+  function glint(a,b,q) {
+    const r=round(2.6+2.1*sin(3*t+q));
+    if(r<2)return;
+    box(butter,a-r,b,2*r+1,1); box(butter,a,b-r,1,2*r+1);
+    box(white,a-1,b-1,3,3);
+  }
+  function mirror(s) { g.save(); g.scale(s,1); }
+  function tideTicket() {
+    // Punched blue-green passage ticket, with the weaver's flexible tape.
+    panel(ink,-43,-29,83,52,4); panel(sea,-40,-26,77,47,3);
+    panel(ice,-40,-26,76,42); panel(aqua,-38,-24,72,38);
+    panel(deep,-36,-22,49,34); panel('#116686',-34,-20,45,30);
+    box('#318fa3',-32,-18,41,13);
+    for(let i=-22;i<14;i+=6) box(deep,16,i,2,3);
+    for(let i=-20;i<11;i+=5) box(sea,38,i,3,2);
+    for(const a of [-40,37]) {
+      disc(ink,a,-5,4,5); disc(night,a,-5,2,3);
+    }
+    box(ink,21,-20,11,9); box(gold,22,-19,9,7);
+    box(white,23,-18,5,2);
+    for(let i=0;i<5;i++) box(deep,22+i*2,-8,1,i%2?11:15);
+    const u=round(sin(3*t));
+    g.save(); g.translate(0,u);
+    path(ink,-30,-3,7,-3,1,6,-24,6);
+    path(paper,-28,-2,4,-2,0,2,-25,2);
+    box(wine,-23,2,23,3); box(butter,-22,-8,21,6);
+    box(gold,-18,-12,12,4); box(red,-13,-16,5,5); box(ink,-14,-16,7,2);
+    for(let i=0;i<4;i++) box(deep,-20+i*5,-7,3,3);
+    g.restore();
+    for(let j=0;j<4;j++) {
+      const a=-32+10*j;
+      line(ice,2,a,6+u,a+4,8,a+9,6-u);
+    }
+    for(let i=0;i<3;i++){
+      const b=(i+tick%3)%3;
+      box(b===2?'#ffffff66':paper,-8+4*b,-18-b*3,3+b,2);
+    }
+    path(ink,-43,19,-12,22,23,13,33,27,-10,37,-44,32);
+    path(gold,-41,21,-12,24,24,15,30,25,-10,34,-41,30);
+    for(let j=0;j<14;j++) {
+      const a=-39+5*j,b=round(a<-12?22+(a+39)/10:25-(a+12)/4);
+      box(j%4?brown:wine,a,b,1,j%4?4:7);
+    }
+    disc(ink,29,21,16,15); disc(brown,29,21,14,13);
+    disc(gold,29,18,13,12); disc(copper,29,18,10,9);
+    disc(butter,29,18,8,7); disc(umber,29,18,5,4); box(gold,29,16,8,2);
+    glint(20,10,0);
+  }
+  function operaFan() {
+    // The silk drop swings below the brass pivot.
+    line(ink,5,0,20,4+sway,29,13+2*sway,32);
+    line(gold,2,0,20,4+sway,29,13+2*sway,32);
+    panel(wine,10+2*sway,30,15,9);
+    box(red,13+2*sway,30,13,5); box(gold,11+2*sway,30,3,8);
+    const tips=[[-45,-7],[-37,-20],[-27,-29],[-14,-34],[0,-37],
+                [14,-34],[27,-29],[37,-20],[45,-7]];
+    path(ink,0,25,-48,-5,-40,-22,-28,-32,0,-40,28,-32,40,-22,48,-5);
+    for(let j=0;j<8;j++) {
+      const [a,b]=tips[j], [u,v]=tips[j+1];
+      path(j%2?'#ae2437':'#ed4542',0,21,a,b,u,v);
+      path(j%2?copper:gold,0,22,round(a*.51),round((b+22)/2),
+           round(u*.51),round((v+22)/2));
+      line(gold,2,a,b,u,v);
+      line(umber,1,a,b,0,22);
+    }
+    for(const s of [-1,1]){
+      mirror(s);
+      line(ink,5,0,22,45,-6); line(rim,3,0,21,44,-7);
+      line(butter,1,0,20,42,-7);
+      path(ink,0,-29,12,-26,17,-17,13,-3,6,6,0,9);
+      path(paper,0,-27,10,-24,14,-17,11,-5,5,4,0,6);
+      path(ink,1,-10,4,-16,12,-21,10,-12,5,-9);
+      box(gold,5,-14,4,tick%31===30?1:3);
+      path(red,1,-8,5,-7,10,-10,7,-4,3,-3);
+      path(gold,21,-21,25,-17,21,-13,17,-17);
+      g.restore();
+    }
+    path(red,-4,-23,0,-26,4,-23,0,-12); box(ink,-4,0,8,3);
+    disc(ink,0,20,6); disc(gold,0,20,4); disc(brown,0,20,2);
+    glint(-29,-27,1);
+  }
+  function tripod() {
+    const patina='#538d7e', bronze='#986239', shadow='#304c4e';
+    box(ink,-6,11,12,20); box(bronze,-3,15,6,13); box(shadow,-6,28,12,4);
+    for(const s of [-1,1]) {
+      mirror(s);
+      line(ink,11,15,-17,15,-32,27,-32,27,-14);
+      line(bronze,7,15,-17,15,-32,27,-32,27,-14);
+      line(gold,2,13,-19,13,-34,28,-34,28,-17);
+      line(ink,12,16,10,22,30,24,31);
+      line(bronze,8,16,10,22,30,24,31);
+      line(patina,3,18,13,24,29); box(gold,17,33,10,2);
+      g.restore();
+    }
+    path(ink,-35,-17,35,-17,32,6,22,18,0,23,-22,18,-32,6);
+    path(bronze,-32,-15,32,-15,29,5,20,15,0,20,-20,15,-29,6);
+    path(shadow,-30,-10,30,-10,24,6,13,12,0,16,-19,11,-27,5);
+    for(const s of [-1,1]) {
+      mirror(s);
+      line(patina,4,3,-8,8,-3,19,-4,23,-8);
+      line(rim,2,4,2,13,7,21,0,17,-1);
+      line(gold,2,2,12,9,9,16,12,24,7);
+      box(gold,11,-2,5,4); box(ink,12,-1,3,3);
+      g.restore();
+    }
+    path(gold,-3,-7,3,-7,2,8,0,11,-2,8);
+    disc(ink,0,-16,37,9); disc(patina,0,-17,35,7);
+    disc(ink,0,-18,30,5); disc(shadow,0,-17,25,3);
+    box(gold,-27,-12,54,2); box(butter,-27,-14,17,2);
+    line(ink,3,25,-30,31,-23,34,-4); line(copper,1,25,-30,31,-23,34,-4);
+    g.save(); g.translate(34,-6); g.transform(1,0,sway/25,1,0,0);
+    path(ink,-10,5,-4,-2,4,-2,10,5,10,31,-10,31);
+    path(paper,-8,6,-3,0,3,0,8,6,8,29,-8,29);
+    box('#dfaa65',-8,26,16,3); disc(brown,0,5,3); disc(ink,0,5,1);
+    g.restore(); glint(-22,-34,2);
+  }
+  function phonograph() {
+    // The horn flares toward the viewer; a highlight travels with the disc.
+    line(ink,13,25,10,25,-6,15,-14,3,-14);
+    line(copper,9,25,10,25,-6,15,-14,3,-14);
+    line(gold,3,23,8,23,-5,14,-12,2,-12);
+    path(ink,-21,2,-34,-30,-10,-39,16,-18,22,-10,14,-4);
+    path(copper,-16,0,-32,-29,-11,-35,15,-17,18,-10,12,-7);
+    path(gold,-23,-25,-12,-35,15,-15,13,-12);
+    path(brown,-12,-7,10,-10,16,-7,-3,-3);
+    const bell=[[-38,-26],[-32,-35],[-22,-38],[-11,-36],[-3,-28],
+                [-2,-17],[-7,-7],[-16,-2],[-27,-4],[-36,-12]];
+    disc(ink,-20,-20,21,21);
+    for(let i=0;i<10;i++) {
+      const [a,b]=bell[i],[u,v]=bell[(i+1)%10];
+      path(i%2?copper:brown,-17,-18,a,b,u,v); line(gold,3,a,b,u,v);
+    }
+    disc(umber,-17,-18,10,9); disc(ink,-15,-17,6,6);
+    line(butter,2,-33,-34,-22,-38,-12,-36);
+    panel(ink,-39,7,76,29,4); panel(brown,-36,10,70,22,2);
+    box(umber,-33,18,63,9); box(gold,-35,29,68,2);
+    box(copper,-38,11,74,4); box(butter,-35,11,68,2);
+    for(let a=-17;a<=14;a+=5) box(ink,a,19,3,7);
+    bolt(-28,23); bolt(25,23);
+    disc(ink,-5,8,28,8); disc('#4e435c',-5,6,27,7); disc(ink,-5,5,25,6);
+    disc(red,-5,5,9,4); box(butter,-6,3,3,3);
+    const a=round(16*cos(t*4)),b=round(4*sin(t*4));
+    box('#a1adc6',a-8,b+4,7,2);
+    line(ink,5,25,0,15,0,8,6); line(gold,2,25,-1,15,-1,8,5);
+    line(ink,5,34,22,41,22,41,28); line(rim,3,34,22,41,22,41,28);
+    panel(gold,38,26,9,5,1); glint(-31,-35,0);
+  }
+  function umbrella() {
+    // The raised edge shows the bamboo ribs under the blue oiled paper.
+    line(ink,9,0,-34,0,30,-6,35,-13,32,-13,27);
+    line(copper,5,0,-34,0,30,-6,35,-13,32,-13,27);
+    line(gold,1,-1,-32,-1,29,-7,34);
+    path(ink,-47,0,-37,-15,-18,-28,0,-34,22,-28,40,-14,47,1,
+         36,9,13,13,-12,13,-35,9);
+    path('#302550',-44,0,0,-13,44,0,34,7,14,11,-14,11,-34,7);
+    const tips=[[-44,0],[-35,-4],[-20,-7],[0,-8],[20,-7],[35,-4],[44,0]];
+    for(let j=0;j<6;j++) {
+      const [a,b]=tips[j],[u,v]=tips[j+1];
+      const z=[-36,-26,-10,10,26,36][j],q=[-14,-22,-30,-30,-22,-14][j];
+      path(j%2?'#4656ab':'#30418f',0,-32,z,q,u,v,a,b);
+      line('#a8b7ff',1,0,-32,a,b);
+      line(butter,2,a,b,u,v);
+    }
+    for(const a of [-42,-29,-15,15,29,42]) {
+      const b=abs(a)>38?0:abs(a)>20?-4:-7;
+      line(copper,2,a,b,0,9);
+      line(gold,1,a,b,0,7); box(butter,a-1,b-1,3,3);
+    }
+    box(ink,-4,6,8,7); box(gold,-3,7,6,4);
+    for(const a of [-18,11,25]) {
+      const b=a===25?-12:-17;
+      box(paper,a-1,b-3,2,7); box(paper,a-3,b-1,7,2); box(red,a-1,b-1,3,3);
+    }
+    panel(ink,-5,-38,10,7); box(gold,-3,-36,6,3);
+    const u=31+sway;
+    line(ink,3,31,1,u,16); line(gold,1,31,1,u,16);
+    disc(gold,u,15,3); panel(wine,u-4,18,8,14); box(red,u-3,18,4,12);
+    box(rim,u-4,20,8,2);
+    for(let j=0;j<4;j++) {
+      const b=-36+(tick*2+j*7)%18,a=(j%2?1:-1)*(34+4*j);
+      line(ice,2,a,b,a-2,b+5);
+    }
+    glint(-32,-4,3);
+  }
+  function dossier() {
+    // A continuous folded petition escapes from beneath its seal.
+    const lift=sway;
+    path(ink,-34,-12,27,-12,37,14,43,21,41,32,9,37,-30,34,-41,25);
+    path('#bc7143',-31,4,34,7,40,20,37,30,8,34,-28,31,-38,24);
+    for(let j=0;j<4;j++) {
+      const a=j%2?4:-4,b=26-j*5;
+      path(umber,-33+a,b-3,33+a,b-3,37+a,b+3,-34+a,b+4);
+      path('#f7c37f',-33+a,b-4,33+a,b-4,36+a,b+2,-35+a,b+2);
+      box(paper,-31+a,b,60,2);
+    }
+    panel(ink,-35,-33,69,54,3); panel('#d8995a',-32,-30,63,48);
+    box(paper,-29,-26,56,41); box('#edc280',21,-25,6,40);
+    for(let i=0;i<6;i++) {
+      const b=-19+i*5;
+      box('#ab7253',-23,b,36+i%3*4,1); box('#e6b867',-24,b+1,18,1);
+    }
+    path(ink,-40,-29,-35,-37,-27,-37,34,-34,39,-29,35,-21,-31,-21);
+    path(butter,-38,-29,-34,-35,-28,-35,33,-32,36,-29,33,-24,-31,-24);
+    disc(brown,-32,-29,6); disc(gold,-32,-29,4); disc(umber,-32,-29,2);
+    box(white,-25,-32,49,3); box(copper,29,-32,4,8);
+    box(wine,-7,-35,13,55); box(red,-5,-35,6,55); box('#ff7a59',-4,-32,2,19);
+    box(wine,-32,-5,64,10); box(red,-32,-4,62,5);
+    path(ink,2,4,16,3,33,18+lift,22,19+lift,17,27+lift);
+    path(red,5,4,15,5,29,17+lift,21,17+lift,17,23+lift);
+    disc(ink,1,3,15,15); disc(wine,0,1,14,14); disc(red,0,0,12);
+    disc('#ff7054',-1,-2,9); disc('#ae1d31',0,-1,8);
+    path(gold,-6,-5,-2,-2,0,-7,3,-2,6,-5,5,3,-5,3);
+    box(butter,-4,4,8,1); glint(-8,-9,2);
+  }
+  function portrait() {
+    path(ink,18,4,24,4,42,33,29,33); path(brown,22,8,39,31,32,31);
+    panel(ink,-35,-38,70,76,4); panel(brown,-32,-35,64,70);
+    box(gold,-30,-33,60,65); box(butter,-29,-32,2,61);
+    panel(umber,-26,-29,52,58); box('#f9d096',-23,-26,46,52);
+    box('#ad836b',-21,-24,42,47); box('#775561',-21,6,42,17);
+    box('#e9c084',-21,8,42,2); box('#e9c084',-21,13,42,1);
+    // Old captain: brass cap badge, single eye patch and a grey beard.
+    path(ink,-21,23,-21,16,-12,11,-5,9,6,9,21,16,21,23);
+    path('#7d5450',-16,23,-16,15,-6,11,0,22,7,11,16,16,16,23);
+    panel(ink,-13,-13,26,27,4); panel('#b6754f',-11,-11,22,22,3);
+    box('#efb775',-10,-8,15,14);
+    path(paper,-11,2,-7,6,-1,5,5,6,11,1,9,12,1,18,-8,13);
+    line('#ad8062',2,-6,9,0,11,5,9);
+    box(ink,-8,-3,4,3); box(white,-7,-3,1,1);
+    line(ink,2,-9,-11,5,-3,12,-5); disc(ink,6,-2,6,5);
+    box('#655068',4,-5,4,2);
+    path(ink,-15,-10,-17,-17,-11,-22,7,-22,17,-17,15,-11,8,-7,-12,-7);
+    path(paper,-14,-16,-9,-20,8,-20,14,-16,12,-13,-12,-13);
+    box(copper,-13,-12,26,2); disc(gold,0,-15,3); box(umber,-1,-16,2,3);
+    for(const s of [-1,1]) {
+      mirror(s);
+      for(const b of [-31,30]) bolt(28,b);
+      line(umber,1,21,-26,16,-19,19,-17,16,-11);
+      g.restore();
+    }
+    path('#7554ad',-34,19,-29,16,-13,33,-18,37);
+    line(lilac,2,-31,19,-16,34);
+    // A glass reflection walks along the top brass bevel.
+    const a=(tick*2)%56-28;
+    box(white,a,-34,5,2); glint(27,-31,0); glint(-27,30,3);
+  }
+  function receiver() {
+    // A fluted purple conch fitted with a brass tuning dial and signal meter.
+    path(ink,-45,21,-31,8,-28,-8,-17,-16,-17,-30,-9,-24,
+         2,-35,8,-26,22,-29,22,-19,33,-11,38,4,32,20,17,30,-6,33,-27,30,-41,34);
+    path(plum,-41,22,-29,10,-25,-6,-13,-14,-14,-25,-8,-19,
+         1,-30,7,-21,19,-26,19,-17,30,-9,34,5,29,17,14,27,-7,30,-28,26,-39,31);
+    path(iris,-37,23,-27,13,-20,-2,-7,-16,7,-20,24,-12,31,-1,18,16,-12,24);
+    path('#7774ed',-29,18,-26,-4,-15,-12,3,-17,8,-11,-14,7);
+    for(let j=0;j<4;j++) {
+      const a=-32+j*7,b=9-j*7;
+      line(deep,4,a,b,a+5,b+9,a+4,22);
+      line(lilac,2,a-1,b+1,a+4,b+8,a+3,17);
+    }
+    line(ice,2,-17,-16,-10,-20,-1,-18,5,-23,17,-24);
+    disc(ink,13,3,23,24); disc(gold,13,2,21,22);
+    disc(lilac,12,1,19,20); disc(iris,13,3,17,18);
+    disc(plum,13,4,14,15); disc(deep,15,4,11,12);
+    line('#e3c9ff',3,0,-7,8,-13,18,-12,25,-4,26,6,21,13,11,14,6,9,6,2,11,-2,16,0,16,5,13,6);
+    bolt(13,4);
+    panel(ink,-32,18,41,17,3); panel(copper,-30,20,37,13);
+    box(night,-27,22,22,8);
+    for(let j=0;j<5;j++) {
+      const h=round(4+2.5*sin(t*5+j*1.7));
+      box(j<3?ice:gold,-25+j*4,29-h,2,h);
+    }
+    bolt(1,26);
+    for(let j=0;j<3;j++) {
+      const a=28+j*5,b=-23-3*j;
+      line((tick>>1)%3===j?white:ice,2,a,b,a+4,b+3,a+6,b+9);
+    }
+    glint(1,-14,2);
+  }
+  g.save(); g.translate(x,y); g.scale(width/100,width/100);
+  g.lineJoin='miter'; g.lineCap='butt';
+  panel('#080b2240',-39,33,78,6,3); panel('#08051c52',-31,33,62,4);
+  switch(index) {
+    case 0: tideTicket(); break;
+    case 1: operaFan(); break;
+    case 2: tripod(); break;
+    case 3: phonograph(); break;
+    case 4: umbrella(); break;
+    case 5: dossier(); break;
+    case 6: portrait(); break;
+    case 7: receiver(); break;
+  }
+  g.restore();
+}
+
+// A short, untimed court session. Keep this state independent of battle bonds.
+const hearings=(()=>{
+  const ui={"entry":"御前听证","short":"听证","tag":"四城合议 · 八案一任","intro":"桥上来了八位递状人。四城各派一人执卷，您拜的相国先开堂，最后一案也由她收尾。","walk":"先听百姓陈情，再选一道裁断。后四案会带回前案的消息。","goal":"圆满条件　民心与公信均达到 14，府库至少留 2。","sealTip":"御印可用两次。每次多花 2 库银，让此判词增益较少的一项再加 2。","metrics":["民心","公信","府库"],"begin":"升堂","next":"下一案","finish":"散朝阅卷","retry":"另开一任","resume":"继续听证","new":"重开","close":"回朝","echo":"前案回音","outcome":"判后","aside":"散堂私语","preside":"当值","private":"相国手记","unseal":"收起御印","seal":"加盖御印","undo":"收回重判","record":"已见结局","end":"任末评议","review":"本任判词","save":"裁断自动保存在此浏览器。","noSave":"此浏览器未开启存储，本任进度只保留到关页。","reset":"重新开庭将舍弃本任未完的裁断。继续吗？","alt":"四城日暮，百姓过桥递状","stories":["四城灯火","急递成风","字字有据","一纸赊账","寻常好日"],"lines":["渡船按时离岸，卷宗里也查得到每个名字。那两枚剩下的铜钱，正好买一碗热汤。","百姓得了方便。可桥那头还有人追着问，那些答复究竟是谁写的。","每句话都能追到出处。等拿到那份证明，问路的人早走出两里地。","末案才结，账房抱来了第九本卷宗。上面只写了两个字，欠条。","有的难题当堂了结，有的要等明日。散朝时，桥上还有人为您留着灯。"],"sealOff":"府库不足或印已用完","note":"余款不足可以赊账，任末府库为零或负数时须偿债。","first":"晨审","second":"暮审","blank":"尚无结案记录","openArt":"看四城夜景","returnArt":"返回听证","stamp":"已用印"},files=[{"title":"一坊一张嘴","who":"织坊学徒阿青","petition":"掌柜问完布价，公用机的免费次数就没了。我们连末班船改了点都不知道。","advice":"限额只认机器。陛下，臣省下来的算力，叫姑娘们拿脚程补上了。","choices":[{"label":"查船期一律免费，不占额度","outcome":"整条街都来织坊查船期。掌柜捏着一匹布，排到了打烊。","aside":"他想收排队费。臣让他去递个申请，排在最后。"},{"label":"照工册分额度，每人一份","outcome":"阿青赶上了末班船。替她上夜班的短工没进工册，还在门口等人念船期。","aside":"陛下，工册借臣一晚。封底还能添几行。"}]},{"title":"扇面泄天机","who":"戏迷柳嫂","petition":"我耳背，听戏靠扇面上打的唱词。媒婆才上场，扇子就说婚事没成。","advice":"戏楼想省几个 token，开了自动摘要。好嘛，三折戏省成了一句剧透。","choices":[{"label":"边唱边上字，有错再改","outcome":"花旦唱「我心似铁」，满池扇子亮出「我姓谢」。柳嫂头一个笑出声。","aside":"柳嫂请臣明晚陪她捉错字。陛下，后排还空一把椅子。"},{"label":"逐句核对戏本，只显核准的词","outcome":"丑角临时添了个包袱，满堂笑得直拍腿。柳嫂的扇上还写着「丑角上」。","aside":"陛下也笑晚了半拍。臣瞧见了，您在等她。"}]},{"title":"县志第十三卷","who":"博古馆小学徒","petition":"讲解机说这鼎是牛师傅铸的，连他家门牌都有。先生要我找出处，我找了半个月。","advice":"臣查到它引的那卷县志了。全县一共十二卷，它引的是第十三卷。","choices":[{"label":"保留工匠故事，标明虚构","outcome":"听完故事，孩子们给牛师傅画了三位徒弟，托馆里把画挂到「虚构」牌下。","aside":"陛下，那个头上长角的小徒弟，是您添上去的吧？"},{"label":"只讲有出处的，存疑就留白","outcome":"鼎前只剩「铸者不详」。孩子们趴在展柜边，数起泥范上留下的指印。","aside":"臣只说了句「不知道」，他们倒问了整整一下午。"}]},{"title":"谁借了晚安","who":"水手阿禾","petition":"我出海前给闺女录了句晚安。留声匣学会我的嗓子，邻居都想借去哄娃。","advice":"声线已经存进记忆。可谁能借、借几回，匣子从没问过阿禾。","choices":[{"label":"本人圈定听众和故事，准反复播放","outcome":"阿禾圈了整个院子。返航那晚，七个孩子排着队等她亲口说晚安。","aside":"她刚补录了句「今晚放假」。陛下，臣想替她置顶。"},{"label":"每次外借都要本人点头","outcome":"海上收不到借声请求，邻居们只好轮流讲故事。阿禾闺女学会了六种口音的晚安。","aside":"方才那句是您家乡的说法？臣想再听一遍，好记准些。"}]},{"title":"一把伞的风险","who":"伞匠梅师傅","petition":"我问徒弟该怎么挑伞骨，问事机又弹出风险提示。教一批徒弟，得写几份保证书？","advice":"臣调了记录。它读到「骨」字就拒答了，连前头那个「伞」字都没顾上。","choices":[{"label":"核准一套伞谱，同行直接取用","outcome":"半条街用上了新伞谱。三家铺子做出的伞，连偏出去的那根骨头都一模一样。","aside":"陛下，臣申请把审图的差事还给梅师傅。"},{"label":"保留逐次复核，派专人加急","outcome":"头一张回执送到时，雨刚好停了。小徒弟把它折成了顶遮阳帽。","aside":"下一趟臣亲自跑。您看着日头，替臣记个时辰。"}]},{"title":"长达三百页的梨","who":"果贩老许","petition":"我跟客栈就差一笔梨账，两台代笔机写了三百页。念完这案子，我的梨还卖不卖了？","advice":"三百页臣读得下。可没人替老许看摊，长上下文也保不住梨新鲜。","choices":[{"label":"双方先认百字摘要，当堂调解","outcome":"梨钱当堂结清。傍晚老许又递了张条子，「劳驾，梨筐也得还我。」","aside":"筐臣去搬。下回请陛下提醒臣，先问人家还有没有后半句。"},{"label":"另排庭期，逐页查验原件","outcome":"翻到第二百页，夹着张旧收条。客栈去年还多付了一筐梨钱。","aside":"老许送了筐梨去抵账。您案上那颗，臣可留着付钱的凭据。"}]},{"title":"船长的另一只眼","who":"船长的女儿阿岚","petition":"爹一辈子戴眼罩。修图机给旧照补了只眼睛，我娘看半天，问这位叔叔是谁。","advice":"它把眼罩圈成了缺损区。陛下，这回得先问问家里人，哪儿才算缺了一块。","choices":[{"label":"保留一键修补，原照并排可选","outcome":"阿岚把两张都摆上了壁炉。外孙一进门就问，外公的双胞胎兄弟也当过船长吗？","aside":"幸亏臣没点「全家合照」。差一点又添一位亲戚喵。"},{"label":"只清霉斑，缺处留给家人补","outcome":"老太太亲手在照片破角画了朵歪歪的小花。她说，那是成亲那天别上去的。","aside":"陛下，这朵花您可别替臣扶正。她说当年就戴歪了。"}]},{"title":"等一下，蹬一下","who":"渡口船娘春姐","petition":"我冲岸上喊「等一下」，传话海螺翻成「蹬一下」。伙计一脚就把船蹬远了。","advice":"臣把原声和画面开了双窗。听着像叫人开船，可她两只脚都还在岸上呀！","choices":[{"label":"译完就播，留个原声回放键","outcome":"这回翻对了。码头上人人都想按一下回放，春姐那声「等一下」足足喊了一刻钟。","aside":"陛下，把爪……把手从回放键上挪开。咱们也得过河喵。"},{"label":"拿不准的口令，先让本人确认","outcome":"春姐嫌来回确认太慢，缝了两面旗。红的等，绿的蹬。海螺如今只管报菜名。","aside":"没认错过一面旗。陛下，您看，臣这双眼睛也能挣船钱。"}]}],letters={"echo":[["织坊掌柜好容易排到跟前，刚要问布价，后头的姑娘们已经齐声报给他了。","工册添了张活页，阿青把笔递给那位替夜班的短工，请她头一个签名。"],["孩子们给那个长角的小徒弟挂了块名牌，写着「师从牛师傅，仅在故事里」。","孩子们数完泥范上的指印，又捎来一问，「谁说铸这只鼎的只有一个人？」"],["三家送来的歪伞叠在一起，严丝合缝，臣准它们合并作证。","臣亲自跑完加急那一趟，回来时，也把回执折成了遮阳帽。"],["阿岚给两张照片贴了签，左边是「外公」，右边是「机器猜的外公」。","船长夫人把当年别花的别针拿给臣瞧了，陛下，连针都是弯的喵。"]],"sign":[["账平了，街坊的事也都办妥了。陛下，臣请您吃碗豆花，放心，走臣的私账。","叫好声从桥这头传到那头。臣回头一数，事后补的条子也够铺半座桥。","账上挑不出半文差错。就是来等回信的小伙子，已经替茶棚记了三天账了。","臣把灯油钱算到了最后一滴。陛下，您那盏灯往这边挪挪，咱俩看一盏就够。","明日开堂的钱留足了，手头也没多少余裕。您那份早饭，臣可没省。"],["账册、判词、街坊的回信都齐了。还有您散朝时那句「明日还请卿来」，臣已存进记忆。","门外的掌声还没停，臣已圈出了几句咱们答应得太快的话。陛下，今晚一起改？","判词改到第七稿，听判的姑娘已错过末班船。臣眼下最想问，咱们怎么送她回家？","臣把预算重新生成了三回。陛下，每一稿都很体面，每一稿都缺钱。","这份答卷还有几处能润色。您先搁笔吧，明早从哪一行接着写，臣记得。"],["庭前无人久候，卷中无人漏听，连灯油钱都有据可查。陛下，臣只剩一条异议，您又误了饭点。","众人齐声称快时，臣听见后排有一声「可是」。陛下，明日头一把椅子留给那位如何？","每一案都经得起重审，唯独还不起人家在阶下等的工夫。请准臣把办结时限也写进律里。","纸行掌柜送来最后一刀纸，问国库能否也写张还款保证。陛下，臣替您留了笔墨。","散庭后又来了一桩小案。值夜人状告君相二人迟迟不肯熄灯，臣已认了。"],["臣把堂前堂后拼了幅全景，人人笑得开心，账房先生也在里头。放大瞧，您还伸手替臣扶着帽子呢。","今日合照里全是笑脸。陛下，往右滑一点，那个追着喊「等一下」的人还只拍进来半张脸。","臣从开庭起就对着门口拍延时。陛下，那位等着听判的大叔，胡子真长了喵。","库房里里外外只搜出一枚铜钱。陛下，臣尾巴底下这枚，刚才数过了。","案卷拼好了，该盖的印都齐了。陛下，页边那行小爪印，就当是臣的批注吧。"]]}
+  const dialog=$('hearing'),entry=$('hearOpen')
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const key='PinnedRealms.appeal.v1.'
+  let hero=0,term=null,done=false,seen=[],writing=true,seal=false
+  let art=null,last=-100,stage='',receiving=false,picture=''
+  function node(tag,cls='',txt=''){
+    const el=document.createElement(tag)
+    el.className=cls
+    if(txt)el.textContent=txt
+    return el
+  }
+  function button(label,action,cls=''){
+    const z=node('button',cls,label);z.type='button';z.onclick=action
+    return z
+  }
+  function load(){
+    done=false;writing=true;seen=[]
+    let saved=[]
+    try{
+      const data=JSON.parse(localStorage.getItem(key+hero)||'{}')||{}
+      if(Array.isArray(data.seen))seen=[...new Set(data.seen.filter(n=>Number.isInteger(n)&&n>=0&&n<5))]
+      if(Array.isArray(data.log))saved=data.log.slice(0,8)
+      done=data.done===true
+      receiving=data.receiving===true
+    }catch{writing=false}
+    term=openDocket(hero,saved)
+    done=done&&term.state().done>=0
+  }
+  function save(){
+    try{
+      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving}))
+      writing=true
+    }catch{writing=false}
+  }
+  function leave(){
+    art=null;keys.clear();dialog.close()
+    modelWars.setRoute('');modelWars.rememberMap(mapSeed,me)
+    hud()
+  }
+  function open(){
+    if(mode!=='pick'||go.disabled||dialog.open)return
+    clearFieldInput();hero=me;load();seal=false
+    if(!picture)picture=$('printSources')?.content?.querySelector('[data-hall]')?.getAttribute('data-src')||''
+    modelWars.setRoute('appeal')
+    dialog.showModal();lobby()
+  }
+  function animate(ms,force=false){
+    if(!art||!dialog.open||!force&&(reduced?.matches||ms-last<105))return
+    last=ms
+    const g=art.tile.getContext('2d')
+    g.clearRect(0,0,400,336)
+    drawExhibit(g,200,168,391,art.index,reduced?.matches?0:ms*.001)
+  }
+  function sheet(page,heading,caption){
+    stage=page;art=null;last=-100
+    dialog.dataset.scene=page
+    const title=node('div','appeal-title')
+    const h=node('h2','',heading);h.id='hearTitle';h.tabIndex=-1
+    title.append(node('div','appeal-tag',caption),h)
+    const bar=node('div','appeal-bar')
+    bar.append(title,button(ui.close,leave,'appeal-close'))
+    const root=node('div','appeal-page')
+    dialog.replaceChildren(bar,root);dialog.scrollTop=0
+    h.focus?.({preventScroll:true})
+    return root
+  }
+  function scene(root){
+    if(!picture)return
+    const art=button('',()=>panorama(),'appeal-scene')
+    const image=node('img');image.alt=ui.alt
+    image.onerror=()=>art.remove()
+    image.src=picture;art.append(image,node('span','',ui.openArt));root.append(art)
+  }
+  function panorama(){
+    const from=stage
+    const root=sheet('art',ui.entry,teams[hero].name)
+    const photo=node('img','appeal-full');photo.alt=ui.alt;photo.src=picture
+    root.append(photo,button(ui.returnArt,()=>from==='end'?verdict():lobby(),'appeal-primary'))
+  }
+  function voice(i,txt,who=''){
+    const row=node('div','appeal-voice'),col=node('div')
+    row.style.setProperty('--realm',teams[i].light)
+    col.append(node('strong','',teams[i].name+(who?' · '+who:'')),node('div','',txt))
+    row.append(avatar(i),col);return row
+  }
+  function strip(vals,diff){
+    const row=node('div','appeal-stats')
+    vals.forEach((v,i)=>{
+      const chip=node('div',diff?'change':'')
+      const amount=(diff&&v>0?'+':'')+v
+      chip.append(node('span','',ui.metrics[i]),node('b',v<0?'minus':diff&&v>0?'plus':'',amount))
+      row.append(chip)
+    })
+    return row
+  }
+  function shelf(){
+    const file=node('details','appeal-shelf')
+    file.append(node('summary','',ui.record+' · '+seen.length+'/5'))
+    for(const i of seen){
+      const row=node('div','appeal-past')
+      row.append(node('b','',ui.stories[i]),node('div','',letters.sign[hero][i]))
+      file.append(row)
+    }
+    if(!seen.length)file.append(node('div','appeal-past',ui.blank))
+    return file
+  }
+  function begin(){
+    if(!done&&term.state().n&&!confirm(ui.reset))return
+    term=openDocket(hero);done=false;seal=false;save();ask()
+  }
+  function lobby(){
+    const s=term.state(),root=sheet('lobby',ui.entry,ui.tag)
+    scene(root)
+    const card=node('div','appeal-card')
+    card.append(voice(hero,ui.intro),node('div','',ui.walk),node('strong','appeal-goal',ui.goal))
+    const row=node('div','appeal-controls')
+    if(s.n){
+      row.append(button(ui.new,begin))
+      row.append(button((done?ui.review:ui.resume)+' · '+s.n+'/8',()=>done?verdict():receiving||s.n===8?aftermath():ask(),'appeal-primary'))
+    }else row.append(button(ui.begin,begin,'appeal-primary'))
+    card.append(row,shelf(),node('div','appeal-fine',writing?ui.save:ui.noSave))
+    root.append(card)
+  }
+  function exhibit(index,copy){
+    const tile=surface(400,336),row=node('div','appeal-claim'),col=node('div')
+    tile.setAttribute?.('aria-hidden','true')
+    col.append(node('strong','',files[index].who),node('div','',copy))
+    row.append(tile,col);art={tile,index}
+    return row
+  }
+  function ask(){
+    const s=term.state(),k=s.index,i=k>>1,card=files[k]
+    const root=sheet('case',card.title,(s.n<4?ui.first:ui.second)+' · '+(s.n+1)+'/8')
+    receiving=false;save()
+    root.append(strip(s.stats))
+    const columns=node('div','appeal-grid'),left=node('div','appeal-hearing'),right=node('div','appeal-rulings')
+    if(s.echo!=null){
+      const note=node('div','appeal-echo')
+      note.append(node('b','',ui.echo+' · '),node('span','',letters.echo[i][s.echo]))
+      left.append(note)
+    }
+    left.append(exhibit(k,card.petition),voice(i,card.advice,ui.preside))
+    const stamp=button('',()=>{seal=!seal;update()},'appeal-seal')
+    const actions=node('div','appeal-options')
+    const help=node('details','appeal-shelf')
+    help.append(node('summary','',ui.goal),node('div','appeal-past',ui.sealTip+' '+ui.note))
+    function update(){
+      const can=!!term.forecast(0,true)
+      if(!can)seal=false
+      stamp.textContent=(seal?ui.unseal:can?ui.seal:ui.sealOff)+' · '+s.seals+'/2'
+      stamp.disabled=!can;stamp.setAttribute('aria-pressed',String(seal))
+      if(seal)right.dataset.seal='yes'
+      else delete right.dataset.seal
+      actions.replaceChildren()
+      card.choices.forEach((choice,j)=>{
+        const result=term.forecast(j,seal)
+        const b=button('',()=>{
+          if(stage!=='case'||term.state().n!==s.n||!term.rule(j,seal))return
+          seal=false;receiving=true;save();aftermath()
+        },'appeal-choose')
+        b.append(node('strong','',choice.label),strip(result.delta,true))
+        actions.append(b)
+      })
+    }
+    right.append(stamp,actions,help);columns.append(left,right);root.append(columns)
+    update();animate(0,true)
+  }
+  function aftermath(){
+    const state=term.state(),last=state.last
+    if(!last){ask();return}
+    const card=files[last.index],pick=card.choices[last.choice]
+    const root=sheet('ruling',card.title,ui.outcome+' · '+state.n+'/8')
+    root.append(strip(state.stats))
+    const inner=node('div','appeal-card')
+    inner.append(node('b','appeal-goal',(last.seal?ui.stamp+' · ':'')+pick.label),
+      exhibit(last.index,pick.outcome),voice(last.index>>1,pick.aside,ui.aside))
+    const row=node('div','appeal-controls')
+    row.append(button(ui.undo,()=>{
+      if(stage!=='ruling'||done)return
+      term.undo();seal=last.seal;ask()
+    }),button(state.n===8?ui.finish:ui.next,()=>state.n===8?verdict():ask(),'appeal-primary'))
+    inner.append(row);root.append(inner);animate(0,true)
+  }
+  function verdict(){
+    const s=term.state(),e=s.done
+    if(e<0)return
+    done=true;receiving=false
+    if(!seen.includes(e))seen.push(e)
+    save()
+    const root=sheet('end',ui.stories[e],ui.end+' · '+ui.record+' '+seen.length+'/5')
+    scene(root)
+    const card=node('div','appeal-card')
+    card.append(strip(s.stats),node('div','',ui.lines[e]),voice(hero,letters.sign[hero][e],ui.private))
+    const d=node('details','appeal-shelf')
+    d.append(node('summary','',ui.review+' · 8/8'))
+    const review=openDocket(hero)
+    for(const n of term.log()){
+      review.rule(n%2,n>=2)
+      const a=review.state().last,c=files[a.index],decision=c.choices[a.choice]
+      const r=node('div','appeal-past')
+      r.append(node('b','',c.title+' · '+decision.label),node('div','',decision.outcome))
+      d.append(r)
+    }
+    const row=node('div','appeal-controls')
+    row.append(button(ui.retry,begin),button(ui.close,leave,'appeal-primary'))
+    card.append(d,row);root.append(card)
+  }
+  entry.textContent=ui.short;entry.title=ui.entry
+  entry.onclick=open
+  dialog.oncancel=e=>{e.preventDefault();leave()}
+  return {isOpen:()=>!!dialog.open,open,animate}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
@@ -39329,6 +40704,7 @@ if(modelWars.daily)daily.open()
 if(modelWars.practice)academy.open()
 if(modelWars.market)nightMarket.open()
 if(modelWars.backup)lastBackup.open()
+if(modelWars.appeal)hearings.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')

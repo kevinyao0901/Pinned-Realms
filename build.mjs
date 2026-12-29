@@ -93,6 +93,10 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* PRINTS */', () => ['print-index.js','prints.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('prints-ui',lang))
       .replace('/* STORY */', () => localizedData('prints-tales',lang)))
+    .replace('/* APPEAL */', () => ['docket.js','exhibit-art.js','hearing.js'].map(read).join('\n')
+      .replace('/* TEXT */', () => localizedData('hearing-ui',lang))
+      .replace('/* CASES */', () => localizedData('hear-cases',lang))
+      .replace('/* ECHO */', () => localizedData('hear-echo',lang)))
     .replace('/* LAMPS */', () => ['lamp-rule.js','lamp-art.js','lamps.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('lamp-ui',lang))
       .replace('/* STORY */', () => localizedData('lamp-letters',lang)))
@@ -132,9 +136,9 @@ function buildLanguage(english, mobile, offline) {
   markup = markup.replace('<article>', () => '<article><button id="dailyBadge" hidden aria-haspopup="dialog" aria-controls="dailySheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#e8b55c" stroke="#fff1b9" d="M4 3h26v27q0 3-4 3H7q-3 0-3-3z"/><path fill="#ffe7ac" d="M7 6h20v23H7z"/><path fill="#8c4f27" d="M9 9h16v4H9zm0 7h7v8H9zm9 0h7v2h-7zm0 4h7v2h-7z"/><circle fill="#c7472f" stroke="#ffd58c" cx="26" cy="26" r="8"/><path fill="#ffedab" d="m26 20 1.5 4 4.5.3-3.5 2.9 1.2 4.1-3.7-2.4-3.7 2.4 1.2-4.1-3.5-2.9 4.5-.3z"/></svg><span><b id="dailyLabel"></b><small id="dailyMeter"></small></span></button>')+read('daily.html')+read('works.html')
   markup = markup.replace('</button></section>', '</button><button id="lessonStart" hidden></button></section>'+read('training.html'))
   markup = markup.replace('<article>', '<article><button id="edictOpen" hidden aria-haspopup="dialog" aria-controls="panel"></button>')
-  markup = markup.replace('</nav>','<button id="ballotRules" hidden aria-haspopup="dialog"></button></nav>')
+  markup = markup.replace('</nav>','<button id="ballotRules" hidden aria-haspopup="dialog"></button><button id="hearOpen" aria-haspopup="dialog" aria-controls="hearing"></button></nav>')
     .replace('<article>','<article><button id="ballotBadge" hidden aria-haspopup="dialog"></button>')
-  markup += read('night.html')+read('march.html')+read('report.html')+read('embers.html')
+  markup += read('night.html')+read('march.html')+read('report.html')+read('embers.html')+'<dialog id="hearing" aria-labelledby="hearTitle"></dialog>'
   markup = markup.replace('</main>', () => read('court.html')+'</main>')
     .replace('<button id="pan">','<button id="courtRoll"></button><button id="pan">')
   if (english) {
@@ -151,7 +155,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css'),read('lamps.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css'),read('lamps.css'),read('hearing.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)
