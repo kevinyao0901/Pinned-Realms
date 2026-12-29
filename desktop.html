@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.8.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.8.1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1503,7 +1503,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=2.8.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=2.8.1">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -1763,7 +1763,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=2.8.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=2.8.1">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2358,7 +2358,7 @@ $('cast').onclick=()=>{let t=teams[me];if(mode!='play'||panel.open||!available(t
 if(aim)return cancel()
 if(me==1)return cast(t,[])
 aim=true;targets=[];drag=null;hud()}
-$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'Hide grid':'Grid';if(grid)say('Gold roads · 15% faster marches')}
+$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'Hide grid':'Grid';if(grid)say(decrees.road(me)>80?'Swift post · 35% faster on roads':'Gold roads · 15% faster marches')}
 $('reroll').onclick=()=>{if(mode=='pick')init()}
 
 const story=$('story')
@@ -2884,7 +2884,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.trail=null;u.waypoint=0
+u.trail=null;u.waypoint=0;u.guide=null
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.breach=u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
@@ -2941,9 +2941,18 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'Cleared
 if(sees(goal,eyes(me)))say('Rocks cleared · Shortcut open')
 for(let v of units)if(v.target===goal){v.breach=v.target=v.dest=null}
 }}
-function order(group,p,plan,trail=null){
+// Resolve an order before terrain snapping. Hidden capitals retain their
+// public silhouette until the army actually scouts the ruins.
+function commandTarget(p,team){
+  if(p.team!=null)return null
+  const barrier=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
+  if(barrier)return barrier
+  const city=teams.find(t=>t.i!==team&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95))
+  return city&&(city.hp||team===me&&!sees(city,eyes(me)))?city:null
+}
+function order(group,p,plan,trail=null,plannedTarget=undefined){
 if(!group.length)return
-let target=p.team!=null?null:passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
+let target=plannedTarget===undefined?commandTarget(p,group[0].team):plannedTarget
 if(target?.name&&parley.friends(group[0].team,target.i)){
   if(group[0].team===me)parley.protectedGate()
   return false
@@ -2951,12 +2960,12 @@ if(target?.name&&parley.friends(group[0].team,target.i)){
 let goal=snap(target||p)
 const entry=target?.rock?breachOrder(target):null
 const approach=trail?.length?trail[trail.length-1]:null
-let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan,approach):null
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival||trail!==null)?formationPositions(group,p,goal,plan,approach):null
 if(plan){
   orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
 }
 group.forEach((u,j)=>{
-u.trail=approach?trail:null;u.waypoint=0
+u.trail=approach?trail:null;u.waypoint=0;u.guide=null
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0;u.breach=null
 if(positions){
   let v=positions[j]
@@ -7410,14 +7419,14 @@ function animateDrill(ms){
     drawDrill(g,kind,teams[me].light,ms/1000)
   })
 }
-function clearFieldInput(){
+function clearFieldInput(keepHalf=false){
   keys.clear();aim=false;targets=[];drag=panning=null
-  if(drillTouchReset)drillTouchReset()
+  if(drillTouchReset)drillTouchReset(keepHalf)
   else if(pan)$('pan').click()
 }
 function openDrill(){
   if(mode!=='play'||drillPanel.open||panel.open||story.open||feed.open||skinPanel.open||campaign.isOpen()||viewer.open||collection.open)return
-  clearFieldInput();hud()
+  clearFieldInput(true);hud()
   drillPanel.style.setProperty('--army',teams[me].light)
   renderDrill();drillFrame=-100;animateDrill(0)
   drillPanel.showModal();drillPanel.scrollTop=0
@@ -15183,7 +15192,9 @@ function traceMarch(origin,stops,nav){
     if(--hops<0||!open(stops[leg]))return result(false)
     const end=xy(stops[leg]),from=points.length-1,start=seconds,base=distance
     let previous=null
-    while(p.x!==end.x||p.y!==end.y){
+    const radius=leg+1<stops.length?(nav.passRadius||0):0
+    const arrived=point=>radius>0&&Math.hypot(point.x-end.x,point.y-end.y)<=radius&&clearLine(point,end,1)
+    while((p.x!==end.x||p.y!==end.y)&&!arrived(p)){
       if(--hops<0)return result(false)
       const gap=Math.hypot(end.x-p.x,end.y-p.y)
       // Match pathTo's short approach, then route's three-cell lookahead.
@@ -15214,6 +15225,7 @@ function traceMarch(origin,stops,nav){
         for(const w of water)crossing(w,a,b,dt,leg)
         seconds+=dt;distance+=len/n
         a=b
+        if(arrived(b)){q=b;break}
       }
       // Drop only straight continuations. Keep every turn and every flag.
       const prev=points[points.length-2]
@@ -15415,14 +15427,13 @@ const marchBook=(()=>{
   const valid=u=>u.hp>0&&u.team===me&&units.includes(u)
   const xy=({x,y})=>({x,y})
   const terminal=()=>flags[flags.length-1]
-  const foe=p=>teams.find(t=>t.i!==me&&dist(t,p)<54)
   function targetLabel(){
     const last=terminal()
-    return last.pass?ui.breach:foe(last)?ui.siege:holdOnArrival?ui.hold:ui.position
+    return last.pass?ui.breach:last.target?ui.siege:holdOnArrival?ui.hold:ui.position
   }
   function measure(bearer){
     if(!flags.length)return null
-    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(flags[i-1]||bearer):snap(p))
+    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(i?snap(flags[i-1]):bearer):snap(p))
     function speed(p,elapsed){
       // Use only public roads and the next forecast. Hidden palisades
       // and enemy contacts never influence the route estimate.
@@ -15430,7 +15441,7 @@ const marchBook=(()=>{
       const weather=time+elapsed<changeAt?sky():climates[forecast]
       return move*weather.speed
     }
-    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch})
+    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch,passRadius:22})
   }
   const fmt=seconds=>ui.approx+Math.max(1,Math.round(seconds))+ui.seconds
   function update(){
@@ -15455,14 +15466,14 @@ const marchBook=(()=>{
     if(!modal.open||p.x<0||p.x>W||p.y<0||p.y>H)return
     if(flags.length>=4){tip.textContent=ui.limit;return}
     if(terminal()?.pass){tip.textContent=ui.invalid;return}
-    let pass=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
-    if(pass)flags.push({...xy(pass),pass})
+    const target=commandTarget(p,me)
+    if(target?.rock)flags.push({...xy(target),pass:target,target})
     else{
-      const city=teams.find(t=>Math.abs(t.x-p.x)<62&&p.y<t.y+45&&p.y>t.y-95)
+      const city=target||teams.find(t=>t.i===me&&dist(p,t)<54)
       const post=camps.find(v=>dist(v,p)<34)
       const goal=city||post||(dist(mid,p)<42?mid:snap(p))
       if(!city&&!post&&dist(goal,p)>76){tip.textContent=ui.land;return}
-      flags.push(xy(goal))
+      flags.push({...xy(goal),target})
     }
     update()
   }
@@ -15487,7 +15498,9 @@ const marchBook=(()=>{
     const group=members().filter(valid)
     if(!group.length){close();hud();say(ui.empty);return}
     const last=terminal(),waypoints=flags.slice(0,-1).map(p=>xy(snap(p)))
-    if(order(group,xy(last),drillKind,waypoints)===false){tip.textContent=ui.truce;return}
+    if(order(group,xy(last),drillKind,waypoints,last.target)===false){tip.textContent=ui.truce;return}
+    const routeGuide={path,flags:flags.map(xy),end:xy(last)}
+    for(const u of group)u.guide=routeGuide
     const count=flags.length
     close();clearFieldInput();selected=[]
     fx.push({...xy(last),life:.55,ring:true});hud()
@@ -15501,14 +15514,25 @@ const marchBook=(()=>{
   function undoFlag(){if(flags.length){flags.pop();update()}}
   function overlay(){
     if(mode!=='play'||!selected.length)return
-    const u=selected.find(v=>v.trail)
+    const u=selected.find(v=>v.guide&&!v.hold&&(v.trail||v.walk||v.target?.hp||v.breakAt))
     if(!u)return
-    const pending=u.trail.slice(u.waypoint)
-    const end=u.breach||u.target||u.dest||{x:u.tx,y:u.ty}
+    const {path,flags,end}=u.guide
+    const pending=flags.slice(u.waypoint,-1)
+    const leg=path.legs[u.waypoint]
+    if(!leg)return
+    let nearest=leg.from,sq=Infinity
+    for(let i=leg.from;i<=leg.to;i++){
+      const d=dist(u,path.points[i])
+      if(d<sq){sq=d;nearest=i}
+    }
     c.save();c.strokeStyle='#fff3c5cd';c.lineWidth=1.7/cam.k;c.setLineDash([5/cam.k,5/cam.k])
-    c.beginPath();c.moveTo(u.x,u.y)
-    for(const p of pending)c.lineTo(p.x,p.y)
-    c.lineTo(end.x,end.y);c.stroke();c.setLineDash([])
+    c.beginPath()
+    for(let i=nearest;i<path.points.length;i++){
+      const p=path.points[i]
+      if(i===nearest)c.moveTo(p.x,p.y)
+      else c.lineTo(p.x,p.y)
+    }
+    c.stroke();c.setLineDash([])
     const scale=Math.min(2.1,.57/cam.k)
     pending.concat(end).forEach((p,i)=>{
       c.save();c.translate(p.x,p.y);c.scale(scale,scale);c.translate(-16,-55)
@@ -15877,7 +15901,7 @@ $('cast').onclick=()=>{let t=teams[me];if(mode!='play'||panel.open||!available(t
 if(aim)return cancel()
 if(me==1)return cast(t,[])
 aim=true;targets=[];drag=null;hud()}
-$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'隐藏网格':'六角网格';if(grid)say('金线为驿道 · 行军加速 15%')}
+$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'隐藏网格':'六角网格';if(grid)say(decrees.road(me)>80?'金线为驿道 · 行军加速 35%':'金线为驿道 · 行军加速 15%')}
 $('reroll').onclick=()=>{if(mode=='pick')init()}
 
 const story=$('story')
@@ -16403,7 +16427,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.trail=null;u.waypoint=0
+u.trail=null;u.waypoint=0;u.guide=null
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.breach=u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
@@ -16460,9 +16484,18 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通�
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
 for(let v of units)if(v.target===goal){v.breach=v.target=v.dest=null}
 }}
-function order(group,p,plan,trail=null){
+// Resolve an order before terrain snapping. Hidden capitals retain their
+// public silhouette until the army actually scouts the ruins.
+function commandTarget(p,team){
+  if(p.team!=null)return null
+  const barrier=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
+  if(barrier)return barrier
+  const city=teams.find(t=>t.i!==team&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95))
+  return city&&(city.hp||team===me&&!sees(city,eyes(me)))?city:null
+}
+function order(group,p,plan,trail=null,plannedTarget=undefined){
 if(!group.length)return
-let target=p.team!=null?null:passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
+let target=plannedTarget===undefined?commandTarget(p,group[0].team):plannedTarget
 if(target?.name&&parley.friends(group[0].team,target.i)){
   if(group[0].team===me)parley.protectedGate()
   return false
@@ -16470,12 +16503,12 @@ if(target?.name&&parley.friends(group[0].team,target.i)){
 let goal=snap(target||p)
 const entry=target?.rock?breachOrder(target):null
 const approach=trail?.length?trail[trail.length-1]:null
-let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan,approach):null
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival||trail!==null)?formationPositions(group,p,goal,plan,approach):null
 if(plan){
   orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
 }
 group.forEach((u,j)=>{
-u.trail=approach?trail:null;u.waypoint=0
+u.trail=approach?trail:null;u.waypoint=0;u.guide=null
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0;u.breach=null
 if(positions){
   let v=positions[j]
@@ -20929,14 +20962,14 @@ function animateDrill(ms){
     drawDrill(g,kind,teams[me].light,ms/1000)
   })
 }
-function clearFieldInput(){
+function clearFieldInput(keepHalf=false){
   keys.clear();aim=false;targets=[];drag=panning=null
-  if(drillTouchReset)drillTouchReset()
+  if(drillTouchReset)drillTouchReset(keepHalf)
   else if(pan)$('pan').click()
 }
 function openDrill(){
   if(mode!=='play'||drillPanel.open||panel.open||story.open||feed.open||skinPanel.open||campaign.isOpen()||viewer.open||collection.open)return
-  clearFieldInput();hud()
+  clearFieldInput(true);hud()
   drillPanel.style.setProperty('--army',teams[me].light)
   renderDrill();drillFrame=-100;animateDrill(0)
   drillPanel.showModal();drillPanel.scrollTop=0
@@ -28702,7 +28735,9 @@ function traceMarch(origin,stops,nav){
     if(--hops<0||!open(stops[leg]))return result(false)
     const end=xy(stops[leg]),from=points.length-1,start=seconds,base=distance
     let previous=null
-    while(p.x!==end.x||p.y!==end.y){
+    const radius=leg+1<stops.length?(nav.passRadius||0):0
+    const arrived=point=>radius>0&&Math.hypot(point.x-end.x,point.y-end.y)<=radius&&clearLine(point,end,1)
+    while((p.x!==end.x||p.y!==end.y)&&!arrived(p)){
       if(--hops<0)return result(false)
       const gap=Math.hypot(end.x-p.x,end.y-p.y)
       // Match pathTo's short approach, then route's three-cell lookahead.
@@ -28733,6 +28768,7 @@ function traceMarch(origin,stops,nav){
         for(const w of water)crossing(w,a,b,dt,leg)
         seconds+=dt;distance+=len/n
         a=b
+        if(arrived(b)){q=b;break}
       }
       // Drop only straight continuations. Keep every turn and every flag.
       const prev=points[points.length-2]
@@ -28934,14 +28970,13 @@ const marchBook=(()=>{
   const valid=u=>u.hp>0&&u.team===me&&units.includes(u)
   const xy=({x,y})=>({x,y})
   const terminal=()=>flags[flags.length-1]
-  const foe=p=>teams.find(t=>t.i!==me&&dist(t,p)<54)
   function targetLabel(){
     const last=terminal()
-    return last.pass?ui.breach:foe(last)?ui.siege:holdOnArrival?ui.hold:ui.position
+    return last.pass?ui.breach:last.target?ui.siege:holdOnArrival?ui.hold:ui.position
   }
   function measure(bearer){
     if(!flags.length)return null
-    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(flags[i-1]||bearer):snap(p))
+    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(i?snap(flags[i-1]):bearer):snap(p))
     function speed(p,elapsed){
       // Use only public roads and the next forecast. Hidden palisades
       // and enemy contacts never influence the route estimate.
@@ -28949,7 +28984,7 @@ const marchBook=(()=>{
       const weather=time+elapsed<changeAt?sky():climates[forecast]
       return move*weather.speed
     }
-    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch})
+    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch,passRadius:22})
   }
   const fmt=seconds=>ui.approx+Math.max(1,Math.round(seconds))+ui.seconds
   function update(){
@@ -28974,14 +29009,14 @@ const marchBook=(()=>{
     if(!modal.open||p.x<0||p.x>W||p.y<0||p.y>H)return
     if(flags.length>=4){tip.textContent=ui.limit;return}
     if(terminal()?.pass){tip.textContent=ui.invalid;return}
-    let pass=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
-    if(pass)flags.push({...xy(pass),pass})
+    const target=commandTarget(p,me)
+    if(target?.rock)flags.push({...xy(target),pass:target,target})
     else{
-      const city=teams.find(t=>Math.abs(t.x-p.x)<62&&p.y<t.y+45&&p.y>t.y-95)
+      const city=target||teams.find(t=>t.i===me&&dist(p,t)<54)
       const post=camps.find(v=>dist(v,p)<34)
       const goal=city||post||(dist(mid,p)<42?mid:snap(p))
       if(!city&&!post&&dist(goal,p)>76){tip.textContent=ui.land;return}
-      flags.push(xy(goal))
+      flags.push({...xy(goal),target})
     }
     update()
   }
@@ -29006,7 +29041,9 @@ const marchBook=(()=>{
     const group=members().filter(valid)
     if(!group.length){close();hud();say(ui.empty);return}
     const last=terminal(),waypoints=flags.slice(0,-1).map(p=>xy(snap(p)))
-    if(order(group,xy(last),drillKind,waypoints)===false){tip.textContent=ui.truce;return}
+    if(order(group,xy(last),drillKind,waypoints,last.target)===false){tip.textContent=ui.truce;return}
+    const routeGuide={path,flags:flags.map(xy),end:xy(last)}
+    for(const u of group)u.guide=routeGuide
     const count=flags.length
     close();clearFieldInput();selected=[]
     fx.push({...xy(last),life:.55,ring:true});hud()
@@ -29020,14 +29057,25 @@ const marchBook=(()=>{
   function undoFlag(){if(flags.length){flags.pop();update()}}
   function overlay(){
     if(mode!=='play'||!selected.length)return
-    const u=selected.find(v=>v.trail)
+    const u=selected.find(v=>v.guide&&!v.hold&&(v.trail||v.walk||v.target?.hp||v.breakAt))
     if(!u)return
-    const pending=u.trail.slice(u.waypoint)
-    const end=u.breach||u.target||u.dest||{x:u.tx,y:u.ty}
+    const {path,flags,end}=u.guide
+    const pending=flags.slice(u.waypoint,-1)
+    const leg=path.legs[u.waypoint]
+    if(!leg)return
+    let nearest=leg.from,sq=Infinity
+    for(let i=leg.from;i<=leg.to;i++){
+      const d=dist(u,path.points[i])
+      if(d<sq){sq=d;nearest=i}
+    }
     c.save();c.strokeStyle='#fff3c5cd';c.lineWidth=1.7/cam.k;c.setLineDash([5/cam.k,5/cam.k])
-    c.beginPath();c.moveTo(u.x,u.y)
-    for(const p of pending)c.lineTo(p.x,p.y)
-    c.lineTo(end.x,end.y);c.stroke();c.setLineDash([])
+    c.beginPath()
+    for(let i=nearest;i<path.points.length;i++){
+      const p=path.points[i]
+      if(i===nearest)c.moveTo(p.x,p.y)
+      else c.lineTo(p.x,p.y)
+    }
+    c.stroke();c.setLineDash([])
     const scale=Math.min(2.1,.57/cam.k)
     pending.concat(end).forEach((p,i)=>{
       c.save();c.translate(p.x,p.y);c.scale(scale,scale);c.translate(-16,-55)
