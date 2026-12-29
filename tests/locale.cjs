@@ -30,6 +30,10 @@ for(const type of ['Desktop','Mobile']) {
  }
  for(const html of [online,offline]){
    const url=(html===online?origin:'file:///D:/Games/')+type.toLowerCase()+'.html?v=1.2.0'
+   const journey=enter(html,url+'&lang=zh&mode=campaign&hero=Claude')
+   assert(journey.api.campaign);assert.equal(journey.api.hero,2)
+   journey.api.switchLanguage(false)
+   assert.equal(new URL(journey.data.changed).searchParams.get('mode'),'campaign')
    const memory=new Map()
    let session=enter(html,url,memory)
    assert.equal(session.api.language,'en')
@@ -53,11 +57,15 @@ for(const type of ['Desktop','Mobile']) {
 }
 const root=fs.readFileSync('index.html','utf8')
 const script=root.split('<script>')[1].split('</script>')[0]
-for(const [agent,points,query,expected] of [['Desktop',0,'','desktop'],['Android',3,'?lang=zh','mobile'],['Macintosh',4,'?lang=en','mobile'],['iPhone',4,'?device=desktop&lang=zh','desktop'],['Desktop',0,'?device=mobile','mobile']]){
+for(const [agent,points,query,expected] of [['Desktop',0,'','desktop'],['Android',3,'?lang=zh','mobile'],['Macintosh',4,'?lang=en','mobile'],['iPhone',4,'?device=desktop&lang=zh','desktop'],['Desktop',0,'?device=mobile','mobile'],['Android',3,'?mode=campaign&lang=zh&hero=GPT','mobile'],['Desktop',0,'?mode=campaign&hero=gemini','desktop'],['Desktop',0,'?mode=bogus&hero=none','desktop']]){
  let target
  vm.runInNewContext(script,{URL,URLSearchParams,location:{search:query,replace:to=>target=new URL(to)},
  navigator:{userAgent:agent,maxTouchPoints:points},document:{getElementById:id=>({href:origin+id+'.html'})}})
  assert(target.pathname.endsWith('/'+expected+'.html'))
+ const params=new URLSearchParams(query)
+ assert.equal(target.searchParams.get('mode'),params.get('mode')==='campaign'?'campaign':null)
+ const hero=params.get('hero')?.toLowerCase()
+ assert.equal(target.searchParams.get('hero'),['deepseek','gpt','claude','gemini'].includes(hero)?hero:null)
  assert.equal(target.searchParams.get('lang'),new URLSearchParams(query).get('lang'))
 }
 console.log('English default, Chinese switch, storage fallback, confirmation, edition routing and offline parity passed')

@@ -12,7 +12,7 @@ const noop=()=>{},els={},el=()=>({children:[],classList:{toggle:noop},style:{set
 let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},setPointerCapture:noop,setAttribute:noop,getBoundingClientRect(){return {left:0,top:0,width:w,height:h}}})
 global.document={getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
-els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
 assert.equal(Object.keys(els).filter(k=>/^(asset|ending)/.test(k)).length,13)
 const en=process.argv[2]==='en'
@@ -202,6 +202,80 @@ assert(landmark.title);landmark.click();assert(!panel.open)
 init();assert.equal(watch.protection(me),0);assert.equal(watch.vision(me),214)
 assert(!watch.alarm(teams[me]));assert($('muster').hidden)
 console.log('Matched banks, forge barriers, beacon sight, signal recall and war table passed')
+// Play through the campaign using the same entry, stage and reward controls
+// on each chancellor. Keep the regular gallery untouched.
+const campaignChoice=i=>$('campaignActions').children[i].click()
+const stageButton=i=>$('campaignStages').children[i]
+const letterProgress=()=>JSON.parse(saved.get('ModelWars.LetterZero.v1.'+me)||'{}')
+const albumBefore=saved.get('FourRealms.Pinned.endings.v1')
+for(let hero=0;hero<4;hero++){
+ init();me=hero;$('plot').checked=true;hud()
+ $('campaign').click()
+ assert(campaign.isOpen());assert.equal($('campaignStages').children.length,3)
+ assert(stageButton(1).disabled&&stageButton(2).disabled)
+ assert($('campaignTitle').textContent=== (en?'Letter Zero':'第零号来信'))
+ campaignChoice(0);assert.equal(campaign.stage(),0);assert.equal(mode,'play');assert(!story.open)
+ assert($('ferry').hidden);assert(!$('missionStack').hidden)
+ $('mission').click();draw(100)
+ const point1=cam.x;$('mission').click();assert.notEqual(cam.x,point1)
+ teams[me].hp=0;campaign.step(.025);assert.equal(mode,'end');assert(campaign.isOpen())
+ assert(!letterProgress().done);campaignChoice(0);assert.equal(campaign.stage(),0)
+ const mill=camps.find(p=>p.kind==='granary')
+ const party=mine().slice(0,3)
+ units=party
+ watch.claim(mill,me)
+ for(let u of party)Object.assign(u,{x:mill.x,y:mill.y})
+ campaign.step(11);party[0].x+=95;campaign.step(.2);party[0].x=mill.x
+ campaign.step(1.2);assert.equal(mode,'play','interrupted search must reset')
+ campaign.step(10.8);assert.equal(mode,'end');assert.equal(letterProgress().done,1)
+ assert.equal(letterProgress().pending,0)
+ $('campaignClose').click();$('campaign').click()
+ campaignChoice(hero%2);assert.equal(letterProgress().pending,null);assert(campaign.isOpen());assert(!stageButton(1).disabled)
+ campaignChoice(0);assert.equal(campaign.stage(),1);assert.equal(mine().length,hero%2?20:24)
+ assert(!$('escort').hidden);$('escort').click()
+ const escort=mine().filter(u=>u.mail),rock=escort[0].target,cart=escort[0].mail
+ assert.equal(escort.length,8);assert.equal(rock.rock,true)
+ assert.equal(rock.hp,hero%2?12:24);hold(escort[0],true);assert(!escort[0].mail)
+ order([escort[1]],mid);assert(!escort[1].mail)
+ draw(140)
+ // Isolate the actual navigation and escort loop from rival tactics.
+ units=escort.slice(2)
+ for(let u of units)Object.assign(u,{x:cart.x,y:cart.y})
+ const firstX=cart.x;campaign.step(.2);assert.equal(cart.x,firstX)
+ let guard=units[0]
+ while(rock.hp){guard.cd=0;strike(guard,rock,[])}
+ for(const u of units.slice(2))u.x=teams[me].x
+ campaign.step(.25);assert.equal(cart.x,firstX,'two troops cannot move the cart')
+ for(let j=0;j<units.length;j++){let u=units[j];u.x=cart.x;u.y=cart.y+j*2}
+ for(let k=0;k<700&&mode==='play';k++){
+   time+=.025;groupUnits()
+   for(const u of units)act(u,.025)
+   campaign.step(.025);assert(!blocked(cart.x,cart.y))
+ }
+ assert.equal(mode,'end','cart must reach the far bank')
+ assert.equal(letterProgress().done,2);campaignChoice(1-hero%2);campaignChoice(0)
+ assert.equal(campaign.stage(),2)
+ if(hero%2===0)assert.equal(mine().length,25)
+ else assert.equal(teams[me].hp,46)
+ units=mine().slice(0,3)
+ for(let u of units)Object.assign(u,{x:mid.x,y:mid.y})
+ owner=me;campaign.step(15);owner=-1;units.push({x:mid.x,y:mid.y,hp:4,team:(me+1)%4});campaign.step(1);units.pop()
+ assert.equal(mode,'play');owner=me;campaign.step(14.99);assert.equal(mode,'play');campaign.step(.01);assert.equal(mode,'end')
+ assert.equal(letterProgress().pending,2)
+ $('campaignClose').click();$('campaign').click()
+ campaignChoice(hero%2);assert.equal(letterProgress().done,3);assert.equal(letterProgress().pending,null)
+ assert.deepEqual(letterProgress().ends,[hero%2])
+ $('campaignClose').click();assert.equal(mode,'pick')
+ $('campaign').click();assert.equal(stageButton(2).disabled,false)
+ $('campaignFoot').children[0].click();assert(campaign.isOpen())
+ $('campaignClose').click();assert(!campaign.active());assert(!campaign.isOpen())
+}
+assert.equal(saved.get('FourRealms.Pinned.endings.v1'),albumBefore)
+init();$('campaign').click();stageButton(0).click();campaignChoice(0)
+time=126;step(.025);assert(campaign.isOpen());assert.equal(mode,'end')
+$('campaignClose').click();assert(!campaign.active());assert.equal(mode,'pick')
+$('plot').checked=false;go.click();assert(!$('ferry').hidden)
+console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free escort navigation, timeouts and ending replay passed')
 }
 eval(code.split('go.disabled=true;')[0]+'paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
 for(const edition of ['desktop','mobile']){

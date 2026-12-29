@@ -7,7 +7,7 @@ let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},parentElement:{},setPo
 global.document={body:{dataset:{}},querySelector:()=>Object.values(els).find(e=>e.open),getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 let listeners={}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f;global.addEventListener=(e,f)=>listeners[e]=f
-els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 let w0=362,h0=402
 els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
@@ -65,5 +65,28 @@ table.children[1].click();assert(!panel.open)
 const [cx,cy]=toScreen(mid)
 assert(Math.abs(cx-w0/2)<1&&Math.abs(cy-h0/2)<1)
 console.log('Mobile alarm and map navigation passed')
+init();$('campaign').click();assert(campaign.isOpen())
+$('campaignActions').children[0].click();draw(273)
+assert.equal(mode,'play');assert.equal(campaign.stage(),0)
+assert($('ferry').hidden&&!$('missionStack').hidden)
+go.click();const groupSize=selected.length
+$('mission').click();assert.equal(selected.length,groupSize)
+w0=320;h0=222;listeners.resize();draw(283)
+$('mission').click()
+const [gx,gy]=toScreen(camps.filter(p=>p.kind==='granary').sort((a,b)=>dist(teams[me],b)-dist(teams[me],a))[0])
+assert(gx>=0&&gx<=w0&&gy>=0&&gy<=h0)
+time=126;campaign.step(.01);assert(campaign.isOpen())
+$('campaignClose').click();assert.equal(mode,'pick');assert(!campaign.active())
+$('campaign').click();$('campaignActions').children[0].click()
+const homeGrain=camps.find(p=>p.kind==='granary')
+units=mine();watch.claim(homeGrain,me)
+for(let u of units.slice(0,4))Object.assign(u,{x:homeGrain.x,y:homeGrain.y})
+campaign.step(12);$('campaignActions').children[0].click()
+$('campaignActions').children[0].click();assert.equal(campaign.stage(),1)
+go.click();$('half').click();$('escort').click()
+assert.equal(mine().filter(u=>u.mail).length,12)
+assert.equal(consumeSplit(),false)
+assert.equal(selected.length,0)
+console.log('Mobile campaign, mission camera and half-army escort passed')
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')
