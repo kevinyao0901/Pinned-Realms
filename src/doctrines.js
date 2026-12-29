@@ -136,6 +136,37 @@ const doctrines=(()=>{
       if(p)send(t,party,p)
     })
   }
+  // The vote is public. Dispatch a column to the throne or split off
+  // candidates for outposts. Never use a rival's private army or flag counts.
+  function campaignForVotes(t,army,view){
+    const s=election.state(),i=t.i
+    if(time<s.start-10||!army.length)return army
+    const ours=camps.filter(p=>p.owner===i).length
+    const threat=s.leader>=0&&s.leader!==i&&s.support[s.leader]>=8
+    const needed=ours>=s.needed
+    if(needed||threat){
+      const urgent=threat&&s.support[s.leader]>s.goal/2
+      const goal=urgent?23:needed?18:10
+      const [party,rest]=detach(army,mid,Math.min(goal,army.length))
+      const nearby=party.filter(u=>dist(u,mid)<45)
+      if(nearby.length>=s.quorum&&needed){
+        for(const u of nearby)if(!u.hold)hold(u,true)
+        send(t,party.filter(u=>!nearby.includes(u)),mid)
+      }else send(t,party,mid)
+      army=rest
+    }
+    if(!army.length||ours>s.needed&&!threat)return army
+    const options=camps.filter(p=>p.owner!==i&&(!sees(p,view)||!parley.friends(i,p.owner)))
+    const size=army.length
+    for(let j=0;j<(size>=24&&ours+1<s.needed?2:1)&&army.length;j++){
+      const p=nearest(options,standardBearer(army))
+      if(!p)break
+      options.splice(options.indexOf(p),1)
+      const [group,rest]=detach(army,p,Math.min(11,army.length))
+      send(t,group,p);army=rest
+    }
+    return army
+  }
   function advance(t,r,army,view,visible){
     const leader=standardBearer(army)
     // A previously scouted ruin stays a ruin. There is no fort repair
@@ -144,7 +175,7 @@ const doctrines=(()=>{
     let gate=towns.find(v=>v.i===r.target)
     if(!gate||time>=r.until){
       gate=nearest(towns,leader)
-      r.target=gate?.i??-1;r.until=time+16
+      r.target=gate?.i??-1;r.until=time+(time<150?16:25)
     }
     const contact=nearest(visible,leader)
     if(!gate){
@@ -154,8 +185,9 @@ const doctrines=(()=>{
     }
     const known=sees(gate,view)
     if(contact&&dist(contact,leader)<175&&dist(gate,leader)>190){
-      send(t,army,contact,true)
-      return
+      if(time<150||army.length<18){send(t,army,contact,true);return}
+      const [vanguard,rest]=detach(army,contact,8)
+      send(t,vanguard,contact,true);army=rest
     }
     if(army.length>=18&&time<155){
       const posts=camps.filter(p=>dist(p,leader)<425&&(!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner)))
@@ -188,9 +220,10 @@ const doctrines=(()=>{
     const visible=observe(t,r,view)
     if(i===2)snare(t,army,visible)
     if(!t.hp){
-      if(visible.length){r.lostAt=time;r.rally=false}
+      r.fallenAt??=time
+      if(visible.some(v=>army.some(u=>dist(u,v)<180))){r.lostAt=time;r.rally=false}
       r.lostAt??=time
-      if(r.rally||time-r.lostAt>=20){
+      if(r.rally||time-r.lostAt>=20||time-r.fallenAt>=45){
         r.rally=true;sound(t)
         send(t,army,mid);return
       }
@@ -211,6 +244,8 @@ const doctrines=(()=>{
     if(!army.length)return
     army=ferry.escort(t,army)
     army=reserves(t,army)
+    if(!army.length)return
+    army=campaignForVotes(t,army,view)
     if(!army.length)return
     if(time<55&&t.hp)opening(t,army,view)
     else advance(t,r,army,view,visible)

@@ -638,7 +638,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -651,7 +651,7 @@ function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
 function hud(){
 council.sync()
-academy.sync();decrees.sync()
+academy.sync();decrees.sync();election.sync()
 if(academy.active()){
   $('hud').hidden=false
   $('hold').textContent='H · 就地驻守'
@@ -1011,12 +1011,18 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
+election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
 endStory(won,'战斗用时 '+$('clock').textContent+'　排名第 '+(won?1:live.length+1)+' 名');return}
 
+if(election.result()>=0){
+  const dispatch=election.finish()
+  chronicle.finish();mode='end';hud()
+  endStory(election.result()===me,dispatch);return
+}
 if(plot&&!story.open&&!document.hidden){
 if(chapter==1&&(camps.some(p=>p.owner==me)||owner==me||time>=25))letters()
 else if(chapter==2&&teams[me].hp&&time-underFire>=6&&(time>=52||live.length<=2)&&time>=34)revelation()
@@ -1161,7 +1167,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw()
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -1209,7 +1215,7 @@ if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
-if(panel.open){doctrines.animate(ms);decrees.animate(ms)}
+if(panel.open){doctrines.animate(ms);decrees.animate(ms);election.animate(ms)}
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -1252,6 +1258,7 @@ let consumeSplit=()=>false
 /* MARCH */
 /* CHRONICLE */
 /* EMBERS */
+/* ELECTION */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){

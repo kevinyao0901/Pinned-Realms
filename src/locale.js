@@ -9,6 +9,11 @@ const modelWars = (() => {
   const practice=params.get('mode')==='practice'
   const backup=params.get('mode')==='backup'
   const market=params.get('mode')==='market'
+  let rule=['rush','conquest'].includes(params.get('rule'))?params.get('rule'):'standard'
+  function setRule(value){
+    rule=['rush','conquest'].includes(value)?value:'standard'
+    updateLinks()
+  }
   const mapCode=params.get('seed')
   const seed=/^[0-9]{1,10}$/.test(mapCode)&&+mapCode>0&&+mapCode<=2147483645?+mapCode:0
   const roster=['deepseek','gpt','claude','gemini']
@@ -26,6 +31,8 @@ const modelWars = (() => {
   let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':''
   let pinned=!!seed
   function preserveMap(url){
+    if(rule==='standard')url.searchParams.delete('rule')
+    else url.searchParams.set('rule',rule)
     if(currentMode)url.searchParams.set('mode',currentMode)
     else url.searchParams.delete('mode')
     if(currentSeed)url.searchParams.set('seed',String(currentSeed))
@@ -72,5 +79,5 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, daily, practice, market, backup, hero, seed, rememberMap, setRoute }
+  return { language, switchLanguage, campaign, daily, practice, market, backup, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
 })()

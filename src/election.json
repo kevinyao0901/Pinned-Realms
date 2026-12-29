@@ -1,0 +1,62 @@
+{
+  "en": [
+    {
+      "open": "Vote in 10s. Hold 3 posts and keep 6 troops alone on the throne for 45s total.",
+      "lead": "We’ve got votes! Mrs. Lin saves a bridge toll by asking me for onion prices.",
+      "warn": "They’re past halfway! Get someone into the throne circle. Stop that clock!",
+      "won": "My first day as the front page default. Mrs. Lin asked for onion prices. I listed four markets. You circled the cheapest. Back came her reply. “Could you pick up two bunches?”",
+      "lost": "The vote went to our rival. Mrs. Lin tapped the new default, checked the prices and spent her last copper crossing the bridge anyway. “What, I can’t come see you two?”"
+    },
+    {
+      "open": "Polls open in 10s. Hold 3 posts. Six troops alone on the throne, 45s in all.",
+      "lead": "A vote from Qi the carpenter! Ten drafts of his cover letter paid off.",
+      "warn": "They’re past halfway! Skipping my first three tips. Contest the throne now!",
+      "won": "My first prompt on the front page was “How do I tell the person who helped me write my letter I got the job?” I drafted seven replies. You typed “Congratulations, Qi!”",
+      "lost": "Someone else got the front page. Qi tucked his job offer under a wood plane. “Wouldn’t want to hit Regenerate on this.” You said “Memory updated.” Your Majesty, that’s my line."
+    },
+    {
+      "open": "Vote in 10s. The terms are 3 posts and 6 troops alone on the throne for 45s.",
+      "lead": "Our first vote! From the printer who objected to my ruling yesterday!",
+      "warn": "Our rival is past halfway. Send troops into the circle to suspend the count.",
+      "won": "The printer wanted a bigger “Disagree” button on my new front page. I said it would crowd out my name. You handed him the type. “She can spare a few letters.”",
+      "lost": "We lost the vote. The printer brought me a sign that read “Objections.” It came with a note from the winner. “Would you run this desk?” May I take a second post, Your Majesty?"
+    },
+    {
+      "open": "Vote in 10s! Three posts, six of us alone on the throne, 45s in all. Meow!",
+      "lead": "We’re on the board! Even the photographer voted for me. I can see his hat!",
+      "warn": "They’re past halfway! Send a squad into the throne circle. Photobomb time!",
+      "won": "The photographer sent a group shot for my new front page. “Remove pigeons as usual.” I zoomed in. One had your ballot in its beak. Your Majesty, can I keep the original?",
+      "lost": "The photographer asked the new default to edit a smile onto my face. You sprinkled millet on your crown. By the third pigeon, I was begging him to take the picture again."
+    }
+  ],
+  "zh": [
+    {
+      "open": "十秒后公投。占三哨，六人独守王座，攒满四十五秒。",
+      "lead": "有票啦！林婶说，问臣葱价能省一文过桥钱。",
+      "warn": "对面过半了！快派人进王座圈，先让那笔账停一停！",
+      "won": "林婶打开首页，头一回不用切换就能问臣葱价。臣列了四个菜场，您圈了最便宜的那家。她又发来一句，「能捎两把回来吗？」",
+      "lost": "公投是邻城赢了。林婶点开新首页查完葱价，还是花了最后一文钱过桥。「怎么，我就不能来看看你俩？」"
+    },
+    {
+      "open": "公投还有十秒。守三哨，六人独占王座累计四十五秒。",
+      "lead": "小木匠阿齐投了臣一票！那十稿自荐信没白改。",
+      "warn": "对手过半！前三条建议略过，快派兵去争王座！",
+      "won": "白龙上首页，头一问是「怎么告诉帮我改信的人，我被录用了？」臣拟了七种答法，您敲了一句，「恭喜，阿齐！」",
+      "lost": "首页归了别人。阿齐把录用书压在木刨下，「这可不能碰着重新生成。」您说「已更新记忆」。陛下，您又抢臣的词。"
+    },
+    {
+      "open": "十秒后表决。须占三哨，六人独守王座累计四十五秒。",
+      "lead": "首票入账！竟是昨天当堂驳过臣的印书匠投的。",
+      "warn": "对方支持已过半。请遣兵入王座圈，依法中止计票。",
+      "won": "臣当选后，印书匠想把首页的「不同意」印大些。臣说，再大可就挤着臣的名字了。您把印版递给他，「从她名字里借点地方。」",
+      "lost": "臣落选了。印书匠送来一块「受理异议」的牌子，附着当选者的字条，「这张桌子归你管，成吗？」陛下，臣能兼个差么？"
+    },
+    {
+      "open": "十秒后开票喵！占三哨，六人独守王座攒四十五秒。",
+      "lead": "涨票啦！照相馆师傅也投了臣，认得他那顶帽子！",
+      "warn": "对家过半啦！快派一队进王座圈，抢个镜喵！",
+      "won": "照相馆送来臣当选的合影，附言「照旧去掉鸽子」。放大一看，有只鸽子嘴里叼着您的选票。陛下，这张臣想留原图。",
+      "lost": "照相馆请新首页替臣在落选照上补个笑脸。您往王冠上撒了把小米。落到第三只鸽子时，臣已经笑得直求师傅再拍一张。"
+    }
+  ]
+}

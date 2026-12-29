@@ -9,6 +9,7 @@ function shareMapLink(seed,hero,lang){
   url.searchParams.set('seed',String(readMapNumber(seed)))
   url.searchParams.set('hero',teams[hero].name.toLowerCase())
   url.searchParams.set('lang',lang==='zh'?'zh':'en')
+  if(typeof modelWars!=='undefined'&&['rush','conquest'].includes(modelWars.rule))url.searchParams.set('rule',modelWars.rule)
   return url.href
 }
 const charts=(()=>{

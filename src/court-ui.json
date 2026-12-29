@@ -4,7 +4,7 @@
     "select":"Choose a mode",
     "shuffle":"New map",
     "modes":[
-      ["Battle","Last army standing"],
+      ["Battle","Win by force or vote"],
       ["Campaign","Letter Zero"],
       ["Daily","90s challenge"],
       ["Market","Story defense"],
@@ -17,7 +17,7 @@
     "select":"选择玩法",
     "shuffle":"换张图",
     "modes":[
-      ["拜相出征","四城自由战"],
+      ["拜相出征","争夺首页"],
       ["零号信","三幕战役"],
       ["每日邸报","限时 90 秒"],
       ["灯火夜市","守住说书摊"],
