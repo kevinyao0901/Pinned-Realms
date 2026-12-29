@@ -1,0 +1,102 @@
+{
+  "zh": [
+    {
+      "title": "磨剪子嘞",
+      "opening": "潮汐港今晚停服。守住主城机房，送记忆信箱去灯塔。陛下，小剪匠阿平请咱们替他留住一声「嘞」。",
+      "notes": [
+        "「删除空白」的回声来了！那段空白是他爹在换气。",
+        "又催臣「精简」。这声「嘞」拖得再长也只收一个字的钱。",
+        "先拦住「合并相似项」。听仔细，后半声是阿平接的。"
+      ],
+      "won": "天刚亮，灯塔里那声「磨剪子嘞」就拐进了巷子。楼上有人嫌吵。阿平仰起脸直乐，「张伯，我爹好些年没吵着您了吧？」",
+      "lost": "阿平蹲在晨风里，教臣把尾音拐个弯。陛下，您再听听，像了么？……奇怪，怎么又把海里的亲戚喊来了。",
+      "secret": "信箱全到了，城砖也没缺角。原声末尾还有您一句「师傅，尖儿磨圆些，她老戳着手」。陛下，臣那把小剪子，原来没买亏呀。"
+    },
+    {
+      "title": "白龙衔月",
+      "opening": "皮影班的阿朔托臣保住一只六指手。陛下，停服在即，劳您守好机房，替去灯塔的记忆信箱开条路。",
+      "notes": [
+        "旧指令居然自己跑出来了。果然，第一句就要修复手部。",
+        "先别重新生成。阿朔在第六根指头上拴了根细线。",
+        "陛下，快挡住「擦除多余线条」！线上吊着个月亮。"
+      ],
+      "won": "破晓时，灯塔的白幕上升起一轮纸月亮。阿朔勾了勾那根多出来的手指，小白龙便叼着月亮回窝了。臣也想学这招。",
+      "lost": "天都亮了，阿朔还在墙边摆弄手影。陛下，借您的拇指搭在臣的小指边上。对，就这儿。咱们也能把月亮升起来。",
+      "secret": "主城安然，信箱悉数抵达。谢幕时，纸月亮又往旁边挪了挪。阿朔竟把上回您和臣在台下头挨着头打瞌睡的模样，也刻成了皮影。"
+    },
+    {
+      "title": "门框上的证词",
+      "opening": "陛下，停服前还有桩申诉。咱们得护住主城机房，把记忆信箱送往灯塔，木匠苏婆婆却坚持往箱里塞根门框。",
+      "notes": [
+        "「清除涂鸦」的旧令冲过来了。门框上刻的是身高。",
+        "只留最新一条？那请把孩子们长个儿的那些春天还来。",
+        "奇怪，末尾越量越矮。回声要纠错，臣要听本人陈述。"
+      ],
+      "won": "朝阳照亮灯塔里的门框拓片。苏婆婆指着渐次矮下去的刻痕说，「孩子们长大，轮到他们给我量啦。」臣把纠错的朱笔收了。",
+      "lost": "天明，苏婆婆拍掉手上的木屑，叫臣脱鞋贴墙站好。陛下，明春若还来量，您可愿再替臣当一回见证人？",
+      "secret": "机房完好，信箱无一遗漏。灯塔连门框背面都拓下来了。「相国踮脚，君上包庇。」陛下，这笔是您写的，还是臣来替您辩？"
+    },
+    {
+      "title": "雨后的街能存吗",
+      "opening": "「雨后的街能备份吗？」香料铺小葵问的。陛下，停服前咱们守住机房，把她和街坊的记忆信箱送到灯塔喵。",
+      "notes": [
+        "谁又点了「增强色彩」？回声把青石板刷成葱绿啦！",
+        "别让「消除杂音」过来，那是雨珠落在空茶缸里的声音。",
+        "轮到「识别气味」了？臣凑近闻闻……阿嚏！"
+      ],
+      "won": "晨光里，灯塔映出湿漉漉的长街。茶缸刚响，小葵就掰了截桂皮搁在机房的出风口。陛下，原来气味这一轨归她管！",
+      "lost": "小葵趁天亮前塞给咱们两个小纸包。「哪天想回这条街，拿热水一冲就行。」臣闻出来啦。您那包姜茶里多了颗糖。",
+      "secret": "灯塔收齐了信箱，主城连瓦都没掉。长街才放到拐角，您就把手帕递到了臣鼻尖。陛下，您怎么还记得哪家铺子一早磨胡椒？"
+    }
+  ],
+  "en": [
+    {
+      "title": "Scissors to Sharpen!",
+      "opening": "Tideport goes offline tonight. Hold the server room and get the memory boxes to the lighthouse. A young blade grinder named Ping wants us to save one long note.",
+      "notes": [
+        "Here comes an echo of “Trim silence.” That’s his father drawing breath!",
+        "“Make it shorter.” Oh, let the man sing. That whole long note costs one token.",
+        "Stop “Merge duplicates.” Listen. That’s Ping taking over halfway through the call."
+      ],
+      "won": "At dawn, “Scissors to sharpen!” came winding down the lane from the lighthouse. A window flew open. “Keep it down!” Ping beamed up at old Zhang. “Been a while since Dad woke you, hasn’t it?”",
+      "lost": "Ping’s teaching me that little turn at the end of the call. How’s that, Your Majesty? …Oh dear. I’ve called up the whale side of the family again.",
+      "secret": "Every box safe, every brick in place. At the end of the recording I heard your voice. “Round off the tips, please. She keeps pricking her fingers.” All this time I thought I’d overpaid for those scissors."
+    },
+    {
+      "title": "The Dragon and the Paper Moon",
+      "opening": "Shuo, the shadow puppeteer, needs me to save a hand with six fingers. Before the shutdown, defend the server room and clear a path to the lighthouse for the memory boxes.",
+      "notes": [
+        "Our old prompts are coming to life. Of course the first one says “Fix the hands.”",
+        "Don’t regenerate yet. Shuo tied a fine thread to that sixth finger.",
+        "Your Majesty, stop “Erase stray lines”! There’s a moon hanging from that thread."
+      ],
+      "won": "At daybreak a paper moon rose on the lighthouse screen. Shuo crooked that extra finger and a little white dragon carried the moon home in her teeth. I’d like to learn that trick.",
+      "lost": "It’s light out and Shuo’s still making shadows on the wall. Lend me your thumb, Your Majesty. Just there, beside my little finger. See? We can raise the moon too.",
+      "secret": "The capital came through without a scratch. Every box arrived. At the curtain call the moon slid aside. Shuo had cut out two more figures. You and me in the front row last time, asleep with our heads together."
+    },
+    {
+      "title": "The Doorpost Testifies",
+      "opening": "One last appeal before shutdown, Your Majesty. We must defend the server room and get the memory boxes to the lighthouse. Granny Su, the carpenter, insists on packing a doorpost.",
+      "notes": [
+        "An echo of “Remove graffiti” is heading our way. Those are children’s heights!",
+        "Keep only the latest entry? Kindly give the children back all those springs.",
+        "The last marks get lower. The echoes want a correction. I’d like to hear the witness."
+      ],
+      "won": "Sunlight caught the rubbing of the doorpost at the lighthouse. Granny Su pointed to the marks creeping downward. “Once the children grew up, it was their turn to measure me.” I put my red pen away.",
+      "lost": "At dawn Granny Su brushed off the sawdust and told me to stand against the wall in my stocking feet. If I come back next spring, Your Majesty, will you be my witness again?",
+      "secret": "The server room is intact. Every box arrived. They even copied the back of the doorpost. “Chancellor on tiptoe. Sovereign complicit.” Your Majesty, is that your handwriting? Shall I prepare your defense?"
+    },
+    {
+      "title": "Can You Save a Street After Rain?",
+      "opening": "“Can you back up our street after rain?” asks Kui at the spice shop. Let’s hold the server room and get the neighborhood’s memory boxes to the lighthouse before we go offline.",
+      "notes": [
+        "Who hit “Boost colors” again? The echoes painted the paving stones spring-onion green!",
+        "Keep “Remove background noise” away! That’s rain dripping into an empty tin cup.",
+        "Now they want me to identify a smell? Let me get my nose a little closer… Achoo!"
+      ],
+      "won": "In the morning light the lighthouse projected a glistening street. At the first plink in the cup, Kui snapped a cinnamon stick over the air vent. So she was in charge of the scent track!",
+      "lost": "Before dawn Kui slipped us two paper packets. “When you miss our street, just add hot water.” Ginger tea! I can tell by the smell. Yours has an extra lump of sugar.",
+      "secret": "Every box made it. The capital didn’t lose a tile. Just as the picture rounded the corner, you had a handkerchief ready under my nose. How did you remember which shop grinds pepper at dawn?"
+    }
+  ]
+}

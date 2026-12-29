@@ -1,4 +1,4 @@
-// Five doors into the same game. Keep the original action handlers as
+// Six doors into the same game. Keep the original action handlers as
 // the source of truth for quick starts, practice exits and rematches.
 const council=(()=>{
   const ui=/* TEXT */
@@ -6,7 +6,7 @@ const council=(()=>{
   if(!document.body?.dataset||!stage?.setAttribute||!portrait?.getContext||!profile?.querySelector)
     return {sync(){},animate(){}}
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
-  const actions=[()=>go.click(),()=>$('campaign').click(),()=>daily.open(),()=>nightMarket.open(),()=>academy.open()]
+  const actions=[()=>go.click(),()=>$('campaign').click(),()=>daily.open(),()=>nightMarket.open(),()=>academy.open(),()=>lastBackup.open()]
   let icon=null,visible=false,stamp=-1,refresh=true
   stage.setAttribute('aria-label',ui.select)
   const buttons=ui.modes.map(([name,hint],i)=>{
@@ -41,7 +41,10 @@ const council=(()=>{
     stamp=ms
     buttons.forEach(({g},i)=>{
       g.clearRect(0,0,160,92)
-      drawModeArt(g,i,ms*.001)
+      if(i===5){
+        drawEmbersModel(g,'tower',110,78,41,ms*.001,'#89e7f5',.66)
+        drawEmbersModel(g,'ark',61,81,75,ms*.001,'#89e7f5')
+      }else drawModeArt(g,i,ms*.001)
     })
   }
   function sync(){

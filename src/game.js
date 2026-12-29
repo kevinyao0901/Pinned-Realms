@@ -1199,13 +1199,14 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
 if(chronicle.isOpen()){chronicle.animate(ms);requestAnimationFrame(frame);return}
 if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
+if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
 if(panel.open){doctrines.animate(ms);decrees.animate(ms)}
@@ -1250,6 +1251,7 @@ let consumeSplit=()=>false
 /* EDICTS */
 /* MARCH */
 /* CHRONICLE */
+/* EMBERS */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){
@@ -1261,6 +1263,7 @@ if(modelWars.campaign)$('campaign').click()
 if(modelWars.daily)daily.open()
 if(modelWars.practice)academy.open()
 if(modelWars.market)nightMarket.open()
+if(modelWars.backup)lastBackup.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')

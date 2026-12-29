@@ -39,7 +39,7 @@
 #report #reportLog .history-event{display:flex;align-items:center;gap:6px;justify-content:start;text-align:left;
   padding:6px 5px;color:var(--realm,#f7e6bc);background:none;border:1px solid transparent;min-height:35px;width:100%;font-size:12px}
 #report #reportLog .history-event[aria-current=true]{border-color:#9d896b;background:#403732}
-#reportLog time{font:600 12px monospace;color:#c7daed}
+#reportLog time{white-space:nowrap;flex:none;font:600 12px monospace;color:#c7daed}
 #reportHelp{color:#b3c6d9;font-size:12px;margin-top:10px}
 @media(max-width:700px){
  #report,#report.live-report{padding:10px}

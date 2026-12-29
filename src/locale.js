@@ -7,6 +7,7 @@ const modelWars = (() => {
   const campaign = params.get('mode') === 'campaign'
   const daily=params.get('mode')==='daily'
   const practice=params.get('mode')==='practice'
+  const backup=params.get('mode')==='backup'
   const market=params.get('mode')==='market'
   const mapCode=params.get('seed')
   const seed=/^[0-9]{1,10}$/.test(mapCode)&&+mapCode>0&&+mapCode<=2147483645?+mapCode:0
@@ -22,7 +23,7 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
-  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':''
+  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':''
   let pinned=!!seed
   function preserveMap(url){
     if(currentMode)url.searchParams.set('mode',currentMode)
@@ -71,5 +72,5 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, daily, practice, market, hero, seed, rememberMap, setRoute }
+  return { language, switchLanguage, campaign, daily, practice, market, backup, hero, seed, rememberMap, setRoute }
 })()

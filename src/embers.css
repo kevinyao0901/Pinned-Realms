@@ -1,0 +1,143 @@
+/* Six gateways at wide sizes. Thumb-sized pairs on smaller screens. */
+body[data-court] #courtModes{grid-template-columns:repeat(6,minmax(0,1fr))}
+#courtModes button:last-child{
+ border-color:#6798aa;
+ background:radial-gradient(ellipse at 28% 45%,#305070,#0e2339 85%);color:#bbfaff
+}
+@media(min-width:1070px){
+ #courtModes button{font-size:clamp(14px,1.27vw,18px)}
+ #courtModes canvas{width:43%}
+ #courtModes span{overflow-wrap:anywhere}
+}
+@media(max-width:680px) and (orientation:portrait){
+ body[data-court] #courtModes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #courtModes button{
+   flex-direction:row;min-height:clamp(39px,6svh,54px);padding:1px 3px;gap:0;
+   font-size:clamp(12px,3.2vw,17px);line-height:1.1
+ }
+ #courtModes canvas{width:min(44%,73px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #courtModes button{font-size:clamp(11px,1.6vw,15px);padding:1px}
+}
+#backupHall{
+ --bk-rim:#566e83;--bk-warm:#ffe2a1;
+ color:#eaedf3;background:radial-gradient(ellipse at 100% 0%,#194051,transparent 65%),linear-gradient(135deg,#13223a,#0d192a);
+ border:1px solid #b49d73;border-radius:13px;box-shadow:0 12px 38px #03061770;
+ width:min(94vw,665px);max-width:98vw;max-height:95dvh;overflow:auto;overscroll-behavior:contain;
+ padding:16px 18px 18px;font:500 15px/1.48 system-ui;scrollbar-color:#476475 #13223a
+}
+#backupHall::backdrop{background:#030918d1}
+#backupHall [hidden]{display:none!important}
+#backupHall canvas{width:100%;height:auto;image-rendering:auto;touch-action:pan-y}
+#backupHall button{
+ min-height:41px;margin:0;padding:5px 10px;border:1px solid var(--bk-rim);border-radius:7px;
+ font:650 14px/1.26 system-ui;box-shadow:none;background:#21394f;color:#e6f0fc;min-width:0;
+ touch-action:manipulation
+}
+#backupHall .bk-head{
+ display:flex;align-items:center;gap:7px;margin-bottom:10px;min-height:43px
+}
+#bkKicker{font:600 11px/1.35 system-ui;letter-spacing:.12em;color:#a5c8d8}
+#backupHall h2{font:700 clamp(19px,3vw,25px)/1.2 Georgia,"Songti SC",serif;color:var(--bk-warm)}
+#backupHall .bk-head>div{margin-right:auto}
+#backupHall .bk-head button{width:auto;min-width:42px;white-space:nowrap}
+#backupHall .bk-gold{color:#302414;background:linear-gradient(120deg,#ffe6a9,#efb358);border-color:#ffeac0;min-height:44px;font-size:16px}
+#backupHall :is(button,summary):focus-visible{outline:3px solid white;outline-offset:1px}
+#backupHall :is(#bkPoster,#bkPicture){border:1px solid #708ca0;border-radius:9px}
+#backupHall #bkTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
+#backupHall #bkTabs button[aria-pressed=true]{color:var(--hue);border-color:var(--hue);box-shadow:inset 0 -2px 0 var(--hue)}
+#backupHall .bk-talk{display:flex;align-items:center;gap:11px;margin-block:12px}
+#backupHall .bk-talk canvas{width:clamp(54px,12vw,81px);aspect-ratio:1;flex:none;border-radius:12px;background:#0b1b2b}
+#backupHall .bk-talk b{display:block;font:700 15px/1.4 Georgia,"Songti SC",serif;margin-bottom:4px}
+#backupHall .bk-brief{background:#0a1a2ac4;color:#caddf0;border-left:3px solid #7092a5;margin-block:9px 13px;
+ padding:11px 14px;font-size:14px;display:grid;gap:5px}
+#backupHall details{font-size:14px;margin-block:8px 1px}
+#backupHall summary{cursor:pointer;font-weight:700;padding:7px 0;color:var(--bk-warm)}
+#bkSecret{color:#c0d2e1}
+#bkLetters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+#bkStats{text-align:center;font-weight:650;color:#f3d18b;margin-top:6px;font-size:14px}
+#backupHall .bk-actions{display:flex;gap:6px;margin-top:8px}
+
+#backupHall.bk-live{width:min(98vw,1120px,calc(142dvh + 106px));max-height:97dvh;padding:12px}
+#bkRun{display:grid;grid-template-columns:minmax(0,2fr) minmax(252px,1fr);align-items:center;gap:14px}
+#bkStage{position:relative;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px #67859a}
+#backupHall #bkPosts button{
+ position:absolute;transform:translate(-50%,-50%);min-width:35px;min-height:35px;
+ width:14%;aspect-ratio:1.26;border:0;box-shadow:none;background:none;border-radius:50%;padding:0
+}
+#backupHall #bkPosts button:hover:enabled{background:#fff6ce19;box-shadow:inset 0 0 0 2px #ffe09680}
+#bkMeters{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:14px;line-height:1.2}
+#bkMeters>*{background:#0a1825;border-radius:6px;padding:6px 5px;text-align:center}
+#bkCore{color:#8dcffe}#bkCart{color:#ffda75}#bkDelivered{color:#a5dec9}
+#bkMeters .bk-red{color:#ffac98;background:#492438}
+#backupHall #bkNote{font-size:14px;min-height:90px;gap:9px}
+#backupHall #bkNote canvas{width:56px}
+#bkCommand{font-weight:650;color:#f6e1b6;display:block;text-align:center}
+#bkLane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#backupHall #bkLane button{min-height:60px;flex-direction:column;gap:5px;padding:6px 1px}
+#bkLane span{font-size:12px}
+#backupHall #bkLane [aria-pressed=true]{background:#62471f;border-color:#ffe18d;color:#ffedc6}
+#backupHall .bk-pulse{background:#18555e;border-color:#9cfff5;color:#cefff5}
+#backupHall button:disabled:not(#bkPosts button){opacity:.6}
+#bkStatus{text-align:center;font-size:14px;color:#bcd8e1;margin-block:6px 9px}
+#bkInfo{margin-top:9px;padding:8px 3px;border-top:1px solid #405266;color:#b6c7dc;font-size:13px}
+#bkCamp{display:grid;gap:5px}
+#backupHall #bkCamp button{flex-direction:column;gap:2px;min-height:53px}
+#bkCamp b{color:var(--bk-warm)}
+#bkCamp span{font-size:12px;font-weight:500}
+@media(max-width:760px) and (orientation:portrait),(max-width:540px){
+ #backupHall,#backupHall.bk-live{width:min(98vw,577px);padding:10px;font-size:14px}
+ #bkRun{grid-template-columns:1fr;gap:9px}
+ #bkMeters{display:flex;gap:3px;font-size:clamp(11px,3vw,13px)}
+ #bkMeters>*{flex:1;padding:6px 1px;white-space:nowrap}
+ #backupHall #bkNote{gap:7px;font-size:13px;margin:8px 0;min-height:54px}
+ #backupHall #bkNote canvas{width:45px}
+ #backupHall #bkNote b{font-size:13px;margin-bottom:1px}
+ #backupHall #bkTabs button{font-size:clamp(12px,3.1vw,14px);padding-inline:2px}
+ #backupHall .bk-talk{gap:7px}
+ #backupHall .bk-talk b{font-size:14px}
+ #backupHall .bk-brief{font-size:13px;padding:8px 10px}
+ #bkKicker{font-size:10px;letter-spacing:.05em}
+ #bkStats{font-size:12px}
+ #bkInfo{text-align:center}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #backupHall.bk-live{padding:7px}
+ #backupHall .bk-head{min-height:34px;margin-bottom:6px}
+ #backupHall .bk-head button{min-height:35px}
+ #bkRun{gap:6px}
+ #backupHall #bkLane button{min-height:46px;gap:1px;padding:3px 0}
+ #backupHall #bkNote{margin-block:4px}
+ #bkCommand,#bkStatus,#bkInfo{font-size:12px}
+ #bkInfo{margin-top:4px;padding:5px 1px}
+ #bkStatus,#bkLane{margin:3px 0}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #backupHall.bk-live{padding:7px;width:min(98vw,calc(160dvh + 155px))}
+ #backupHall .bk-head{min-height:31px;margin-bottom:6px}
+ #backupHall .bk-head button{min-height:31px;padding:3px 8px;font-size:13px}
+ #bkKicker{display:none}
+ #backupHall h2{font-size:18px}
+ #bkRun{gap:9px;grid-template-columns:minmax(0,1.64fr) minmax(183px,1fr)}
+ #bkStage{max-width:calc((96dvh - 57px)*1.5);justify-self:center}
+ #bkMeters{font-size:11px;gap:3px}
+ #bkMeters>*{padding:4px 2px}
+ #backupHall #bkNote{min-height:40px;margin:5px 0;font-size:11.5px;line-height:1.23;gap:5px}
+ #backupHall #bkNote canvas{width:35px}
+ #backupHall #bkNote b{display:none}
+ #bkCommand,#bkStatus{font-size:12px;line-height:1.15}
+ #bkStatus,#bkLane{margin-block:5px}
+ #bkLane{gap:3px}
+ #backupHall #bkLane button{min-height:40px;gap:1px;padding:3px 0;font-size:12px}
+ #bkLane span{font-size:11px}
+ #backupHall #bkLaunch{min-height:34px;font-size:14px}
+ #bkInfo{font-size:11px;margin-top:4px;line-height:1.25;padding:3px 0}
+ #backupHall #bkCamp button{font-size:12px;padding:3px;min-height:38px;gap:0}
+ #bkCamp span{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:355px){
+ #bkInfo{display:none}
+ #bkMeters{font-size:11px}
+ #bkCommand{font-size:11px}
+}

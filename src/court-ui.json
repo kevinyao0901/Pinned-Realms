@@ -8,7 +8,8 @@
       ["Campaign","Letter Zero"],
       ["Daily","90s challenge"],
       ["Market","Story defense"],
-      ["Train","Field school"]
+      ["Train","Field school"],
+      ["Backup","Three-lane escort"]
     ]
   },
   "zh":{
@@ -20,7 +21,8 @@
       ["零号信","三幕战役"],
       ["每日邸报","限时 90 秒"],
       ["灯火夜市","守住说书摊"],
-      ["练兵场","指挥教学"]
+      ["练兵场","指挥教学"],
+      ["停服前夜","三路护送"]
     ]
   }
 }

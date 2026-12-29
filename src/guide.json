@@ -60,7 +60,8 @@
         ["Trust", "Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],
         ["Campaign", "In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],
         ["Daily Gazette", "Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],
-        ["Night Market", "Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]
+        ["Night Market", "Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."],
+        ["The Last Backup", "Choose Backup. Move guards between posts on each road. Save the core and deliver at least two out of three carts."]
       ]
     }
   ],
@@ -125,7 +126,8 @@
         ["信任", "对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],
         ["战役", "《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],
         ["每日邸报", "完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],
-        ["夜市番外", "从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]
+        ["夜市番外", "从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"],
+        ["停服前夜", "从「停服前夜」进入。点「+」调动各路守卫，每波可发动一次脉冲。守住机房，三车至少送达两车。"]
       ]
     }
   ]
