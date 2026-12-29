@@ -1,0 +1,166 @@
+{
+  "en": [
+    {
+      "title": "The Price of Three Words",
+      "speech": "The boat charges by the word. Every letter home just says “Safe.”\nOne old soldier took me aside. Could I count “I miss you” as a single token?",
+      "choices": [
+        "“Hand out the medicine. Put his postage on my tab.”",
+        "“Light all three bridges. Letters written by lantern light go free.”"
+      ],
+      "replies": [
+        "I’ll write for him till his hand heals. You’re on envelope duty, Your Majesty.",
+        "There goes my budget. Oh, look. He’s already asking for another sheet."
+      ],
+      "after": [
+        "You seal his letter. She slips two coins back into your palm. “I got it down to one.”",
+        "At dawn she finds a scrap of paper by the last lantern. You recognize your own words. “Get some sleep, Chancellor.”"
+      ],
+      "reunion": [
+        "Three couriers sign on, bringing a reply for the old soldier. “We miss you too.” She enters one token in the ledger.",
+        "Three couriers join up with a sack of replies. She tips it out on your desk. “Best return on an investment I’ve ever seen.”"
+      ]
+    },
+    {
+      "title": "Regenerate Again?",
+      "speech": "A child sent me a question. “Do white dragons cry?”\nI’ve tried five drafts. One of them starts with tear ducts. Your Majesty, a little help?",
+      "choices": [
+        "“Bring the medicine ashore. Tell him you’re scared of it too.”",
+        "“Light the three bridges. Fly low enough for him to see you nod.”"
+      ],
+      "replies": [
+        "I can handle a little sting. Could you hold my tail? It has its doubts.",
+        "One nod. I can do that. Would you mind crossing out the bit about tear ducts?"
+      ],
+      "after": [
+        "The boy in the infirmary won’t let anyone near his scraped knee. She holds out a wing. “I’ll go first.”",
+        "She nods. A whole row of children nods back. By the seventh round you’ve stopped trying to call her in."
+      ],
+      "reunion": [
+        "Three couriers report for duty. The boy sent a medal for bravery, cut from a bandage. She asks you to pin it on.",
+        "It takes all three new couriers to unfold the boy’s gift. A handkerchief, embroidered “Dragon Size.”"
+      ]
+    },
+    {
+      "title": "A Sprout Appeals",
+      "speech": "The post office flagged a letter for “shipping a live creature.” Two appeals denied.\nLook, Your Majesty. Someone tucked a bean inside. It sprouted on the way.",
+      "choices": [
+        "“Distribute the medicine. Save an empty jar for our passenger.”",
+        "“Light the three bridges. Hear the appeal in public.”"
+      ],
+      "replies": [
+        "Then I’ll register our passenger at my address. Does Your Majesty happen to know the bean’s surname?",
+        "The clerk insists on a signature. Pass me the ink pad. A leaf print should do."
+      ],
+      "after": [
+        "You set the little jar on her desk. The register now reads “Bean, first name pending, in the Chancellor’s care.”",
+        "She presses the tiny leaf print between the pages of the code. A note in the margin reads “Next time, hear it the same day.”"
+      ],
+      "reunion": [
+        "Three couriers enlist. Each brings a jar of soil from home. She measures the windowsill, then quietly measures yours.",
+        "The three new couriers bring a revised postal code. She turns straight to the index. “Your Majesty. We’ve set a precedent under B.”"
+      ]
+    },
+    {
+      "title": "A Very Close Match",
+      "speech": "A missing cat flyer came in on the boat. Top image search result? My official portrait.\nThe cat has a nick in its left ear. Look closer. I’m the one on the RIGHT!",
+      "choices": [
+        "“Send the medicine round. Ask the medics about that ear.”",
+        "“Light the three bridges. Stay beside me so they know which is which.”"
+      ],
+      "replies": [
+        "The medics say to check the empty crates. And to stop scratching my ear. They’ve checked it twice.",
+        "Someone’s shouting “Found her!” already. Your Majesty, could you tuck my tail under your cloak?"
+      ],
+      "after": [
+        "The cat is asleep on a roll of gauze. Your chancellor adds a line to the flyer. “Rarely wears court robes.”",
+        "You watch the river together until dawn. When you lift your cloak, there’s an extra tail underneath."
+      ],
+      "reunion": [
+        "Three couriers enlist. One brings the cat, one brings a fish, and the third points at your chancellor. “Do we get paid for both?”",
+        "The three new couriers have a picture from the bridge. Two pairs of eyes shine under your cloak. She asks for a copy."
+      ]
+    }
+  ],
+  "zh": [
+    {
+      "title": "三个字的邮钱",
+      "speech": "陛下，驿船按字收钱，大伙儿的家书上就写了个「安」。\n有位老兵悄悄问我，「想你们」这三个字，能不能算一个 token？",
+      "choices": [
+        "「取药分给各营。他的邮钱，记我账上。」",
+        "「点亮三座桥。今夜灯下写的信，一律免邮。」"
+      ],
+      "replies": [
+        "他手上有伤，臣替他写。封信的活儿就劳驾陛下了。",
+        "这下可超支了。哎，您看，他已经在讨第二张纸了。"
+      ],
+      "after": [
+        "你刚封好信，她就往你手心塞回两枚铜钱。「算过了，收一个字的钱就够。」",
+        "天亮时，她在最后一盏灯下捡到一张纸条。上头是你的字，「相国，早些睡。」"
+      ],
+      "reunion": [
+        "三名信使来投，捎回老兵的家书。「我们也想你。」她提笔，在账上记了一个字。",
+        "三名信使来投，背来一麻袋回信。她往你案上一倒，「臣做过的买卖，就数这笔最划算。」"
+      ]
+    },
+    {
+      "title": "第五次重新生成",
+      "speech": "有个孩子捎信来问，「白龙也会哭吗？」\n臣拟了五版回信，有一版从泪腺讲起。陛下，您帮我想想？",
+      "choices": [
+        "「接药上岸。告诉他，你上药也怕疼。」",
+        "「点亮三桥。飞低些，让他看见你点头。」"
+      ],
+      "replies": [
+        "这点疼臣还是忍得住的。劳您按一下我的尾巴。它忍不住。",
+        "点个头就好。这个我会。劳您把泪腺那段划掉吧。"
+      ],
+      "after": [
+        "医帐里，磕破膝盖的孩子怎么也不肯上药。她伸出一边翅膀，「我先来。」",
+        "白龙点一下头，岸上一排孩子也点一下头。数到第七回，你索性由着她去了。"
+      ],
+      "reunion": [
+        "三名信使来投，带来孩子拿绷带剪的勇士勋章。她低下头，请你替她别上。",
+        "新来的三名信使合力才抖开那孩子送的手帕。一角歪歪扭扭绣着「白龙专用」。"
+      ]
+    },
+    {
+      "title": "豆芽的第三次申诉",
+      "speech": "有封家书被驿站判了「夹带活物」，申诉两次都没能解封。\n陛下，您瞧。信里夹的那颗豆子，半路上发芽了。",
+      "choices": [
+        "「开箱发药。留个空药罐，安置这位乘客。」",
+        "「点亮三桥。相国，就在灯下公开审理吧。」"
+      ],
+      "replies": [
+        "那就暂且落户相府。敢问陛下，这颗豆子贵姓？",
+        "驿丞坚持要本人签字画押。借您的印泥一用，按个叶印好了。"
+      ],
+      "after": [
+        "你把小药罐搁到她案头。户册上已添了一行，「豆某，名待考，暂住相府。」",
+        "她把小小的叶印夹进律书。页边多了一行批注，「下回须当日受理。」"
+      ],
+      "reunion": [
+        "三名信使来投，各捎了一罐家乡的土。她量完自家窗台，又悄悄来量你的。",
+        "来投的三名信使带了新版驿律。她径直翻到目录，「陛下，豆某如今也有判例了。」"
+      ]
+    },
+    {
+      "title": "以图搜猫",
+      "speech": "驿船捎来一张寻猫启事。臣以图搜图，排第一的居然是我的朝服像。\n它左耳缺个小角，您仔细看。……右边这张才是我！",
+      "choices": [
+        "「把药发下去。顺便问问军医见没见过这只耳朵。」",
+        "「点亮三桥找猫。你留在我身边，免得又认错。」"
+      ],
+      "replies": [
+        "军医说去空药箱里找找。还让我别挠耳朵了，他都检查过两遍了。",
+        "桥头已经有人喊「找到了」！陛下，借您披风藏一下尾巴。"
+      ],
+      "after": [
+        "那只猫枕着纱布睡着了。相国提笔，在启事底下补了一句，「平日不穿朝服。」",
+        "你们并肩守着河灯。天快亮时，你掀开披风，底下多了一条尾巴。"
+      ],
+      "reunion": [
+        "三名信使来投。一人抱猫，一人提鱼，第三个指着相国问，「这只也有赏吗？」",
+        "来投的三名信使捎来一张桥头合影。你的披风下亮着两双眼睛。她悄悄多洗了一张。"
+      ]
+    }
+  ]
+}

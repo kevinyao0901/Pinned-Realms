@@ -1,0 +1,62 @@
+{
+  "en": {
+    "stops": [
+      "North",
+      "Crown",
+      "South"
+    ],
+    "route": "Ferry",
+    "sail": "Arrives in ",
+    "hold": "Hold 3s",
+    "crew": "Send 3",
+    "blocked": "Contested",
+    "captured": "Dock secured",
+    "cargo": "Open cargo",
+    "decide": "Heal or scout",
+    "aid": "Field medicine",
+    "lights": "Signal lanterns",
+    "aidText": "All troops recover 2 HP",
+    "lightsText": "Scout 3 bridges for 20s",
+    "vow": "A welcome at the quay",
+    "arrived": "The ferry is here. Hold the bridge with 3 troops.",
+    "hint": "Keep 3 troops alone in the gold ring for 3s.",
+    "ready": "Cargo aboard. Tap the lantern to choose.",
+    "crewText": "Couriers joined",
+    "setting": "The boat is tied up. Your chancellor breaks the seal on a river dispatch.",
+    "topic": "River dispatch",
+    "quick": "Choose a shipment",
+    "guide": "Tap the lantern to locate the next landing. The boat calls at three bridges, in either direction. Each stop lasts 12 seconds. Be first to keep at least 3 soldiers alone in the gold ring for 3 seconds. The first success earns 4 trust with your chancellor and a choice of medicine or signal lanterns. Tap the cargo to choose when to use it. Later stops bring 3 couriers each, up to the army limit of 50. Rivals can claim the same rewards.",
+    "result": "Landings",
+    "more": "Three couriers join you at each further landing."
+  },
+  "zh": {
+    "stops": [
+      "北桥",
+      "王座",
+      "南桥"
+    ],
+    "route": "河灯驿船",
+    "sail": "靠岸还需 ",
+    "hold": "守桥 3 秒",
+    "crew": "派 3 人",
+    "blocked": "争夺中",
+    "captured": "已接船",
+    "cargo": "拆船货",
+    "decide": "疗伤或点灯",
+    "aid": "随船伤药",
+    "lights": "两岸引灯",
+    "aidText": "全军回复 2 点生命",
+    "lightsText": "照亮三座桥 20 秒",
+    "vow": "桥头接船",
+    "arrived": "驿船靠岸，派 3 人守桥",
+    "hint": "金圈内至少 3 人，独守 3 秒即可接船",
+    "ready": "船货已到，点左上角河灯领取",
+    "crewText": "信使投军",
+    "setting": "缆绳系稳了。相国从船上取来一封信，当着你的面拆开。",
+    "topic": "渡口来信",
+    "quick": "选择船货",
+    "guide": "点左上角河灯定位下一处渡口。驿船随机从南或北出发，依次在三座桥各停 12 秒。抢先派至少 3 名士兵在金圈内独守 3 秒即可接船。首次接船获相国信任 +4，点船货可随时选取伤药或引灯。之后每次接船有 3 名信使当场投军，最多 50 人。对手也能接船，规则相同。",
+    "result": "接船次数",
+    "more": "此后每接一次船，便有 3 名信使就地投军。"
+  }
+}

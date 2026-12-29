@@ -631,6 +631,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
+ferry.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -774,6 +775,7 @@ army.sort((a,b)=>dist(a,t)-dist(b,t))
 let count=t.hp&&army.length>=12&&time<115?Math.min(5,Math.floor(army.length/5)):0
 for(let u of army.slice(0,count))if(!u.hold&&dist(t,u)<75)hold(u,true)
 let mobile=army.slice(count)
+mobile=ferry.escort(t,mobile)
 if(time<36){
 let near=camps.filter(p=>p.owner!=t.i).sort((a,b)=>dist(t,a)-dist(t,b))[0]
 if(near&&dist(t,near)<920)order(mobile.slice(0,11),near)
@@ -881,6 +883,7 @@ if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
 groupUnits();for(let u of units)act(u,dt)
 units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
+ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){mode='end';hud()
@@ -940,6 +943,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
+ferry.radar()
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -950,6 +954,7 @@ face.setAttribute('aria-label',t.name+' 头像')
 return face}
 function profile(i){let f=avatar(i);f.className='headshot';return f}
 function tacticsHud(){radioTick()
+ferry.hud()
 let group=selected.length?selected:mine(),count=mine().filter(u=>u.hold).length
 $('hold').disabled=!group.length
 $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · 解除驻守':'H · 就地驻守'
@@ -1018,6 +1023,7 @@ c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
 let z=ms/500;c.drawImage(land,0,0,W,H);if(grid)hexes();let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
 for(let j=0;j<22;j++){let y=(j*57+z*14)%H;if(bridges.every(b=>Math.abs(y-b)>30))r(river(y)+Math.sin(j*4)*25,y,2,7,'#afffff88')}
 
+ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 let sy=mid.y-8+Math.sin(z)*4
@@ -1025,6 +1031,7 @@ for(let k=-8;k<=8;k++){let w=[8,6,5,4,3,3,2,1,1][Math.abs(k)]*2;r(mid.x-w,sy+k*2
 r(mid.x-2,sy-5,4,10,white);r(mid.x-5,sy-2,10,4,white)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 if(mode=='play')mist(view)
+ferry.mark(seen)
 for(let p of zones.concat(sights))if(p.team==me||p.team!=3&&seen(p)){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -1062,6 +1069,8 @@ if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!f
 let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
 if(ms-last>150){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
+let focusField=p=>{cam.k=1.25;cam.x=p.x-500/cam.k;cam.y=p.y-240/cam.k;clampCam()}
+/* FERRY */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){

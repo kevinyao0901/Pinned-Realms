@@ -109,7 +109,7 @@ function finish(won,summary,i){
  }else storyText=['她递上粮册，袖口还沾着一点面粉。','她逐一点完人马，才收起身后的白翼。','她从厚厚一摞卷宗里抽出最要紧的一页，放在你面前。','她用指尖沿着归途慢慢划过，确认最后一队也平安了。'][i]
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
- show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+chat+ledgerHTML()+'</details>',id)
+ show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+chat+ledgerHTML()+'</details>',id)
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}

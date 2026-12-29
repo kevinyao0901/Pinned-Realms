@@ -50,6 +50,12 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   function centerView(x,y){
     cam.x=x-touchMap.w/(2*cam.k);cam.y=y-touchMap.h/(2*cam.k);clampCam()
   }
+  focusField=p=>{
+    resizeMap(true)
+    cam.k=Math.max(touchMap.fit,Math.min(1.25,touchMap.w/458,touchMap.h/282))
+    centerView(p.x,p.y)
+    syncButtons()
+  }
   function resizeMap(force=false){
     if(!force&&!touchMap.dirty)return
     let r=getViewport()
@@ -201,6 +207,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
       mc.lineWidth=11;mc.strokeRect(t.x-44,t.y-44,88,88)
       if(t.i===me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-60,t.y-60,120,120)}
     }
+    ferry.radar()
     let x=Math.max(cam.x,0),y=Math.max(cam.y,0)
     mc.lineWidth=16;mc.strokeStyle='#ffedbc'
     mc.strokeRect(x,y,Math.min(W,touchMap.w/cam.k),Math.min(H,touchMap.h/cam.k))
