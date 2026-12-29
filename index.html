@@ -6,14 +6,14 @@
 <title>Model Wars</title>
 <meta name="description" content="Choose an AI chancellor, command your army and fight for the front page. Play in English or Chinese on mobile and desktop.">
 <meta property="og:title" content="Model Wars">
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.2.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.3.0">
 <meta property="og:image:alt" content="Model Wars with DeepSeek, GPT, Claude and Gemini">
 <meta name="twitter:card" content="summary_large_image">
 <style>body{font-family:system-ui;text-align:center;background:#101929;color:#fce8b7;margin:25vh auto}a{color:#fff;padding:1rem}</style>
 </head><body>
 <h1>Model Wars</h1>
 <p>Opening the battlefield…</p>
-<a id="mobile" href="mobile.html?v=2.2.0">Mobile</a><a id="desktop" href="desktop.html?v=2.2.0">Desktop</a>
+<a id="mobile" href="mobile.html?v=2.3.0">Mobile</a><a id="desktop" href="desktop.html?v=2.3.0">Desktop</a>
 <script>
 const params=new URLSearchParams(location.search)
 const requested=params.get('device')
@@ -23,7 +23,7 @@ const handheld=navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobi
 const mobile=requested==='mobile'||requested!=='desktop'&&handheld
 const target=new URL(document.getElementById(mobile?'mobile':'desktop').href)
 if(['zh','en'].includes(params.get('lang')))target.searchParams.set('lang',params.get('lang'))
-if(['campaign','daily'].includes(params.get('mode')))target.searchParams.set('mode',params.get('mode'))
+if(['campaign','daily','practice'].includes(params.get('mode')))target.searchParams.set('mode',params.get('mode'))
 const hero=(params.get('hero')||'').toLowerCase()
 if(['deepseek','gpt','claude','gemini'].includes(hero))target.searchParams.set('hero',hero)
 const mapCode=params.get('seed')

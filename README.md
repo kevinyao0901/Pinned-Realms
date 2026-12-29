@@ -8,6 +8,16 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.3 · Field school
+
+[**Practice with GPT**](https://kevinyao0901.github.io/Pinned-Realms/?mode=practice&hero=gpt&lang=en) · [**与 GPT 一同练兵**](https://kevinyao0901.github.io/Pinned-Realms/?mode=practice&hero=gpt&lang=zh)
+
+Choose any chancellor and tap **Practice** beside the battle button. Follow the dotted box, send the squad to the gold flag, select them again and hold the ground for two seconds. On a phone tap **Select** and drag, or hold the map and drag. On a computer drag with the left mouse button and press **H** to hold. A shield cuts ordinary damage by a third. Flanking ignores it.
+
+Orders clear your selection. In a real battle, a ground order without a selection moves every mobile soldier. Each chancellor has a different training medal. Fight on this map to start a fresh match with your chosen chancellor and your original story setting. Practice has no time limit or permanent rewards.
+
+**校场点兵**　选好相国，点出征旁边的「练兵」。手机点「框选部队」再拖框，或长按后拖动。电脑按住左键拖框。点金旗行军，到达后再次框选，点「就地驻守」或按 **H**。坚守 2 秒亮盾，普通伤害减少三分之一，夹击依然破防。正式战斗中，空选点击地面会派出所有机动兵。四位相国各有一枚训练徽章。练习不计时、不改变信任，可以随时退出，或在原图上从头出征。
+
 ### 2.2 · Know your rivals
 
 Open **Help** or **Pause → Know your rivals** for four illustrated field notes. In free battles, DeepSeek guards the granary, GPT saves Reset for a threatened gate, Claude waits for a cluster in reach and Gemini uses two scouting windows to set up a pincer.
