@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.2 · Eight royal standards
+
+Open **Banners** on the chancellor’s portrait. Each chancellor offers two commissions. Choose one before a free battle. Relieve a ferry, find a missing musician or hunt down a typo from both ends of a book. A completed task unlocks an embroidered banner on this device, even in defeat. Wear it over the capital or take it down. Banners are cosmetic and work in both languages.
+
+**八面军旗**　点相国立绘上的「军旗」，每局选一件民间委托。功簿在暂停页，完成的时刻会记入回放。胜败都可得旗，已解锁的军旗能悬挂在主城上，不改变兵力和技能。
+
 ### 3.1 · Front Page Vote
 
 [Try Rush](https://kevinyao0901.github.io/Pinned-Realms/?rule=rush) · [公投快局](https://kevinyao0901.github.io/Pinned-Realms/?rule=rush&lang=zh) · [Conquest only](https://kevinyao0901.github.io/Pinned-Realms/?rule=conquest)

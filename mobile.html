@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.1.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.2.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1776,6 +1776,69 @@ article:has(#msg:not(:empty)) #ballotBadge{display:none}
  #panel:has(.vote-board) #back{min-height:30px;padding:4px;margin-top:5px}
 }
 
+body[data-court] main #openHonors{
+  position:absolute;z-index:1;left:7px;top:7px;gap:4px;min-height:35px;
+  padding:5px 8px;color:#ffedc3;border:1px solid #dbc186;background:#132232ed;
+  border-radius:6px;box-shadow:0 2px 7px #09101b66;font:650 12px/1.25 system-ui
+}
+#openHonors::before{content:'⚑';color:#ffcf68;font-size:15px}
+#openHonors[hidden]{display:none!important}
+#panel:has(.honor-hall){
+  width:min(96vw,610px);max-height:95dvh;overflow:auto;padding:17px;
+  background:radial-gradient(ellipse at 0 0,#27495b,transparent 60%),#0d1c30;border:1px solid #b6a066
+}
+#panel:has(.honor-hall) #title{font:700 22px/1.3 Georgia,"Songti SC",serif;color:#ffe6ac}
+#panel:has(.honor-hall) #reset{display:none!important}
+#panel:has(.honor-hall) #actions{display:block;margin:0}
+#panel:has(.honor-hall) #back{width:100%;padding:7px;min-height:41px;margin-top:8px;box-shadow:none}
+#panel .honor-hall,#panel .honor-after{font:500 14px/1.4 system-ui;color:#d4e0ee}
+#panel .honor-kicker{margin:4px 0 9px;font-weight:700;color:#aed0df}
+#panel .honor-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#panel .honor-card{
+  padding:10px;display:grid;justify-items:center;gap:6px;grid-template-rows:auto auto 1fr auto auto;
+  background:#101f32;border:1px solid #516c80;border-radius:8px;text-align:center
+}
+#panel .honor-card.in-service{background:linear-gradient(145deg,#3c3d39,#172736);border-color:#eac682}
+#panel .honor-card canvas{width:min(44%,105px);height:auto;image-rendering:auto;aspect-ratio:220/332}
+#panel .honor-card b{font:700 17px/1.25 Georgia,"Songti SC",serif;color:#ffde94}
+#panel .honor-card span{font-size:13px;display:block}
+#panel .honor-card button,#panel .honor-pause{
+  margin:0;width:100%;min-height:40px;padding:5px;box-shadow:none;border-radius:6px;
+  background:#203953;color:#e5f2ff;border:1px solid #54718c;font:650 14px/1.2 system-ui
+}
+#panel .honor-pause{margin-top:7px}
+#panel .honor-card button[aria-pressed=true]{background:#614929;color:#ffedc1;border-color:#efca7f}
+#panel .honor-wear:disabled{color:#9eb4c6;background:#112230;border-color:#3a5265}
+#panel .honor-speech,#panel .honor-proof{display:flex;align-items:center;gap:9px;margin:9px 0}
+#panel .honor-speech canvas,#panel .honor-proof canvas{width:52px;height:auto;flex:none;image-rendering:auto}
+#panel .honor-speech canvas{border-radius:10px}
+#panel .honor-hint{margin-top:9px}
+#panel .honor-foot{color:#aec6d8;font-size:13px}
+#panel .honor-after{padding:9px 11px;background:#101f32;border-left:3px solid #d1a75e;margin-top:9px}
+#panel .honor-after summary{font-weight:650;color:#ffdf9d;cursor:pointer}
+@media(max-width:580px){
+  body[data-court] main #openHonors{top:3px;left:3px;min-height:29px;font-size:11px;padding:3px 6px}
+  #panel:has(.honor-hall){padding:10px}
+  #panel .honor-card{padding:7px;gap:4px}
+  #panel .honor-card b{font-size:14px}
+  #panel .honor-card button{font-size:12px}
+  #panel .honor-card span{font-size:12px}
+  #panel .honor-hall{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:490px){
+  body[data-court] main #openHonors{left:2px;top:2px;padding:3px;min-height:25px;font-size:10.5px}
+  #panel:has(.honor-hall){width:min(96vw,850px);padding:10px}
+  #panel .honor-hall{display:grid;grid-template-columns:3fr 2fr;gap:5px 11px;font-size:12px}
+  #panel .honor-cards{grid-column:1;grid-row:1/4}
+  #panel .honor-card{padding:5px;gap:4px}
+  #panel .honor-card canvas{width:min(27%,49px)}
+  #panel .honor-card b{font-size:14px}
+  #panel .honor-card button{min-height:31px;font-size:12px}
+  #panel .honor-card span,#panel .honor-foot{font-size:11.5px}
+  #panel .honor-speech canvas{width:35px}
+  #panel .honor-kicker,#panel .honor-hint{margin-block:0}
+}
+
 </style></head><body class="mobile">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -1990,7 +2053,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=3.1.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=3.2.0">Desktop</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2327,7 +2390,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=3.1.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=3.2.0">电脑版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -3399,7 +3462,7 @@ function finish(won,summary,i){
  let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),true);chronicle.link();election.epilogue()
+ charts.link($('detail'),true);chronicle.link();election.epilogue();honors.archive()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='City Chat · '+broadcasts.length+' '+(broadcasts.length===1?'thread':'threads');content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -3462,7 +3525,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -3475,7 +3538,7 @@ function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['“Cut costs, not rations, Your Majesty.”','“I’ll draft the orders. You decide.”','“If you’re wrong, I’ll tell you.”','“I watch both banks for you.”']
 function hud(){
 council.sync()
-academy.sync();decrees.sync();election.sync()
+academy.sync();decrees.sync();election.sync();honors.sync()
 if(academy.active()){
   $('hud').hidden=false
   $('hold').textContent='H · Hold'
@@ -3835,7 +3898,7 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-election.update(dt)
+honors.sample();election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
@@ -3989,7 +4052,7 @@ let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
-engineers.draw(seen);decrees.draw()
+engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
 if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
@@ -4039,7 +4102,7 @@ if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
-if(panel.open){doctrines.animate(ms);decrees.animate(ms);election.animate(ms)}
+if(panel.open){doctrines.animate(ms);decrees.animate(ms);election.animate(ms);honors.animate(ms)}
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -16657,7 +16720,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
+  const ui={"honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -16672,14 +16735,14 @@ const chronicle=(()=>{
   function begin(){
     record.reset();live=valid()
     if(!live)return
-    capture(true);record.note(0,'start')
+    capture(true);record.note(0,'start');honors.begin()
   }
   function capture(force=false){
     if(!live)return
     record.capture(time,teams,units,camps,passes,climate,owner,force)
   }
   function event(id,i=me,more='',gap=0){
-    if(live)record.note(time,id,i,more,gap)
+    if(live){record.note(time,id,i,more,gap);honors.observe(id,i)}
   }
   function finish(){
     if(!live)return
@@ -19798,6 +19861,373 @@ const election=(()=>{
   return {reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
 })()
 
+// The two tasks for each chancellor share no progress with other free battles.
+// Validate the save before using a banner index to address art or copy.
+function makeHonorBook(input){
+  const seats=[0,1,2,3]
+  const valid=(i,n)=>Number.isInteger(n)&&n>=i*2&&n<=i*2+1
+  const masked=n=>Number.isInteger(n)&&n>=0&&n<256?n:0
+  const earned=masked(input?.earned)
+  const has=n=>Number.isInteger(n)&&n>=0&&n<8&&(data.earned&(1<<n))!==0
+  const data={earned,wear:[],next:[]}
+  for(const i of seats){
+    const worn=input?.wear?.[i],goal=input?.next?.[i]
+    data.wear.push(valid(i,worn)&&has(worn)?worn:-1)
+    data.next.push(valid(i,goal)?goal:has(i*2)&&!has(i*2+1)?i*2+1:i*2)
+  }
+  let task=null
+  function wear(i,n){
+    if(!seats.includes(i)||n!==-1&&(!valid(i,n)||!has(n)))return false
+    data.wear[i]=n;return true
+  }
+  function choose(i,n){
+    if(task||!seats.includes(i)||!valid(i,n))return false
+    data.next[i]=n;return true
+  }
+  function begin(i){
+    if(!seats.includes(i)||task)return false
+    const n=data.next[i]
+    task={n,i,need:n===0?2:n===4?12:1,done:0,complete:false,fresh:false}
+    return true
+  }
+  function advance(value){
+    if(!task||task.complete||!Number.isFinite(value))return false
+    const {i,n,need}=task
+    task.done=Math.min(need,Math.max(task.done,value))
+    if(task.done+1e-6<need)return false
+    task.done=need;task.complete=true;task.fresh=!has(n)
+    data.earned|=1<<n
+    if(data.wear[i]<0&&task.fresh)data.wear[i]=n
+    const sibling=n^1
+    if(!has(sibling))data.next[i]=sibling
+    return true
+  }
+  function sample(sites,seconds){
+    return task?.n===0?advance(sites):task?.n===4?advance(seconds):false
+  }
+  const signal=['','aid','cast','summon','','flank','breach','cast']
+  function observe(event,side){
+    if(!task||task.i!==side||!event||signal[task.n]!==event)return false
+    return advance(1)
+  }
+  function reset(){task=null}
+  return {data,has,wear,choose,begin,sample,observe,reset,read:()=>task,
+    total:()=>Array.from({length:8},(_,n)=>Number(has(n))).reduce((a,b)=>a+b,0)}
+}
+
+// Eight royal standards. The x,y anchor is the base of the pole.
+function drawCourtBanner(g,n,x,y,w,t=0){
+  if(!(w>0)||!Number.isInteger(n)||n<0||n>7)return
+  const small=w<30,k=n>>1,A='#291d30',B='#ffc65c',C='#fff0b1'
+  const [base,shade,accent]=[
+    ['#1674b7','#133568','#8aedff'],['#fff4dc','#b5cedd','#246278'],
+    ['#b82d37','#621d32','#ffbe42'],['#793ab9','#362766','#f4baff']
+  ][k]
+  const F=k===1?'#20506a':C
+  const d=Math.sin(t*2.3+n)*3
+  function paint(f,e,z){
+    if(f){g.fillStyle=f;g.fill()}
+    if(e){g.strokeStyle=e;g.lineWidth=z||1;g.stroke()}
+  }
+  function P(a,f,e,z){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let j=2;j<a.length;){
+      const b=a[j++]
+      if(typeof b==='number')g.lineTo(b,a[j++])
+      else if(b.length===4)g.quadraticCurveTo(...b)
+      else g.bezierCurveTo(...b)
+    }
+    if(f)g.closePath();paint(f,e,z)
+  }
+  function L(a,c=F,z=3){P(a,null,c,z)}
+  function O(a,b,r,h,f,e,z){
+    g.beginPath();g.ellipse(a,b,r,h,0,0,Math.PI*2);paint(f,e,z)
+  }
+  function S(a,b,r,c=C){
+    P([a,b-r,a+r*.24,b-r*.23,a+r,b,a+r*.24,b+r*.23,
+       a,b+r,a-r*.24,b+r*.23,a-r,b,a-r*.24,b-r*.23],c)
+  }
+  function M(s){g.save();g.scale(s,1)}
+  function H(a,b,...cs){
+    const q=g.createLinearGradient(a,0,b,0)
+    cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q
+  }
+  g.save();g.translate(x,y);g.scale(w/100,w/100)
+  g.lineJoin=g.lineCap='round'
+  L([0,-134,0,-3],A,small?8:6)
+  L([-.7,-134,-.7,-3],B,small?4:2.7)
+  P([0,-145,6,-136,0,-128,-6,-136],B,A,2)
+  if(!small)S(0,-136,4)
+  L([-45,-124,45,-124],A,small?9:7)
+  L([-45,-125,45,-125],B,small?4:3)
+  for(const s of [-1,1]){
+    O(45*s,-124,4,4,B,A,1.8)
+    if(!small){
+      L([s*41,-121,s*(42+d*.4),-102],B,1.5)
+      P([s*42,-106,s*46,-92,s*39,-94],B,A,1)
+    }
+  }
+  const foot=[
+    [31,-36,0,-19,-31,-36],
+    [32,-25,0,-40,-32,-25],
+    [32,-34,19,-28,0,-23,-19,-28,-32,-34],
+    [31,-22,14,-36,0,-23,-14,-36,-31,-22]
+  ][k]
+  g.save();g.transform(1,0,d/100,1,d*1.2,0)
+  const cloth=[-34,-120,34,-120,...foot]
+  P(cloth,small?base:H(-34,34,shade,base,base,shade),A,small?5:2.6)
+  P(cloth,null,B,small?2.5:1.5)
+  if(!small){
+    g.save();g.clip()
+    for(let i=-24;i<=24;i+=16)
+      P([i,-120,i+7,-120,i+2+d,-20,i-4,-20],'#ffffff0d')
+    for(const s of [-1,1]){
+      M(s);L([29,-117,27,-41],B,1.4)
+      for(let j=0;j<5;j++)O(28,-108+j*14,1,1,C)
+      g.restore()
+    }
+    g.restore()
+    for(const a of [-25,0,25]){
+      P([a-4,-128,a+4,-128,a+4,-114,a,-110,a-4,-114],shade,A,1.2)
+      O(a,-116,2,2,B)
+    }
+    L([-23,-104,0,-110,23,-104],B,1.4)
+    S(0,-105,3,B);S(0,-42,4,B)
+  }
+  g.translate(0,-75)
+  if(small)g.scale(1.12,1.12)
+  const z=small?4:2.7
+  if(n===0){
+    P([-15,-6,0,-18,15,-6,15,14,-15,14],F,A,1.8)
+    P([-20,-5,0,-22,20,-5,14,-5,0,-15,-14,-5],B,A,1.2)
+    P([-6,14,-6,0,6,0,6,14],shade)
+    if(!small)for(const s of [-1,1]){
+      M(s);L([12,21,[25,9,21,-13]],B,1.6)
+      for(let j=0;j<4;j++){
+        const b=11-j*6
+        P([20,b,[15,b-3,16,b-7],[21,b-5,20,b]],B)
+        P([21,b,[26,b-2,26,b-7],[21,b-5,21,b]],C)
+      }
+      g.restore()
+    }
+  }else if(n===1){
+    P([-22,-2,22,-2,[15,17,0,16],[-15,17,-22,-2]],F,A,2)
+    O(0,-2,22,5,B,A,1.6);O(0,-3,17,2.7,C)
+    L([-12,20,[0,15,12,20]],accent,z)
+    P([-2,-8,[-5,-19,-18,-15,-20,-23],[-10,-24,-2,-21,0,-17],
+       [6,-24,13,-24,20,-23],[18,-15,6,-19,2,-8]],accent,A,1.4)
+    if(!small)L([-13,5,[0,12,13,5]],base,2)
+  }else if(n===2){
+    P([-18,-15,10,-15,10,17,-18,17],F)
+    for(const b of [-15,17])L([-20,b,12,b],B,5)
+    P([-5,12,[2,-15,22,-24],[23,-4,10,4],11,-2,4,8],base,F,2)
+    L([-11,19,17,-16],B,z)
+    if(!small)for(let j=0;j<3;j++)L([-14,-8+j*6,-5,-8+j*6],base,1.5)
+  }else if(n===3){
+    P([-20,-3,-5,-4,[9,-6,17,-19],17,12,[6,3,-8,3],-20,3],B,F,2.5)
+    O(18,-3,5,17,F);O(19,-3,2.4,12,B)
+    L([-12,3,[-16,22,4,22,3,3]],F,z)
+    if(!small)S(-10,-13,6,accent)
+  }else if(n===4){
+    L([0,-20,0,17],F,z);L([-13,18,13,18],F,z)
+    L([-19,-10,0,-15,19,-10],B,z)
+    O(0,-15,4,4,B,A,1)
+    for(const s of [-1,1]){
+      M(s);L([7,5,15,-10,23,5],F,small?2.6:1.4)
+      P([5,4,25,4,[15,19,5,4]],B);g.restore()
+    }
+  }else if(n===5){
+    for(const s of [-1,1]){
+      M(s)
+      L([-14,14,15,-17],A,8);L([-14,14,15,-17],s>0?B:C,5)
+      P([-11,10,-20,21,-10,18,-6,15],F,A,1.2)
+      L([11,-17,16,-12],accent,3);g.restore()
+    }
+    if(!small)S(0,-20,5)
+  }else if(n===6){
+    P([-21,-11,-14,-11,-9,-20,-3,-12,6,-12,13,-20,17,-11,
+       22,-11,22,15,-21,15],F,A,2)
+    O(0,2,12,12,shade,B,2.2);O(0,2,7,7,accent);S(-2,0,5)
+    if(!small)O(16,-6,2,2,shade)
+  }else{
+    P([-15,13,[-17,6,-7,-4,0,-4],[7,-4,17,6,15,13],
+       [11,21,3,14,0,15],[-4,14,-12,21,-15,13]],F)
+    for(const a of [-16,-6,6,16])O(a,Math.abs(a)>10?-6:-13,4,6,F)
+    S(-18,-20,5,B);S(17,18,6,B)
+  }
+  g.restore();g.restore()
+}
+
+// One optional court commission per free battle. No stats or orders are
+// affected by cosmetics, and no officer ever receives a rival's progress.
+const honors=(()=>{
+  const ui={"entry":"Banners","chapter":"Eight royal standards","kicker":"Free battle","wear":"Raise","ongoing":"In progress","secret":"Commission","desc":"Accept one commission for your chancellor per battle. Earn a permanent banner even if you lose. It changes the look of your capital.","hint":"Switch chancellors at court to see the other commissions.","fast":"A new banner","done":"Completed","missed":"Unfinished","volatile":"Storage unavailable. This collection lasts until the tab closes.","actions":["Claim two different posts.","Receive one ferry shipment.","Successfully cast Reset.","Issue a Recall order to at least one soldier during a home alert.","Control the throne for 12 seconds in total.","Land a flanking hit.","Break a rock barrier.","Complete a two-point scout."],"pause":"Commission","close":"Done","picked":"Accepted","choose":"Take this task","release":"Take down","none":"Not yet earned"},tales=[{"name":"Two Posts, One Pass","offer":"Take two different outposts and I’ll negotiate a travel pass for our lunch courier.","ok":"Half-price passage! He spent the savings on two marinated eggs. One for each of us.","miss":"We’re short a stamp. I’ll pack my own lunch. That’s one less box for him to carry."},{"name":"Porridge Afloat","offer":"When we meet our first ferry, send this pot of porridge to the night shift across the river.","ok":"The porridge arrived. They sent back one word. “Refill.” Apparently the pot counts as a cup.","miss":"We missed the boat. Stir for me, Your Majesty. This pot can’t take much more deep thinking."},{"name":"Present and Counted","offer":"Someone’s missing from the roll, Your Majesty. Use Reset once and I’ll call the names again.","ok":"It was the roll clerk himself. Memory updated. He’ll be the first to answer from now on.","miss":"I couldn’t redo the roll. I’ve left a line blank. Keep your pen handy, Your Majesty."},{"name":"The Wandering Band","offer":"The band marched right out of town. Use Recall when the alarm sounds to bring them back.","ok":"They’re back! I asked them to play a little more softly. Now they’re all on tiptoe.","miss":"No luck with the recall. Hear that flat trumpet note? At least we know which way they went."},{"name":"Twelve Seconds to Speak","offer":"Hold the throne alone for 12 seconds in total. Let the townsfolk speak. I won’t interrupt.","ok":"They want the bench moved into the shade. Let me take this end, Your Majesty.","miss":"We ran short of time. I’ve moved my petitions down the list. The townsfolk go first tomorrow."},{"name":"The Proofreaders’ Pincer","offer":"Land a flanking attack. You start at page one, I’ll start at the back. We’ll catch that typo.","ok":"Caught it! “Pincer” came out as “Picnic.” The printer admits he missed lunch.","miss":"Our lines never met. I did find your little sketch of me yawning in the margin."},{"name":"Underwater Memories","offer":"Break a river barrier and I’ll dive for that old camera. Mind my tail, Your Majesty!","ok":"Got it! Last photo’s a fish staring into the lens. Image search says “Rightful owner.”","miss":"The rocks are still there. Look, Your Majesty. The fish are lining up for portraits."},{"name":"Two Windows, One Cat","offer":"Use my scouting skill once. Two spots, two cat families, one big group photo!","ok":"The stitcher removed a duplicate. Both families own the same ginger cat! No wonder he eats twice.","miss":"No split screen today. Scoot closer, Your Majesty. Let’s test the lighting with just us two."}],storageKey='ModelWars.Banners.v1'
+  const entry=document.createElement('button'),detail=$('detail')
+  entry.id='openHonors';entry.setAttribute?.('aria-haspopup','dialog')
+  $('courtProfile')?.append?.(entry)
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let portable=true,firstFrame=true
+  const get=()=>{
+    try{return JSON.parse(localStorage.getItem(storageKey))}
+    catch{portable=false;return null}
+  }
+  const book=makeHonorBook(get())
+  let flags=[],stamp=-1,introduced=false,finished=false
+  function save(){
+    try{
+      const prior=makeHonorBook(get())
+      book.data.earned|=prior.data.earned
+      localStorage.setItem(storageKey,JSON.stringify(book.data));portable=true
+    }catch{portable=false}
+  }
+  function label(){
+    entry.title=ui.chapter+' · '+book.total()+'/8'
+    entry.textContent=ui.entry+' '+book.total()+'/8'
+  }
+  function node(tag,cls,text){
+    const el=document.createElement(tag);el.className=cls
+    if(text)el.textContent=text
+    return el
+  }
+  function reset(){
+    book.reset();flags=[];introduced=false;finished=false
+    entry.hidden=true
+  }
+  function begin(){
+    book.reset();book.begin(me);introduced=false;finished=false
+  }
+  function notice(text){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.secret,[me,text]])
+    unread++
+  }
+  function reward(){
+    const q=book.read(),copy=tales[q.n]
+    notice(copy.ok);save();label()
+    chronicle.event('honor',me,copy.name)
+    if(q.fresh)say(ui.fast+' · '+copy.name)
+  }
+  function observe(id,i){
+    if(mode==='play'&&book.observe(id,i))reward()
+  }
+  function sample(){
+    const task=book.read()
+    if(!task)return
+    if(!introduced){
+      introduced=true;notice(tales[task.n].offer)
+    }
+    if(book.sample(posts.size,throneSeconds))reward()
+  }
+  function progress(q){return Math.floor(q.done+.000001)+'/'+q.need}
+  function sync(){
+    if(mode!=='pick'){entry.hidden=true;return}
+    if(!entry.isConnected)$('courtProfile')?.append?.(entry)
+    if(entry.hidden){entry.hidden=false;label()}
+  }
+  function draw(ms){
+    const n=book.data.wear[me],t=teams[me]
+    if(n<0||!t.hp||mode==='play'&&!book.read())return
+    const x=t.x+(t.x<mid.x?-65:65)
+    drawCourtBanner(c,n,x,t.y+2,cam.k<.62?28:42,reduced?.matches?0:ms*.001)
+  }
+  function picture(n,large){
+    const flag=surface(220,332)
+    flag.setAttribute?.('aria-hidden','true')
+    const g=flag.getContext('2d')
+    drawCourtBanner(g,n,110,320,206,0)
+    if(large)flags.push({flag,n,g})
+    return flag
+  }
+  function animate(ms){
+    if(!flags.length||!panel.open||!detail.contains?.(flags[0].flag))return
+    if(!firstFrame&&(ms-stamp<95||reduced?.matches))return
+    firstFrame=false;stamp=ms
+    for(const {flag,n,g} of flags){
+      g.clearRect(0,0,flag.width,flag.height)
+      drawCourtBanner(g,n,110,320,206,reduced?.matches?0:ms*.001)
+    }
+  }
+  function speech(txt){
+    const row=node('div','honor-speech')
+    row.append(avatar(me),node('span','',txt))
+    return row
+  }
+  function archive(){
+    const q=book.read()
+    if(!q||finished)return
+    finished=true
+    const el=node('details','honor-after'),title=node('summary','',
+      (q.fresh?ui.fast:q.complete?ui.done:ui.missed)+' · '+tales[q.n].name+' · '+progress(q))
+    const row=node('div','honor-proof')
+    row.append(picture(q.n,false),node('b','',ui.actions[q.n]))
+    el.append(title,row)
+    if(plot)el.append(speech(q.complete?tales[q.n].ok:tales[q.n].miss))
+    if(!portable)el.append(node('div','honor-foot',ui.volatile))
+    el.open=q.fresh
+    detail.append(el)
+  }
+  function open(){
+    const picking=mode==='pick'
+    if(go.disabled||!picking&&!book.read())return
+    if(panel.open)panel.close()
+    clearFieldInput(true)
+    show(ui.chapter+' · '+book.total()+'/8','')
+    if(picking)$('back').textContent=ui.close
+    const host=node('div','honor-hall')
+    detail.append(host)
+    const task=book.read(),hero=me
+    const heading=node('div','honor-kicker',teams[hero].name+'  /  '+ui.kicker)
+    const grid=node('div','honor-cards'),foot=node('div','honor-foot')
+    const copy=node('div','honor-story')
+    host.append(heading,grid,copy,foot);flags=[];firstFrame=true
+    const cards=[]
+    function update(){
+      const active=task?.n??book.data.next[hero]
+      for(const {n,title,card,wear,accept} of cards){
+        const selected=active===n,earned=book.has(n),equipped=book.data.wear[hero]===n
+        card.classList.toggle('in-service',selected)
+        title.textContent=tales[n].name
+        accept.setAttribute('aria-pressed',String(selected))
+        accept.textContent=selected?(task?progress(task)+' · '+(task.complete?ui.done:ui.ongoing):ui.picked):ui.choose
+        accept.hidden=!picking&&!selected
+        accept.disabled=!picking
+        wear.textContent=earned?(equipped?ui.release:ui.wear):ui.none
+        wear.disabled=!earned
+        wear.setAttribute('aria-pressed',String(equipped))
+      }
+      const commentary=picking?ui.desc:ui.actions[active]
+      copy.replaceChildren(node('div','honor-hint',commentary))
+      if(picking||plot)copy.append(speech(task?.complete?tales[active].ok:tales[active].offer))
+      foot.textContent=portable?(picking?ui.hint:''):ui.volatile
+      label()
+    }
+    for(const n of [hero*2,hero*2+1]){
+      const card=node('div','honor-card'),title=node('b','')
+      const wear=node('button','honor-wear'),accept=node('button','honor-accept')
+      accept.onclick=()=>{if(book.choose(hero,n)){save();update()}}
+      wear.onclick=()=>{
+        if(book.wear(hero,book.data.wear[hero]===n?-1:n)){
+          save();update();lastPick=''
+        }
+      }
+      const goal=node('span','',ui.actions[n])
+      card.append(picture(n,true),title,goal,accept,wear);grid.append(card)
+      cards.push({n,title,card,accept,wear})
+    }
+    update();panel.scrollTop=0
+  }
+  const pause=$('pause').onclick
+  $('pause').onclick=()=>{
+    pause()
+    const q=book.read()
+    if(!q||mode!=='play'||!panel.open)return
+    const b=node('button','honor-pause',ui.pause+' · '+tales[q.n].name+' · '+progress(q))
+    b.onclick=open;detail.prepend(b)
+  }
+  entry.onclick=open;entry.hidden=true
+  return {reset,begin,observe,sample,archive,draw,animate,sync}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -20524,7 +20954,7 @@ function finish(won,summary,i){
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),true);chronicle.link();election.epilogue()
+ charts.link($('detail'),true);chronicle.link();election.epilogue();honors.archive()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -20587,7 +21017,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -20600,7 +21030,7 @@ function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
 function hud(){
 council.sync()
-academy.sync();decrees.sync();election.sync()
+academy.sync();decrees.sync();election.sync();honors.sync()
 if(academy.active()){
   $('hud').hidden=false
   $('hold').textContent='H · 就地驻守'
@@ -20960,7 +21390,7 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-election.update(dt)
+honors.sample();election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
@@ -21114,7 +21544,7 @@ let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
-engineers.draw(seen);decrees.draw()
+engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
 if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
@@ -21164,7 +21594,7 @@ if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
-if(panel.open){doctrines.animate(ms);decrees.animate(ms);election.animate(ms)}
+if(panel.open){doctrines.animate(ms);decrees.animate(ms);election.animate(ms);honors.animate(ms)}
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -33781,7 +34211,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
+  const ui={"honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -33796,14 +34226,14 @@ const chronicle=(()=>{
   function begin(){
     record.reset();live=valid()
     if(!live)return
-    capture(true);record.note(0,'start')
+    capture(true);record.note(0,'start');honors.begin()
   }
   function capture(force=false){
     if(!live)return
     record.capture(time,teams,units,camps,passes,climate,owner,force)
   }
   function event(id,i=me,more='',gap=0){
-    if(live)record.note(time,id,i,more,gap)
+    if(live){record.note(time,id,i,more,gap);honors.observe(id,i)}
   }
   function finish(){
     if(!live)return
@@ -36920,6 +37350,373 @@ const election=(()=>{
   }
   entry.onclick=options;badge.onclick=inspect;updateLabel()
   return {reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
+})()
+
+// The two tasks for each chancellor share no progress with other free battles.
+// Validate the save before using a banner index to address art or copy.
+function makeHonorBook(input){
+  const seats=[0,1,2,3]
+  const valid=(i,n)=>Number.isInteger(n)&&n>=i*2&&n<=i*2+1
+  const masked=n=>Number.isInteger(n)&&n>=0&&n<256?n:0
+  const earned=masked(input?.earned)
+  const has=n=>Number.isInteger(n)&&n>=0&&n<8&&(data.earned&(1<<n))!==0
+  const data={earned,wear:[],next:[]}
+  for(const i of seats){
+    const worn=input?.wear?.[i],goal=input?.next?.[i]
+    data.wear.push(valid(i,worn)&&has(worn)?worn:-1)
+    data.next.push(valid(i,goal)?goal:has(i*2)&&!has(i*2+1)?i*2+1:i*2)
+  }
+  let task=null
+  function wear(i,n){
+    if(!seats.includes(i)||n!==-1&&(!valid(i,n)||!has(n)))return false
+    data.wear[i]=n;return true
+  }
+  function choose(i,n){
+    if(task||!seats.includes(i)||!valid(i,n))return false
+    data.next[i]=n;return true
+  }
+  function begin(i){
+    if(!seats.includes(i)||task)return false
+    const n=data.next[i]
+    task={n,i,need:n===0?2:n===4?12:1,done:0,complete:false,fresh:false}
+    return true
+  }
+  function advance(value){
+    if(!task||task.complete||!Number.isFinite(value))return false
+    const {i,n,need}=task
+    task.done=Math.min(need,Math.max(task.done,value))
+    if(task.done+1e-6<need)return false
+    task.done=need;task.complete=true;task.fresh=!has(n)
+    data.earned|=1<<n
+    if(data.wear[i]<0&&task.fresh)data.wear[i]=n
+    const sibling=n^1
+    if(!has(sibling))data.next[i]=sibling
+    return true
+  }
+  function sample(sites,seconds){
+    return task?.n===0?advance(sites):task?.n===4?advance(seconds):false
+  }
+  const signal=['','aid','cast','summon','','flank','breach','cast']
+  function observe(event,side){
+    if(!task||task.i!==side||!event||signal[task.n]!==event)return false
+    return advance(1)
+  }
+  function reset(){task=null}
+  return {data,has,wear,choose,begin,sample,observe,reset,read:()=>task,
+    total:()=>Array.from({length:8},(_,n)=>Number(has(n))).reduce((a,b)=>a+b,0)}
+}
+
+// Eight royal standards. The x,y anchor is the base of the pole.
+function drawCourtBanner(g,n,x,y,w,t=0){
+  if(!(w>0)||!Number.isInteger(n)||n<0||n>7)return
+  const small=w<30,k=n>>1,A='#291d30',B='#ffc65c',C='#fff0b1'
+  const [base,shade,accent]=[
+    ['#1674b7','#133568','#8aedff'],['#fff4dc','#b5cedd','#246278'],
+    ['#b82d37','#621d32','#ffbe42'],['#793ab9','#362766','#f4baff']
+  ][k]
+  const F=k===1?'#20506a':C
+  const d=Math.sin(t*2.3+n)*3
+  function paint(f,e,z){
+    if(f){g.fillStyle=f;g.fill()}
+    if(e){g.strokeStyle=e;g.lineWidth=z||1;g.stroke()}
+  }
+  function P(a,f,e,z){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let j=2;j<a.length;){
+      const b=a[j++]
+      if(typeof b==='number')g.lineTo(b,a[j++])
+      else if(b.length===4)g.quadraticCurveTo(...b)
+      else g.bezierCurveTo(...b)
+    }
+    if(f)g.closePath();paint(f,e,z)
+  }
+  function L(a,c=F,z=3){P(a,null,c,z)}
+  function O(a,b,r,h,f,e,z){
+    g.beginPath();g.ellipse(a,b,r,h,0,0,Math.PI*2);paint(f,e,z)
+  }
+  function S(a,b,r,c=C){
+    P([a,b-r,a+r*.24,b-r*.23,a+r,b,a+r*.24,b+r*.23,
+       a,b+r,a-r*.24,b+r*.23,a-r,b,a-r*.24,b-r*.23],c)
+  }
+  function M(s){g.save();g.scale(s,1)}
+  function H(a,b,...cs){
+    const q=g.createLinearGradient(a,0,b,0)
+    cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));return q
+  }
+  g.save();g.translate(x,y);g.scale(w/100,w/100)
+  g.lineJoin=g.lineCap='round'
+  L([0,-134,0,-3],A,small?8:6)
+  L([-.7,-134,-.7,-3],B,small?4:2.7)
+  P([0,-145,6,-136,0,-128,-6,-136],B,A,2)
+  if(!small)S(0,-136,4)
+  L([-45,-124,45,-124],A,small?9:7)
+  L([-45,-125,45,-125],B,small?4:3)
+  for(const s of [-1,1]){
+    O(45*s,-124,4,4,B,A,1.8)
+    if(!small){
+      L([s*41,-121,s*(42+d*.4),-102],B,1.5)
+      P([s*42,-106,s*46,-92,s*39,-94],B,A,1)
+    }
+  }
+  const foot=[
+    [31,-36,0,-19,-31,-36],
+    [32,-25,0,-40,-32,-25],
+    [32,-34,19,-28,0,-23,-19,-28,-32,-34],
+    [31,-22,14,-36,0,-23,-14,-36,-31,-22]
+  ][k]
+  g.save();g.transform(1,0,d/100,1,d*1.2,0)
+  const cloth=[-34,-120,34,-120,...foot]
+  P(cloth,small?base:H(-34,34,shade,base,base,shade),A,small?5:2.6)
+  P(cloth,null,B,small?2.5:1.5)
+  if(!small){
+    g.save();g.clip()
+    for(let i=-24;i<=24;i+=16)
+      P([i,-120,i+7,-120,i+2+d,-20,i-4,-20],'#ffffff0d')
+    for(const s of [-1,1]){
+      M(s);L([29,-117,27,-41],B,1.4)
+      for(let j=0;j<5;j++)O(28,-108+j*14,1,1,C)
+      g.restore()
+    }
+    g.restore()
+    for(const a of [-25,0,25]){
+      P([a-4,-128,a+4,-128,a+4,-114,a,-110,a-4,-114],shade,A,1.2)
+      O(a,-116,2,2,B)
+    }
+    L([-23,-104,0,-110,23,-104],B,1.4)
+    S(0,-105,3,B);S(0,-42,4,B)
+  }
+  g.translate(0,-75)
+  if(small)g.scale(1.12,1.12)
+  const z=small?4:2.7
+  if(n===0){
+    P([-15,-6,0,-18,15,-6,15,14,-15,14],F,A,1.8)
+    P([-20,-5,0,-22,20,-5,14,-5,0,-15,-14,-5],B,A,1.2)
+    P([-6,14,-6,0,6,0,6,14],shade)
+    if(!small)for(const s of [-1,1]){
+      M(s);L([12,21,[25,9,21,-13]],B,1.6)
+      for(let j=0;j<4;j++){
+        const b=11-j*6
+        P([20,b,[15,b-3,16,b-7],[21,b-5,20,b]],B)
+        P([21,b,[26,b-2,26,b-7],[21,b-5,21,b]],C)
+      }
+      g.restore()
+    }
+  }else if(n===1){
+    P([-22,-2,22,-2,[15,17,0,16],[-15,17,-22,-2]],F,A,2)
+    O(0,-2,22,5,B,A,1.6);O(0,-3,17,2.7,C)
+    L([-12,20,[0,15,12,20]],accent,z)
+    P([-2,-8,[-5,-19,-18,-15,-20,-23],[-10,-24,-2,-21,0,-17],
+       [6,-24,13,-24,20,-23],[18,-15,6,-19,2,-8]],accent,A,1.4)
+    if(!small)L([-13,5,[0,12,13,5]],base,2)
+  }else if(n===2){
+    P([-18,-15,10,-15,10,17,-18,17],F)
+    for(const b of [-15,17])L([-20,b,12,b],B,5)
+    P([-5,12,[2,-15,22,-24],[23,-4,10,4],11,-2,4,8],base,F,2)
+    L([-11,19,17,-16],B,z)
+    if(!small)for(let j=0;j<3;j++)L([-14,-8+j*6,-5,-8+j*6],base,1.5)
+  }else if(n===3){
+    P([-20,-3,-5,-4,[9,-6,17,-19],17,12,[6,3,-8,3],-20,3],B,F,2.5)
+    O(18,-3,5,17,F);O(19,-3,2.4,12,B)
+    L([-12,3,[-16,22,4,22,3,3]],F,z)
+    if(!small)S(-10,-13,6,accent)
+  }else if(n===4){
+    L([0,-20,0,17],F,z);L([-13,18,13,18],F,z)
+    L([-19,-10,0,-15,19,-10],B,z)
+    O(0,-15,4,4,B,A,1)
+    for(const s of [-1,1]){
+      M(s);L([7,5,15,-10,23,5],F,small?2.6:1.4)
+      P([5,4,25,4,[15,19,5,4]],B);g.restore()
+    }
+  }else if(n===5){
+    for(const s of [-1,1]){
+      M(s)
+      L([-14,14,15,-17],A,8);L([-14,14,15,-17],s>0?B:C,5)
+      P([-11,10,-20,21,-10,18,-6,15],F,A,1.2)
+      L([11,-17,16,-12],accent,3);g.restore()
+    }
+    if(!small)S(0,-20,5)
+  }else if(n===6){
+    P([-21,-11,-14,-11,-9,-20,-3,-12,6,-12,13,-20,17,-11,
+       22,-11,22,15,-21,15],F,A,2)
+    O(0,2,12,12,shade,B,2.2);O(0,2,7,7,accent);S(-2,0,5)
+    if(!small)O(16,-6,2,2,shade)
+  }else{
+    P([-15,13,[-17,6,-7,-4,0,-4],[7,-4,17,6,15,13],
+       [11,21,3,14,0,15],[-4,14,-12,21,-15,13]],F)
+    for(const a of [-16,-6,6,16])O(a,Math.abs(a)>10?-6:-13,4,6,F)
+    S(-18,-20,5,B);S(17,18,6,B)
+  }
+  g.restore();g.restore()
+}
+
+// One optional court commission per free battle. No stats or orders are
+// affected by cosmetics, and no officer ever receives a rival's progress.
+const honors=(()=>{
+  const ui={"entry":"军旗","chapter":"八面御赐军旗","kicker":"自由战","wear":"升旗","ongoing":"进行中","secret":"相国委托","desc":"每场自由战为相国选一件委托。完成便能永久收藏一面军旗，落败也保留。军旗只改变主城外观。","hint":"在拜相台换一位相国，可以看到她的两件委托。","fast":"新军旗","done":"已办妥","missed":"尚未办妥","volatile":"无法保存到浏览器，本页关闭前仍可使用。","actions":["本局夺取两座不同的哨站。","亲自接应一次渡船补给。","成功发动一次 Reset。","主城遇袭时向至少一名士兵发出回防令。","独占王座累计 12 秒。","成功打出一次夹击。","打通一处河道石障。","完成一次双点侦察。"],"pause":"相国委托","close":"确定","picked":"已领旨","choose":"接下委托","release":"降旗","none":"待解锁"},tales=[{"name":"一担双驿","offer":"陛下，拿下两座不同的哨站，臣就能替送饭的驿卒谈张通票。","ok":"两站通票半价！驿卒拿省下的过路钱，给您和臣各添了枚卤蛋。","miss":"通票的印没凑齐。臣先自己带饭，省他多挑一盒。"},{"name":"粥香过河","offer":"头回接到驿船，劳陛下把这锅粥捎给对岸值夜的伙计。","ok":"粥送到了，对岸回了两个字，「续杯」。他们管锅叫杯。","miss":"没接上船。陛下替臣搅两圈，锅底可经不起深度思考了。"},{"name":"册上有名","offer":"陛下，归队名册漏了一位。请发动一次 Reset，臣重新点名。","ok":"漏的是点名官本人。已更新记忆，往后让他头一个喊到。","miss":"名册没能重编。臣留了行空白，您那支笔也先别收。"},{"name":"锣鼓归队","offer":"军乐队吹着吹着出城了。陛下，警报响时用一次回防，把人叫回来。","ok":"都回来啦。臣让他们轻点儿吹，结果全队踮起了脚尖。","miss":"没能召回。陛下，您听见远处那声跑调的号了吗？至少方向有了。"},{"name":"十二秒民声","offer":"攒够十二秒，就够街坊说完诉求了。臣保证不插嘴。","ok":"街坊想把长凳挪进树荫里。陛下，您别全扛了，臣抬这头。","miss":"时辰没凑够。臣把自己的奏疏往后挪了挪，明早让街坊先说。"},{"name":"两路校勘","offer":"陛下，试一次夹击吧。您从卷首，臣从卷尾，捉住兵书里的错字。","ok":"两路会合，查获「两面夹鸡」一处。印书匠承认自己没吃午饭。","miss":"两路没碰上。臣这边倒先查出，您在书角画了只打哈欠的臣。"},{"name":"河底旧影","offer":"陛下，破开一处河道石障，臣下去捞那台老相机。尾巴交给您啦！","ok":"捞着了！最后一张是条鱼瞪着镜头。识图结果居然是「失主」。","miss":"石障还在。陛下您瞧，鱼都在镜头前排起队了。"},{"name":"双窗合照","offer":"陛下，开一次双点侦察吧。臣要把两家猫的全家福拼在一起喵。","ok":"拼图时自动去重了。原来两家养的是同一只橘猫！难怪它吃双份。","miss":"双窗没开成。陛下往臣这边挪挪，咱俩先拍一张试试光。"}],storageKey='ModelWars.Banners.v1'
+  const entry=document.createElement('button'),detail=$('detail')
+  entry.id='openHonors';entry.setAttribute?.('aria-haspopup','dialog')
+  $('courtProfile')?.append?.(entry)
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let portable=true,firstFrame=true
+  const get=()=>{
+    try{return JSON.parse(localStorage.getItem(storageKey))}
+    catch{portable=false;return null}
+  }
+  const book=makeHonorBook(get())
+  let flags=[],stamp=-1,introduced=false,finished=false
+  function save(){
+    try{
+      const prior=makeHonorBook(get())
+      book.data.earned|=prior.data.earned
+      localStorage.setItem(storageKey,JSON.stringify(book.data));portable=true
+    }catch{portable=false}
+  }
+  function label(){
+    entry.title=ui.chapter+' · '+book.total()+'/8'
+    entry.textContent=ui.entry+' '+book.total()+'/8'
+  }
+  function node(tag,cls,text){
+    const el=document.createElement(tag);el.className=cls
+    if(text)el.textContent=text
+    return el
+  }
+  function reset(){
+    book.reset();flags=[];introduced=false;finished=false
+    entry.hidden=true
+  }
+  function begin(){
+    book.reset();book.begin(me);introduced=false;finished=false
+  }
+  function notice(text){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.secret,[me,text]])
+    unread++
+  }
+  function reward(){
+    const q=book.read(),copy=tales[q.n]
+    notice(copy.ok);save();label()
+    chronicle.event('honor',me,copy.name)
+    if(q.fresh)say(ui.fast+' · '+copy.name)
+  }
+  function observe(id,i){
+    if(mode==='play'&&book.observe(id,i))reward()
+  }
+  function sample(){
+    const task=book.read()
+    if(!task)return
+    if(!introduced){
+      introduced=true;notice(tales[task.n].offer)
+    }
+    if(book.sample(posts.size,throneSeconds))reward()
+  }
+  function progress(q){return Math.floor(q.done+.000001)+'/'+q.need}
+  function sync(){
+    if(mode!=='pick'){entry.hidden=true;return}
+    if(!entry.isConnected)$('courtProfile')?.append?.(entry)
+    if(entry.hidden){entry.hidden=false;label()}
+  }
+  function draw(ms){
+    const n=book.data.wear[me],t=teams[me]
+    if(n<0||!t.hp||mode==='play'&&!book.read())return
+    const x=t.x+(t.x<mid.x?-65:65)
+    drawCourtBanner(c,n,x,t.y+2,cam.k<.62?28:42,reduced?.matches?0:ms*.001)
+  }
+  function picture(n,large){
+    const flag=surface(220,332)
+    flag.setAttribute?.('aria-hidden','true')
+    const g=flag.getContext('2d')
+    drawCourtBanner(g,n,110,320,206,0)
+    if(large)flags.push({flag,n,g})
+    return flag
+  }
+  function animate(ms){
+    if(!flags.length||!panel.open||!detail.contains?.(flags[0].flag))return
+    if(!firstFrame&&(ms-stamp<95||reduced?.matches))return
+    firstFrame=false;stamp=ms
+    for(const {flag,n,g} of flags){
+      g.clearRect(0,0,flag.width,flag.height)
+      drawCourtBanner(g,n,110,320,206,reduced?.matches?0:ms*.001)
+    }
+  }
+  function speech(txt){
+    const row=node('div','honor-speech')
+    row.append(avatar(me),node('span','',txt))
+    return row
+  }
+  function archive(){
+    const q=book.read()
+    if(!q||finished)return
+    finished=true
+    const el=node('details','honor-after'),title=node('summary','',
+      (q.fresh?ui.fast:q.complete?ui.done:ui.missed)+' · '+tales[q.n].name+' · '+progress(q))
+    const row=node('div','honor-proof')
+    row.append(picture(q.n,false),node('b','',ui.actions[q.n]))
+    el.append(title,row)
+    if(plot)el.append(speech(q.complete?tales[q.n].ok:tales[q.n].miss))
+    if(!portable)el.append(node('div','honor-foot',ui.volatile))
+    el.open=q.fresh
+    detail.append(el)
+  }
+  function open(){
+    const picking=mode==='pick'
+    if(go.disabled||!picking&&!book.read())return
+    if(panel.open)panel.close()
+    clearFieldInput(true)
+    show(ui.chapter+' · '+book.total()+'/8','')
+    if(picking)$('back').textContent=ui.close
+    const host=node('div','honor-hall')
+    detail.append(host)
+    const task=book.read(),hero=me
+    const heading=node('div','honor-kicker',teams[hero].name+'  /  '+ui.kicker)
+    const grid=node('div','honor-cards'),foot=node('div','honor-foot')
+    const copy=node('div','honor-story')
+    host.append(heading,grid,copy,foot);flags=[];firstFrame=true
+    const cards=[]
+    function update(){
+      const active=task?.n??book.data.next[hero]
+      for(const {n,title,card,wear,accept} of cards){
+        const selected=active===n,earned=book.has(n),equipped=book.data.wear[hero]===n
+        card.classList.toggle('in-service',selected)
+        title.textContent=tales[n].name
+        accept.setAttribute('aria-pressed',String(selected))
+        accept.textContent=selected?(task?progress(task)+' · '+(task.complete?ui.done:ui.ongoing):ui.picked):ui.choose
+        accept.hidden=!picking&&!selected
+        accept.disabled=!picking
+        wear.textContent=earned?(equipped?ui.release:ui.wear):ui.none
+        wear.disabled=!earned
+        wear.setAttribute('aria-pressed',String(equipped))
+      }
+      const commentary=picking?ui.desc:ui.actions[active]
+      copy.replaceChildren(node('div','honor-hint',commentary))
+      if(picking||plot)copy.append(speech(task?.complete?tales[active].ok:tales[active].offer))
+      foot.textContent=portable?(picking?ui.hint:''):ui.volatile
+      label()
+    }
+    for(const n of [hero*2,hero*2+1]){
+      const card=node('div','honor-card'),title=node('b','')
+      const wear=node('button','honor-wear'),accept=node('button','honor-accept')
+      accept.onclick=()=>{if(book.choose(hero,n)){save();update()}}
+      wear.onclick=()=>{
+        if(book.wear(hero,book.data.wear[hero]===n?-1:n)){
+          save();update();lastPick=''
+        }
+      }
+      const goal=node('span','',ui.actions[n])
+      card.append(picture(n,true),title,goal,accept,wear);grid.append(card)
+      cards.push({n,title,card,accept,wear})
+    }
+    update();panel.scrollTop=0
+  }
+  const pause=$('pause').onclick
+  $('pause').onclick=()=>{
+    pause()
+    const q=book.read()
+    if(!q||mode!=='play'||!panel.open)return
+    const b=node('button','honor-pause',ui.pause+' · '+tales[q.n].name+' · '+progress(q))
+    b.onclick=open;detail.prepend(b)
+  }
+  entry.onclick=open;entry.hidden=true
+  return {reset,begin,observe,sample,archive,draw,animate,sync}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')

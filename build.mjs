@@ -89,6 +89,9 @@ function buildLanguage(english, mobile, offline) {
       .replace('/* STORY */', () => localizedData('edicts',lang)))
     .replace('/* MARCH */', () => ['march-art.js','march-trace.js','march-map.js','march.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('march-ui',lang)))
+    .replace('/* HONORS */', () => ['commission.js','banner-art.js','honors.js'].map(read).join('\n')
+      .replace('/* TEXT */', () => localizedData('honors-ui',lang))
+      .replace('/* STORY */', () => localizedData('honors-tale',lang)))
     .replace('/* ELECTION */', () => ['ballot.js','ballot-art.js','election.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('election-ui',lang))
       .replace('/* STORY */', () => localizedData('election',lang)))
@@ -136,7 +139,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)
