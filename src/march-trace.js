@@ -70,7 +70,9 @@ function traceMarch(origin,stops,nav){
     if(--hops<0||!open(stops[leg]))return result(false)
     const end=xy(stops[leg]),from=points.length-1,start=seconds,base=distance
     let previous=null
-    while(p.x!==end.x||p.y!==end.y){
+    const radius=leg+1<stops.length?(nav.passRadius||0):0
+    const arrived=point=>radius>0&&Math.hypot(point.x-end.x,point.y-end.y)<=radius&&clearLine(point,end,1)
+    while((p.x!==end.x||p.y!==end.y)&&!arrived(p)){
       if(--hops<0)return result(false)
       const gap=Math.hypot(end.x-p.x,end.y-p.y)
       // Match pathTo's short approach, then route's three-cell lookahead.
@@ -101,6 +103,7 @@ function traceMarch(origin,stops,nav){
         for(const w of water)crossing(w,a,b,dt,leg)
         seconds+=dt;distance+=len/n
         a=b
+        if(arrived(b)){q=b;break}
       }
       // Drop only straight continuations. Keep every turn and every flag.
       const prev=points[points.length-2]

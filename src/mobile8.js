@@ -13,8 +13,8 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   const fingers=new Map()
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
-  drillTouchReset=()=>{
-    clearTouches();pan=false;splitNext=false
+  drillTouchReset=(keepHalf=false)=>{
+    clearTouches();pan=false;if(!keepHalf)splitNext=false
     map.style.cursor='crosshair'
   }
   function blockInput(){return !!document.querySelector('dialog[open]')}

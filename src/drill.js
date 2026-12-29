@@ -72,14 +72,14 @@ function animateDrill(ms){
     drawDrill(g,kind,teams[me].light,ms/1000)
   })
 }
-function clearFieldInput(){
+function clearFieldInput(keepHalf=false){
   keys.clear();aim=false;targets=[];drag=panning=null
-  if(drillTouchReset)drillTouchReset()
+  if(drillTouchReset)drillTouchReset(keepHalf)
   else if(pan)$('pan').click()
 }
 function openDrill(){
   if(mode!=='play'||drillPanel.open||panel.open||story.open||feed.open||skinPanel.open||campaign.isOpen()||viewer.open||collection.open)return
-  clearFieldInput();hud()
+  clearFieldInput(true);hud()
   drillPanel.style.setProperty('--army',teams[me].light)
   renderDrill();drillFrame=-100;animateDrill(0)
   drillPanel.showModal();drillPanel.scrollTop=0

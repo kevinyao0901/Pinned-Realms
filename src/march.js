@@ -12,14 +12,13 @@ const marchBook=(()=>{
   const valid=u=>u.hp>0&&u.team===me&&units.includes(u)
   const xy=({x,y})=>({x,y})
   const terminal=()=>flags[flags.length-1]
-  const foe=p=>teams.find(t=>t.i!==me&&dist(t,p)<54)
   function targetLabel(){
     const last=terminal()
-    return last.pass?ui.breach:foe(last)?ui.siege:holdOnArrival?ui.hold:ui.position
+    return last.pass?ui.breach:last.target?ui.siege:holdOnArrival?ui.hold:ui.position
   }
   function measure(bearer){
     if(!flags.length)return null
-    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(flags[i-1]||bearer):snap(p))
+    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(i?snap(flags[i-1]):bearer):snap(p))
     function speed(p,elapsed){
       // Use only public roads and the next forecast. Hidden palisades
       // and enemy contacts never influence the route estimate.
@@ -27,7 +26,7 @@ const marchBook=(()=>{
       const weather=time+elapsed<changeAt?sky():climates[forecast]
       return move*weather.speed
     }
-    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch})
+    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch,passRadius:22})
   }
   const fmt=seconds=>ui.approx+Math.max(1,Math.round(seconds))+ui.seconds
   function update(){
@@ -52,14 +51,14 @@ const marchBook=(()=>{
     if(!modal.open||p.x<0||p.x>W||p.y<0||p.y>H)return
     if(flags.length>=4){tip.textContent=ui.limit;return}
     if(terminal()?.pass){tip.textContent=ui.invalid;return}
-    let pass=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
-    if(pass)flags.push({...xy(pass),pass})
+    const target=commandTarget(p,me)
+    if(target?.rock)flags.push({...xy(target),pass:target,target})
     else{
-      const city=teams.find(t=>Math.abs(t.x-p.x)<62&&p.y<t.y+45&&p.y>t.y-95)
+      const city=target||teams.find(t=>t.i===me&&dist(p,t)<54)
       const post=camps.find(v=>dist(v,p)<34)
       const goal=city||post||(dist(mid,p)<42?mid:snap(p))
       if(!city&&!post&&dist(goal,p)>76){tip.textContent=ui.land;return}
-      flags.push(xy(goal))
+      flags.push({...xy(goal),target})
     }
     update()
   }
@@ -84,7 +83,9 @@ const marchBook=(()=>{
     const group=members().filter(valid)
     if(!group.length){close();hud();say(ui.empty);return}
     const last=terminal(),waypoints=flags.slice(0,-1).map(p=>xy(snap(p)))
-    if(order(group,xy(last),drillKind,waypoints)===false){tip.textContent=ui.truce;return}
+    if(order(group,xy(last),drillKind,waypoints,last.target)===false){tip.textContent=ui.truce;return}
+    const routeGuide={path,flags:flags.map(xy),end:xy(last)}
+    for(const u of group)u.guide=routeGuide
     const count=flags.length
     close();clearFieldInput();selected=[]
     fx.push({...xy(last),life:.55,ring:true});hud()
@@ -98,14 +99,25 @@ const marchBook=(()=>{
   function undoFlag(){if(flags.length){flags.pop();update()}}
   function overlay(){
     if(mode!=='play'||!selected.length)return
-    const u=selected.find(v=>v.trail)
+    const u=selected.find(v=>v.guide&&!v.hold&&(v.trail||v.walk||v.target?.hp||v.breakAt))
     if(!u)return
-    const pending=u.trail.slice(u.waypoint)
-    const end=u.breach||u.target||u.dest||{x:u.tx,y:u.ty}
+    const {path,flags,end}=u.guide
+    const pending=flags.slice(u.waypoint,-1)
+    const leg=path.legs[u.waypoint]
+    if(!leg)return
+    let nearest=leg.from,sq=Infinity
+    for(let i=leg.from;i<=leg.to;i++){
+      const d=dist(u,path.points[i])
+      if(d<sq){sq=d;nearest=i}
+    }
     c.save();c.strokeStyle='#fff3c5cd';c.lineWidth=1.7/cam.k;c.setLineDash([5/cam.k,5/cam.k])
-    c.beginPath();c.moveTo(u.x,u.y)
-    for(const p of pending)c.lineTo(p.x,p.y)
-    c.lineTo(end.x,end.y);c.stroke();c.setLineDash([])
+    c.beginPath()
+    for(let i=nearest;i<path.points.length;i++){
+      const p=path.points[i]
+      if(i===nearest)c.moveTo(p.x,p.y)
+      else c.lineTo(p.x,p.y)
+    }
+    c.stroke();c.setLineDash([])
     const scale=Math.min(2.1,.57/cam.k)
     pending.concat(end).forEach((p,i)=>{
       c.save();c.translate(p.x,p.y);c.scale(scale,scale);c.translate(-16,-55)

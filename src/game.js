@@ -302,7 +302,7 @@ $('cast').onclick=()=>{let t=teams[me];if(mode!='play'||panel.open||!available(t
 if(aim)return cancel()
 if(me==1)return cast(t,[])
 aim=true;targets=[];drag=null;hud()}
-$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'隐藏网格':'六角网格';if(grid)say('金线为驿道 · 行军加速 15%')}
+$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'隐藏网格':'六角网格';if(grid)say(decrees.road(me)>80?'金线为驿道 · 行军加速 35%':'金线为驿道 · 行军加速 15%')}
 $('reroll').onclick=()=>{if(mode=='pick')init()}
 
 const story=$('story')
@@ -710,7 +710,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.trail=null;u.waypoint=0
+u.trail=null;u.waypoint=0;u.guide=null
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.breach=u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
@@ -767,9 +767,18 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通�
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
 for(let v of units)if(v.target===goal){v.breach=v.target=v.dest=null}
 }}
-function order(group,p,plan,trail=null){
+// Resolve an order before terrain snapping. Hidden capitals retain their
+// public silhouette until the army actually scouts the ruins.
+function commandTarget(p,team){
+  if(p.team!=null)return null
+  const barrier=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
+  if(barrier)return barrier
+  const city=teams.find(t=>t.i!==team&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95))
+  return city&&(city.hp||team===me&&!sees(city,eyes(me)))?city:null
+}
+function order(group,p,plan,trail=null,plannedTarget=undefined){
 if(!group.length)return
-let target=p.team!=null?null:passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
+let target=plannedTarget===undefined?commandTarget(p,group[0].team):plannedTarget
 if(target?.name&&parley.friends(group[0].team,target.i)){
   if(group[0].team===me)parley.protectedGate()
   return false
@@ -777,12 +786,12 @@ if(target?.name&&parley.friends(group[0].team,target.i)){
 let goal=snap(target||p)
 const entry=target?.rock?breachOrder(target):null
 const approach=trail?.length?trail[trail.length-1]:null
-let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan,approach):null
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival||trail!==null)?formationPositions(group,p,goal,plan,approach):null
 if(plan){
   orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
 }
 group.forEach((u,j)=>{
-u.trail=approach?trail:null;u.waypoint=0
+u.trail=approach?trail:null;u.waypoint=0;u.guide=null
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0;u.breach=null
 if(positions){
   let v=positions[j]
