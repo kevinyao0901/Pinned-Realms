@@ -13,6 +13,7 @@
       "Vote opens at 00:30",
       "No vote"
     ],
+    "march": "Hold the throne for faster reinforcements.",
     "sub": "Free battle only. You can always win by defeating all three rival cities and their remaining troops.",
     "goal": "Own 3 posts. Keep at least 6 troops alone in the throne circle. Reach 45 seconds of support to win the front page.",
     "rule": "Contested or below six? Support pauses. Lose the last guard or drop below three posts and you lose one second of support every four seconds.",
@@ -70,6 +71,7 @@
       "00:30 开票",
       "不设公投"
     ],
+    "march": "独占中央王座可加速增援。",
     "sub": "仅影响自由战。任何规则下，攻破三座敌城并击败残兵都能获胜。",
     "goal": "占有至少 3 座哨站，并让至少 6 人独占王座圈。支持累计满 45 秒，即可当选首页默认 AI。",
     "rule": "圈内混战或己方不足 6 人时暂停计票。圈内无人留守或哨站少于 3 座，每 4 秒倒退 1 秒。",

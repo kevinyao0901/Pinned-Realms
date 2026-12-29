@@ -12,8 +12,9 @@
 .lamp-orders{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,20%) minmax(88px,23%);gap:6px;align-items:center}
 .lamp-orders strong{color:#ffe3a4}
 #panel .lamp-orders button{box-shadow:none;justify-content:center;font:600 14px/1.2 system-ui;min-height:44px;margin:0;width:100%;padding:6px;white-space:normal}
+#panel .lamp-orders button:disabled{opacity:.55}
 #panel .lamp-orders button:last-child{color:#ffd985;background:#42301c;border:1px solid #b6935d}
-#panel .lamp-pane small{letter-spacing:0;color:#b7cde5;font-size:13px}
+#panel .lamp-limits{display:block;letter-spacing:0;color:#b7cde5;font-size:13px}
 @media(max-width:500px){
  #panel .lamp-pref{grid-template-columns:minmax(114px,39%) minmax(0,1fr)}
  .lamp-orders{grid-template-columns:1fr 1fr}

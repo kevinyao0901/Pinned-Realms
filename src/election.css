@@ -24,6 +24,9 @@ article:has(#msg:not(:empty)) #ballotBadge{display:none}
 #panel:has(.vote-board) #reset{display:none!important}
 #panel:has(.vote-board) #actions{display:block;margin:0}
 #panel:has(.vote-board) #back{width:100%;justify-content:center;margin-top:10px;padding:8px 5px;font-size:14px;min-height:39px;box-shadow:none}
+#panel:has(.vote-board) #actions,#panel:has(.lamp-pane) #actions{
+ position:sticky;bottom:-1px;background:linear-gradient(transparent,#122032 14%);padding-top:4px;z-index:3
+}
 #panel .vote-board{font:500 14px/1.45 system-ui;color:#d4e5fa;letter-spacing:0}
 #panel .vote-top,#panel .vote-row{display:flex;align-items:center;gap:12px;margin:10px 0}
 #panel .vote-top canvas{width:23%;height:auto;image-rendering:auto;flex:none}

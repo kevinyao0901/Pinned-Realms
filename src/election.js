@@ -118,6 +118,10 @@ const election=(()=>{
     if(!force&&(reduced?.matches||ms-last<92))return
     const s=poll.s,g=illustration.getContext('2d'),i=current()
     last=ms;g.clearRect(0,0,228,242)
+    if(mode==='pick'&&rule==='conquest'){
+      g.save();g.translate(-14,48);g.scale(1.6,1.6);drawModeArt(g,0,ms*.001);g.restore()
+      return
+    }
     drawBallot(g,114,224,186,ms*.001,teams[i].light,mode==='pick'?.72:s.support[i]/s.goal,s.contested)
   }
   function board(){
@@ -131,18 +135,27 @@ const election=(()=>{
     if(mode!=='pick'||go.disabled)return
     clearFieldInput();show(ui.entry,'')
     const b=board(),group=node('div','vote-options')
+    const brief=b.querySelector('.vote-brief'),desc=node('div','vote-guide')
+    function refreshGoal(){
+      const military=rule==='conquest'
+      brief.replaceChildren(node('strong','',military?ui.names[2]+' · '+ui.times[2]:ui.prompt),
+        node('div','',military?ui.conquest:ui.goal))
+      desc.textContent=(military?ui.march:ui.sub)+' '+ui.lock
+      animate(0,true)
+    }
     const buttons=rules.map((key,i)=>{
       const btn=node('button','')
       btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
       btn.setAttribute('aria-pressed',String(rule===key))
       btn.onclick=()=>{
-        rule=key;reset();updateLabel();hud()
+        const image=illustration
+        rule=key;reset();illustration=image;updateLabel();refreshGoal();hud()
         if(typeof modelWars!=='undefined')modelWars.setRule(rule)
         buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
       }
       group.append(btn);return btn
     })
-    b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    b.append(group,desc);refreshGoal()
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)

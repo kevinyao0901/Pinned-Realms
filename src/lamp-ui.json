@@ -1,6 +1,7 @@
 {
   "zh": {
     "name": "候风灯",
+    "boon": ["修复城门","守灯行军 +16%","哨站视野 +60"],
     "on": "开",
     "off": "关",
     "short": "逢天气交替，守灯可得加成。战中点天气预报派兵。",
@@ -35,6 +36,7 @@
   },
   "en": {
     "name": "Weather lamps",
+    "boon": ["Gates repaired","Wet march +16%","Post sight +60"],
     "on": "On",
     "off": "Off",
     "short": "Guard a lamp at the turn of the weather for a bonus. Tap the forecast to send troops.",

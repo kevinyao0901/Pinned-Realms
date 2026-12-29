@@ -139,11 +139,14 @@ const lamps=(()=>{
         (s.locked?' · '+ui.locked+' '+s.locked:'')
       const row=node('div','lamp-orders'),size=mobile(p).length
       const look=node('button','',ui.watch),move=node('button','',ui.send+' ×'+size)
+      const bank=ui.banks[+(p.x>=mid.x)]
+      look.setAttribute('aria-label',bank+' · '+ui.watch)
+      move.setAttribute('aria-label',bank+' · '+move.textContent)
       look.onclick=()=>command(p,false)
       move.onclick=()=>command(p,true);move.disabled=!size
       row.append(node('strong','',title),look,move);root.append(row)
     }
-    root.append(node('small','',ui.armies))
+    root.append(node('div','lamp-limits',ui.armies))
     if(plot&&last){
       const chat=node('div','lamp-speech')
       chat.append(avatar(me),node('span','',last));root.append(chat)
@@ -161,7 +164,7 @@ const lamps=(()=>{
       if(on){forecastKey.setAttribute?.('role','button');forecastKey.title=ui.shortcut}
       else{forecastKey.removeAttribute?.('role');forecastKey.title=''}
     }
-    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.weather[climate]
+    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.boon[climate]
     const footer=$('matchGoal')
     const text=campaign.active()||daily.active()?'':ui.goal[election.rule()==='conquest'?1:0]
     if(footer&&footer.textContent!==text)footer.textContent=text
