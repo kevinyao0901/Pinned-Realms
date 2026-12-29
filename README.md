@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.8 · From home
+
+Petitioners remember your most recent completed term with each chancellor. Take that chancellor into free battle with Story on, and their letters will arrive in Chat as you march, scout, guard a post or cross the river. Look for the folded paper crane. The Appeal keeps all sixteen possible letters in a shared register, with a clue for each. Your rulings have no effect on military strength or the daily score.
+
+**百姓捎信**　每位相国最近一次任满的八道判词，会在她陪同出征的剧情自由战中收到回音。行军、侦察、驻防、过河都有机会触发。纸鹤飞抵时可在群聊阅读，每局最多三封。十六封回信及线索可在「御前听证」中翻阅。
+
 ### 3.7 · [The Appeal](https://kevinyao0901.github.io/Pinned-Realms/?mode=appeal&lang=en)
 
 Take eight petitions from the four cities. Each has two possible rulings. An animated exhibit and a different eyewitness account accompany every case. See what happened to the first four petitioners when their advisers return in the afternoon. Use two royal seals to soften hard choices, balance Goodwill and Trust against the cost and discover five public verdicts with twenty personal notes. Progress is stored in the browser separately for each chancellor when available. The appeal is untimed and independent of your armies.

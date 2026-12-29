@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.7.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.8.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1878,7 +1878,8 @@ body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
 #hearing .appeal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px 12px;background:linear-gradient(110deg,#382637,#192439);border-bottom:1px solid #bd9259}
 #hearing .appeal-bar h2{margin:2px 0 0;font:700 clamp(20px,2.2vw,29px)/1.18 Georgia,"Songti SC",serif;color:#fff1ca;outline:none}
 #hearing .appeal-tag{font-size:12px;color:var(--gold);font-weight:650;letter-spacing:1.5px}
-#hearing .appeal-close{min-width:77px;font-size:14px;flex:none;border-color:var(--line);background:#08162966}
+#hearing .appeal-bar>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#hearing .appeal-close{width:auto!important;max-width:38%;min-width:77px;font-size:14px;flex:none;border-color:var(--line);background:#08162966}
 #hearing .appeal-page{display:grid;gap:14px;padding:18px 24px 22px}
 #hearing:is([data-scene=lobby],[data-scene=end]) .appeal-page{padding:0;gap:0}
 #hearing .appeal-scene{
@@ -1926,6 +1927,10 @@ body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
 #hearing .appeal-shelf summary{padding:10px 14px;cursor:pointer;font-size:14px;color:var(--gold)}
 #hearing .appeal-past{padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
 #hearing .appeal-past b{margin-bottom:4px}
+#hearing .appeal-locked{font-style:italic;color:#aebfcd}
+#hearing .appeal-past div+div{margin-top:6px;border-top:1px solid #b386512c;padding-top:6px}
+#hearing .appeal-shelf[open]{max-height:46dvh;overflow:auto;overscroll-behavior:contain}
+#hearing .appeal-shelf[open] summary{position:sticky;top:0;z-index:1;background:#13243b}
 #hearing[data-scene=ruling] .appeal-claim{justify-content:center}
 #hearing[data-scene=ruling] .appeal-claim canvas{max-width:147px}
 @media(max-width:700px){
@@ -2189,7 +2194,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.7.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.8.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2526,7 +2531,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.7.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.8.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -3704,7 +3709,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?selected.length+' · Select all':'Select all'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();chronicle.begin();bond(me,4,'Appointed chancellor','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H Hold · Q Skill · Space Pause · Wheel Zoom · WASD Pan';say(names[me]+' · Chancellor '+teams[me].name);if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();chronicle.begin();bond(me,4,'Appointed chancellor','partner');plot=!daily.active()&&$('plot').checked;townMail.begin();$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H Hold · Q Skill · Space Pause · Wheel Zoom · WASD Pan';say(names[me]+' · Chancellor '+teams[me].name);if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'Clear',icon:'☀',effect:'Full speed and sight',speed:1,sight:1},
 {label:'Rain',icon:'☂',effect:'Speed −20%',speed:.8,sight:1},
@@ -4045,7 +4050,7 @@ honors.sample();citadels.update()
 const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
-if(!decided){election.update(dt);if(election.result()<0)lookout.update()}
+if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
 chronicle.capture()
 if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
@@ -4201,7 +4206,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw();townMail.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -16536,7 +16541,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"inbound":"Approach spotted","entrench":"Guard duty","relief":"Relief on the march","honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","lamp":"Weather lamp lit","lampOrder":"Lamp guards sent","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"Approach spotted","entrench":"Guard duty","relief":"Relief on the march","honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","campMail":"From home","lamp":"Weather lamp lit","lampOrder":"Lamp guards sent","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -21597,9 +21602,24 @@ const hearings=(()=>{
     term=openDocket(hero,saved)
     done=done&&term.state().done>=0
   }
-  function save(){
+  const completed=new Map()
+  function campOrders(i){
+    if(completed.has(i))return completed.get(i).slice()
     try{
-      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving}))
+      const packet=JSON.parse(localStorage.getItem(key+i)||'{}')||{}
+      let log=packet.done?packet.log:packet.previous
+      if(Array.isArray(log)&&log.length===8&&openDocket(i,log).state().done>=0){
+        completed.set(i,log.slice())
+        return log.slice()
+      }
+    }catch{}
+    return []
+  }
+  function save(){
+    if(done)completed.set(hero,term.log())
+    const previous=campOrders(hero)
+    try{
+      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving,previous}))
       writing=true
     }catch{writing=false}
   }
@@ -21689,7 +21709,7 @@ const hearings=(()=>{
       row.append(button(ui.new,begin))
       row.append(button((done?ui.review:ui.resume)+' · '+s.n+'/8',()=>done?verdict():receiving||s.n===8?aftermath():ask(),'appeal-primary'))
     }else row.append(button(ui.begin,begin,'appeal-primary'))
-    card.append(row,shelf(),node('div','appeal-fine',writing?ui.save:ui.noSave))
+    card.append(row,shelf(),townMail.album(node),node('div','appeal-fine',writing?ui.save:ui.noSave))
     root.append(card)
   }
   function exhibit(index,copy){
@@ -21774,12 +21794,138 @@ const hearings=(()=>{
     }
     const row=node('div','appeal-controls')
     row.append(button(ui.retry,begin),button(ui.close,leave,'appeal-primary'))
-    card.append(d,row);root.append(card)
+    card.append(d,townMail.album(node),row);root.append(card)
   }
   entry.textContent=ui.short;entry.title=ui.entry
   entry.onclick=open
   dialog.oncancel=e=>{e.preventDefault();leave()}
-  return {isOpen:()=>!!dialog.open,open,animate}
+  return {isOpen:()=>!!dialog.open,open,animate,campOrders,caseTitle:id=>files[id].title}
+})()
+
+// Read only the player's docket, orders and occupied sites. Memories do not
+// query rival positions, consume the map RNG or change recruitment or score.
+function makeTownBook(lead,log,seed,read=[]){
+  const docket=openDocket(lead),made=Array(8).fill(-1)
+  let valid=Number.isInteger(lead)&&lead>=0&&lead<4&&Array.isArray(log)&&log.length===8
+  if(valid)for(const n of log){
+    if(!Number.isInteger(n)||n<0||n>3||!docket.rule(n%2,n>=2)){valid=false;break}
+    const last=docket.state().last
+    made[last.index]=last.choice
+  }
+  const remembered=new Set(read.filter(n=>Number.isInteger(n)&&n>=0&&n<16))
+  const present=new Set(),delivered=new Set()
+  let at=6,total=0
+  function sample(time,triggers){
+    if(!valid||!Number.isFinite(time)||time<0||total===3)return null
+    for(let id=0;id<8;id++)if(triggers[id]===true&&!delivered.has(id))present.add(id)
+    if(time<at||!present.size)return null
+    const first=((seed>>>0)+total*3)%8
+    const key=id=>2*id+made[id]
+    const priority=id=>(remembered.has(key(id))?32:0)+(id>>1===lead?0:8)+(id+8-first)%8
+    const id=Array.from(present).sort((a,b)=>priority(a)-priority(b))[0]
+    const code=key(id),fresh=!remembered.has(code)
+    total++;at=time+23;delivered.add(id);present.delete(id);remembered.add(code)
+    return {id,code,choice:made[id],fresh}
+  }
+  return {sample,complete:()=>valid,full:()=>total>=3,archive:()=>Array.from(remembered).sort((a,b)=>a-b)}
+}
+
+// A folded courier crane circles a friendly landmark, then comes to rest.
+function drawPaperCourier(g,anchor,elapsed,color,still=false){
+  const t=still?.82:Math.min(1,Math.max(0,elapsed/4))
+  const k=1-(1-t)**3,pi=Math.PI,a=3.8*pi*k,dx=105*(1-k),lift=still?5:14*Math.sin(t*33)
+  const x=anchor.x+Math.sin(a)*dx,y=anchor.y-71-90*(1-k)+Math.cos(a)*dx*.43
+  const ink='#462e44',cream='#fff5ce'
+  g.save();g.translate(x,y)
+  g.globalAlpha=still?1:Math.min(1,t*7,(1-t)*7)
+  g.rotate(still?0:Math.cos(a)*.19)
+  function form(col,...v){
+    g.beginPath();g.moveTo(v[0],v[1])
+    for(let j=2;j<v.length;j+=2)g.lineTo(v[j],v[j+1])
+    g.closePath();g.fillStyle=col;g.fill();g.strokeStyle=ink;g.lineWidth=1.2;g.stroke()
+  }
+  form('#c49b76',-5,3,-14,-13-lift,9,-5)
+  form(cream,-19,-5,-5,-1,6,-2,17,-14,11,4,-7,7)
+  form('#d99253',15,-12,22,-9,16,-9)
+  form('#f0d69d',-8,2,-18,10+lift*.72,6,3)
+  form(cream,0,1,-15,7+lift*.6,-1,-4,7,1)
+  form(color,0,3,4,4,5,10,-3,9)
+  g.restore()
+}
+
+// After court, read dispatches in the existing Chat. No extra HUD button.
+const townMail=(()=>{
+  const text=[["The neighbors who checked the ferry for free came with Qing to guide the army to the docks.","The night worker Qing added to the roster drew a shortcut to the ferry for our camp."],["Mrs. Liu brought her caption fan to entertain the troops. By the second song everyone was singing the typo.","The comic walked all the way to camp to tell Mrs. Liu the joke her fan missed."],["The museum kids put the smith’s horned apprentice on our regimental flag.","The apprentice who studied the old fingerprints pressed a grip into each soldier’s clay bowl."],["Seven children carried the gramophone here to play the sailor’s goodnight for the night watch.","The sailor’s daughter went from tent to tent, wishing us goodnight in all six accents."],["Master Mei turned three umbrellas with the same crooked rib into an awning for the gate.","The apprentice folded an approval slip into a sun hat for the sentry."],["Xu brought back his missing pear basket. The medics are using it to dry herbs.","The inn sent a pot of sweet soup to camp. It took a whole basket of Xu’s pears."],["The captain’s daughter brought both photos to camp. Our scouts are playing spot the difference.","The captain’s wife stitched a flag for the river patrol. The flower tilts just as it did in the photo."],["The shell played back “Hold the boat!” The deckhand had just enough time to fish out a soldier’s cap.","With the ferrymaster’s red and green flags, even the kitchen geese made it across."]],ui={"name":"From home","help":"Finish a term and start a free battle with the same chancellor and Story on. Meet the conditions below for up to three letters per battle. Change a ruling in another term to see the other letter.","sealed":"Unread ruling","when":["Near the river","March with eight troops","Hold a post","Three guards for 2s","Rain","Surviving wounded","Scout or march far","Cross the river"]}
+  const key='PinnedRealms.townMail.v1'
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const readBack=()=>{
+    try{
+      const list=JSON.parse(localStorage.getItem(key)||'[]')
+      if(Array.isArray(list))return [...new Set(list.filter(n=>Number.isInteger(n)&&n>=0&&n<16))]
+    }catch{}
+    return []
+  }
+  let archive=readBack(),current=null,last=null,checkAt=0
+  function begin(){
+    last=null;current=null;checkAt=0
+    if(!plot||campaign.active()||academy.active()||daily.active())return
+    const packet=hearings.campOrders(me)
+    const book=makeTownBook(me,packet,mapSeed,archive)
+    if(book.complete())current=book
+  }
+  function update(){
+    if(!current||current.full()||!plot||mode!=='play'||time<checkAt)return
+    checkAt=time+.45
+    const troops=mine(),t=teams[me]
+    const triggers=[
+      troops.some(u=>Math.abs(u.x-river(u.y))<185),
+      troops.filter(u=>u.walk&&!u.hold).length>=8,
+      camps.some(p=>p.owner===me),
+      troops.filter(u=>u.hold&&u.dig>=2).length>=3,
+      climate===1,
+      troops.some(u=>u.hp<4),
+      sights.some(s=>s.team===me&&s.end>time)||troops.some(u=>dist(u,t)>630),
+      troops.some(u=>(u.x-river(u.y))*(t.x-river(t.y))<0)
+    ]
+    const mail=current.sample(time,triggers)
+    if(!mail)return
+    const {id,choice}=mail,side=id>>1
+    const stamp=[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    broadcasts.unshift([stamp,ui.name,[side,text[id][choice]]]);unread++
+    chronicle.event('campMail',side,hearings.caseTitle(id))
+    const anchor=t.hp?t:troops[0]
+    if(anchor)last={x:anchor.x,y:anchor.y,side,when:time}
+    if(mail.fresh){
+      archive=current.archive()
+      try{
+        archive=[...new Set([...readBack(),...archive])].sort((a,b)=>a-b)
+        localStorage.setItem(key,JSON.stringify(archive))
+      }catch{}
+    }
+  }
+  function draw(){
+    if(!last||!plot||mode!=='play'||last.when+4<=time)return
+    const anchor={x:last.x,y:last.y}
+    drawPaperCourier(c,anchor,time-last.when,teams[last.side].light,!!reduced?.matches)
+  }
+  function album(node){
+    const box=node('details','appeal-shelf')
+    box.append(node('summary','',ui.name+' · '+archive.length+'/16'))
+    const lead=node('div','appeal-past',ui.help)
+    box.append(lead)
+    for(let i=0;i<8;i++){
+      const block=node('div','appeal-past'),title=hearings.caseTitle(i)
+      block.append(node('b','',title+' · '+ui.when[i]))
+      for(let j=0;j<2;j++){
+        const n=i*2+j
+        if(archive.includes(n))block.append(node('div','',text[i][j]))
+        else block.append(node('div','appeal-locked',ui.sealed+' · '+(j+1)))
+      }
+      box.append(block)
+    }
+    return box
+  }
+  return {begin,update,draw,album}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
@@ -22613,7 +22759,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();chronicle.begin();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();chronicle.begin();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;townMail.begin();$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'晴空',icon:'☀',effect:'视野与行军正常',speed:1,sight:1},
 {label:'阵雨',icon:'☂',effect:'移速 −20%',speed:.8,sight:1},
@@ -22954,7 +23100,7 @@ honors.sample();citadels.update()
 const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
-if(!decided){election.update(dt);if(election.result()<0)lookout.update()}
+if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
 chronicle.capture()
 if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
@@ -23110,7 +23256,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw();townMail.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -35445,7 +35591,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"inbound":"来袭预判","entrench":"就地驻防","relief":"增援出发","honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","lamp":"候风灯点亮","lampOrder":"前往守灯","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"来袭预判","entrench":"就地驻防","relief":"增援出发","honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","campMail":"百姓捎信","lamp":"候风灯点亮","lampOrder":"前往守灯","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -40506,9 +40652,24 @@ const hearings=(()=>{
     term=openDocket(hero,saved)
     done=done&&term.state().done>=0
   }
-  function save(){
+  const completed=new Map()
+  function campOrders(i){
+    if(completed.has(i))return completed.get(i).slice()
     try{
-      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving}))
+      const packet=JSON.parse(localStorage.getItem(key+i)||'{}')||{}
+      let log=packet.done?packet.log:packet.previous
+      if(Array.isArray(log)&&log.length===8&&openDocket(i,log).state().done>=0){
+        completed.set(i,log.slice())
+        return log.slice()
+      }
+    }catch{}
+    return []
+  }
+  function save(){
+    if(done)completed.set(hero,term.log())
+    const previous=campOrders(hero)
+    try{
+      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving,previous}))
       writing=true
     }catch{writing=false}
   }
@@ -40598,7 +40759,7 @@ const hearings=(()=>{
       row.append(button(ui.new,begin))
       row.append(button((done?ui.review:ui.resume)+' · '+s.n+'/8',()=>done?verdict():receiving||s.n===8?aftermath():ask(),'appeal-primary'))
     }else row.append(button(ui.begin,begin,'appeal-primary'))
-    card.append(row,shelf(),node('div','appeal-fine',writing?ui.save:ui.noSave))
+    card.append(row,shelf(),townMail.album(node),node('div','appeal-fine',writing?ui.save:ui.noSave))
     root.append(card)
   }
   function exhibit(index,copy){
@@ -40683,12 +40844,138 @@ const hearings=(()=>{
     }
     const row=node('div','appeal-controls')
     row.append(button(ui.retry,begin),button(ui.close,leave,'appeal-primary'))
-    card.append(d,row);root.append(card)
+    card.append(d,townMail.album(node),row);root.append(card)
   }
   entry.textContent=ui.short;entry.title=ui.entry
   entry.onclick=open
   dialog.oncancel=e=>{e.preventDefault();leave()}
-  return {isOpen:()=>!!dialog.open,open,animate}
+  return {isOpen:()=>!!dialog.open,open,animate,campOrders,caseTitle:id=>files[id].title}
+})()
+
+// Read only the player's docket, orders and occupied sites. Memories do not
+// query rival positions, consume the map RNG or change recruitment or score.
+function makeTownBook(lead,log,seed,read=[]){
+  const docket=openDocket(lead),made=Array(8).fill(-1)
+  let valid=Number.isInteger(lead)&&lead>=0&&lead<4&&Array.isArray(log)&&log.length===8
+  if(valid)for(const n of log){
+    if(!Number.isInteger(n)||n<0||n>3||!docket.rule(n%2,n>=2)){valid=false;break}
+    const last=docket.state().last
+    made[last.index]=last.choice
+  }
+  const remembered=new Set(read.filter(n=>Number.isInteger(n)&&n>=0&&n<16))
+  const present=new Set(),delivered=new Set()
+  let at=6,total=0
+  function sample(time,triggers){
+    if(!valid||!Number.isFinite(time)||time<0||total===3)return null
+    for(let id=0;id<8;id++)if(triggers[id]===true&&!delivered.has(id))present.add(id)
+    if(time<at||!present.size)return null
+    const first=((seed>>>0)+total*3)%8
+    const key=id=>2*id+made[id]
+    const priority=id=>(remembered.has(key(id))?32:0)+(id>>1===lead?0:8)+(id+8-first)%8
+    const id=Array.from(present).sort((a,b)=>priority(a)-priority(b))[0]
+    const code=key(id),fresh=!remembered.has(code)
+    total++;at=time+23;delivered.add(id);present.delete(id);remembered.add(code)
+    return {id,code,choice:made[id],fresh}
+  }
+  return {sample,complete:()=>valid,full:()=>total>=3,archive:()=>Array.from(remembered).sort((a,b)=>a-b)}
+}
+
+// A folded courier crane circles a friendly landmark, then comes to rest.
+function drawPaperCourier(g,anchor,elapsed,color,still=false){
+  const t=still?.82:Math.min(1,Math.max(0,elapsed/4))
+  const k=1-(1-t)**3,pi=Math.PI,a=3.8*pi*k,dx=105*(1-k),lift=still?5:14*Math.sin(t*33)
+  const x=anchor.x+Math.sin(a)*dx,y=anchor.y-71-90*(1-k)+Math.cos(a)*dx*.43
+  const ink='#462e44',cream='#fff5ce'
+  g.save();g.translate(x,y)
+  g.globalAlpha=still?1:Math.min(1,t*7,(1-t)*7)
+  g.rotate(still?0:Math.cos(a)*.19)
+  function form(col,...v){
+    g.beginPath();g.moveTo(v[0],v[1])
+    for(let j=2;j<v.length;j+=2)g.lineTo(v[j],v[j+1])
+    g.closePath();g.fillStyle=col;g.fill();g.strokeStyle=ink;g.lineWidth=1.2;g.stroke()
+  }
+  form('#c49b76',-5,3,-14,-13-lift,9,-5)
+  form(cream,-19,-5,-5,-1,6,-2,17,-14,11,4,-7,7)
+  form('#d99253',15,-12,22,-9,16,-9)
+  form('#f0d69d',-8,2,-18,10+lift*.72,6,3)
+  form(cream,0,1,-15,7+lift*.6,-1,-4,7,1)
+  form(color,0,3,4,4,5,10,-3,9)
+  g.restore()
+}
+
+// After court, read dispatches in the existing Chat. No extra HUD button.
+const townMail=(()=>{
+  const text=[["查免费船期的街坊，今早跟着阿青来给大军带路了。","工册上新添的夜班短工，给营里画了张赶船的小路图。"],["柳嫂摇着那把错词扇来劳军，全营都喊她谢姑娘。","丑角追到营里，把扇面漏掉的笑话补给柳嫂听。"],["博古馆的孩子们把牛师傅那位长角徒弟画上了营旗。","研究过泥范指印的小学徒，给军中陶碗添了防滑纹。"],["院里七个孩子抬来留声匣，替值夜的兵点播阿禾的晚安。","阿禾闺女挨个帐篷道晚安，六种乡音全用上了。"],["梅师傅把三把歪得一模一样的伞，拼成了营前的雨棚。","伞铺小徒弟拿复核回执，给站岗的兵折了顶遮阳帽。"],["老许扛着追回来的梨筐，帮军医把药草摊开晒了。","客栈把老许抵账的那筐梨，熬成甜汤送到了营门口。"],["阿岚带来两张船长照，给小斥候们出了一道找不同。","船长夫人替巡河船绣了面旗，花还跟旧照上一样歪。"],["春姐按下原声回放。听见那声「等一下」，伙计赶忙捞回军帽。","春姐带着红绿旗来渡军，今天连伙房的鹅都没落在岸上。"]],ui={"name":"百姓捎信","help":"任满后，拜同一位相国，在开启剧情的自由战里达成下列条件。每局至多收到 3 封信。要看另一封，请在新一任听证中改判。","sealed":"未收录的判词","when":["靠近河岸","八人同时行军","占领哨站","三人驻守两秒","遇到阵雨","有伤兵存活","侦察或远征","有人渡河"]}
+  const key='PinnedRealms.townMail.v1'
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const readBack=()=>{
+    try{
+      const list=JSON.parse(localStorage.getItem(key)||'[]')
+      if(Array.isArray(list))return [...new Set(list.filter(n=>Number.isInteger(n)&&n>=0&&n<16))]
+    }catch{}
+    return []
+  }
+  let archive=readBack(),current=null,last=null,checkAt=0
+  function begin(){
+    last=null;current=null;checkAt=0
+    if(!plot||campaign.active()||academy.active()||daily.active())return
+    const packet=hearings.campOrders(me)
+    const book=makeTownBook(me,packet,mapSeed,archive)
+    if(book.complete())current=book
+  }
+  function update(){
+    if(!current||current.full()||!plot||mode!=='play'||time<checkAt)return
+    checkAt=time+.45
+    const troops=mine(),t=teams[me]
+    const triggers=[
+      troops.some(u=>Math.abs(u.x-river(u.y))<185),
+      troops.filter(u=>u.walk&&!u.hold).length>=8,
+      camps.some(p=>p.owner===me),
+      troops.filter(u=>u.hold&&u.dig>=2).length>=3,
+      climate===1,
+      troops.some(u=>u.hp<4),
+      sights.some(s=>s.team===me&&s.end>time)||troops.some(u=>dist(u,t)>630),
+      troops.some(u=>(u.x-river(u.y))*(t.x-river(t.y))<0)
+    ]
+    const mail=current.sample(time,triggers)
+    if(!mail)return
+    const {id,choice}=mail,side=id>>1
+    const stamp=[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    broadcasts.unshift([stamp,ui.name,[side,text[id][choice]]]);unread++
+    chronicle.event('campMail',side,hearings.caseTitle(id))
+    const anchor=t.hp?t:troops[0]
+    if(anchor)last={x:anchor.x,y:anchor.y,side,when:time}
+    if(mail.fresh){
+      archive=current.archive()
+      try{
+        archive=[...new Set([...readBack(),...archive])].sort((a,b)=>a-b)
+        localStorage.setItem(key,JSON.stringify(archive))
+      }catch{}
+    }
+  }
+  function draw(){
+    if(!last||!plot||mode!=='play'||last.when+4<=time)return
+    const anchor={x:last.x,y:last.y}
+    drawPaperCourier(c,anchor,time-last.when,teams[last.side].light,!!reduced?.matches)
+  }
+  function album(node){
+    const box=node('details','appeal-shelf')
+    box.append(node('summary','',ui.name+' · '+archive.length+'/16'))
+    const lead=node('div','appeal-past',ui.help)
+    box.append(lead)
+    for(let i=0;i<8;i++){
+      const block=node('div','appeal-past'),title=hearings.caseTitle(i)
+      block.append(node('b','',title+' · '+ui.when[i]))
+      for(let j=0;j<2;j++){
+        const n=i*2+j
+        if(archive.includes(n))block.append(node('div','',text[i][j]))
+        else block.append(node('div','appeal-locked',ui.sealed+' · '+(j+1)))
+      }
+      box.append(block)
+    }
+    return box
+  }
+  return {begin,update,draw,album}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
