@@ -1,24 +1,29 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>四境城邦 · 唯一置顶</title>
-<meta name="description" content="你是一城之君，从四位 AI 中选一位拜相。议军政、破迷雾、争夺全服首页。战事既定，案头会是哪一封手书？">
-<meta property="og:title" content="四境城邦 · 唯一置顶">
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png">
+<title>Model Wars</title>
+<meta name="description" content="Choose an AI chancellor, command your army and fight for the front page. Play in English or Chinese on mobile and desktop.">
+<meta property="og:title" content="Model Wars">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.2.0">
+<meta property="og:image:alt" content="Model Wars with DeepSeek, GPT, Claude and Gemini">
+<meta name="twitter:card" content="summary_large_image">
 <style>body{font-family:system-ui;text-align:center;background:#101929;color:#fce8b7;margin:25vh auto}a{color:#fff;padding:1rem}</style>
 </head><body>
-<h1>四境城邦 · 唯一置顶</h1>
-<p>正在进入战场…</p>
-<a id="mobile" href="mobile.html?v=1.1.0">触屏版</a><a id="desktop" href="desktop.html?v=1.1.0">电脑版</a>
+<h1>Model Wars</h1>
+<p>Opening the battlefield…</p>
+<a id="mobile" href="mobile.html?v=1.2.0">Mobile</a><a id="desktop" href="desktop.html?v=1.2.0">Desktop</a>
 <script>
-const requested=new URLSearchParams(location.search).get('device')
+const params=new URLSearchParams(location.search)
+const requested=params.get('device')
 const touch=navigator.maxTouchPoints>0
 const handheld=navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
  (touch && (/Macintosh/.test(navigator.userAgent)||matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<=700))
 const mobile=requested==='mobile'||requested!=='desktop'&&handheld
-location.replace(document.getElementById(mobile?'mobile':'desktop').href)
+const target=new URL(document.getElementById(mobile?'mobile':'desktop').href)
+if(['zh','en'].includes(params.get('lang')))target.searchParams.set('lang',params.get('lang'))
+location.replace(target.href)
 </script>
 </body></html>
 

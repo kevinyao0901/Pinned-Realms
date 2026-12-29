@@ -1,14 +1,51 @@
-# 四境城邦 · 唯一置顶
+# Model Wars
 
-[**直接开玩**](https://kevinyao0901.github.io/Pinned-Realms/)　·　[触屏版](https://kevinyao0901.github.io/Pinned-Realms/mobile.html)　·　[电脑版](https://kevinyao0901.github.io/Pinned-Realms/desktop.html)
+[**Play now**](https://kevinyao0901.github.io/Pinned-Realms/) · [Mobile](https://kevinyao0901.github.io/Pinned-Realms/mobile.html) · [Desktop](https://kevinyao0901.github.io/Pinned-Realms/desktop.html) · [中文游玩](https://kevinyao0901.github.io/Pinned-Realms/?lang=zh) · [Downloads](https://github.com/kevinyao0901/Pinned-Realms/releases)
 
-![四个 AI 为我开战？](Cover.png)
+![Model Wars](Cover.png)
+
+Four AI cities compete for new users and one spot at the top of the front page. Appoint a chancellor, hear her advice and lead your army across a new map every match. An envoy may send medicine even as her soldiers advance on your capital.
+
+The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
+
+### Command your army
+
+- **Touch** · Tap to move, drag to pan, pinch to zoom. Tap Select and drag a box, or hold a finger briefly before dragging. Tap Half to send half your selection.
+- **Desktop** · Drag a box to select, click to move, hold Shift to send half. Right-click to cancel. Use WASD to pan, the wheel to zoom, H to hold, Q for skills and Space to pause.
+- **Battle** · Hold for two seconds to cut normal damage by a third. Flank from two sides for 50% more damage and bypass that defense. Break barricades, occupy outposts and hold the central throne to speed up recruitment.
+
+| Chancellor | Skill | Earn trust by |
+| --- | --- | --- |
+| DeepSeek | Budget Brigade recruits 10% faster | Taking outposts |
+| GPT | Reset restores troop count to 20 every 75 seconds when activated | Holding positions and defending home |
+| Claude | your account is unhold roots enemies in an area for four seconds | Flanking and holding the throne |
+| Gemini | Cat’s Eye View reveals two areas for 12 seconds | Breaking barricades |
+
+After the battle, the character who trusts you most sends a letter. At 60 trust it becomes a personal note. There are eight victory and defeat illustrations and a secret ninth ending. The gallery holds a clue.
+
+### Offline and development
+
+From the releases page, download the Mobile or Desktop HTML for v1.2.0 or later. Each file includes both languages and all default artwork. A network connection is only needed if you choose to import a community sprite from the web.
+
+Run `node build.mjs` with Node.js 20 or later to build both web pages and both offline files. Run `npm install` and `npm test` for the game, localization and touch tests. English UI and story translations are kept under `src/en-*`. Use the same source wording as the corresponding Chinese script. The build reports untranslated lines. GitHub Pages serves the root folder. The existing site URL and collection keys remain compatible with earlier releases.
+
+### Credits
+
+[MIT](LICENSE) covers the original game code and bundled original game content. The four default unit sprites are also available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The illustrations include AI-generated artwork. This fictional fan project has no official affiliation with any model provider. Optional third-party sprites are fetched only on request and keep their [upstream license](https://github.com/weit0529/gpt-pet/blob/main/LICENSE).
+
+---
+
+# 模型争霸
+
+[**中文游玩**](https://kevinyao0901.github.io/Pinned-Realms/?lang=zh) · [English](https://kevinyao0901.github.io/Pinned-Realms/?lang=en)
+
+首次打开默认英文。点顶部的「中文」或「EN」切换，浏览器会在允许本地存储时记住选择。战斗中切换需确认结束当前对局，已解锁的相册进度保留。
 
 你是一城之君。四座 AI 城邦争夺新用户，胜者能在全服首页置顶一道政令。开局选一位相国，与她议军政、守城池，在战争迷雾中夺取哨站和中央王座。她会为你掌灯，也可能当着满朝文武驳回你的命令。
 
 ## 离线游玩
 
-从 [手机 Release](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v1.1.0-mobile) 或 [电脑 Release](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v1.1.0-desktop) 下载单个 HTML 文件，用浏览器打开。手机系统若只显示文件预览，请使用上方在线入口。默认资源内嵌，只有主动选择联网加载社区图集时才需要外部连接。
+从 [Releases](https://github.com/kevinyao0901/Pinned-Realms/releases) 选择 v1.2.0 或更新的 Mobile 或 Desktop，下载单个 HTML 文件后用浏览器打开。手机系统若只显示文件预览，请使用上方在线入口。默认资源内嵌，只有主动选择联网加载社区图集时才需要外部连接。
 
 ## 指挥部队
 
@@ -31,7 +68,7 @@
 
 四人各有胜败两张插画，每幅画能收集两种来信。第九张插画为隐藏结局，线索在相册里。同一浏览器和站点下，旧相册已解锁的插画与两档台词进度会保留。
 
-## 开发
+## 中文版开发说明
 
 线上使用仓库根目录的 index.html 选择设备。手机和电脑分别打开 mobile.html 和 desktop.html。修改 src 下的源文件后运行构建，将更新后的线上版本一起提交。构建只需 Node.js 20 或更高版本，自动化测试另用 @napi-rs/canvas。
 

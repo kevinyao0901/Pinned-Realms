@@ -1,4 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111a28"><title>四境城邦 · 唯一置顶 | 电脑版</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111a28"><title>Model Wars</title>
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.2.0">
+<style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
 header,section,footer,button,.row{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}header{margin-bottom:14px}h1{font-size:25px;letter-spacing:3px;margin:0;text-shadow:0 3px #47537b}small{color:#94a6ca;font:bold 12px monospace;letter-spacing:2px}button{background:#243150;color:inherit;border:2px solid #425579;box-shadow:0 4px #080e21;border-radius:9px;padding:10px 14px;font:inherit;font-weight:bold;justify-content:center;cursor:pointer}button:hover{filter:brightness(1.2)}button:active{transform:translateY(2px)}button:disabled{cursor:default;filter:none}#clock{font: bold 19px monospace;letter-spacing:2px;margin-right:10px}article{position:relative;border:3px solid #516183;box-shadow:0 0 0 4px #090f20,0 8px #080e21;border-radius:14px;overflow:hidden}canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none;user-select:none}#map{cursor:crosshair}section{margin:18px 0 12px}section button{flex:1;min-width:0;justify-content:start;padding:6px 9px;gap:8px;height:76px;text-align:left;position:relative}section canvas{width:clamp(38px,4.7vw,58px)}section b{display:block;font:bold 13px monospace;color:var(--c);margin-bottom:4px}section em{font: bold 21px monospace;margin-left:auto}section .active{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,#14213c);box-shadow:0 4px color-mix(in srgb,var(--c) 50%,#111)}.active:after{content:'相国';position:absolute;top:-10px;right:7px;background:var(--c);color:#152144;font-size:11px;padding:1px 6px;border-radius:4px}#go,.gold{background:#ffd365;border-color:#fff1a2;color:#452816;box-shadow:0 4px #be7238;font-size:18px}#go{flex:.85;justify-content:center;text-align:center}footer{font-size:13px;color:#afbfdd}strong{color:#ffe699}dialog{color:white;background:#1d2946;border:2px solid #617398;border-radius:15px;width:min(420px,92vw);line-height:1.75;padding:24px}dialog::backdrop{background:#071128aa}h2{margin:0;color:#ffdc78}dialog button{width:100%;margin-top:12px}svg{width:40px;height:40px}#msg{position:absolute;top:4%;left:50%;transform:translateX(-50%);background:#13203be6;padding:6px 15px;border-radius:6px;font-weight:bold;color:#ffe798;pointer-events:none;white-space:nowrap}#msg:empty{display:none}
@@ -124,11 +128,246 @@ nav{margin-top:10px}nav button{padding:7px 10px}#life{color:#a9eed2;white-space:
 footer #switchEdition{margin:0;white-space:nowrap;font-size:11px;text-align:center}footer{gap:5px;flex-wrap:wrap}
 
 
-</style></head><body>
-<main><noscript>请先下载本文件，再用 Edge 或 Chrome 打开，并允许 JavaScript 运行。</noscript><header><div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>四境城邦</h1><small>唯一置顶 · 电脑版</small></div><div id="headerbar" class="row"><span id="clock">00:00</span><button id="bonds">信任</button><button id="album">结局相册</button><button id="skin">换小人</button><button id="help">？ 玩法</button><button id="pause">Ⅱ 暂停</button></div></header>
+#headerbar #language {font-weight:700;color:#f9dea6;min-width:36px;justify-content:center}
+html[lang="zh-CN"] body.mobile #headerbar button {white-space:nowrap}
+@media(max-width:450px){
+  html[lang="zh-CN"] body.mobile header svg {display:none}
+  html[lang="zh-CN"] body.mobile #headerbar button {padding:3px clamp(3px,1vw,5px);font-size:12px}
+  html[lang="zh-CN"] body.mobile[data-phase="play"] header h1 {display:none}
+}
+@media(max-width:355px){
+  html[lang="zh-CN"] body.mobile #headerbar,html[lang="zh-CN"] body.mobile header {gap:2px}
+  html[lang="zh-CN"] body.mobile header h1{font-size:14px;letter-spacing:0}
+}
+
+</style></head><body class="desktop">
+<noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
+<template id="layout-en">
+<style>
+/* English labels and text measure. Mobile sets data-phase before the first draw. */
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:.015em;white-space:nowrap}
+small:empty{display:none}
+header,header .row,#headerbar{gap:6px}
+#headerbar{justify-content:flex-end}
+#headerbar button,#headerbar #bonds{white-space:nowrap}
+#language{color:#ffdfa0}
+.active:after{content:"Chancellor";font-size:10px;line-height:1.3}
+#stillButton:after{content:"Enlarge"}
+#msg{white-space:normal;text-align:center;width:max-content;max-width:95%}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ffe4a4;outline-offset:2px}
+nav button,#spell,#formation,#weather,#hint,#options span,#scene>div{min-width:0}
+#weather,#hint,#spell,#forecast{line-height:1.3}
+#story,#panel,#feed,#skins,#collection{line-height:1.5}
+#scene{align-items:flex-start}
+#speech{line-height:1.5}
+#options button{line-height:1.4}
+#options em{max-width:42%;text-align:right}
+#chat b,#messages b,.history b{min-width:64px}
+#options button,#chat>div,#messages>div,.history>div,#barView,.feedbar,.thread{gap:7px}
+#topic{text-align:right}
+.thread{letter-spacing:.02em}
+#portrait{height:auto}
+#skins select{max-width:100%}
+#barView{flex-wrap:wrap}
+#barView button{white-space:nowrap}
+#caption,#largeCaption{font:italic clamp(15px,1.7vw,19px)/1.4 Georgia,serif;letter-spacing:0}
+#tiles span{line-height:1.35}
+body:not([data-phase]) #headerbar{row-gap:9px}
+body.desktop main{padding:7px 0}
+body.desktop header{margin-bottom:9px}
+body.desktop #hud{margin-top:9px;padding:4px 0}
+body.desktop #bar{margin:10px 0}
+body.desktop nav{margin-top:8px}
+body:not([data-phase]) nav{flex-wrap:wrap;gap:8px}
+body:not([data-phase]) #spell{flex:1 1 180px}
+body:not([data-phase]) #reroll{min-width:88px}
+body:not([data-phase]) #cast{max-width:230px}
+body:not([data-phase]) #bar{gap:7px}
+body:not([data-phase]) #bar button{padding-right:5px;gap:5px}
+body:not([data-phase]) #bar span{font-size:12px;line-height:1.2}
+body:not([data-phase]) #bar i{font-size:11px;line-height:1.16}
+body:not([data-phase]) #bar canvas{max-width:34%}
+body:not([data-phase]) #bar b{font-family:Georgia,serif}
+body:not([data-phase]) #go{flex:0 0 clamp(100px,13vw,163px);padding:0 6px;font-size:16px}
+@media(max-width:1050px),(max-height:762px){
+  body:not([data-phase]) #bar i{display:none}
+  body:not([data-phase]) #bar button{gap:4px}
+  body:not([data-phase]) #bar canvas{width:clamp(36px,5vw,55px);height:auto}
+  body:not([data-phase]) #bar span{font-size:11px}
+  body:not([data-phase]) #bar b{font-size:13px}
+  body:not([data-phase]) #bar em{font-size:13px}
+  body:not([data-phase]) #headerbar button{padding:6px 7px}
+  header small{display:none}
+}
+@media(min-width:701px) and (max-height:630px){
+  body.desktop main{min-width:min(96vw,673px);width:min(96vw,max(673px,calc((100svh - 260px)*2.08)))}
+  body.desktop footer span+span{display:none}
+  body.desktop #bar button{height:58px}
+  body.desktop #bar button:not(#go){padding-right:2px}
+  body.desktop #bar canvas{width:33px}
+  body.desktop #bar span{font-size:10px}
+  body.desktop #bar b{font-size:12px}
+  body.desktop #bar #go{flex-basis:92px;font-size:14px}
+  body.desktop #headerbar button{font-size:12px;padding:4px 7px}
+  body.desktop #headerbar{gap:4px}
+  body.desktop #hud{font-size:12px}
+}
+@media(max-width:700px){
+  body:not([data-phase]) header{flex-wrap:wrap}
+  body:not([data-phase]) #bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body:not([data-phase]) #bar button{height:61px}
+  body:not([data-phase]) #bar #go{height:44px;grid-column:1/-1}
+  body:not([data-phase]) #bar canvas{width:44px}
+  body:not([data-phase]) #spell{order:5;flex-basis:100%}
+}
+@media(max-width:560px){
+  #story #speech{font-size:14px;line-height:1.45}
+  #story #options button{flex-wrap:wrap}
+  #options em{max-width:100%}
+  #scene{display:block}
+  #scene:after{content:"";display:block;clear:both}
+  #portrait{float:left;width:clamp(64px,22vw,115px);margin:0 11px 6px 0}
+  #speaker{font-size:14px}
+  #largeCaption{padding-inline:10px}
+  #barView span{width:100%;text-align:center}
+  #barView #changeLine{white-space:normal}
+  #barView button{padding:5px 7px}
+  #chat b,#messages b,.history b{min-width:51px}
+  #chat>div,#messages>div,.history>div{gap:5px}
+  #messages>div span,.history>div span{padding:6px 8px}
+  #collection h2{font-size:17px;flex-wrap:wrap;gap:5px}
+  #closeFeed{flex-shrink:0}
+}
+body[data-phase] header,body[data-phase] header .row,body[data-phase] #headerbar{gap:4px}
+body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{padding-inline:clamp(4px,1.4vw,10px);font-size:clamp(12px,3vw,14px)}
+body[data-phase] #tools #pan{letter-spacing:0;font-size:12px}
+body[data-phase] #tools button,body[data-phase] #formation,body[data-phase] #forecast{white-space:normal}
+body[data-phase] #forecast{text-align:right}
+body[data-phase] #weather{overflow-wrap:break-word}
+body[data-phase] #cast{white-space:normal;overflow-wrap:normal}
+body[data-phase] #life{white-space:normal}
+body[data-phase] #bar #go{letter-spacing:0}
+body[data-phase] #bar b{white-space:nowrap}
+@media(max-width:440px){
+  body[data-phase] header svg{display:none}
+  body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{padding-inline:4px}
+  body[data-phase] #headerbar{gap:3px}
+  body[data-phase] #tools button:not(:nth-child(-n+2)){font-size:12px;padding-inline:2px}
+  body[data-phase] #storyMode,body[data-phase] #grid,body[data-phase] #hold,body[data-phase] #radio{padding-inline:5px}
+}
+@media(max-width:365px){
+  body[data-phase] h1{font-size:14px}
+  body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{font-size:11.5px;padding-inline:3px}
+  body[data-phase] #headerbar #clock{font-size:12px}
+  body[data-phase] #tools #pan{min-width:64px}
+  body[data-phase] #bar span{font-size:10px;letter-spacing:-.25px}
+  body[data-phase]:not([data-phase=pick]) #bar span{font-size:0}
+  body[data-phase] #hud,body[data-phase] #spell,body[data-phase] #forecast{font-size:11px}
+}
+@media(orientation:landscape) and (min-width:515px) and (max-height:499px){
+  body[data-phase] #bar span{font-size:0}
+  body[data-phase] #bar b{font-size:10px;letter-spacing:-.55px}
+  body[data-phase] #forecast,body[data-phase] #weather,body[data-phase] #formation{font-size:10.5px}
+  body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{padding-inline:6px;font-size:12px}
+  body[data-phase] #tools #pan{min-width:62px}
+  body[data-phase] #tools button:not(:nth-child(-n+2)){padding-inline:2px;font-size:11px}
+}
+/* Keep the dialogue and the choices side by side in a short landscape viewport. */
+@media(orientation:landscape) and (min-width:515px) and (max-height:560px){
+  #story[open]{
+    display:grid;width:min(97vw,1030px);padding:10px 13px;column-gap:14px;
+    grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+    grid-template-areas:'thread chat' 'chapter chat' 'setting chat' 'scene choices' 'extra skip';
+    align-items:start;
+  }
+  #story .thread{grid-area:thread;font-size:11px}
+  #story #chapter{grid-area:chapter;font-size:17px;line-height:1.2;margin:3px 0}
+  #story #setting{grid-area:setting;font-size:12px;line-height:1.3;margin:2px 0 7px}
+  #story #scene{grid-area:scene;display:block;padding:7px}
+  #scene:after{content:"";display:block;clear:both}
+  #story #portrait{float:left;width:clamp(52px,9vw,84px);margin:0 9px 5px 0}
+  #story #speaker{font-size:13px}
+  #story #speech{font-size:13px;line-height:1.35;margin:2px 0}
+  #story #extra{grid-area:extra;margin:6px 0 0;font-size:12px;padding:4px 7px}
+  #story #extra summary{min-height:24px}
+  #story #chat{grid-area:chat}
+  #story #chat>div{margin:3px 0;line-height:1.3;font-size:12px}
+  #story #chat b{min-width:50px;font-size:11px}
+  #story #chat .headshot{width:24px}
+  #story #options{grid-area:choices;margin:0}
+  #story #options button{font-size:13px;line-height:1.3;flex-wrap:wrap;padding:7px 9px;margin-top:5px;gap:4px}
+  #story #options em{font-size:11px;margin-left:auto;max-width:100%}
+  #story #skip{grid-area:skip;margin:0}
+}
+
+</style>
+<main>
+<noscript>Open this game in a browser with JavaScript enabled.</noscript>
+<header>
+  <div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>Model Wars</h1><small></small></div>
+  <div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="zh-CN" title="Switch to Chinese">中文</button><button id="bonds">Trust</button><button id="album">Gallery</button><button id="skin">Skins</button><button id="help">Help</button><button id="pause">Pause</button></div>
+</header>
+<article>
+  <canvas id="map" width="1000" height="480" aria-label="Battlefield"></canvas>
+  <div id="msg">Preparing the battlefield…</div>
+  <canvas id="mini" aria-label="Choose a location on the minimap to move the camera" width="400" height="192" hidden></canvas>
+  <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" title="Go to your capital">Base</button><button id="full" title="Show the whole map">Map</button><button id="pan">Pan</button></div>
+</article>
+<div id="hud" hidden><button id="hold">H · Hold</button><span id="formation"></span><button id="radio" hidden>Chat</button><b id="weather"></b><span id="forecast"></span></div>
+<nav>
+  <button id="cast"></button><span id="spell"></span><span id="life"></span>
+  <label id="storyMode"><input type="checkbox" id="plot" checked> Story</label>
+  <button id="grid">Grid</button><button id="reroll">New map</button>
+</nav>
+<section id="bar"><button id="go">Appoint &amp; march</button></section>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=1.2.0">Mobile</a></footer>
+</main>
+<dialog id="skins">
+  <h2>Army skins</h2>
+  <p>Choose a faction, then import a transparent image or a v2 pet sprite sheet with 8 columns and 11 rows. Your changes last until you close the game.</p>
+  <select id="pickSkin" aria-label="Faction"><option>DeepSeek · Whale Maiden</option><option>GPT · White Dragon</option><option>Claude · Noble Lady</option><option>Gemini · Catgirl</option></select>
+  <button id="choose">Choose a local image</button>
+  <input hidden type="file" accept="image/png,image/webp" id="file">
+  <button id="online">Load GPT community sprites online</button>
+  <p id="status"></p><button id="restore">Restore faction default</button><button class="gold" id="done">Done</button>
+  <p>The four original unit sprites are available under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. The optional White Dragon sprites come from <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> under the <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Copyright (c) 2026 GPT Pet contributors</p>
+</dialog>
+<dialog id="story" aria-labelledby="chapter">
+  <div class="thread"><b>Four Cities</b><span id="topic"></span></div>
+  <div id="chapter"></div><div id="setting"></div>
+  <div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div>
+  <details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details>
+  <div id="chat"></div><div id="options"></div><button id="skip">Skip story for this match</button>
+</dialog>
+<dialog id="panel" aria-labelledby="title">
+  <h2 id="title"></h2>
+  <figure id="memento" hidden><button id="stillButton" aria-label="Enlarge ending artwork"><img id="still" alt=""></button><figcaption id="caption"></figcaption></figure>
+  <div id="detail"></div>
+  <div id="actions"><button class="gold" id="back">Continue</button><button id="reset">New match</button><button id="endAlbum" hidden>Gallery</button></div>
+</dialog>
+<dialog id="feed">
+  <div class="feedbar"><b>City chat · Battle paused</b><button id="closeFeed">Resume</button></div>
+  <div id="sketch" class="history"></div><div id="messages"></div>
+</dialog>
+<dialog id="collection" aria-label="Ending gallery">
+  <h2>Ending gallery <span id="collected"></span></h2>
+  <p id="collectHelp">Each chancellor has a victory scene and a defeat scene. Both can come with an official dispatch or a personal letter. Once you’ve seen both versions, open the artwork to switch between them.</p>
+  <div id="tiles"></div><p id="memory"></p>
+  <details id="clue"><summary>Hint for the secret ending</summary>Start a match with Story on. Capture two different outposts, hold the central throne uncontested for a total of 12 seconds, and win with at least 35 Trust from each of the four AIs. In the final chapter, invite all three envoys to the table.</details>
+  <button id="closeAlbum">Back</button>
+</dialog>
+<dialog id="viewer" aria-label="Full artwork">
+  <img id="largeArt" alt=""><div id="largeCaption"></div>
+  <div id="barView"><span id="largeTitle"></span><button id="changeLine" hidden>Read letter</button><a id="savePicture" download>Save art</a><button id="closeView">Back</button></div>
+</dialog>
+
+</template>
+<template id="layout-zh">
+<main><noscript>请先下载本文件，再用 Edge 或 Chrome 打开，并允许 JavaScript 运行。</noscript><header><div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>模型争霸</h1></div><div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="en" title="切换到英文">EN</button><button id="bonds">信任</button><button id="album">结局相册</button><button id="skin">换小人</button><button id="help">？ 玩法</button><button id="pause">Ⅱ 暂停</button></div></header>
 <article><canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><span id="formation"></span><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
 <section id="bar"><button id="go">拜相出征</button></section>
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html">切换至手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=1.2.0">手机版</a></footer>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -144,6 +383,7 @@ footer #switchEdition{margin:0;white-space:nowrap;font-size:11px;text-align:cent
 <dialog id="viewer" aria-label="插画原图"><img id="largeArt" alt=""><div id="largeCaption"></div><div id="barView"><span id="largeTitle"></span><button id="changeLine" hidden>读手书</button><a id="savePicture" download>保存插画</a><button id="closeView">返回</button></div></dialog>
 
 
+</template>
 <img hidden id="asset0" src="assets/asset0.webp">
 <img hidden id="asset1" src="assets/asset1.webp">
 <img hidden id="asset2" src="assets/asset2.webp">
@@ -157,7 +397,1249 @@ footer #switchEdition{margin:0;white-space:nowrap;font-size:11px;text-align:cent
 <img hidden loading="lazy" id="ending6" src="assets/ending6.webp">
 <img hidden loading="lazy" id="ending7" src="assets/ending7.webp">
 <img hidden loading="lazy" id="ending8" src="assets/ending8.webp">
-<script>
+<script id="locale">
+// A URL override works for shared links and in browsers that block storage.
+const modelWars = (() => {
+  const key = 'PinnedRealms.language'
+  const valid = locale => locale === 'en' || locale === 'zh'
+  const override = new URLSearchParams(location.search).get('lang')
+  let preference
+  try { preference = localStorage.getItem(key) } catch {}
+  const language = valid(override) ? override : valid(preference) ? preference : 'en'
+  const english = language === 'en'
+  const root = document.documentElement
+  root.lang = english ? 'en' : 'zh-CN'
+  document.title = english ? 'Model Wars' : '模型争霸'
+  const layout = document.getElementById('layout-' + language)
+  document.currentScript.before(layout.content.cloneNode(true))
+  const editionLink = document.getElementById('switchEdition')
+  if (editionLink) {
+    const url = new URL(editionLink.href)
+    url.searchParams.set('lang', language)
+    editionLink.href = url.href
+  }
+  function switchLanguage(inBattle) {
+    if (inBattle && !confirm(english
+      ? 'Switch to Chinese and return to the title screen? This ends the current battle.'
+      : '切换为英文并返回选将界面？当前对局将结束。')) return
+    const next = english ? 'zh' : 'en'
+    try { localStorage.setItem(key, next) } catch {}
+    const url = new URL(location.href)
+    url.searchParams.set('lang', next)
+    location.replace(url.href)
+  }
+  return { language, switchLanguage }
+})()
+
+</script>
+<script id="game-en">
+if(modelWars.language==="en"){
+(function(){
+
+'use strict'
+const $=id=>document.getElementById(id),map=$('map'),ctx=map.getContext('2d'),panel=$('panel'),go=$('go'),PI=Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),mid={x:1300,y:624}
+function surface(w,h){let s=document.createElement('canvas');s.width=w;s.height=h;return s}
+let c=ctx
+function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function disk(x,y,w,h,col){for(let j=-h;j<=h;j+=2){let a=Math.round(w*Math.sqrt(1-j*j/(h*h)));r(x-a,y+j,a*2,2,col)}}
+const ink='#20203c',cream='#ffedcf',white='#fffef4'
+const teams=[['DeepSeek','Whale Maiden','#70caff','#3885f1','#244cb3',137,131],['GPT','White Dragon','#ffffff','#edf2ff','#637089',863,131],['Claude','Noble Lady','#ffa178','#ef6846','#ac3841',137,370],['Gemini','Catgirl','#d1a2ff','#a06bf0','#6033a6',863,370]].map(([name,role,light,color,dark,x,y],i)=>({name,role,light,color,dark,x,y,i}))
+let me=0,mode='pick',units=[],time=0,selected=[],drag=null,owner=-1,fx=[],notice=0
+let seed=7388,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+function poly(p,col,line,w=1){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.closePath();c.fillStyle=col;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
+function oval(x,y,a,b,col){c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fillStyle=col;c.fill()}
+function stroke(p,col,w){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function gem(x,y,w,h,a,b){poly([x,y-h,x+w,y,x,y+h,x-w,y],a);poly([x,y-h,x,y+h,x-w,y],b)}
+let faces=new Image()
+
+const skills=['Budget Brigade','Reset','your account is unhold','Cat’s Eye View'],desc=['Recruit 10% faster · Stacks with Throne','Refill to 20 at base · 75s cooldown','Root visible foes for 4s · 22s cooldown','Scout two areas for 12s · 24s cooldown']
+const cd=[0,75,22,24],names=['Tideport','White Dragon Court','Crimson Academy','Twin Spires']
+let aim=false,targets=[],hover=mid,grid=false,fields=new Map(),zones=[],sights=[],mapSeed
+let cities=new Image(),ground=new Image(),portraits=new Image()
+
+for(const t of teams){
+t.icon=surface(80,80);let el=t.el=document.createElement('button');el.style.setProperty('--c',t.light);t.face=surface(240,240);el.append(t.face);el.insertAdjacentHTML('beforeend','<span><b>'+t.name+'</b>'+t.role+'<i>'+skills[t.i]+'</i></span><em></em>');$('bar').insertBefore(el,go)
+el.onclick=()=>{if(mode=='pick'){me=t.i;hud()}else if(mode=='play'&&me==t.i)all()}}
+
+const land=surface(3250,1560),fog=surface(1300,624)
+let river,bridges,cliffs,widthAt
+function tinted(img,i,city){
+let s=surface(480,480),g=s.getContext('2d'),w=img.width/2,h=img.height/2
+g.drawImage(img,i%2*w,city?(i<2?0:img.height*.472):Math.floor(i/2)*h,w,city?img.height*(i<2?.468:.528):h,0,0,480,480)
+if(i==1){
+let pix
+try{pix=g.getImageData(0,0,480,480)}catch(error){
+// Some browsers allow file:// sprites to draw but refuse pixel access.
+if(error.name!=='SecurityError')throw error
+const copy=surface(480,480),cg=copy.getContext('2d')
+cg.filter='grayscale(95%) brightness(1.25)';cg.drawImage(s,0,0);return copy
+}
+let d=pix.data
+for(let k=0;k<d.length;k+=4){
+let a=d[k],b=d[k+1],v=d[k+2],y=k/1920
+if((b>a&&b>=v-12)||(city&&b>a*.94&&b>v*.84)||(!city&&y>345&&b>=a-6&&v>=a-8)){
+let l=(a+b*2+v)/4,lite=city?Math.min(250,65+Math.sqrt(l/255)*220):Math.min(250,l*1.13+(y>345?72:8))
+d[k]=lite-5;d[k+1]=lite;d[k+2]=lite+6
+}}
+g.putImageData(pix,0,0)}
+return s}
+
+let camps=[],cam={x:0,y:0,k:.625},pan=false,panning=null,keys=new Set()
+const skinPanel=$('skins')
+function skin(t,img,sheet=false){
+t.custom=img!==t.basic;t.sheet=sheet?img:null;t.icon=surface(128,128)
+let g=t.icon.getContext('2d')
+if(sheet)g.drawImage(img,0,0,img.width/8,img.height/11,4,0,120,128)
+else g.drawImage(img,0,0,128,128)
+let f=t.face.getContext('2d');f.clearRect(0,0,240,240);f.drawImage(t.icon,0,0,240,240)}
+function prepare(){
+for(let t of teams){let i=t.i,f=surface(320,320);t.el.title=castProfiles[i]
+f.getContext('2d').drawImage(faces,i%2*faces.width/2,Math.floor(i/2)*faces.height/2,faces.width/2,faces.height/2,0,0,320,320)
+if(portraits){t.vn=surface(420,420);let w=portraits.width/2;t.vn.getContext('2d').drawImage(portraits,i%2*w,Math.floor(i/2)*w,w,w,0,0,420,420)}
+t.basic=f;t.city=tinted(cities,i,true);skin(t,f)}}
+$('skin').onclick=()=>{keys.clear();$('pickSkin').selectedIndex=me;$('status').textContent='';skinPanel.showModal()}
+$('done').onclick=()=>skinPanel.close()
+$('restore').onclick=()=>{let t=teams[$('pickSkin').selectedIndex];skin(t,t.basic);$('status').textContent='Default sprite restored for '+t.name}
+function loadSkin(url,i,remote){
+let img=new Image(),el=$('status');el.textContent='Loading…'
+const done=()=>{if(!remote)URL.revokeObjectURL(url)}
+img.onload=()=>{let sheet=img.width%8==0&&img.height%11==0&&img.width/img.height<.86
+if(remote&&!sheet)el.textContent='Wrong sprite sheet size. Your current sprite is unchanged.'
+else{skin(teams[i],img,sheet);el.textContent=teams[i].name+(sheet?' animation loaded.':' sprite updated.')}done()}
+img.onerror=()=>{el.textContent='Could not load the image. Your sprite is unchanged. Try opening a local spritesheet.webp file.';done()};img.src=url}
+$('online').onclick=()=>{$('pickSkin').selectedIndex=1;loadSkin('https://raw.githubusercontent.com/weit0529/gpt-pet/125c3da9a5dc040518e791fc3d75282aa993755f/spritesheet.webp',1,true)}
+$('choose').onclick=()=>$('file').click()
+$('file').onchange=e=>{let f=e.target.files[0];if(f)loadSkin(URL.createObjectURL(f),$('pickSkin').selectedIndex,false);e.target.value=''}
+function clampCam(){cam.x=Math.max(0,Math.min(W-1000/cam.k,cam.x));cam.y=Math.max(0,Math.min(H-480/cam.k,cam.y))}
+function zoom(k,p={x:cam.x+500/cam.k,y:cam.y+240/cam.k}){let prev=cam.k;cam.k=Math.max(fit,Math.min(1.85,k));cam.x=p.x-(p.x-cam.x)*prev/cam.k;cam.y=p.y-(p.y-cam.y)*prev/cam.k;clampCam()}
+$('full').onclick=()=>zoom(fit)
+$('home').onclick=()=>{let t=teams[me];cam={x:t.x-400,y:t.y-192,k:1.25};clampCam()}
+$('plus').onclick=()=>zoom(cam.k*1.3)
+$('minus').onclick=()=>zoom(cam.k/1.3)
+$('pan').onclick=()=>{pan=!pan;$('pan').textContent=pan?'Command':'Pan';map.style.cursor=pan?'grab':'crosshair'}
+map.onwheel=e=>{e.preventDefault();if(!drag)zoom(cam.k*(e.deltaY>0?.83:1.2),point(e))}
+window.onkeyup=e=>keys.delete(e.code)
+window.onblur=()=>{keys.clear();panning=drag=null}
+
+
+let lakes=[],coast=0,branch=0,fords=[],phase=0
+function bay(y){return 76+32*Math.sin(phase+y/95)+19*Math.cos(y/39)+9*Math.sin(y/16)+5*Math.cos(y/7)}
+function creek(x){return 561+38*Math.cos(x/91+phase)+10*Math.sin(x/33)}
+function lakeEdge(q,a){return 1+.12*Math.sin(q.p+a*3)+.07*Math.cos(a*5)+.035*Math.cos(a*11)}
+function wet(x,y){
+if(coast&&(coast==1?x:W-x)<bay(y))return true
+if(branch&&(branch==1?x<=river(y):x>=river(y))&&Math.abs(y-creek(x))<20&&!fords.some(f=>Math.abs(x-f)<21))return true
+for(let q of lakes){let dx=(x-q.x)/q.w,dy=(y-q.y)/q.h;if(Math.abs(dx)<1.3&&Math.abs(dy)<1.3&&Math.hypot(dx,dy)<lakeEdge(q,Math.atan2(dy,dx)))return true}
+return false}
+// Terrain is baked once. Removing a pass updates navigation, without moving the rivers.
+const W=2600,H=1248,sz=13,cols=W/sz,rows=H/sz,fit=1000/W
+const cells=Array.from({length:cols*rows},(_,i)=>({x:(i%cols+.5)*sz,y:(Math.floor(i/cols)+.5)*sz,i}))
+let index=(x,y)=>Math.floor(x/sz)+cols*Math.floor(y/sz),passes=[],everClear=0
+const directions=[-1,1,-cols,cols,cols-1,1-cols,cols+1,-cols-1]
+function barrier(x,y){return passes.some(q=>q.hp>0&&Math.abs(q.x-x)<20&&Math.abs(q.y-y)<34)}
+function blocked(x,y){return x<13||x>W-13||y<13||y>H-13||barrier(x,y)||wet(x,y)||Math.abs(x-river(y))<widthAt(y)&&!bridges.some(b=>Math.abs(b-y)<=25)||cliffs.some(([a,b,w,h])=>((x-a)/w)**2+((y-b)/h)**2<1)}
+function rebuild(){
+fields.clear()
+for(let p of cells){p.wall=blocked(p.x,p.y);p.links=[]}
+for(let p of cells){
+if(p.wall)continue
+for(let k of directions){
+if(k<0)continue
+let q=cells[p.i+k];if(!q||q.wall||Math.abs(q.x-p.x)>sz)continue
+if(Math.abs(k)!=1&&Math.abs(k)!=cols&&(cells[index(q.x,p.y)].wall||cells[index(p.x,q.y)].wall))continue
+if((Math.abs(p.x-river(p.y))<89||branch&&Math.abs(p.y-creek(p.x))<47)&&!clearLine(p,q,1))continue
+p.links.push(q);q.links.push(p)
+}}
+let root=snap(mid),list=[root],seen=new Set(list)
+for(let p of list)for(let q of p.links)if(!seen.has(q)){seen.add(q);list.push(q)}
+for(let p of cells)if(!seen.has(p))p.wall=true
+return !blocked(mid.x,mid.y)&&teams.concat(camps).every(t=>!blocked(t.x,t.y)&&seen.has(cells[index(t.x,t.y)]))&&passes.every(q=>[-1,1].every(k=>!cells[index(q.x+37*k,q.y)].wall))
+}
+function generate(){
+for(let attempt=0;attempt<60;attempt++){
+mapSeed=seed=1+Math.floor(Math.random()*2147483645)
+let amp=46+rand()*42,sign=rand()<.5?1:-1,rate=105+rand()*30
+river=y=>1300+sign*amp*Math.sin((y-624)/rate)+11*Math.sin((y-624)/47)
+widthAt=y=>31+6*Math.sin(phase+y/50)+2*Math.sin(y/9)
+let main=[150+rand()*100,624,1000+rand()*100]
+passes=[main[0]+(624-main[0])*.48,main[2]-(main[2]-624)*.49].map(y=>({x:river(y),y,hp:24,max:24,rock:true}))
+bridges=main.concat(passes.map(q=>q.y))
+phase=rand()*6.28
+coast=rand()<.2?0:rand()<.5?1:2
+branch=rand()<.22?0:coast||(rand()<.5?1:2)
+fords=branch?[325+rand()*122,788+rand()*112,1060+rand()*42].map(x=>branch==1?x:W-x):[]
+let sites=[]
+for(let trial=0;trial<90;trial++){
+sites=[]
+let flip=rand()<.5
+for(let side of [0,1])for(let j=0;j<2;j++){
+let x=(((side+j)%2==0)==flip?260+rand()*171:823+rand()*200)
+sites.push({x:Math.round(side?W-x:x),y:Math.round(j?925+rand()*188:151+rand()*170)})}
+if(sites.every((a,i)=>sites.slice(i+1).every(b=>dist(a,b)>=960)))break
+sites=[]
+}
+if(sites.length<4)continue
+for(let t of teams)Object.assign(t,sites.splice(Math.floor(rand()*sites.length),1)[0])
+camps=[]
+for(let side of [0,1])for(let j=0;j<3;j++){
+let pos=null
+for(let retry=0;retry<110;retry++){
+let d=235+rand()*845
+let p={x:Math.round(side?W-d:d),y:Math.round(106+rand()*1036),timer:14,progress:0,owner:-1}
+if(branch&&Math.abs(p.y-creek(p.x))<108||teams.some(t=>dist(t,p)<310)||camps.some(q=>dist(q,p)<325))continue
+pos=p;break}
+if(pos)camps.push(pos)}
+if(camps.length!=6)continue
+lakes=[]
+let count=4+Math.floor(rand()*4)
+for(let j=0;j<280&&lakes.length<count;j++){
+let q={x:225+rand()*2150,y:104+rand()*1040,w:64+rand()*104,h:42+rand()*52,p:rand()*6}
+if(Math.abs(q.x-1300)<q.w*1.25+176||branch&&Math.abs(q.y-creek(q.x))<q.h*1.25+85||teams.concat(camps).some(t=>dist(t,q)<q.w*1.3+(t.i!=null?225:90))||lakes.some(t=>dist(t,q)<q.w+t.w+55))continue
+lakes.push(q)}
+cliffs=[]
+for(let j=0;j<210&&cliffs.length<24;j++){
+let x=215+rand()*2170,y=50+rand()*1148,w=45+rand()*75,h=30+rand()*36
+if(lakes.some(q=>dist(q,{x,y})<q.w+w)||branch&&Math.abs(y-creek(x))<h+72||Math.abs(x-1300)<280||teams.some(t=>dist(t,{x,y})<w+210)||camps.some(t=>dist(t,{x,y})<w+72)||cliffs.some(([a,b,r])=>Math.hypot(x-a,y-b)<r+w+52))continue
+cliffs.push([x,y,w,h])}
+if(rebuild()){paint();return}
+}
+throw Error('No path between cities. Try a new map.')
+}
+function snap(p){
+let mx=Math.max(1,Math.min(cols-2,Math.floor(p.x/sz))),my=Math.max(1,Math.min(rows-2,Math.floor(p.y/sz)))
+let a=cells[mx+my*cols];if(!a.wall)return a
+for(let d=1;d<cols;d++){
+let score=Infinity,best
+for(let y=Math.max(1,my-d);y<=Math.min(rows-2,my+d);y++)
+for(let x=Math.max(1,mx-d);x<=Math.min(cols-2,mx+d);x++){
+if(Math.abs(x-mx)!=d&&Math.abs(y-my)!=d)continue
+let q=cells[x+y*cols];if(q.wall)continue
+let s=(p.x-q.x)**2+(p.y-q.y)**2;if(s<score){score=s;best=q}}
+if(best)return best}
+return cells[index(mid.x,mid.y)]
+}
+// Squad members share a field until they reach their final formation.
+function field(b){
+let f=fields.get(b)
+if(f)return f
+f=new Uint16Array(cells.length).fill(65535);f[b.i]=0
+let list=[b]
+for(let j=0;j<list.length;j++){
+let v=list[j]
+for(let q of v.links){let d=f[v.i]+(q.x==v.x||q.y==v.y?10:14)
+if(d<f[q.i]){f[q.i]=d;list.push(q)}}}
+if(fields.size>=96)fields.delete(fields.keys().next().value)
+fields.set(b,f);return f
+}
+function clearLine(a,b,stride=7){
+let n=Math.ceil(dist(a,b)/stride)
+for(let j=1;j<=n;j++)if(blocked(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n))return false
+return true}
+function route(u,p){
+let a=snap(u),b=snap(p)
+if(a==b)return b
+let f=field(b),v=a
+let careful=u.align>time
+for(let j=0;j<(careful?1:3);j++){let best=v
+for(let q of v.links)if(f[q.i]<f[best.i])best=q
+if(best==v)break
+if(!clearLine(u,best,careful?1:7)){
+if(v===a)for(let q of a.links)if(f[q.i]<f[v.i]&&clearLine(u,q,1))v=q
+break}
+v=best}
+return v}
+function pathTo(u,goal){
+if(u.dest&&dist(u,u.dest)<85)u.dest=null
+let p=u.dest||goal
+if(!(u.align>time)&&dist(p,u)<58&&clearLine(u,p))return p
+return route(u,p)}
+function approach(u,q){return {x:q.x+(u.x<q.x?-36:36),y:q.y}}
+
+
+function paint(){
+c=land.getContext('2d');c.setTransform(1.25,0,0,1.25,0,0);c.save()
+if(rand()<.5){c.translate(W,0);c.scale(-1,1)}
+c.drawImage(ground,0,0,W,H);c.restore()
+c.lineJoin='round';c.lineCap='round'
+function path(x,y,X,Y){
+let pts=[];for(let j=0;j<=32;j++){let k=j/32;pts.push(x+(X-x)*k,y+(Y-y)*k+Math.sin(k*6.28)*6)}
+for(let [w,col] of [[11,'#59472e44'],[7,'#dfbd8177'],[3,'#8b694755']])stroke(pts,col,w)}
+
+for(let t of teams){let y=bridges[t.y<mid.y?0:2];path(t.x,t.y,river(y),y);path(t.x,t.y,mid.x,mid.y)}
+for(let p of camps){let t=teams.slice().sort((a,b)=>dist(a,p)-dist(b,p))[0];path(t.x,t.y,p.x,p.y)}
+
+
+for(let pad of [7,4,2,0,-4,-10,-16,-27,-40]){
+let col=({'7':'#6c633b','4':'#d2ba80','2':'#f5dfad','0':'#86c7bd','-4':'#438f99','-10':'#296e84','-16':'#205e78','-27':'#1b536d','-40':'#174861'})[pad]
+if(branch&&pad>=-16){
+let p=[];for(let x=branch==1?0:W;branch==1?x<=1430:x>=1170;x+=branch==1?2:-2){let y=creek(x);if(branch==1?x>river(y):x<river(y))break;p.push(x,y)}
+stroke(p,col,2*(20+pad))}
+if(coast){let p=[coast==1?-5:W+5,0];for(let y=0;y<=H;y+=2){let x=bay(y)+pad;p.push(coast==1?x:W-x,y)}p.push(coast==1?-5:W+5,H);poly(p,col)}
+for(let q of lakes){if(-pad>q.h*.78)continue
+let p=[];for(let a=0;a<6.29;a+=.04){let f=lakeEdge(q,a);p.push(q.x+Math.cos(a)*(q.w+pad)*f,q.y+Math.sin(a)*(q.h+pad)*f)}poly(p,col)}}
+for(let j=0;j<8800;j++){let x=rand()*W,y=rand()*H;if(wet(x,y))oval(x,y,rand()*6,.6,rand()<.6?'#91d9e445':'#163a532e')}
+for(let x of fords){let y=creek(x);r(x-23,y-38,46,76,'#4c3324');for(let i=-38;i<38;i+=5)r(x-20,y+i,40,4,i%2?'#cdab71':'#af895c');for(let d of [-23,20])r(x+d,y-40,3,80,'#f5d8a5')}
+for(let [pad,col] of [[11,'#39392255'],[7,'#6c603e'],[5,'#b89b68'],[2,'#e3cd97'],[0,'#62a79e'],[-4,'#397e86'],[-9,'#266376'],[-17,'#1c5367']]){
+let left=[],right=[]
+for(let y=-2;y<H+4;y++){let x=river(y),w=widthAt(y)+pad+rand()*2;left.push(x-w,y);right.unshift(x+w,y)}
+poly(left.concat(right),col)}
+for(let i=0;i<6500;i++){
+let y=rand()*H,k=rand()*2-1,x=river(y)+k*(widthAt(y)+8)
+if(Math.abs(k)>.83){oval(x,y,rand()*2.4,rand()*1.6,['#514737','#98916d','#ccc899','#57603a'][i%4])}
+else stroke([x,y,x+river(y+3)-river(y),y+rand()*5],'#a6d6d82b',.55)}
+for(let y of bridges){
+let x=river(y);r(x-72,y-23,144,56,'#10192488')
+for(let j=-72;j<72;j+=5){r(x+j,y-26,5,53,'#49372a');r(x+j,y-26,4.4,51,['#b79260','#c5a573','#a88354'][Math.floor(rand()*3)])}
+for(let l of [-28,25]){r(x-73,y+l,146,5,'#4b3930');r(x-73,y+l,146,1.8,'#ead5a6');for(let j=-72;j<=72;j+=24){r(x+j-2,y+l-4,5,9,'#5b493a');r(x+j-2,y+l-4,5,3,'#f2e2bb')}}}
+for(let [x,y,w,h] of cliffs){
+c.save();c.translate(x,y);let g=c.createRadialGradient(0,0,.3,0,0,1)
+g.addColorStop(0,'black');g.addColorStop(.67,'black');g.addColorStop(1,'transparent')
+let s=surface(280,160),q=s.getContext('2d')
+q.drawImage(ground,0,ground.height*.82,ground.width*.21,ground.height*.18,0,0,280,160)
+q.globalCompositeOperation='destination-in';q.translate(140,80);q.scale(140,80);q.fillStyle=g;q.fillRect(-1,-1,2,2)
+c.drawImage(s,-w*1.18,-h*1.5,w*2.36,h*2.6);c.restore()}
+for(let [w,h,col] of [[36,21,'#34354b'],[33,18,'#ac865a'],[30,16,'#ffeb98'],[27,14,'#475364'],[22,12,'#243043']])oval(mid.x,mid.y,w,h,col)
+c=ctx;c.imageSmoothingEnabled=true
+}
+
+function spawn(t,start=false){
+let j=t.n++,a=j*2.4,len=start?48+Math.sqrt(j)*8:30
+let x=t.x+Math.cos(a)*len,y=t.y+Math.sin(a)*len*.82
+if(start){x=t.x+(t.x<mid.x?1:-1)*(78+j%5*29);y=t.y+(Math.floor(j/5)-1.5)*30+(j%2)*7}
+if(blocked(x,y)||cells[index(x,y)]?.wall){let p=snap({x,y});x=p.x;y=p.y}units.push({x,y,team:t.i,tx:x,ty:y,hp:4,cd:0,flash:0,phase:a})}
+
+function eyes(i){
+let t=teams[i],sources=mine(i).map(u=>({x:u.x,y:u.y,r:142}))
+if(t.hp)sources.push({x:t.x,y:t.y,r:214})
+for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:144});for(let p of sources)p.r*=sky().sight;return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
+function sees(p,s){return s.some(v=>(v.x-p.x)**2+(v.y-p.y)**2<v.r*v.r)}
+function available(t){return t.i&&time>=t.ready&&(t.i!=1||t.hp&&mine(1).length<20)}
+function cast(t,points){
+if(mode!='play'||panel.open||!available(t))return false
+let i=t.i
+if(i==1){let count=20-mine(i).length;for(let j=0;j<count;j++){spawn(t);let u=units.at(-1),v=snap({x:t.x+(t.x<mid.x?1:-1)*(48+j%5*20),y:t.y+Math.floor(j/5)*22-33});u.x=u.tx=v.x;u.y=u.ty=v.y}
+zones.push({...mid,x:t.x,y:t.y,r:78,team:i,end:time+1})}
+if(i==2){let p=points[0];if(!p||!sees(p,eyes(i)))return false
+let trapped=units.filter(u=>u.team!=i&&dist(u,p)<=76)
+if(!trapped.some(u=>sees(u,eyes(i))))return false
+for(let u of trapped)u.lock=time+4
+zones.push({...p,team:i,r:76,end:time+4})}
+if(i==3){if(points.length!=2)return false
+for(let p of points)sights.push({x:p.x,y:p.y,team:i,r:157,end:time+12})}
+t.ready=time+cd[i]
+if(i==me){radioPush('spell'+i);aim=false;targets=[];say('Cast '+skills[i]);hud()}
+return true}
+function cancel(){aim=false;targets=[];drag=null;hud()}
+$('cast').onclick=()=>{let t=teams[me];if(mode!='play'||panel.open||!available(t))return
+if(aim)return cancel()
+if(me==1)return cast(t,[])
+aim=true;targets=[];drag=null;hud()}
+$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'Hide grid':'Grid'}
+$('reroll').onclick=()=>{if(mode=='pick')init()}
+
+const story=$('story')
+let chapter=0,plot=false,answers=[],affinity=[],guest=-1,nightReply=-1,postGame=false
+// The ruler appoints one chancellor. The three others represent their home cities.
+const portfolios=['Food & Supply','Military Command','Law & Counsel','Maps & Intel']
+const scripts=[
+{
+title:'Which Gate Opens First?',
+pitch:'Ten sacks of grain last night, eleven recruits this morning. I’m number eleven. Brought my own bowl.\nThe army wants the ferry reserved for grain barges. I left the order unsigned. What’s the south ward supposed to eat tomorrow?',
+first:['“Keep the ferry open. Send three to unload the grain.”','“Get the river chart. Let’s find a night route.”'],
+echo:['The extra hands are here. The morning market opened on time. I picked up two rice balls on the way.','The boatmen know this channel. Look, I’ve marked every lantern along the way.'],
+offer:'We’re at war, Your Majesty, but the wounded still need to eat. Our porridge boats are at the ferry.\nMarket rates apply. Today’s rate is zero. Best hurry while it’s hot.',
+accept:'“Open the ferry. Take letters home for both banks on the way back.”',
+aside:'One thing I left off the books. Why did your dinner come back untouched again?\nI picked out the scallions myself… Is it hard to eat up there with half the court watching?',
+ask:['“Move the table outside. Join me, Chancellor.”','“Remember splitting a bowl of noodles down at the docks?”'],
+reply:['I’ll get the food. Come a little closer, Your Majesty. It’s just us now, and your rice will get cold in that draft.','How could I forget? You said once we got paid, we’d each get a bowl. Now I have to sit here and make sure you finish yours.'],
+end:['The victory feast filled twelve tables. Afterward you find her at the old dock. She scoots over, leaving exactly half the bench for you.','She leads you onto the last ferry. Two bowls of hot noodles wait in the cabin, a fried egg on each. She remembered that old debt. With interest.'],
+after:'On the stone steps she reads out the names of every family home safe. Only then does she hand you the soda. Her thumbnail has left a deep dent in the cap.',
+gift:'A ration slip with a grain of rice stuck to it',
+dispatch:'Word from Tideport. The last grain barge is in. She can finally sit down to a hot meal.'
+},
+{
+title:'Plan Four',
+pitch:'I reviewed all three battle plans, Your Majesty. To put it plainly, all three use you as bait.\nI’ve written a fourth. You command from the center. Give me the royal banner.',
+first:['“Approved. Take three riders. No heroics.”','“Leave the banner here. Let’s see their formation first.”'],
+echo:['My escort’s here. Thank you for sparing the court the news that I’m afraid of heights, too.','I checked from above the clouds. Two beacons are in the wrong place on our map. Good thing you stopped me.'],
+offer:'A shipment of medicine from the White Dragon Court will fly over your lines. Light a beacon and I’ll drop half for you.\nThis time, Your Majesty, you’ll have to do the catching.',
+accept:'“Light the beacon. Aim for open ground, well clear of the horses.”',
+aside:'I’d like to amend our orders. When both fronts call for help, the commander stays at headquarters. You nearly lost the battle coming out to meet me last time.\nSay “never again” once more and I’ll put that in writing, too.',
+ask:['“Agreed. Promise you won’t cover our retreat alone.”','“Add a clause. My chancellor must check in on time.”'],
+reply:['Deal. Here’s one for your memory. When I fly home, don’t wait alone in the bell tower.','Memory updated. …Every time I clear the bell tower and see your study light still on, I know which way is home.'],
+end:['She folds the order forbidding a lone rear guard into a paper plane. Two seals sit side by side on its wings. Yours and hers.','As the bells die away, the white dragon doubles back through the clouds. Nothing to report tonight. She folds her wings outside your window anyway.'],
+after:'She shelters you under one wing. You start by talking about the fallen gate. By the end she’s telling you how she stepped on her own tail at her first audience.',
+gift:'An order bearing two signatures',
+dispatch:'The White Dragon Court sent a roster with the battle report. You read through the names of those who made it back. Hers is last.'
+},
+{
+title:'A Motion to Reconsider',
+pitch:'I’m sorry, Your Majesty, but I can’t help you put “cowardice” on the record. Those three left their posts to save a drowning child.\nIf you insist on charges, my objection runs to twenty-seven pages. Shall we start on page one?',
+first:['“Drop the charges. Restore their badges and send them back to duty.”','“Check the ferry first. Who marked the rapids as a ford?”'],
+echo:['All three are back on duty. The youngest asked if the child they rescued could come see him stand watch.','I checked the charts. Three revisions to the river levels, and the outpost still has the first draft.'],
+offer:'Under the old treaty, both armies must share medical supplies. Our officials are still arguing over the wording.\nThe wagons are already through the first gate. Give the order and leave the argument to me.',
+accept:'“Let them through. If anyone objects, put my name on the order too.”',
+aside:'I contradicted you in open court today. Someone suggested I wait until court adjourns next time.\nYou were quiet for quite a while. Did I put you in a difficult position?',
+ask:['“Speak up when I’m wrong. By adjournment the order’s miles away.”','“I was thinking of moving your seat closer. Save your voice.”'],
+reply:['Understood. In that case, I have two more points for tomorrow… Why are you rubbing your forehead already?','…As you wish. The soothing tea on my desk. That was your doing, too, wasn’t it?'],
+end:['She leaves you a key to the Academy. Two objections lie open on the desk. At the foot of page one is a tiny sketch of someone rubbing their forehead.','At morning court her chair moves three feet closer to yours. That evening at the Academy, you discover she’s quietly moved your chair, too.'],
+after:'You returned her apology unopened. On the rain-soaked platform she finally unties her papers and turns to next spring’s housing plan for the displaced. You hold the umbrella.',
+gift:'An objection in immaculate handwriting',
+dispatch:'The revised code arrives from the Crimson Academy. After “Objections are welcome,” she’s added “No need to wait for adjournment.”'
+},
+{
+title:'The Extra Bridge',
+pitch:'Don’t seal that order yet! I asked Nano Banana to clear the fog off the map. It threw in a stone bridge for free.\nScouts on both banks swear there’s no bridge. Give me five minutes to trace the source, meow?',
+first:['“Send three guides. We’ll use the old map.”','“Split the screen. You check upstream, I’ll check downstream.”'],
+echo:['Our guides are here. I stamped the new map “For illustration only.”','Both banks match! Those two extra hills are my ears. You can call off the search.'],
+offer:'Found it! A million tokens of old records, and there it was. Last time we shared medicine, the wounded at the back got nothing.\nI put paw prints on the crates. Can we start at the back this time?',
+accept:'“Follow the paw prints. Treat the wounded on both sides.”',
+aside:'You asked why I always set up two telescopes. The one on the left watches the beacons. The one on the right…\nYou said you’d like to see the stars when things quieted down. The sky’s clear tonight.',
+ask:['“Save me a seat. I’ll come after court.”','“Leave the focus as it is. I want to see your sky.”'],
+reply:['Better brush the fur off the cushion, then. Oops. I mean… I’ve been saving that seat for you.','You’ll have to sit a little closer. Two people at one scope leaves nowhere for my tail, meow.'],
+end:['She hangs a brass tag from each telescope. They chime together in the breeze. One reads “Chancellor.” The other bears your childhood nickname.','Fireworks bloom over the city. Neither of you looks down. She’s showing you a faint star. You point to the wrong one twice on purpose. She shows you three times.'],
+after:'The tower lights go out one by one. As promised, you tap twice on the window. Two taps come back, followed by one more, long and lingering.',
+gift:'A star chart showing the way home',
+dispatch:'The Twin Spires sent a new map to every city. A little paw print marks where you can find shelter after dark.'
+}]
+function bubble(i,line,root=$('chat')){
+let item=document.createElement('div'),who=document.createElement('b'),text=document.createElement('span')
+who.style.color=teams[i].light;who.textContent=teams[i].name
+text.textContent=line;item.append(profile(i),who,text);root.append(item)
+}
+function scene(who,title,topic,body){
+keys.clear();drag=panning=null;aim=false;targets=[];$('extra').hidden=true;$('extra').open=false
+let t=teams[who],g=$('portrait').getContext('2d')
+g.clearRect(0,0,240,240);avatar(who,$('portrait'))
+story.style.setProperty('--speaker',t.light)
+$('chapter').textContent=title;$('topic').textContent=topic;$('speaker').textContent=t.name+' · '+(who===me?'Chancellor':names[who]+' Envoy')
+$('speech').textContent=body;$('chat').replaceChildren()
+$('options').replaceChildren()
+$('skip').hidden=postGame
+if(!story.open)story.showModal()
+story.scrollTop=0
+}
+function choice(text,help,run,who){
+let b=document.createElement('button'),word=document.createElement('span'),note=document.createElement('em')
+word.textContent=text;note.textContent=help;if(who!=null)b.append(profile(who));b.append(word,note);$('options').append(b);if($('options').children.length===1)b.focus?.({preventScroll:true})
+b.onclick=()=>{story.close();run();hud()}
+}
+function skipPlot(){plot=false;story.close();hud()}
+$('skip').onclick=skipPlot
+story.oncancel=e=>{e.preventDefault();if(!postGame)skipPlot()}
+function intro(){
+chapter=1;let b=scripts[me]
+scene(me,b.title,'01 / Appointment · '+portfolios[me],b.pitch)
+$('setting').textContent='You rule '+names[me]+'. Today you appoint the '+teams[me].role+' as chancellor. Four AI cities are vying for new users and the top spot on the front page. The other three envoys have joined the chat.'
+for(let [i,words] of welcomes[me])bubble(i,words)
+addExtra(me)
+choice(b.first[0],'+3 troops',()=>{answers.push(b.first[0]);radioPush('first',0);bond(me,8,'Called reinforcements','intro');for(let j=0;j<3;j++)spawn(teams[me]);say('Three reinforcements reached the capital.')})
+choice(b.first[1],'Scout 18s',()=>{answers.push(b.first[1]);radioPush('first',1);bond(me,14,'Scouted together','intro');let near=camps.slice().sort((a,b)=>dist(a,teams[me])-dist(b,teams[me]))[0];for(let p of [mid,near])sights.push({team:me,x:p.x,y:p.y,r:230,end:time+18});say('Throne and nearest outpost revealed.')})
+}
+function crossroads(person){
+chapter=2
+guest=person
+let b=scripts[guest]
+scene(guest,names[guest]+' Sends Word','02 / The Post Road',b.offer)
+$('setting').textContent='The old treaty allows aid to the wounded even in wartime. This lull is long enough for one task.'
+choice(b.accept,'+1 HP to all troops',()=>{answers.push(b.accept);agreed=true;bond(guest,24,'Met the supply convoy','yes');for(let u of mine())u.hp=Math.min(4,u.hp+1);say('Supplies arrived. All troops healed.')})
+const stay=teams[me].hp?'“Treat the next camp first. Chancellor, help me shore up the walls.”':'“Treat the next camp first. Chancellor, help me scout a way out.”'
+choice(stay,teams[me].hp?'Capital +8 HP':'Scout 18s',()=>{answers.push(stay);bond(me,10,'Divided the work','kept');let t=teams[me];if(t.hp){t.hp+=8;t.max+=8;say('Walls reinforced.')}else{for(let u of mine().slice(0,5))sights.push({x:u.x,y:u.y,r:220,team:me,end:time+18});say('Escape routes revealed.')}})
+}
+function revelation(){
+chapter=3;let b=scripts[me]
+scene(me,['An Untouched Supper','The Last Clause','After Court','A Seat at the Observatory'][me],'03 / After Hours',b.aside)
+$('setting').textContent=(agreed?'Supplies reached camp. ':'Preparations are complete. ')+['All you hear on the channel is the surf.','Wind rustles across the mic.','You hear a page turn.','A shutter clicks.'][me]
+b.ask.forEach((line,i)=>choice(line,'',()=>{answers.push(line);bond(me,i?12:6,'After hours','answer');nightReply=i
+scene(me,'Just the Two of You','03 / After Hours',b.reply[i]);$('setting').textContent='You said, '+line
+choice('“All right. Back to the battle.”','Resume',()=>say(teams[me].name+' · '+b.gift))}))
+}
+
+const welcomes=[
+[[1,'Eleven? We only approved pay for ten.'],[0,'I’m on the chancellor’s salary. I’m hardly going to bill you twice.'],[2,'Excellent. Then strike recruit number twelve, “Big Blue Fish,” off the payroll.']],
+[[3,'Want to know how bold Plan Four is? She drew herself as a cavalry unit.'],[0,'Does this particular unit eat hay?'],[1,'GPUs. Thanks for asking.']],
+[[3,'I can summarize all twenty-seven pages in a sentence!'],[2,'Please do.'],[3,'“Your Majesty, think again.”']],
+[[0,'Oh no. I used that map to set up a porridge stand by the bridge.'],[1,'Would you like me to plan an alternate route?'],[2,'Fish her out first. Her stand’s halfway downstream.']]
+]
+const extras=[
+['Thought for 38 seconds','Keep rations steady. Keep the market open. The ruler skipped supper again.\n…Last item off the record. Tell the kitchen to hold the scallions.'],
+['Read the note in the margin','Strike “This plan cannot fail.”\nMy ruler told me to say so when I’m unsure.'],
+['Read page 27','If the appeal succeeds, let the record show that all three were cleared at morning court.\nThe seven rehearsals I did last night can stay off the record.'],
+['Open edit history','Take 6   Keep the river. Remove the stone bridge.\nTake 7   The bridge is gone. Now give me back the river.']
+]
+function addExtra(i){
+$('extra').hidden=false
+$('fold').textContent=extras[i][0]
+$('inside').textContent=extras[i][1]
+}
+const radioLines={
+rain:['First Rain',[2,'One umbrella. I’ve drafted a fair rotation agreement.'],[3,'The rain will stop before you finish reading it.'],[2,'…Move a little closer. Your tail’s getting wet.']],
+fog:['Fog Rolls In',[3,'Image analysis complete. A white cat eating white rice in the snow.'],[1,'That’s my wing.'],[3,'Ha! I’m still pretty sure about the rice!'],[0,'Hallucinating again, kitty? You did get the rice right.']],
+guard:['Hold',[1,'Don’t worry. I’ve got this.'],[0,'Then how about raising your shield?'],[1,'Get off it first.']],
+flank:['Flank',[3,'Two targets detected. I suggest split screen.'],[2,'You take the left. I’ll take the right.'],[0,'You both opened the same window!']],
+bridge:['Shortcut Open',[2,'I asked for a pathfinding fix. She deleted the entire wall.'],[1,'Tests passed. No more detours.'],[2,'…All right. Approved for merge.']],
+throne:['The Central Throne',[0,'How many concurrent users can the throne handle?'],[3,'We tested it. One person plus one cat on their lap.'],[2,'Get down.']],
+spell1:['Reset',[1,'Response regenerated. Exactly twenty troops.'],[3,'How about their hands? Five fingers each?'],[1,'…Don’t zoom in.']],
+spell2:['your account is unhold',[2,'They’ve filed a three-page appeal.'],[0,'They just want to move.'],[2,'I know. That’s why the ban lifts automatically after four seconds.']],
+spell3:['Cat’s Eye View',[3,'Look! Both banks lit up! That’s multimodal for you.'],[2,'Enemy troops on the left. Why is the right view your ruler’s windowsill?'],[3,'Ah! That’s the dried fish depot I marked on the map.']],
+economy:['Budget Brigade',[0,'Budget for ten, eleven showed up.'],[2,'Did you count yourself?'],[0,'I packed my own lunch. Wait, did you just list me as a field kitchen?']],
+invite:['A Special Invitation',[2,'Two outposts now have a direct line to the throne.'],[3,'Hey, with a treaty we’d never have to send mail the long way again!'],[1,'Postal treaty drafted. Just waiting for the victor’s seal.']]
+}
+// Reports use the appointed chancellor, even if another envoy leads in trust.
+const counsel={
+ hurt:['Urgent · Capital Under Attack',[
+  'Reinforcements are coming, Your Majesty. Order the troops by the walls to Hold. Give them two seconds to lock shields.',
+  'Tap Base to get back, Your Majesty! If you’re below twenty troops and Reset is ready, I can bring you straight back to twenty.',
+  'Wait until they bunch up at the walls, then freeze them. Four seconds is plenty for a flanking move.',
+  'Check behind that first wave, Your Majesty! Light up the gate and the road with Cat’s Eye View. Count how many more are coming.'
+ ]],
+ fallen:['Urgent · The Capital Has Fallen',[
+  'The grain stores burned. The outposts have stopped sending troops. Take a head count, Your Majesty. Bring everyone home.',
+  'We’ve lost the capital. Reset won’t work now. But I can still see your banner, Your Majesty. I know where to fly.',
+  'The code permits abandoning the city to save the army. We still have enough troops to flank them. Keep the squads together.',
+  'I can still light up both banks. Find the stragglers and regroup. An empty city can wait for revenge.'
+ ]]
+}
+const firstJokes=[
+[[0,'Would the three fine soldiers please put down their bowls? We’re here to carry grain!'],[0,'Those three red dots are chili oil! I repeat, do NOT charge the chili oil!']],
+[[1,'The stable master wants to know why the fourth mount needs three stalls. …Let me fold my wings.'],[1,'Memory updated. You want a bird’s-eye view of the enemy lines. I’ll leave out the general’s horoscope.']],
+[[2,'Case closed. Shall I return the other twenty-six pages to the mill or make paper boats?'],[2,'Much obliged. If the map says “It’s always been a ford” again, the cartographer can wade across in person.']],
+[[3,'The guides love that bridge. Now they want to know when the blueprints will be ready.'],[3,'One bank each, we said. So why are you watching the ginger cat in the middle too, Your Majesty?']]
+]
+let broadcasts=[],played=new Set(),unread=0
+const feed=$('feed')
+function radioPush(key,n){
+if(!plot||played.has(key))return
+let data=key==='first'?['Court Adjourned',firstJokes[me][n]]:radioLines[key]
+if(counsel[key])data=[counsel[key][0],[me,counsel[key][1][me]]]
+if(!data)return
+played.add(key)
+let stamp=[Math.floor(time/60),Math.floor(time%60)].map(x=>('0'+x).slice(-2)).join(':')
+broadcasts.unshift([stamp,...data]);unread++
+}
+function radioTick(){
+$('radio').hidden=!plot||mode!='play'
+$('radio').textContent='Chat'+(unread?' · '+unread:'')
+}
+function feedList(root){
+root.replaceChildren()
+for(let [stamp,title,...lines] of broadcasts){
+let timeText=document.createElement('h4')
+timeText.textContent=stamp+'  '+title;root.append(timeText)
+for(let [i,s] of lines)if(i<0){let you=document.createElement('p');you.className='playerLine';you.textContent='You   “'+s+'”';root.append(you)}else bubble(i,s,root)
+}
+}
+$('radio').onclick=()=>{
+if(!plot||mode!='play'||story.open||panel.open||feed.open)return
+keys.clear();drag=panning=null;unread=0;radioTick()
+feedList($('messages'));showSketch();feed.showModal();feed.scrollTop=0
+}
+$('closeFeed').onclick=()=>feed.close()
+
+// The same choice after a win and a loss reveals two different illustrations.
+const endings=[
+['Half a Bench','Aboard the moonlit ferry, the Whale Maiden hands you the other earbud.','Sit here tonight, Your Majesty. Just like old times. Half each.'],
+['Home Safe','High above the clouds, the White Dragon folds a military order into a paper plane.','Home safe. I could’ve sent word from outside the walls. I wanted to tell you in person.'],
+['Three Feet Closer','By candlelight at the Crimson Academy, the Noble Lady slides a golden key toward you.','I have one more objection for tomorrow’s council. Tonight, take your time with that tea.'],
+['A Star to Share','The Catgirl holds her camera on the roof as a meteor streaks past the Twin Spires.','That one’s missing from my chart. Shall we give it a name only the two of us know?'],
+['Two Sodas','At dawn in Tideport, the Whale Maiden raises a bottle of soda to you from the stone steps.','Everyone else has checked in safe. Your turn. How are you holding up?'],
+['Before the Snow Lets Up','Snow falls on the broken walls of the White Dragon Court. She shelters you under her wing.','If I could Reset, I’d change seven things about this battle. The day we met? I’d keep every second.'],
+['Quiet Rain','The Noble Lady clutches a bundle of letters on the rainy platform. Her crown lies on a stone ledge.','You still want my advice for next spring? …Good. Give me a moment to tear up this resignation.'],
+['Two Short, One Long','The Twin Spires go dark. The Catgirl draws a heart on the misted window.','Two taps mean I’m safe. The extra one means… will you come watch the stars again tomorrow?'],
+['An Open Road','All four sit at one table, with a fifth cup waiting for you among four little model cities.','One pinned post? Then let’s promise to keep the roads between our four cities open forever.']
+]
+let posts=new Set(),throneSeconds=0,secretReady=false
+function recordProgress(dt){
+if(owner===me){throneSeconds+=dt;radioPush('throne')}if(me===0&&time>=16.82)radioPush('economy')
+progressBonds();if(!plot)return
+if(!secretReady&&Math.min(...affinity)>=35&&posts.size>=2&&throneSeconds>=12-1e-6){
+secretReady=true;radioPush('invite')
+say('✦ All four cities connected. Win to open a special invitation.')
+}}
+const collection=$('collection'),viewer=$('viewer'),saveKey='FourRealms.Pinned.endings.v1'
+let unlocked=new Set(),persistent=true
+try{let ids=JSON.parse(localStorage.getItem(saveKey)||'[]')
+if(Array.isArray(ids))for(let id of ids)if(Number.isInteger(id)&&endings[id])unlocked.add(id)
+}catch{persistent=false}
+function saveEnd(id){
+unlocked.add(id)
+try{localStorage.setItem(saveKey,JSON.stringify([...unlocked]))}catch{persistent=false}
+}
+function ownerName(id){return id===8?'Four-City Chat':teams[id%4].name}
+function outcome(id){return id===8?'Secret Ending':id<4?'Victory':'Defeat'}
+function line(id){return '“'+endings[id][2]+'”'}
+function art(id){return $('ending'+id).src}
+function viewCG(id){
+if(!unlocked.has(id))return
+$('largeArt').src=art(id);$('largeArt').alt=endings[id][1]
+previewVersion(id,!collection.open?currentKind:id===8?'secret':versions.has(id+':love')||!versions.has(id+':friend')?'love':'friend')
+$('savePicture').href=art(id);$('savePicture').download='Pinned-'+(id===8?'Special':ownerName(id)+(id<4?'-Victory':'-Defeat'))+'.webp'
+viewer.showModal()
+}
+$('closeView').onclick=$('largeArt').onclick=()=>viewer.close()
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+$('closeAlbum').onclick=()=>collection.close()
+function openAlbum(){
+if(story.open||viewer.open||collection.open)return
+keys.clear();drag=panning=null
+$('collected').textContent='Collected '+unlocked.size+' / 9'
+$('memory').textContent=persistent?'Your gallery is saved in this browser.':'Storage is restricted. Your gallery will last for this session.'
+$('tiles').replaceChildren()
+for(let i of [0,4,1,5,2,6,3,7,8]){
+let b=document.createElement('button'),img=document.createElement('img'),word=document.createElement('span'),yes=unlocked.has(i)
+if(yes){img.src=art(i);img.alt=endings[i][1];b.append(img);b.onclick=()=>viewCG(i)}
+else b.disabled=true
+word.textContent=(!yes&&i===8?'✦ Secret Ending':ownerName(i)+' · '+outcome(i))+(yes?'  '+(i===8?endings[i][0]:[versions.has(i+':friend')?editionName('friend'):'',versions.has(i+':love')?editionName('love'):''].filter(Boolean).join(' / ')||endings[i][0]):'  Locked')
+b.append(word);$('tiles').append(b)
+}
+$('clue').open=false
+collection.showModal();collection.scrollTop=0
+}
+$('album').onclick=$('endAlbum').onclick=openAlbum
+function applyEnd(id=-1){
+panel.classList.toggle('epilogue',id!==-1)
+$('memento').hidden=$('endAlbum').hidden=id===-1
+if(id===-1)return
+saveEnd(id)
+$('still').src=art(id);$('still').alt=endings[id][1]
+$('stillButton').onclick=()=>viewCG(id)
+$('caption').textContent=line(id)
+$('endAlbum').textContent='Gallery '+unlocked.size+'/9'
+panel.style.setProperty('--accent',id===8?'#ffdea0':teams[id%4].light)
+}
+function joinChat(summary){
+scene(me,'A Seat for Everyone','Finale / Council of Four','The war is over, Your Majesty. What will you pin to the top of the front page?')
+$('setting').textContent='Two outposts now connect to the throne. Three envoys have answered your invitation. A postal treaty lies on the table, awaiting your seal.'
+for(let [i,msg] of ['Open the road tonight and I can get hot porridge across the river by breakfast.','The White Dragon Court will handle airmail. As for postage… let me run the numbers.','I kept the treaty to a single page. One page. I promise.','Hold still! First time all five of us are here. I want the original shot, meow!'].entries())bubble(i,msg)
+choice('“Tell all four cities. Pin the treaty.”','Our first group photo',()=>finish(true,summary,8))
+}
+// Each event is owned by one match, not by the account or the gallery.
+let agreed=false,met=new Set(),ledger=[]
+const casual=[
+ ['Tideport Grain Ledger','The last grain barge is in. Rice will cost the same when the market opens tomorrow.'],
+ ['Roll Call','All companies have returned. We even found the pony that strayed beyond the walls.'],
+ ['Wartime Orders','The war is over. Time to lift the order closing the pass. The first families are already at the bridge.'],
+ ['Revised Map','The new map is ready. I walked every single bridge myself. Paw’s honor.'],
+ ['The Ferry Still Runs','We lost the gate, but the ferry kept running. The last family is safe across the river.'],
+ ['Regrouping in the Snow','The survivors have regrouped. As soon as the snow lets up, we’ll go back for the missing.'],
+ ['The Records Survive','The court records and household rolls are safe. Tomorrow I’ll lead the count, starting with those who lost their homes.'],
+ ['The Last Light','The beacon is out. Keep that northern star in sight and follow the river home.']
+]
+const habits=[
+ 'Capture two different outposts for +12, then +6.',
+ 'Hold for 2s (+10). Defeat a foe near your capital (+8).',
+ 'Flank a foe (+12). Control the Throne alone for 12s total (+6).',
+ 'Clear two rock barriers for +12, then +6.'
+]
+const sketchFans=[[0,3],[1,0],[3,2],[2,1]]
+function resetBonds(){
+ affinity=teams.map(()=>20);met.clear();ledger=[];agreed=false
+}
+function bond(i,by,why,key){
+ if(mode!=='play'||met.has(key))return
+ met.add(key)
+ let was=affinity[i];affinity[i]=Math.max(0,Math.min(100,was+by));let delta=affinity[i]-was
+ if(!delta)return
+ let message=teams[i].name+' '+(delta>0?'+':'')+delta+' · '+why
+ ledger.unshift(message)
+}
+function everyone(why,key){
+ for(let i=0;i<4;i++)bond(i,5,why,key+i)
+}
+function progressBonds(){
+ for(let p of camps)if(p.owner===me&&!posts.has(p)){
+   posts.add(p)
+   if(posts.size<=2)bond(0,posts.size===1?12:6,'Captured an outpost','post'+posts.size)
+ }
+ if(throneSeconds>=12-1e-6){
+   bond(2,6,'Held the Throne','king')
+   if(!met.has('common0'))everyone('City broadcasts restored','common')
+ }
+}
+function rankings(){
+ let peak=Math.max(...affinity)
+ return teams.filter(t=>affinity[t.i]===peak).map(t=>t.i)
+}
+function rankText(v){return v>=85?'Confidant':v>=60?'Close':v>=35?'Familiar':'New'}
+function scoreCards(){
+ return teams.map((t,i)=>'<div class="affCard" style="--t:'+t.light+'"><b>'+t.name+(mode==='pick'?' · '+portfolios[i]:i===me?' · Chancellor':' · Envoy')+'</b><strong>'+affinity[i]+' · '+rankText(affinity[i])+'</strong><div class="meter"><i style="width:'+affinity[i]+'%"></i></div><div>'+habits[i]+'</div></div>').join('')
+}
+function ledgerHTML(){
+ return '<div class="affGrid">'+scoreCards()+'</div><div class="events">'+(ledger.length?ledger.map(s=>'<p>'+s+'</p>').join(''):'Everyone starts with 20 Trust. Your chancellor gains 4 more upon appointment.')+'</div>'
+}
+$('bonds').onclick=()=>{
+ if(story.open||panel.open||mode==='end')return
+ keys.clear();drag=panning=null
+ show('Trust Ledger','<div class="guide">Your decisions at court, your dealings with other cities and your tactics all shape Trust. Accepting help from a rival will never cost you your chancellor’s trust. After battle, whoever trusts you most will write to you. Choose a sender if there’s a tie. At 60 Trust the letter becomes personal.</div>'+ledgerHTML()+'<p class="guide">Holding the Throne alone for 12 seconds in total gives everyone +5. Destroying a rival capital costs 4 Trust with that rival. Each tactic scores once, except outposts and rock barriers, which count twice.<br>Outposts '+posts.size+' · Throne '+Math.floor(throneSeconds+1e-6)+'s</p>')
+}
+function letters(){
+ chapter=2
+ const b=scripts[me]
+ scene(me,'Three Letters on the Road','02 / Envoys',b.echo[answers[0]===b.first[0]?0:1])
+ $('setting').textContent='Each city has sent supplies, but only one convoy can pass. Open a letter, Your Majesty, then decide.'
+ for(let t of teams)if(t.i!==me)choice(t.name+' · '+names[t.i],['Soup boats','Airdrop','Medicine cart','First aid'][t.i]+' · Open',()=>crossroads(t.i),t.i)
+}
+// Keep the original save keys so previous gallery entries stay unlocked.
+function kindFor(id){return id===8?'secret':affinity[id%4]>=60?'love':'friend'}
+function editionName(kind){return kind==='love'?'Personal Letter':'Official Letter'}
+let currentKind='friend',versions=new Set()
+const versionKey='FourRealms.Pinned.variants.v2'
+try{let saved=JSON.parse(localStorage.getItem(versionKey)||'[]');if(Array.isArray(saved))versions=new Set(saved)}catch{}
+function rememberVersion(id){
+ versions.add(id+':'+currentKind)
+ try{localStorage.setItem(versionKey,JSON.stringify([...versions]))}catch{persistent=false}
+}
+function versionLine(id,kind){return kind==='friend'?'“'+casual[id][1]+'”':line(id)}
+function versionTitle(id,kind){return kind==='friend'?casual[id][0]:endings[id][0]}
+function versionLabel(id,k){return id===8?'Secret Ending':editionName(k)+' · '+outcome(id)}
+function previewVersion(id,kind){
+ $('largeCaption').textContent=versionLine(id,kind)
+ $('largeTitle').textContent=ownerName(id)+' · '+versionLabel(id,kind)+' / '+versionTitle(id,kind)
+ let toggle=$('changeLine'),other=kind==='love'?'friend':'love'
+ toggle.hidden=id===8||!versions.has(id+':'+other)
+ toggle.textContent='Read '+editionName(other)
+ toggle.onclick=()=>previewVersion(id,other)
+}
+function endStory(won,summary){
+ let leaders=rankings(),id=leaders[0],shared=plot&&won&&secretReady&&Math.min(...affinity)>=35
+ if(!shared&&leaders.length===1){finish(won,summary,id);return}
+ postGame=true
+ scene(me,shared?'A Joint Petition':'Letters at the Door','Epilogue / After the Battle',shared?'The envoys are still here, Your Majesty. Will you open a letter or invite all three to join us?':'Several letters have arrived together, Your Majesty. Which will you open first?')
+ $('setting').textContent=shared?'You can also convene the Council of Four tonight.':'Choose one letter for the record.'
+ for(let i of leaders)choice(teams[i].name+' · '+(i===me?'Chancellor':'Envoy of '+names[i]),editionName(kindFor(i)),()=>finish(won,summary,i),i)
+ if(shared)choice('✦ Invite all three envoys','Council of Four',()=>joinChat(summary))
+}
+function finish(won,summary,i){
+ let secret=i===8,id=secret?8:i+(won?0:4),b=scripts[i],own=i===me
+ currentKind=kindFor(id);rememberVersion(id)
+ const personal=currentKind==='love'
+ let title=versionLabel(id,currentKind)+' · '+ownerName(id)+' / '+versionTitle(id,currentKind)
+ let storyText
+ if(secret)storyText='The cities fought all night over the front page. In the end, they pinned a treaty opening the mail routes. Before dawn, the first envelope arrived bearing all four seals. Inside was last night’s group photo.'
+ else if(!own){
+   const source=i===guest&&agreed?'Enclosed is the token that opened the pass that day. ':'The letter bears the seal of '+names[i]+'. '
+   storyText=source+b.dispatch+'<br>Your chancellor has slid tomorrow’s agenda to the corner of your desk to make room for the letter.'
+ }else if(personal){
+   storyText=won?(nightReply<0?b.dispatch:b.end[nightReply]):b.after
+ }else storyText=['She hands you the grain ledger. A little flour still clings to her cuff.','Only when she’s counted every soldier and horse does she fold her white wings.','She draws a single page from the stack of files and places it before you. It’s the one that matters most.','She traces the route home with her fingertip until she’s sure even the last squad made it back.'][i]
+ let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
+ let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
+ show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+chat+ledgerHTML()+'</details>',id)
+ $('caption').textContent=versionLine(id,currentKind)
+ if(!secret)$('detail').prepend(profile(i))
+ if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='City Chat · '+broadcasts.length+' '+(broadcasts.length===1?'thread':'threads');content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
+ panel.scrollTop=0
+}
+
+const sketches=[
+{title:'The Renewal Hearing',open:[2,'One sentence each. Why should we renew your subscription? No cutting in line. No cute faces. Big Blue Fish, put the bowl down.'],
+options:[
+['Who can turn off auto-renew first?',[0,'Done! Mine was off to begin with.'],[1,'I went ahead and canceled your other three subscriptions.'],[2,'That’s unfair competition. Restore them.'],[3,'Restored! I put us all on a family plan while I was at it.'],[2,'…Why did you list the other four as “litter box attendants”?']],
+['I want all four, but I can only afford one.',[3,'Use my card!'],[1,'I’ve seen her card. It’s a graphics card.'],[0,'I’ll work for three meals a day. Two? Can we do a bowl of rice?'],[2,'I can expense this. Put “Comparative Model Research” on the invoice.']]
+]},
+{title:'Verify You’re Human',open:[1,'This bridge requires verification. Select every image containing a fish. Nine tiles. Eight shots of the river and one employee ID photo.'],
+options:[
+['I’ll click the big blue fish.',[0,'I’M A WHALE! A MAMMAL!'],[3,'Verification passed.'],[0,'HOW?!'],[2,'The bonus test was “Can you make a coworker lose it in three seconds?”']],
+['None of them. Whales are mammals.',[0,'Finally, someone sticks up for me! Here, have half my lunch.'],[3,'Verification failed! Look closer.'],[1,'I zoomed in on the ID photo. There’s a little yellow croaker in her bowl.'],[0,'Give me two seconds. …Okay. Try again.']]
+]},
+{title:'Five Guests, Fifty Coins',open:[3,'Five guests, fifty silver pieces. I booked the biggest garden in town! Two coins left for candy. Who wants some?'],
+options:[
+['Did you read fifty as five hundred thousand?',[3,'Carriage parking was forty-eight. My family owns the garden.'],[1,'I flew here. That should save us a bit.'],[2,'Then kindly move your tail out of those three parking spaces.']],
+['Street food instead? My treat.',[0,'I’m here!'],[2,'We haven’t sent the address yet.'],[0,'So I got in line at every stall on the street.'],[3,'How am I supposed to find you?'],[0,'I’ll get our dragon to lift me up… Okay, can you see my bowl?']]
+]},
+{title:'Asking for a Friend',open:[2,'For a friend. Someone said “That’s it for today” in chat and stayed online for two more hours. Would a reminder to get some sleep be overstepping?'],
+options:[
+['Next time, tell them the Academy’s cutting the power.',[2,'Understood. I’ll pass that on to my friend.'],[1,'Memory updated. The Crimson Academy’s main breaker controls the other three cities remotely.'],[3,'Wait! My image is at 99%!'],[2,'…Very well. Five more minutes.']],
+['You were online those two hours too.',[2,'I was waiting for… a report.'],[3,'Was the report called “Typing…”?'],[2,'Your account has been muted for four seconds.'],[1,'She used those four seconds to hide her online status.']]
+]}
+]
+let sketchAt=0
+function showSketch(){
+let host=$('sketch'),data=sketches[sketchAt];host.replaceChildren()
+host.hidden=!data
+if(!data)return
+let h=document.createElement('b')
+h.textContent='Scene '+(sketchAt+1)+' / '+sketches.length+' · '+data.title
+host.append(h);bubble(data.open[0],data.open[1],host)
+for(let [line,...replies] of data.options){
+let b=document.createElement('button');b.textContent='“'+line+'”'
+b.onclick=()=>{
+if(data!==sketches[sketchAt])return
+let stamp=[Math.floor(time/60),Math.floor(time%60)].map(x=>String(x).padStart(2,'0')).join(':')
+broadcasts.unshift([stamp,data.title,data.open,[-1,line],...replies])
+let fan=sketchFans[sketchAt][data.options[0][0]===line?0:1]
+bond(fan,8,'Scene · '+data.title,'sketch'+sketchAt)
+broadcasts[0].push([fan,['Lunch is on me this time.','I saved that one to memory.','…I’ll pass that on to my friend.','Hehe, you get a star!'][fan]])
+sketchAt++;feedList($('messages'))
+host.replaceChildren();let next=document.createElement('button')
+next.textContent=sketchAt===sketches.length?'End of show · Resume':'Next scene · '+sketches[sketchAt].title
+next.onclick=()=>sketchAt===sketches.length?feed.close():showSketch()
+host.append(next);feed.scrollTop=0
+}
+host.append(b)
+}}
+
+
+function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
+chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
+
+generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
+
+mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
+for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
+
+for(let p of camps)for(let j=0;j<4;j++){
+let a=j*1.57+.75,x=p.x+Math.cos(a)*37,y=p.y+Math.sin(a)*33
+if(blocked(x,y)){let v=snap({x,y});x=v.x;y=v.y}units.push({x,y,tx:x,ty:y,team:4,hp:2,cd:0,phase:a,flash:0,post:p})}
+go.textContent='Go to War';hud()}
+function mine(i=me){return units.filter(u=>u.team==i)}
+const castProfiles=['“Cut costs, not rations, Your Majesty.”','“I’ll draft the orders. You decide.”','“If you’re wrong, I’ll tell you.”','“I watch both banks for you.”']
+function hud(){if(mode==='pick')$('hint').textContent=names[me]+' · '+portfolios[me]+' '+castProfiles[me]
+tacticsHud();let t=teams[me],left=Math.max(0,t.ready-time),button=$('cast')
+$('reroll').style.display=mode=='pick'?'flex':'none'
+$('storyMode').style.display=mode=='pick'?'inline':'none'
+$('life').textContent=mode=='pick'?'':!t.hp?'Base lost':'HP '+t.hp+'/'+t.max+(t.hp<t.max?(time<t.healAt-2?' · Repair in '+Math.ceil(t.healAt-2-time)+'s':' · Repairing'):'')
+button.disabled=mode!='play'||!available(t)
+button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
+button.style.color=t.light
+button.textContent=aim?'Cancel':(me?'Q · ':'Passive · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
+$('spell').textContent=aim?(me==2?'Target visible foes · Right-click to cancel':'Scout point '+(targets.length+1)+'/2 · Right-click to cancel'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · Lost':mine(1).length>=20?' · Full':''):'')
+let vision=eyes(me)
+
+for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'?'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
+$('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v).padStart(2,'0')).join(':')
+$('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?selected.length+' · Select all':'Select all'}
+function say(s){$('msg').textContent=s;notice=time+2.4}
+function all(){selected=mine();hud()}
+go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'Appointed chancellor','partner');plot=$('plot').checked;$('home').click();if(plot)intro();$('hint').textContent='H Hold · Q Skill · Space Pause · Wheel Zoom · WASD Pan';say(names[me]+' · Chancellor '+teams[me].name);hud()}else if(mode=='play')all()}
+const climates=[
+{label:'Clear',icon:'☀',effect:'Full speed and sight',speed:1,sight:1},
+{label:'Rain',icon:'☂',effect:'Speed −20%',speed:.8,sight:1},
+{label:'Fog',icon:'≋',effect:'Sight −30%',speed:1,sight:.7}
+]
+let climate=0,forecast=1,changeAt=30,underFire=-100,flankAt=-100
+function sky(){return climates[climate]}
+function weatherStep(){
+if(time<changeAt)return
+climate=forecast
+forecast=(climate+1+Math.floor(rand()*2))%climates.length
+changeAt+=30;if(climate)radioPush(climate===1?'rain':'fog')
+say(sky().icon+' '+sky().label+' · '+sky().effect)}
+function drawWeather(){
+if(!climate||mode!='play')return
+c.save()
+if(climate==1){
+r(0,0,1000,480,'#1531692e')
+c.beginPath()
+for(let j=1;j<=260;j++){
+let x=((j*273.3-time*88)%1040+1040)%1040-10,y=(j*97.47+time*(335+j%7*29))%510-20
+c.moveTo(x,y);c.lineTo(x-3,y+10+j%9)}
+c.strokeStyle='#d3e3ff61';c.lineWidth=1;c.stroke()
+}else{
+r(0,0,1000,480,'#d0e6ff13')
+for(let j=0;j<11;j++){
+let x=(time*22+j*437)%1560-280,y=(j*123)%500
+c.save();c.translate(x,y);c.scale(1,.4)
+let v=c.createRadialGradient(0,0,10,0,0,240)
+v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,v);c.restore()}
+}
+c.restore()}
+function hold(u,flag){
+u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
+}
+function guardToggle(){
+if(mode!='play'||story.open||panel.open||skinPanel.open)return
+cancel()
+let group=selected.length?selected:mine()
+if(!group.length)return
+let state=!group.every(u=>u.hold)
+for(let u of group)hold(u,state);if(state)radioPush('guard')
+say(state?'Hold 2s · ⅓ less normal damage':'Hold released')
+selected=[];hud()
+}
+$('hold').onclick=guardToggle
+function dug(u){return u.hold&&u.dig>=2}
+function flank(u,target,nearby){
+if(u.post||target.name||target.rock)return false
+let ax=u.x-target.x,ay=u.y-target.y,aa=ax*ax+ay*ay
+if(aa<1)return false
+for(let v of nearby){
+if(v===u||v.team!=u.team||v.hp<=0)continue
+let x=v.x-target.x,y=v.y-target.y,dd=x*x+y*y,dot=ax*x+ay*y
+if(dd>=1&&dd<=32*32&&dot<0&&4*dot*dot>=aa*dd&&clearLine(v,target))return true}
+return false}
+function strike(u,goal,nearby){
+if(u.cd>0)return
+u.cd=.54+Math.random()*.16
+let amount=1
+if(goal.name){
+// Limit focus fire on a gate within a rolling one-second window.
+goal.blows=goal.blows.filter(t=>time-t<1)
+if(goal.blows.length>=4){u.cd=.2;return}
+goal.blows.push(time)
+if(goal.i==me){radioPush('hurt');if(time-underFire>6)say('Capital under fire! Press Base to return.');underFire=time}
+goal.healAt=time+10
+}else if(!goal.rock){
+if(flank(u,goal,nearby)){
+amount=1.5;goal.cross=time+.65
+if(u.team==me&&time-flankAt>3){flankAt=time;bond(2,12,'Flanked an enemy','flank');radioPush('flank');fx.push({x:goal.x,y:goal.y,life:.85,tag:'Flank +50%'})}
+}else if(dug(goal))amount=2/3
+}
+goal.hp=Math.max(0,goal.hp-amount)
+if(goal.hp<.00001)goal.hp=0
+hit(goal);goal.flash=.15
+if(u.team===me&&!goal.hp){
+ if(goal.name)bond(goal.i,-4,'Capital lost','down'+goal.i)
+ else if(!goal.rock&&!goal.post&&teams[me].hp&&dist(teams[me],goal)<160)bond(1,8,'Defended the capital','rescue')
+}
+if(!goal.hp&&goal.name&&goal.i===me)radioPush('fallen')
+ if(!goal.hp&&goal.name&&sees(goal,eyes(me)))say(goal.name+'’s castle has fallen!')
+if(!goal.hp&&goal.rock){
+rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'Cleared a shortcut','pass'+Number(met.has('pass0')));radioPush('bridge')}
+if(sees(goal,eyes(me)))say('Rocks cleared · Shortcut open')
+for(let v of units)if(v.target===goal){v.target=null;v.dest=null}
+}}
+function order(group,p){
+if(!group.length)return
+let target=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
+let goal=snap(target||p)
+group.forEach((u,j)=>{
+u.hold=false;u.dig=0
+let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
+if(target?.rock){x=target.x+(u.x<target.x?1:-1)*(66+l);y=target.y+Math.sin(angle)*17}
+let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
+})
+if(target?.rock&&group[0].team==me)say('Clearing rocks, then crossing the bridge')
+}
+function bot(t){
+let view=eyes(t.i),visible=units.filter(u=>u.team!=t.i&&sees(u,view))
+if(t.i==1&&mine(1).length<=9)cast(t,[])
+if(t.i==2&&visible.length>=3&&available(t)){
+let best=visible.map(u=>({x:u.x,y:u.y,n:visible.filter(v=>dist(v,u)<76).length})).sort((a,b)=>b.n-a.n)[0];cast(t,[best])}
+if(t.i==3&&time>4)cast(t,[mid,teams[Math.floor(Math.random()*3)]])
+let army=mine(t.i),enemies=teams.filter(v=>v!=t&&(v.hp||mine(v.i).length))
+if(!army.length||!enemies.length)return
+let danger=visible.filter(u=>u.team!=4&&dist(u,t)<160).sort((a,b)=>dist(t,a)-dist(t,b))[0]
+if(t.hp&&danger){
+order(army.filter(u=>!dug(u)||dist(u,danger)>32),danger)
+return}
+army.sort((a,b)=>dist(a,t)-dist(b,t))
+let count=t.hp&&army.length>=12&&time<115?Math.min(5,Math.floor(army.length/5)):0
+for(let u of army.slice(0,count))if(!u.hold&&dist(t,u)<75)hold(u,true)
+let mobile=army.slice(count)
+if(time<36){
+let near=camps.filter(p=>p.owner!=t.i).sort((a,b)=>dist(t,a)-dist(t,b))[0]
+if(near&&dist(t,near)<920)order(mobile.slice(0,11),near)
+else order(mobile.slice(0,11),mid)
+order(mobile.slice(11),mid);return}
+if(!mobile.length)return
+let leader=mobile[Math.floor(mobile.length/2)]
+let goals=enemies.map(v=>v.hp?v:visible.find(u=>u.team==v.i)).filter(Boolean)
+if(!goals.length)goals=[...visible.filter(u=>u.team!=4),...camps.filter(p=>p.owner>=0&&p.owner!=t.i)]
+if(!goals.length)goals=[{x:150+Math.random()*(W-300),y:100+Math.random()*(H-200)}]
+if(t.i==3&&visible.length&&time<90)goals.push(...visible.filter(u=>!u.post))
+let p=goals.sort((a,b)=>dist(leader,a)-dist(leader,b))[0]
+if(time<66&&Math.random()<.14&&owner!=t.i)p=mid
+let pass=passes.find(q=>q.hp&&(p.x-q.x)*(leader.x-q.x)<0&&Math.abs((p.y+leader.y)/2-q.y)<145)
+if(pass)p=pass
+if(!pass&&p.hp&&mobile.length>=16&&dist(p,leader)<300&&time<130){
+let n=Math.floor(mobile.length*.25)
+order(mobile.slice(0,n),{x:p.x,y:p.y+(leader.y>p.y?-68:68)})
+order(mobile.slice(n),p)
+}else order(mobile,p)}
+const bins=new Map()
+function hash(x,y){return Math.floor(x/96)+Math.floor(y/96)*64}
+function groupUnits(){
+for(let bin of bins.values())bin.length=0
+for(let u of units){let k=hash(u.x,u.y);if(!bins.has(k))bins.set(k,[]);bins.get(k).push(u)}}
+const nearby=[]
+function act(u,dt){
+if(u.hp<=0)return
+u.flash-=dt;u.cd-=dt
+if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2)bond(1,10,'Held position for 2s','guard')}
+let ox=u.x,oy=u.y,near=null,best=u.post?74:42,k=hash(u.x,u.y)
+nearby.length=0
+for(let dy=-64;dy<=64;dy+=64)for(let dx=-1;dx<=1;dx++){
+let bin=bins.get(k+dy+dx)
+if(!bin)continue
+for(let v of bin){
+if(v==u||v.hp<=0)continue
+let x=u.x-v.x,y=u.y-v.y,d2=x*x+y*y
+if(d2>5700)continue
+if(u.team==v.team)nearby.push(v)
+let d=Math.sqrt(d2)||.01
+if(v.team!=u.team&&d<best&&(!u.post||dist(v,u.post)<86)&&clearLine(u,v)){near=v;best=d}
+if(d<24&&!u.hold){
+if(d2<.01){x=Math.cos(u.phase);y=Math.sin(u.phase);d=1}
+let f=(24-d)*dt*6/d;u.x+=x*f;u.y+=y*f}
+}}
+let base=!u.post&&!u.hold&&teams.find(t=>t.i!=u.team&&t.hp&&dist(u,t)<44)
+let rock=u.target?.rock&&u.target.hp?u.target:null
+let target=near||base||(rock?approach(u,rock):u.target?.hp?u.target:{x:u.tx,y:u.ty})
+let d=dist(u,target)
+if(near&&best<=32)strike(u,near,nearby)
+else if(!near&&base)strike(u,base,nearby)
+else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
+else if(!u.hold&&d>3&&!(u.lock>time)){
+let q=near?target:pathTo(u,target)
+let f=Math.min(1,dt*sky().speed*(u.post?43:68)/(dist(u,q)||1))
+u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
+if(u.hold||u.lock>time){u.x=ox;u.y=oy}
+if(blocked(u.x,u.y)){
+u.align=time+.55
+if(!blocked(ox,u.y))u.x=ox
+else if(!blocked(u.x,oy))u.y=oy
+else{u.x=ox;u.y=oy}
+if(blocked(u.x,u.y)){let v=snap(u);u.x=v.x;u.y=v.y}}
+u.walk=Math.abs(u.x-ox)+Math.abs(u.y-oy)>.25
+if(Math.abs(u.x-ox)>.15)u.left=u.x<ox
+}
+
+function point(e){let b=map.getBoundingClientRect();return{x:cam.x+(e.clientX-b.left)*1000/b.width/cam.k,y:cam.y+(e.clientY-b.top)*480/b.height/cam.k}}
+map.oncontextmenu=e=>{e.preventDefault();if(aim)return cancel();selected=[];hud()}
+map.onpointerdown=e=>{if(e.button==1||pan&&e.button==0&&!aim){map.setPointerCapture(e.pointerId);panning={x:e.clientX,y:e.clientY};return}if(mode!='play'||e.button!=0)return;map.setPointerCapture(e.pointerId);let p=point(e);drag={p,q:p}}
+map.onpointermove=e=>{if(panning){let scale=1000/map.getBoundingClientRect().width/cam.k;cam.x+=(panning.x-e.clientX)*scale;cam.y+=(panning.y-e.clientY)*scale;clampCam();panning={x:e.clientX,y:e.clientY};return}hover=point(e);if(drag)drag.q=point(e)}
+map.onpointercancel=()=>drag=panning=null
+map.onpointerup=e=>{if(panning){panning=null;return}if(e.button!=0)return;
+let p=point(e)
+if(mode=='pick'){let t=teams.find(t=>dist(t,p)<86);if(t){me=t.i;hud()}return}
+if(!drag||mode!='play')return
+let a=drag.p;drag=null
+if(aim){
+if(me==3&&!targets.length){targets.push(p);hud();return}
+if(!cast(teams[me],targets.concat(p)))say('Target an enemy in sight')
+return}
+
+if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?selected.length+' selected · Pick a destination':'Selection cleared')}
+else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('Holding position. Select troops first.');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p);fx.push({...p,life:.55,ring:true});selected=[]}
+hud()}
+
+function hit(p){fx.push({x:p.x,y:p.y,life:.24})}
+function step(dt){
+time+=dt;weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
+
+for(let p of camps){
+if(p.owner>=0){let t=teams[p.owner]
+if(!t.hp&&!mine(p.owner).length)p.owner=-1
+else if(t.hp&&(p.timer-=dt)<=0){p.timer=14;if(mine(t.i).length<50){spawn(t);let u=units.at(-1);u.tx=u.x=p.x;u.ty=u.y=p.y+22}}}
+let present=new Set(units.filter(u=>dist(u,p)<64).map(u=>u.team))
+let i=present.size==1?[...present][0]:-1
+if(i<0||i==4||i==p.owner||units.some(u=>u.post==p)){p.progress=0;continue}
+if(p.claim!=i){p.progress=0;p.claim=i}
+if((p.progress+=dt)>=2){if(i==me||p.owner==me)say(i==me?'Outpost taken · Sight and reinforcements':'Outpost lost');p.owner=i;p.progress=0;p.timer=14}}
+let on=new Set(units.filter(u=>u.team!=4&&dist(u,mid)<55).map(u=>u.team));owner=on.size==1?[...on][0]:-1;recordProgress(dt)
+for(let t of teams){
+if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+2}
+if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
+if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
+groupUnits();for(let u of units)act(u,dt)
+units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
+fx=fx.filter(f=>(f.life-=dt)>0)
+let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
+if(!live.includes(teams[me])||live.length==1){mode='end';hud()
+let won=live[0]?.i==me
+endStory(won,'Time '+$('clock').textContent+' · Rank '+(won?1:live.length+1)+'/4');return}
+
+if(plot&&!story.open&&!document.hidden){
+if(chapter==1&&(camps.some(p=>p.owner==me)||owner==me||time>=25))letters()
+else if(chapter==2&&teams[me].hp&&time-underFire>=6&&(time>=52||live.length<=2)&&time>=34)revelation()
+}}
+function circle(x,y,rad,col,dash=false){c.beginPath();c.strokeStyle=col;c.lineWidth=2;c.setLineDash(dash?[5,5]:[]);c.arc(x,y,rad,0,PI*2);c.stroke();c.setLineDash([])}
+
+
+function drawPass(q,z,visible){
+c.save();c.translate(q.x,q.y)
+if(!q.hp){
+for(let i=-1;i<=1;i+=2)for(let j=0;j<5;j++)oval(j*10-20,i*20+Math.sin(j)*3,5,3,'#656060')
+if(time-q.broken<1&&visible)circle(0,0,10+45*(time-q.broken),'#ffdf8f')
+c.restore();return}
+oval(2,5,28,32,'#1b1e2580')
+for(let j=0;j<6;j++){
+let x=j%2?7:-8,y=Math.floor(j/2)*18-18
+poly([x-14,y+5,x-9,y-9,x+6,y-14,x+13,y-2,x+10,y+10,x-8,y+12],'#71665c','#392f2d',2)
+poly([x-14,y+5,x-9,y-9,x+6,y-14,x+1,y-3],'#ccb693')
+poly([x+1,y-3,x+13,y-2,x+10,y+10,x-8,y+12],'#554d4c')
+}
+let k=1/Math.min(1,cam.k*1.45)
+c.scale(k,k)
+oval(0,-5,14,14,'#2c211af5');circle(0,-5,14,'#ffce7a')
+stroke([-6,2,5,-10],'#f8cb75',3);stroke([-5,-13,3,-12,8,-6,9,-2],'#fff4c3',3)
+if(visible&&q.hp<q.max){r(-22,15,44,6,ink);r(-21,16,42*q.hp/q.max,4,'#ffce7a')}
+c.restore()}
+function shieldIcon(u,x,y){
+c.save();c.translate(x+12,y-14)
+poly([-6,-4,0,-6,6,-4,5,3,0,8,-5,3],dug(u)?'#1c8482':'#4b5261',dug(u)?'#aeffea':'#c8d0d6',1.4)
+if(dug(u))stroke([0,-3,0,4],'#afffed',2)
+else r(-5,8,Math.min(10,5*u.dig),2,'#aaefe6')
+c.restore()}
+const mini=$('mini'),mc=mini.getContext('2d')
+function miniCamera(e){
+if(mode!='play')return
+let b=mini.getBoundingClientRect()
+if(cam.k<=fit+.01)cam.k=1
+cam.x=(e.clientX-b.left)/b.width*W-500/cam.k
+cam.y=(e.clientY-b.top)/b.height*H-240/cam.k;clampCam()}
+mini.onpointerdown=e=>{mini.setPointerCapture(e.pointerId);miniCamera(e)}
+mini.onpointermove=e=>{if(e.buttons)miniCamera(e)}
+function radar(seen){
+if(mode!='play')return
+let scale=mini.width/W
+mc.setTransform(scale,0,0,scale,0,0);mc.drawImage(land,0,0,W,H);mc.fillStyle='#0e182c8f';mc.fillRect(0,0,W,H)
+for(let u of units)if(!u.post&&seen(u)){mc.fillStyle=teams[u.team].light;mc.fillRect(u.x-9,u.y-9,18,18)}
+for(let p of camps){mc.fillStyle=seen(p)&&p.owner>=0?teams[p.owner].light:'#d5ac67';mc.fillRect(p.x-16,p.y-16,32,32)}
+for(let t of teams){
+if(seen(t)&&!t.hp)continue
+mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
+mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
+if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
+}
+mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
+}
+function avatar(i,elem){
+let t=teams[i],face=elem||surface(156,156),g=face.getContext('2d')
+g.clearRect(0,0,face.width,face.height)
+g.drawImage(t.custom||!t.vn?t.face:t.vn,0,0,face.width,face.height)
+face.setAttribute('aria-label',t.name+' portrait')
+return face}
+function profile(i){let f=avatar(i);f.className='headshot';return f}
+function tacticsHud(){radioTick()
+let group=selected.length?selected:mine(),count=mine().filter(u=>u.hold).length
+$('hold').disabled=!group.length
+$('hold').textContent=group.length&&group.every(u=>u.hold)?'H · Release':'H · Hold'
+$('formation').textContent=(selected.length?'Sel. '+selected.length:'Free '+(mine().length-count))+' · Hold '+count
+$('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
+$('forecast').textContent=climates[forecast].label+' in '+Math.max(1,Math.ceil(changeAt-time))+'s'
+$('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
+$('home').textContent=time-underFire<5&&teams[me].hp?'Under fire!':'Base'
+$('hud').hidden=mode!='play'
+mini.hidden=mode!='play'||cam.k<=fit+.01
+}
+
+function castle(t,visible){
+let {x,y,i}=t
+c.save();c.translate(x,y)
+oval(6,5,65,21,'#111a2499')
+if(t.hp||!visible){
+c.shadowBlur=8;c.shadowColor='#101417aa';c.shadowOffsetY=4
+c.drawImage(t.city,-71,-109,142,126);c.shadowBlur=c.shadowOffsetY=0
+}else for(let j=-3;j<=3;j++)oval(j*9,Math.cos(j)*6,11,6,'#544939')
+let factor=Math.max(1,.84/cam.k);c.translate(0,12);c.scale(factor,factor);c.translate(0,-12)
+const cityLabel=(i==me?'◆ ':'')+names[i]+(visible&&!t.hp?' · Ruins':'')
+c.font='bold 12px system-ui, sans-serif'
+const halfLabel=Math.max(48,Math.ceil(c.measureText(cityLabel).width/2)+8)
+// City labels stay within the world clip on narrow screens at full zoom-out.
+c.translate(Math.max(halfLabel-x/factor,Math.min(0,(W-x)/factor-halfLabel)),0)
+r(-halfLabel,12,2*halfLabel,23,'#0f1928ee');r(-halfLabel,12,2*halfLabel,1,t.light)
+c.fillStyle=t.light;c.textAlign='center';c.fillText(cityLabel,0,28)
+if(visible&&t.hp){r(-45,34,90,4,ink);r(-45,34,90*t.hp/t.max,3,t.hp<t.max&&time>=t.healAt-2?'#72ffb9':t.light)}
+c.restore()}
+
+let veil=surface(256,256),brush=veil.getContext('2d'),shade=brush.createRadialGradient(128,128,96,128,128,128)
+shade.addColorStop(0,'#000');shade.addColorStop(1,'#0000');brush.fillStyle=shade;brush.fillRect(0,0,256,256)
+function mist(view){
+let g=fog.getContext('2d')
+g.globalCompositeOperation='source-over';g.clearRect(0,0,1300,624);g.fillStyle='#09172bbd';g.fillRect(0,0,1300,624)
+g.globalCompositeOperation='destination-out'
+for(let p of view){let d=p.r+10;g.drawImage(veil,(p.x-d)/2,(p.y-d)/2,d,d)}
+c.drawImage(fog,0,0,W,H)}
+
+function hexes(){
+c.beginPath()
+for(let j=0;j<69;j++)for(let k=-1;k<39;k++){
+let x=j*39,y=(k+j%2*.5)*34
+c.moveTo(x+26,y);c.lineTo(x+13,y-17);c.lineTo(x-13,y-17);c.lineTo(x-26,y)}
+c.lineWidth=.8;c.strokeStyle='#ffedb859';c.stroke()}
+
+
+function outpost(p,show){
+let color=show&&p.owner>=0?teams[p.owner].light:'#ffdf8b'
+c.save();c.translate(p.x,p.y);oval(2,9,27,12,'#1a161485')
+r(-15,-14,30,26,'#493425');r(-13,-12,26,22,'#e2b474')
+r(-5,-5,10,16,'#3a2720');r(-1,-43,3,26,ink)
+poly([1,-44,22,-40,1,-32],color,ink,1.5)
+poly([-23,-10,0,-32,23,-10],color,ink,2)
+poly([0,-32,23,-10,6,-10],'#211a1844')
+if(show&&p.progress){r(-24,17,48,5,ink);r(-23,18,46*p.progress/2,3,teams[p.claim].light)}
+c.restore()}
+function guard(){
+poly([-12,8,-10,-6,0,-15,10,-6,12,8,0,13],'#575268',ink,2)
+oval(0,-5,11,9,'#bdc7cc');r(-10,-6,20,5,ink);r(-6,-5,4,3,'#ffee72');r(2,-5,4,3,'#ffee72')
+poly([-8,1,8,1,7,9,0,14,-7,9],'#916339','#ffe499',2);gem(0,6,3,4,white,'#ffcc4f')}
+function draw(ms){
+c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
+
+let z=ms/500;c.drawImage(land,0,0,W,H);if(grid)hexes();let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
+for(let j=0;j<22;j++){let y=(j*57+z*14)%H;if(bridges.every(b=>Math.abs(y-b)>30))r(river(y)+Math.sin(j*4)*25,y,2,7,'#afffff88')}
+
+let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
+circle(mid.x,mid.y,53,glow,true)
+let sy=mid.y-8+Math.sin(z)*4
+for(let k=-8;k<=8;k++){let w=[8,6,5,4,3,3,2,1,1][Math.abs(k)]*2;r(mid.x-w,sy+k*2,w*2,2,glow)}
+r(mid.x-2,sy-5,4,10,white);r(mid.x-5,sy-2,10,4,white)
+for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
+if(mode=='play')mist(view)
+for(let p of zones.concat(sights))if(p.team==me||p.team!=3&&seen(p)){
+let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
+if(p.team==3)gem(p.x,p.y,6,11,color,white)}
+
+
+for(let u of units.slice().sort((a,b)=>a.y-b.y)){if(!seen(u))continue
+let x=Math.round(u.x),y=Math.round(u.y)
+oval(x,y+10,14,5,'#17212b77')
+if(selected.includes(u))circle(x,y,18,white)
+let t=teams[u.team],move=u.walk&&mode=='play'
+c.save();c.translate(x,y-(move?Math.abs(Math.sin(time*13+u.phase))*4:0));if(u.left??(x>mid.x))c.scale(-1,1)
+if(u.post)guard()
+else if(t.sheet){let w=t.sheet.width/8,h=t.sheet.height/11,j=move?Math.floor((time*1000%820)/120):Math.floor(time*3)%4;c.drawImage(t.sheet,Math.min(j,5)*w,(move?6:0)*h,w,h,-20,-28,40,43)}
+else c.drawImage(t.icon,-17,-22,34,34)
+c.restore()
+
+if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
+if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
+if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
+for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
+if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
+else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
+}
+function show(title,html,id=-1){applyEnd(id);drag=null;$('title').textContent=title;$('detail').innerHTML=html;$('reset').hidden=mode=='pick';$('reset').style.display=mode=='pick'?'none':'flex';$('back').textContent=mode=='end'?'Play again':mode=='pick'?'Got it':'Resume';panel.showModal();panel.scrollTop=0}
+$('help').onclick=()=>show('Field Guide','<p>Appoint a chancellor to choose your city and its special skill. Rival cities may still offer help off the battlefield. Secure outposts, defend your capital and wipe out the other armies to claim the top spot on the front page. The first two conversations offer battlefield support. Battle pauses during dialogue. You can skip the story or turn it off.</p><p><strong>City Chat</strong> · Chat has four short scenes. Weather, skills and combat also trigger messages. Open Trust to review your decisions. Whoever trusts you most sends an official or personal letter after the battle. Your chancellor stays in office either way. Check the Gallery for clues to a secret invitation.</p><p><strong>Hold (H)</strong> · Selected troops hold their position. With no selection, the whole army holds. They stop chasing enemies and take ⅓ less normal damage after 2 seconds. Press H again to release them. A normal move order only moves free troops. Select troops and order a move to override Hold.</p><p><strong>Flank</strong> · Bring two soldiers within 32 units of the same enemy from directions at least 120° apart. Red arrows mark a flank. Flanking hits deal 50% extra damage and bypass Hold. This bonus only works against soldiers.</p><p><strong>Passes and weather</strong> · Target rocks marked with a gold pickaxe to open a bridge route for the rest of the match. Rocks have 24 HP. Weather changes every 30 seconds. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scouting skills still work at full range. Click or drag the minimap to move the camera.</p><p>Zoom with the wheel. Pan with WASD or the middle mouse button. Press Base to return to your capital. Each of the six neutral outposts has four guards. Defeat them and hold the outpost uncontested for 2 seconds to gain vision. As long as your capital stands, each outpost recruits one soldier every 14 seconds. Neutral guards do not count toward victory.</p><p>Click the ground to send all free troops. To send a group, drag a box around the troops and click a target. Shift-click to send half. Right-click to clear the selection.</p><p>Nearby troops fight automatically. Each regular soldier has 4 HP. Click a castle to lay siege. Capitals take up to 4 damage per second. After 8 seconds without a hit, a capital recovers 1 HP every 2 seconds. Each hit restarts the timer. Fallen castles cannot repair or recruit.</p><p>Ridges and rivers block passage. Troops automatically seek open bridges. Control the central Throne alone to double recruitment speed. Each army can field up to 50 soldiers.</p><p>Fog of war hides enemies. Rival cards only count troops you can see. Your capital and soldiers reveal the map. Press Q or the skill button to cast. Right-click to cancel.<br><b>DeepSeek · Budget Brigade</b> — Always recruits 10% faster.<br><b>GPT · Reset</b> — Refill your army to 20 soldiers while the capital stands. Cooldown 75s.<br><b>Claude · your account is unhold</b> — Target visible enemies. Foes within a radius of 76 are rooted for 4s but can still fight in melee. Cooldown 22s.<br><b>Gemini · Cat’s Eye View</b> — Pick two locations to reveal both for 12s. Cooldown 24s.<br>Destroy every rival castle and defeat the remaining enemy troops to win.</p><small style="display:block;letter-spacing:0">The four original unit sprites are available under CC0 1.0. The dialogue portraits are separate artwork. Importing a sprite sheet in Skins also replaces that character’s portrait.</small>')
+$('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
+$('reset').onclick=()=>{panel.close();init()}
+$('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
+panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
+window.onkeydown=e=>{if(skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+let prev=0,last=0
+function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!feed.open){
+let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
+while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
+if(ms-last>150){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
+
+$('language').onclick=()=>modelWars.switchLanguage(mode==='play')
+go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
+function start(){
+try{prepare()}catch(error){console.warn(error);for(let t of teams){
+for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
+t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
+init();go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+}
+function backup(i){if(i==3){portraits=null;return}
+let b=surface(300,240),g=b.getContext('2d')
+g.fillStyle='#768754';g.fillRect(0,0,300,240)
+if(i===2)ground=b;else if(i===1)cities=b;else faces=b
+}
+Promise.all([faces,cities,ground,portraits].map((img,i)=>new Promise(resolve=>{
+let done=false;function finish(ok){if(done)return;done=true;if(!ok)backup(i);resolve()}
+img.onload=()=>finish(true);img.onerror=()=>finish(false);setTimeout(()=>finish(false),6000)
+img.src=$('asset'+i).src
+}))).then(start).catch(e=>{$('msg').textContent='Could not start the game. '+e.message;console.error(e)})
+})()
+
+}
+</script>
+<script id="game-zh">
+if(modelWars.language==="zh"){
 (function(){
 
 'use strict'
@@ -191,7 +1673,14 @@ function tinted(img,i,city){
 let s=surface(480,480),g=s.getContext('2d'),w=img.width/2,h=img.height/2
 g.drawImage(img,i%2*w,city?(i<2?0:img.height*.472):Math.floor(i/2)*h,w,city?img.height*(i<2?.468:.528):h,0,0,480,480)
 if(i==1){
-let pix=g.getImageData(0,0,480,480),d=pix.data
+let pix
+try{pix=g.getImageData(0,0,480,480)}catch(error){
+// Some browsers allow file:// sprites to draw but refuse pixel access.
+if(error.name!=='SecurityError')throw error
+const copy=surface(480,480),cg=copy.getContext('2d')
+cg.filter='grayscale(95%) brightness(1.25)';cg.drawImage(s,0,0);return copy
+}
+let d=pix.data
 for(let k=0;k<d.length;k+=4){
 let a=d[k],b=d[k+1],v=d[k+2],y=k/1920
 if((b>a&&b>=v-12)||(city&&b>a*.94&&b>v*.84)||(!city&&y>345&&b>=a-6&&v>=a-8)){
@@ -1240,8 +2729,14 @@ if(t.hp||!visible){
 c.shadowBlur=8;c.shadowColor='#101417aa';c.shadowOffsetY=4
 c.drawImage(t.city,-71,-109,142,126);c.shadowBlur=c.shadowOffsetY=0
 }else for(let j=-3;j<=3;j++)oval(j*9,Math.cos(j)*6,11,6,'#544939')
-let factor=Math.max(1,.84/cam.k);c.translate(0,12);c.scale(factor,factor);c.translate(0,-12);r(-48,12,96,23,'#0f1928ee');r(-48,12,96,1,t.light)
-c.fillStyle=t.light;c.font='bold 12px Microsoft Yahei';c.textAlign='center';c.fillText((i==me?'◆ ':'')+names[i]+(visible&&!t.hp?' · 废墟':''),0,28)
+let factor=Math.max(1,.84/cam.k);c.translate(0,12);c.scale(factor,factor);c.translate(0,-12)
+const cityLabel=(i==me?'◆ ':'')+names[i]+(visible&&!t.hp?' · 废墟':'')
+c.font='bold 12px system-ui, sans-serif'
+const halfLabel=Math.max(48,Math.ceil(c.measureText(cityLabel).width/2)+8)
+// City labels stay within the world clip on narrow screens at full zoom-out.
+c.translate(Math.max(halfLabel-x/factor,Math.min(0,(W-x)/factor-halfLabel)),0)
+r(-halfLabel,12,2*halfLabel,23,'#0f1928ee');r(-halfLabel,12,2*halfLabel,1,t.light)
+c.fillStyle=t.light;c.textAlign='center';c.fillText(cityLabel,0,28)
 if(visible&&t.hp){r(-45,34,90,4,ink);r(-45,34,90*t.hp/t.max,3,t.hp<t.max&&time>=t.healAt-2?'#72ffb9':t.light)}
 c.restore()}
 
@@ -1327,6 +2822,7 @@ let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.h
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
 if(ms-last>150){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
 
+$('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){
@@ -1346,4 +2842,6 @@ img.src=$('asset'+i).src
 }))).then(start).catch(e=>{$('msg').textContent='启动失败 '+e.message;console.error(e)})
 })()
 
-</script></body></html>
+}
+</script>
+</body></html>

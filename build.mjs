@@ -1,25 +1,82 @@
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
-process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const read=name=>fs.readFileSync('src/'+name,'utf8').replace(/^\uFEFF/,'').replaceAll('\r','')
-const assets=fs.readdirSync('assets').filter(t=>/^(asset|ending)\d\.webp$/.test(t)).sort()
-if(assets.length!==13)throw Error('13 assets required')
-fs.mkdirSync('dist',{recursive:true})
-for(const edition of ['Desktop','Mobile']){
- const mobile=edition==='Mobile', label=mobile?'手机版':'电脑版'
- const css=[read('game.css'),read('bonds.css'),mobile?read('mobile8.css'):''].join('\n')
- const js=read('game.js').replace('/* BONDS */',()=>read('bonds.js')).replace('/* MOBILE */',()=>mobile?read('mobile8.js'):'')
- new Function(js)
- for(const offline of [true,false]){
- const target=offline?'dist/Pinned-'+edition+'.html':edition.toLowerCase()+'.html'
- const jump=offline?'':'<a id="switchEdition" href="'+(mobile?'desktop':'mobile')+'.html">切换至'+(mobile?'电脑':'手机')+'版</a>'
- const html=read('layout.html').replace('<!-- SWITCH -->',jump).replace('<small>唯一置顶</small>','<small>唯一置顶 · '+label+'</small>')
- const images=assets.map(file=>{
- let path='assets/'+file
- if(offline)path='data:image/webp;base64,'+fs.readFileSync(path).toString('base64')
- return '<img hidden '+(file.includes('ending')?'loading="lazy" ':'')+'id="'+file.split('.')[0]+'" src="'+path+'">'
- }).join('\n')
- fs.writeFileSync(target,'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111a28"><title>四境城邦 · 唯一置顶 | '+label+'</title><style>\n'+css+'\n</style></head><body>\n'+html+'\n'+images+'\n<script>\n'+js+'\n</script></body></html>\n')
- console.log('Built',target)
- }
+process.chdir(fileURLToPath(new URL('.', import.meta.url)))
+const read = name => fs.readFileSync('src/' + name, 'utf8').replace(/^\uFEFF/, '').replaceAll('\r', '')
+const assets = fs.readdirSync('assets').filter(t => /^(asset|ending)\d\.webp$/.test(t)).sort()
+if (assets.length !== 13) throw Error('13 assets required')
+const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version
+fs.mkdirSync('dist', {recursive: true})
+
+// Translate once at build time. Keys can include adjacent JS for dynamic sentences.
+// The two lexicons stay separate so a short UI label cannot alter a story line.
+function localizer(file) {
+  const entries = JSON.parse(read(file))
+  const keys = Object.keys(entries).sort((a, b) => b.length - a.length)
+  if (!keys.length || keys.includes('')) throw Error('Empty translation key in ' + file)
+  const re = new RegExp(keys.map(s => s.replace(/[.*+?^$@{}()|[\]\\]/g, '\\$&')).join('|'), 'g')
+  return text => text.replace(re, key => entries[key])
+}
+const ui = localizer('en-controls.json')
+const story = localizer('en-story.json')
+const src = read('game.js')
+const first = src.indexOf('const portfolios=')
+const last = src.indexOf('function init(){sketchAt=')
+if (first < 0 || last <= first) throw Error('Story boundaries missing')
+const engine = ui(src.slice(0, first)) + story(src.slice(first, last)) + ui(src.slice(last))
+function checkEnglish(text, part) {
+  const leftovers = text.split('\n').filter(l => /[\u3400-\u9fff]/.test(l) && !l.trim().startsWith('//'))
+  if (leftovers.length) throw Error(part + ' contains untranslated text\n' + leftovers.join('\n'))
+}
+function buildLanguage(english, mobile, offline) {
+  const lang = english ? 'en' : 'zh'
+  const translate = english ? ui : text => text
+  const js = (english ? engine : src)
+    .replace('/* BONDS */', () => translate(read('bonds.js')))
+    .replace('/* MOBILE */', () => mobile ? translate(read('mobile8.js')) : '')
+    .replace('go.disabled=true;', () =>
+      "$('language').onclick=()=>modelWars.switchLanguage(mode==='play')\ngo.disabled=true;")
+  new Function(js)
+  const other = mobile ? 'desktop' : 'mobile'
+  const label = english ? (mobile ? 'Desktop' : 'Mobile') : (mobile ? '电脑版' : '手机版')
+  const link = offline ? '' : '<a id="switchEdition" href="'+other+'.html?v='+version+'">'+label+'</a>'
+  const button = english
+    ? '<button id="language" lang="zh-CN" title="Switch to Chinese">中文</button>'
+    : '<button id="language" lang="en" title="切换到英文">EN</button>'
+  let markup = read(english ? 'en-layout.html' : 'layout.html').replace('<!-- SWITCH -->', link)
+  if (english) {
+    checkEnglish(markup, 'layout')
+    checkEnglish(js, mobile ? 'mobile' : 'desktop')
+    markup = '<style>\n' + read('en.css') + '\n</style>\n' + markup
+  }
+  markup = markup.replace('<button id="bonds">', button + '<button id="bonds">')
+  if (!markup.includes('id="language"')) throw Error('Missing language switch')
+  return {
+    layout: '<template id="layout-'+lang+'">\n'+markup+'\n</template>',
+    game: '<script id="game-'+lang+'">\nif(modelWars.language==="'+lang+'"){\n'+js+'\n}\n</script>'
+  }
+}
+for (const edition of ['Desktop','Mobile']) {
+  const mobile = edition === 'Mobile'
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css')].join('\n')
+  for (const offline of [true,false]) {
+    const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
+    const en = buildLanguage(true, mobile, offline)
+    const zh = buildLanguage(false, mobile, offline)
+    const images = assets.map(file => {
+      let path = 'assets/'+file
+      if (offline) path = 'data:image/webp;base64,' + fs.readFileSync(path).toString('base64')
+      return '<img hidden '+(file.includes('ending')?'loading="lazy" ':'')+'id="'+file.split('.')[0]+'" src="'+path+'">'
+    }).join('\n')
+    const preview = offline ? '' : '<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v='+version+'">'
+    fs.writeFileSync(target, [
+      '<!doctype html><html lang="en"><head><meta charset="utf-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
+      '<meta name="theme-color" content="#111a28"><title>Model Wars</title>', preview,
+      '<style>\n'+css+'\n</style></head><body class="'+edition.toLowerCase()+'">',
+      '<noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>',
+      en.layout, zh.layout, images, '<script id="locale">\n'+read('locale.js')+'\n</script>',
+      en.game, zh.game, '</body></html>\n'
+    ].join('\n'))
+    console.log('Built',target)
+  }
 }
