@@ -1,0 +1,80 @@
+{
+  "zh": {
+    "label": "守望台",
+    "settings": [
+      "关闭",
+      "预警",
+      "自动暂停"
+    ],
+    "desc": "自由战中，四名同阵营敌兵连续向主城或哨站靠近时预警。仅凭可见动向估计，可能误判。自动暂停每 40 秒至多一次。",
+    "setting": "切换守望台模式",
+    "city": "主城",
+    "post": "哨站",
+    "dirs": [
+      "北",
+      "东北",
+      "东",
+      "东南",
+      "南",
+      "西南",
+      "西",
+      "西北"
+    ],
+    "warn": "疑似来袭",
+    "near": "即将接触",
+    "time": "秒",
+    "possible": "预计",
+    "aim": "查看守点",
+    "act": "派兵增援",
+    "notes": "从距守点 74 至 520 步内抽调最多六名机动兵。驻军、禁锢者、回防冲刺队和送信人不参与。不会消耗回防令。",
+    "hold": "就地驻防",
+    "holdHint": "令守点周围 74 步内最多十二名机动兵驻守，可获得防御加成。",
+    "cancel": "继续战斗",
+    "none": "暂未发现集结的敌军",
+    "entrenched": "就地驻防",
+    "from": "自",
+    "within": "约",
+    "refresh": "本次预警基于最近可见的脚程，地形和转向都会改变到达时间。",
+    "noneSave": "设置仅在本页有效",
+    "relief": "增援出发"
+  },
+  "en": {
+    "label": "Lookout",
+    "settings": [
+      "Off",
+      "Warn",
+      "Auto-pause"
+    ],
+    "desc": "In free battles, the lookout warns if four visible troops from one realm approach a capital or post together. Their course may change. Auto-pause triggers at most once every 40s.",
+    "setting": "Change lookout mode",
+    "city": "Capital",
+    "post": "Post",
+    "dirs": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "warn": "Possible attack",
+    "near": "Imminent",
+    "time": "s",
+    "possible": "ETA",
+    "aim": "Find position",
+    "act": "Send relief",
+    "notes": "Send up to six mobile troops 74–520 paces away. Guards, pinned troops, returning units and couriers stay put. This order does not spend Recall.",
+    "hold": "Hold here",
+    "holdHint": "Garrison up to 12 mobile troops within 74 paces for a defense bonus.",
+    "cancel": "Resume",
+    "none": "No visible columns approaching",
+    "entrenched": "Garrisoned",
+    "from": "from ",
+    "within": "~",
+    "refresh": "Estimated from movement in sight. Terrain and changes of course can change arrival times.",
+    "noneSave": "This setting lasts for this tab only.",
+    "relief": "Relief on the march"
+  }
+}

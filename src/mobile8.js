@@ -11,6 +11,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   let splitNext=false
   marchSplit=()=>splitNext
   const fingers=new Map()
+  touchInUse=()=>fingers.size>0
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
   drillTouchReset=(keepHalf=false)=>{

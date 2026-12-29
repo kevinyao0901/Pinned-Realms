@@ -8,6 +8,7 @@
         ["Victory", "Defeat all rival capitals and soldiers, or win the public vote. The court’s Battle rules let you change when voting starts or turn it off."],
         ["Front Page Vote", "Hold at least three posts with six troops alone inside the throne circle for 45s of support. Open the vote tally to send a squad or find the throne."],
         ["Chronicle", "Open Pause to see your troop count over time. After a free battle, use Replay to reveal all armies and jump to key events."],
+        ["Lookout", "Choose Warn or Auto-pause in Battle rules. Arcs point to a visible column approaching your post or capital. Open Pause to find the site, garrison troops or send relief. Estimates can be wrong."],
         ["Last stand", "Losing your capital stops recruitment. You can still win until your last soldier falls."],
         ["Free recruits", "Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],
         ["Repairs", "Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],
@@ -72,6 +73,7 @@
       "lead": "拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。",
       "items": [
         ["战局回放", "暂停可查看本军兵力变化。自由战结算后点「回看本局」，拖动时间轴或挑选战况，查看四军全图。"],
+        ["守望台", "战局规则可切换预警和自动暂停。守点外侧弧线指向接近的可见敌军。暂停后可定位、驻防或派援军。预警可能误判。"],
         ["第一步", "派一队人去抢最近的粮仓，主城门口留几人驻守。"],
         ["怎样获胜", "攻破其余三座主城并消灭残兵，或赢得首页公投。拜相台的「战局规则」可更改开票时刻或关闭公投。"],
         ["首页公投", "占有三座哨站，六人独占王座圈，支持累计满 45 秒当选。点公投查看票数、定位王座或派兵驰援。"],

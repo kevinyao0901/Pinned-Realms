@@ -1,0 +1,54 @@
+{
+  "zh": [
+    {
+      "warn": "陛下，照这脚程，敌军怕是冲咱们来的。臣算得准路程，算不准人心。",
+      "city": "主城守住了。犒军的面钱，怎么也比补城墙划算。",
+      "post": "哨站保住了！陛下，这笔驻守的本钱花得值。",
+      "feint": "瞧，他们转向了。白费了点算力，总比费兵强。"
+    },
+    {
+      "warn": "依眼下的动向，敌军可能来袭。陛下，臣再核一遍。",
+      "city": "主城守住了。已更新记忆，陛下这手调兵值得留档。",
+      "post": "哨站守住了。好消息就这一版，臣不打算重新生成。",
+      "feint": "军情有更新。敌军中途改道，前一稿请划掉。"
+    },
+    {
+      "warn": "敌军似在逼近。意图尚无定论，臣请陛下先行布防。",
+      "city": "主城无恙。对面递来的入城申请，臣已驳回。",
+      "post": "哨站仍归我方。守军请求添茶一壶，臣擅自准了。",
+      "feint": "敌军转向。证据不足，暂不认定为佯攻。"
+    },
+    {
+      "warn": "陛下，这队敌兵像是冲咱们来的。识图可不包读心喵。",
+      "city": "主城守住啦！放大瞧瞧，城头那面旗还好好地飘着。",
+      "post": "哨站稳了。给守军拍张合照吧？这回臣保证不添手指。",
+      "feint": "又看了一眼，他们拐弯了。耳朵可以放下啦。"
+    }
+  ],
+  "en": [
+    {
+      "warn": "They may be heading our way, Your Majesty. I can calculate distance. Intent is trickier.",
+      "city": "Our capital held. Noodles for the troops cost a lot less than a new wall.",
+      "post": "We kept the outpost! That garrison was worth every copper, Your Majesty.",
+      "feint": "They turned away. A little wasted compute beats losing troops."
+    },
+    {
+      "warn": "Their course suggests an attack, Your Majesty. Let me double-check.",
+      "city": "The capital held. Memory updated. Your troop movements are worth keeping on file.",
+      "post": "The outpost held. I’m happy with this answer. No need to regenerate.",
+      "feint": "An update. The column changed course. Discard my previous draft."
+    },
+    {
+      "warn": "They appear to be advancing. Intent remains uncertain. I advise preparing our defenses.",
+      "city": "The capital is secure. I’ve denied their application for entry.",
+      "post": "The outpost remains ours. I took the liberty of granting the guards another pot of tea.",
+      "feint": "They’re turning away. Insufficient evidence to call it a feint."
+    },
+    {
+      "warn": "Looks like they’re coming our way, Your Majesty. Image recognition can’t read minds.",
+      "city": "The capital held! Zoom in, Your Majesty. Our banner’s still flying.",
+      "post": "The outpost is safe. Group photo for the guards? No extra fingers this time, I promise.",
+      "feint": "Just checked. They turned! I can relax my ears now."
+    }
+  ]
+}

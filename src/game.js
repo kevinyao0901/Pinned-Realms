@@ -8,7 +8,7 @@ function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(
 function disk(x,y,w,h,col){for(let j=-h;j<=h;j+=2){let a=Math.round(w*Math.sqrt(1-j*j/(h*h)));r(x-a,y+j,a*2,2,col)}}
 const ink='#20203c',cream='#ffedcf',white='#fffef4'
 const teams=[['DeepSeek','鲸鱼娘','#70caff','#3885f1','#244cb3',137,131],['GPT','白龙娘','#ffffff','#edf2ff','#637089',863,131],['Claude','大小姐','#ffa178','#ef6846','#ac3841',137,370],['Gemini','猫娘','#d1a2ff','#a06bf0','#6033a6',863,370]].map(([name,role,light,color,dark,x,y],i)=>({name,role,light,color,dark,x,y,i}))
-let marchSplit=null
+let marchSplit=null,touchInUse=()=>false
 let me=0,mode='pick',units=[],time=0,selected=[],drag=null,owner=-1,fx=[],notice=0
 let seed=7388,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 function poly(p,col,line,w=1){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.closePath();c.fillStyle=col;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
@@ -638,7 +638,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -1011,7 +1011,7 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-honors.sample();election.update(dt)
+honors.sample();lookout.update();election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
@@ -1194,7 +1194,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads();engineers.mark();academy.draw();marchBook.overlay()
+lookout.draw(ms);drawSquads();engineers.mark();academy.draw();marchBook.overlay()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
@@ -1261,6 +1261,7 @@ let consumeSplit=()=>false
 /* PRINTS */
 /* ELECTION */
 /* HONORS */
+/* LOOKOUT */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){

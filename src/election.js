@@ -143,6 +143,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    lookout.settings(b)
     ballotPrints.link(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
