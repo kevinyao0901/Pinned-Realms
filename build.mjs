@@ -54,6 +54,8 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* CAMPAIGN */', () => read('campaign-art.js')+'\n'+read('finale-art.js')+'\n'+read('campaign.js')
       .replace('/* TEXT */', () => localizedData('campaign-ui',lang))
       .replace('/* STORY */', () => localizedData('campaign-tale',lang)))
+    .replace('/* DRILL */', () => ['formation-shapes.js','formation-assignment.js','positions.js','pennants.js','drill.js']
+      .map(file => read(file).replace('/* TEXT */', () => localizedData('drill-ui',lang))).join('\n'))
     .replace('/* MOBILE */', () => mobile ? translate(read('mobile8.js')) : '')
     .replace('go.disabled=true;', () =>
       "$('language').onclick=()=>modelWars.switchLanguage(mode==='play')\ngo.disabled=true;")
@@ -69,6 +71,7 @@ function buildLanguage(english, mobile, offline) {
   const mission = '<div id="missionStack" hidden><button id="mission"><b id="missionTitle"></b><small id="missionText"></small><i id="missionMeter"></i></button><button id="escort" hidden></button></div>'
   markup = markup.replace('<article>', () => '<article>'+mission)
     .replace('<button id="grid">','<button id="campaign" hidden></button><button id="grid">')+read('campaign.html')
+  markup = markup.replace('<span id="formation"></span>','<button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div>')+read('drill.html')
   if (english) {
     checkEnglish(markup, 'layout')
     checkEnglish(js, mobile ? 'mobile' : 'desktop')
@@ -83,7 +86,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)

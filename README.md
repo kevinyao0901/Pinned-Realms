@@ -8,6 +8,16 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 1.6 · Field orders
+
+Open **Squads** on the battlefield or press **F** to pause and plan a move. Send a **Line** across a bridge exit, drive a **Wedge** past a gap or send a **Pincer** around an enemy. **Mass** keeps the familiar rally order. Pincer does extra damage only when two soldiers actually flank the same enemy.
+
+Box a group, choose a formation and assign one of three flags. Tap a numbered button to select the surviving soldiers. Tap it again to find the flag. Each squad remembers its formation. A soldier can be on only one roster. To clear a roster, open Squads with no selection. On desktop, **Shift + 1–3** assigns a squad and **1–3** selects it. The game leaves browser tab shortcuts alone.
+
+Turn on **Hold on arrival** for ground orders. Each soldier stops chasing enemies on arrival and gains the normal Hold protection two seconds later. Tap the switch again for ordinary movement. Assaults, escorts and recalls keep their own orders.
+
+**点兵布阵**　点「编队」暂停。框选后选集结、横阵、锋矢或两翼，再编入一至三队。点队号选中幸存士兵，再点一次定位军旗。开启「抵达后驻守」可让每名士兵各自到位后开始防御。没有选兵时可解编。
+
 ### 1.5 · Letter Zero
 
 [Open the campaign](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=en) · [中文战役](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=zh)

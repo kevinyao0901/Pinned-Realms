@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.5.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.6.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -319,6 +319,93 @@ body.mobile #muster small{font-size:10px}
  #campaignMenu #campaignFoot{line-height:1.28}
 }
 
+#drillPanel{
+  color:#e5ecf3;background:linear-gradient(150deg,#202f43,#101925 76%);border:1px solid #897a63;
+  padding:18px;width:min(94vw,640px);max-height:94vh;max-height:94dvh;overflow:auto;
+  border-radius:15px;box-shadow:0 18px 70px #050b19aa;font:14px/1.5 system-ui,sans-serif;
+  text-align:left;letter-spacing:0;overscroll-behavior:contain
+}
+#drillPanel button{width:auto;margin:0;overflow-wrap:normal}
+#drillPanel::backdrop{background:#020916aa}
+.drill-header,#drillPanel .drill-policy{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#drillPanel b,#drillPanel small{display:block}
+#drillPanel #drillTitle{color:#ffe3a2;font:700 23px/1.25 Georgia,serif}
+#drillPanel small{color:#bacde0;font:12px/1.5 system-ui,sans-serif;letter-spacing:0}
+#drillPanel button,#hud #formation,#hud #squadBar button,#bar #squadBar button:not(#go){
+  font:600 14px/1.25 system-ui,sans-serif;letter-spacing:0;min-width:0;color:#eff6ff;
+  background:#20334a;border:1px solid #465f78;border-radius:8px;min-height:38px;padding:6px 9px;
+  box-shadow:inset 0 1px 0 #b8cff41a;display:flex;align-items:center;justify-content:center
+}
+#drillPanel button:disabled,#squadBar button:disabled{opacity:.44}
+#drillPanel #drillClose{background:#f9cb77;color:#192535;border-color:#f3c36a;font-weight:700;flex:none;padding-inline:16px}
+#drillPanel #drillPlans,#drillPanel #drillSlots{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#drillPanel #drillPlans{margin-top:14px}
+#drillPanel #drillPlans button{flex-direction:column;gap:3px;position:relative;padding:8px 2px}
+#drillPanel #drillPlans canvas{width:min(100%,112px);height:auto}
+#drillPanel button[aria-pressed=true],#hud #squadBar button[aria-pressed=true],#bar #squadBar button[aria-pressed=true]:not(#go){
+  color:#ffe8b3;border-color:#ffc868;background:linear-gradient(160deg,#414348,#3f3325);box-shadow:inset 0 -2px 0 #ffbe42
+}
+#drillPanel .drill-policy{margin:10px 0;min-height:48px}
+#drillPanel #drillNote{font-size:14px;line-height:1.4;color:#daebf5;margin:0;text-indent:0}
+#drillPanel #drillHold{flex:0 0 auto;white-space:normal;max-width:37%;text-align:center}
+#drillPanel #drillSlots{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #435469;padding-top:12px}
+#drillSlots>div{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px}
+#drillPanel #drillSlots b{grid-column:1/-1;color:var(--army);text-align:center;font-weight:700}
+#drillPanel #drillSlots button{padding:5px 1px;font-size:13px}
+#drillPanel #drillSlots button:last-child:not(:disabled){color:#ffe1a3;border-color:#8a7959}
+#drillPanel #drillQuote{color:var(--army);margin:14px 0 6px}
+#hud #formation{min-height:32px;font-size:13px;color:#ffdf9a}
+#squadBar{display:flex;align-items:center;gap:4px}
+#squadBar[hidden],#hud #squadBar[hidden],#bar #squadBar[hidden]{display:none!important}
+#hud #squadBar button,#bar #squadBar button:not(#go){font-variant-numeric:tabular-nums;min-height:32px;min-width:37px;padding:4px 6px;white-space:nowrap}
+body.mobile #bar #squadBar{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+body.mobile #bar #squadBar:not([hidden])~#go{grid-column:3/5;font-size:13px}
+body.mobile #bar #squadBar button:not(#go){height:var(--touch);min-height:32px;min-width:0;padding:2px 0;font-size:12px}
+body.mobile #hud #formation{padding:2px;white-space:nowrap;font-size:12px;min-height:var(--touch);text-align:center}
+body.mobile[data-box=on] #hud #formation{color:#91ffdf}
+@media(orientation:landscape) and (min-height:500px) and (min-width:680px){
+ body.mobile #bar #squadBar{grid-column:1}
+ body.mobile #bar #squadBar:not([hidden])~#go{grid-column:2}
+}
+@media(max-width:530px){
+ #drillPanel{padding:12px}
+ #drillPanel #drillPlans,#drillPanel #drillSlots{gap:4px}
+ #drillPanel #drillPlans button{font-size:12px}
+ #drillPanel #drillNote{font-size:13px}
+ #drillPanel #drillHold{font-size:12px}
+ #drillPanel #drillSlots{grid-template-columns:1fr;padding-top:8px}
+ #drillPanel #drillSlots>div{grid-template-columns:1.1fr 1fr 1fr}
+ #drillPanel #drillSlots b{grid-column:auto;font-size:13px;text-align:left}
+ #drillPanel #drillQuote{font-size:12px;margin-top:10px}
+ #drillPanel #drillTitle{font-size:20px}
+ #drillPanel #drillCounts{font-size:11px}
+ #drillPanel #drillClose{padding-inline:8px}
+}
+@media(orientation:landscape) and (max-height:490px){
+ #drillPanel{padding:8px 12px}
+ #drillPanel .drill-header>div{display:flex;align-items:center;gap:8px}
+ #drillPanel #drillTitle{font-size:18px}
+ #drillPanel #drillPlans{margin-top:5px}
+ #drillPanel #drillPlans canvas{width:80px}
+ #drillPanel #drillPlans button{padding:3px;font-size:12px;gap:0}
+ #drillPanel .drill-policy{margin-block:6px;min-height:34px}
+ #drillPanel #drillNote,#drillPanel #drillHold{font-size:12px}
+ #drillPanel #drillSlots{padding-top:4px}
+ #drillPanel #drillSlots>div{gap:3px}
+ #drillPanel #drillQuote{margin-block:4px;font-size:12px}
+ #drillPanel small{font-size:11px}
+ #drillPanel button:not(#stillButton){min-height:33px}
+}
+@media(orientation:landscape) and (max-width:735px){
+ body.mobile #bar #squadBar button:not(#go),body.mobile #hud #formation{font-size:10.5px}
+}
+
+#drillPanel .squad-label{grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:6px}
+@media(max-width:530px){
+ #drillPanel .squad-label{grid-column:auto;flex-direction:column;gap:0}
+ #drillPanel .squad-label small{font-size:11px}
+}
+
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -512,14 +599,14 @@ body[data-phase] #bar b{white-space:nowrap}
   <canvas id="mini" aria-label="Choose a location on the minimap to move the camera" width="400" height="192" hidden></canvas>
   <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" title="Go to your capital">Base</button><button id="full" title="Show the whole map">Map</button><button id="pan">Pan</button></div>
 </article>
-<div id="hud" hidden><button id="hold">H · Hold</button><span id="formation"></span><button id="radio" hidden>Chat</button><b id="weather"></b><span id="forecast"></span></div>
+<div id="hud" hidden><button id="hold">H · Hold</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>Chat</button><b id="weather"></b><span id="forecast"></span></div>
 <nav>
   <button id="cast"></button><span id="spell"></span><span id="life"></span>
   <label id="storyMode"><input type="checkbox" id="plot" checked> Story</label>
   <button id="campaign" hidden></button><button id="grid">Grid</button><button id="reroll">New map</button>
 </nav>
 <section id="bar"><button id="go">Appoint &amp; march</button></section>
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=1.5.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=1.6.0">Mobile</a></footer>
 </main>
 <dialog id="skins">
   <h2>Army skins</h2>
@@ -576,6 +663,26 @@ body[data-phase] #bar b{white-space:nowrap}
  <div id="campaignActions"></div>
  <div id="campaignFoot"></div>
 </dialog>
+<dialog id="drillPanel" aria-labelledby="drillTitle">
+  <div class="drill-header">
+    <div><b id="drillTitle"></b><small id="drillCounts"></small></div>
+    <button id="drillClose"></button>
+  </div>
+  <div id="drillPlans">
+    <button id="drillMass"><canvas id="drillArt0" width="224" height="124"></canvas><b id="drillName0"></b></button>
+    <button id="drillLine"><canvas id="drillArt1" width="224" height="124"></canvas><b id="drillName1"></b></button>
+    <button id="drillWedge"><canvas id="drillArt2" width="224" height="124"></canvas><b id="drillName2"></b></button>
+    <button id="drillPincer"><canvas id="drillArt3" width="224" height="124"></canvas><b id="drillName3"></b></button>
+  </div>
+  <div class="drill-policy"><p id="drillNote" aria-live="polite"></p><button id="drillHold"></button></div>
+  <div id="drillSlots">
+    <div><div class="squad-label"><b id="squadName0"></b><small id="squadPlan0"></small></div><button id="squadSave0"></button><button id="squadPick0"></button></div>
+    <div><div class="squad-label"><b id="squadName1"></b><small id="squadPlan1"></small></div><button id="squadSave1"></button><button id="squadPick1"></button></div>
+    <div><div class="squad-label"><b id="squadName2"></b><small id="squadPlan2"></small></div><button id="squadSave2"></button><button id="squadPick2"></button></div>
+  </div>
+  <div id="drillQuote" aria-live="polite"></div>
+  <small id="drillHow"></small>
+</dialog>
 
 </template>
 <template id="layout-zh">
@@ -599,9 +706,9 @@ body[data-phase] #bar b{white-space:nowrap}
  </svg>
  <span><small id="musterTitle"></small><b id="musterText"></b></span>
 </button>
-<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><span id="formation"></span><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
+<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
 <section id="bar"><button id="go">拜相出征</button></section>
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=1.5.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=1.6.0">手机版</a></footer>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -632,6 +739,26 @@ body[data-phase] #bar b{white-space:nowrap}
  <div id="campaignTask"></div>
  <div id="campaignActions"></div>
  <div id="campaignFoot"></div>
+</dialog>
+<dialog id="drillPanel" aria-labelledby="drillTitle">
+  <div class="drill-header">
+    <div><b id="drillTitle"></b><small id="drillCounts"></small></div>
+    <button id="drillClose"></button>
+  </div>
+  <div id="drillPlans">
+    <button id="drillMass"><canvas id="drillArt0" width="224" height="124"></canvas><b id="drillName0"></b></button>
+    <button id="drillLine"><canvas id="drillArt1" width="224" height="124"></canvas><b id="drillName1"></b></button>
+    <button id="drillWedge"><canvas id="drillArt2" width="224" height="124"></canvas><b id="drillName2"></b></button>
+    <button id="drillPincer"><canvas id="drillArt3" width="224" height="124"></canvas><b id="drillName3"></b></button>
+  </div>
+  <div class="drill-policy"><p id="drillNote" aria-live="polite"></p><button id="drillHold"></button></div>
+  <div id="drillSlots">
+    <div><div class="squad-label"><b id="squadName0"></b><small id="squadPlan0"></small></div><button id="squadSave0"></button><button id="squadPick0"></button></div>
+    <div><div class="squad-label"><b id="squadName1"></b><small id="squadPlan1"></small></div><button id="squadSave1"></button><button id="squadPick1"></button></div>
+    <div><div class="squad-label"><b id="squadName2"></b><small id="squadPlan2"></small></div><button id="squadSave2"></button><button id="squadPick2"></button></div>
+  </div>
+  <div id="drillQuote" aria-live="polite"></div>
+  <small id="drillHow"></small>
 </dialog>
 
 </template>
@@ -905,6 +1032,7 @@ break}
 v=best}
 return v}
 function pathTo(u,goal){
+if(u.breakAt)return formationPath(u,goal)
 if(u.dest&&dist(u,u.dest)<85)u.dest=null
 let p=u.dest||goal
 if(!(u.align>time)&&dist(p,u)<58&&clearLine(u,p))return p
@@ -1440,7 +1568,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset()
+ferry.reset();watch.reset();campaign.reset();drillReset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -1503,7 +1631,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.mail=null;u.rushUntil=0;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
 if(mode!='play'||story.open||panel.open||skinPanel.open)return
@@ -1558,12 +1686,22 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'Cleared
 if(sees(goal,eyes(me)))say('Rocks cleared · Shortcut open')
 for(let v of units)if(v.target===goal){v.target=null;v.dest=null}
 }}
-function order(group,p){
+function order(group,p,plan){
 if(!group.length)return
 let target=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
 let goal=snap(target||p)
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan):null
+if(plan){
+  orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
+}
 group.forEach((u,j)=>{
-u.mail=null;u.rushUntil=0;u.hold=false;u.dig=0
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0
+if(positions){
+  let v=positions[j]
+  u.tx=v.x;u.ty=v.y;u.target=null;u.dest=goal;u.breakAt=Math.max(85,dist(v,goal)+35)
+  u.fallIn=holdOnArrival;u.wing=plan==='pincer'
+  return
+}
 let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
 if(target?.rock){x=target.x+(u.x<target.x?1:-1)*(66+l);y=target.y+Math.sin(angle)*17}
 let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
@@ -1628,7 +1766,11 @@ if(u.hp<=0)return
 u.flash-=dt;u.cd-=dt
 if(u.rushUntil&&!watch.sprint(u))u.rushUntil=0
 if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2)bond(1,10,'Held position for 2s','guard')}
-let ox=u.x,oy=u.y,near=null,best=u.post?74:42,k=hash(u.x,u.y)
+if(u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
+  u.dest=null;u.breakAt=0;u.wing=false
+  if(u.fallIn)hold(u,true)
+}
+let ox=u.x,oy=u.y,near=null,best=u.post?74:u.wing?32.001:42,k=hash(u.x,u.y)
 nearby.length=0
 for(let dy=-64;dy<=64;dy+=64)for(let dx=-1;dx<=1;dx++){
 let bin=bins.get(k+dy+dx)
@@ -1682,7 +1824,7 @@ if(!cast(teams[me],targets.concat(p)))say('Target an enemy in sight')
 return}
 
 if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?selected.length+' selected · Pick a destination':'Selection cleared')}
-else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('Holding position. Select troops first.');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p);fx.push({...p,life:.55,ring:true});selected=[]}
+else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('Holding position. Select troops first.');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p,drillKind);fx.push({...p,life:.55,ring:true});selected=[]}
 hud()}
 
 function hit(p){fx.push({x:p.x,y:p.y,life:.24})}
@@ -1779,10 +1921,10 @@ return face}
 function profile(i){let f=avatar(i);f.className='headshot';return f}
 function tacticsHud(){radioTick()
 ferry.hud()
-let group=selected.length?selected:mine(),count=mine().filter(u=>u.hold).length
+let group=selected.length?selected:mine()
 $('hold').disabled=!group.length
 $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · Release':'H · Hold'
-$('formation').textContent=(selected.length?'Sel. '+selected.length:'Free '+(mine().length-count))+' · Hold '+count
+drillHud()
 $('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
 $('forecast').textContent=climates[forecast].label+' in '+Math.max(1,Math.ceil(changeAt-time))+'s'
 $('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
@@ -1869,6 +2011,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
+drawSquads()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
@@ -1879,10 +2022,11 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(drillPanel.open||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
 if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!feed.open){
 let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
@@ -4587,6 +4731,517 @@ const campaign=(()=>{
     isOpen:()=>menu.open}
 })()
 
+// Local forward/right coordinates. The destination is always the squad centroid.
+function formationOffsets(kind,count,heading=0){
+  if(!Number.isInteger(count)||count<0||count>50)throw new RangeError('Expected 0 to 50 troops')
+  if(count===0)return []
+  if(count===1)return [{x:0,y:0}]
+  const pitch=26,slots=[]
+  if(kind==='pincer'){
+    // Pair left/right slots in assignment order. Four inner tips fit in melee
+    // range. The wider ranks behind them taper off to keep the wings compact.
+    let pairs=Math.floor(count/2),side=25
+    for(const capacity of [2,5,7,7,4]){
+      const size=Math.min(capacity,pairs)
+      for(let j=0;j<size;j++){
+        const f=((size-1)/2-j)*pitch
+        slots.push([f,-side],[f,side])
+      }
+      pairs-=size
+      if(!pairs)break
+      side+=pitch
+    }
+    // The odd soldier closes the rear without filling the space between the tips.
+    if(count%2)slots.push([count===3?-36:-30,0])
+  }else{
+    const ranks=[]
+    if(kind==='line'){
+      const depth=Math.ceil(count/10)
+      for(let j=0;j<depth;j++)ranks.push(Math.floor(count/depth)+(j<count%depth?1:0))
+    }else if(kind==='wedge'){
+      if(count===2)ranks.push(2)
+      else{
+        // Start with a full arrowhead, then trim excess soldiers across several
+        // ranks. This avoids an isolated tail just after a new rank is added.
+        let spare=-count
+        while(spare<0){
+          const width=Math.min(9,2*ranks.length+1)
+          ranks.push(width);spare+=width
+        }
+        while(spare>0){
+          for(let i=ranks.length-1;i>0&&spare>0;i--){
+            if(ranks[i]>Math.max(2,ranks[i-1])){ranks[i]--;spare--}
+          }
+        }
+      }
+    }else throw new RangeError('Unknown formation')
+    ranks.forEach((size,i)=>{
+      for(let j=0;j<size;j++)slots.push([-i*pitch,(j-(size-1)/2)*pitch])
+    })
+  }
+  // Symmetric ranks already have zero lateral moment. Center before rotation.
+  const center=slots.reduce((sum,p)=>sum+p[0],0)/count
+  const cos=Math.cos(heading),sin=Math.sin(heading)
+  return slots.map(([f,s])=>({x:(f-center)*cos-s*sin,y:(f-center)*sin+s*cos}))
+}
+
+// Match units to distinct, already walkable world-space slots. Only call on
+// a new order. Returned references preserve any formation or terrain metadata.
+function formationAssignment(units,positions){
+  const n=units.length,m=positions.length
+  if(!n)return []
+  if(n>m)throw new RangeError('Each unit needs a formation slot')
+  for(const list of [units,positions])for(const p of list){
+    if(!Number.isFinite(p.x)||!Number.isFinite(p.y))throw new TypeError('Invalid formation coordinate')
+  }
+
+  // Minimum total Euclidean length rules out proper segment crossings by
+  // the triangle inequality. Squared lengths do not have this property.
+  const cost=new Float64Array(n*m),rows=new Float64Array(n+1),cols=new Float64Array(m+1)
+  const forward=new Float64Array(m)
+  if(n===m){
+    // Subtract the advance along the march axis during initial reduction.
+    // Every full matching uses all slots, so this changes no optimum, but
+    // prevents an entire army from competing for the nearest corner first.
+    let dx=0,dy=0
+    for(let i=0;i<n;i++){dx+=positions[i].x-units[i].x;dy+=positions[i].y-units[i].y}
+    const length=Math.hypot(dx,dy)||1
+    dx/=length;dy/=length
+    for(let j=0;j<m;j++)forward[j]=positions[j].x*dx+positions[j].y*dy
+    cols.fill(Infinity,1)
+  }
+  for(let i=0;i<n;i++){
+    const u=units[i],base=i*m
+    let min=Infinity
+    for(let j=0;j<m;j++){
+      const dx=u.x-positions[j].x,dy=u.y-positions[j].y
+      const d=Math.sqrt(dx*dx+dy*dy)
+      if(!Number.isFinite(d))throw new RangeError('Formation outside world bounds')
+      cost[base+j]=d
+      if(d-forward[j]<min)min=d-forward[j]
+    }
+    rows[i+1]=min
+    // Column reduction is only valid when every slot must be used.
+    if(n===m)for(let j=0;j<m;j++){
+      const d=cost[base+j]-min
+      if(d<cols[j+1])cols[j+1]=d
+    }
+  }
+
+  // Shortest augmenting paths, Hungarian algorithm. Slot zero is a sentinel.
+  const owner=new Int32Array(m+1),prev=new Int32Array(m+1)
+  const slack=new Float64Array(m+1),pool=new Int32Array(m)
+  for(let i=1;i<=n;i++){
+    owner[0]=i
+    slack.fill(Infinity)
+    for(let j=0;j<m;j++)pool[j]=j+1
+    let slot=0,distance=0,left=m
+    do{
+      const row=owner[slot],base=(row-1)*m-1
+      let best=Infinity,index=0
+      for(let k=0;k<left;k++){
+        const j=pool[k],d=cost[base+j]-rows[row]-cols[j]+distance
+        if(d<slack[j]){slack[j]=d;prev[j]=slot}
+        if(slack[j]<best||(slack[j]===best&&owner[pool[index]]&&!owner[j])){
+          index=k;best=slack[j]
+        }
+      }
+      slot=pool[index];distance=best
+      pool[index]=pool[--left];pool[left]=slot
+    }while(owner[slot])
+    // Only relax visited potentials once, at the end of each search.
+    rows[i]+=distance
+    for(let k=left+1;k<m;k++){
+      const j=pool[k],delta=distance-slack[j]
+      rows[owner[j]]+=delta;cols[j]-=delta
+    }
+    while(slot){
+      const old=prev[slot]
+      owner[slot]=owner[old];slot=old
+    }
+  }
+  const result=new Int32Array(n)
+  for(let j=1;j<=m;j++)if(owner[j])result[owner[j]-1]=j-1
+
+  // In a straight column several permutations can have identical length.
+  // Preserve marching order instead of having the rear overtake the front.
+  const order=Array.from({length:n},(_,i)=>i)
+  order.sort((a,b)=>units[a].x-units[b].x||units[a].y-units[b].y)
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+    const i=order[p],j=order[q],a=result[i],b=result[j]
+    const before=cost[i*m+a]+cost[j*m+b],after=cost[i*m+b]+cost[j*m+a]
+    if(Math.abs(before-after)>4*Number.EPSILON*Math.max(before,after))continue
+    const dx=units[i].x-units[j].x,dy=units[i].y-units[j].y
+    if(dx*(positions[a].x-positions[b].x)+dy*(positions[a].y-positions[b].y)<0){
+      result[i]=b;result[j]=a
+    }
+  }
+  return Array.from(result,j=>positions[j])
+}
+
+// Lay out an order around its landing point. Keep fractional coordinates on
+// clear ground. A snapped point on the wrong bank can be a whole bridge away,
+// so consider the shared movement field as well as straight-line distance.
+function formationPositions(group,point,goal,kind){
+  const center=squadCenter(group),n=group.length
+  const legal=p=>!blocked(p.x,p.y)&&!cells[index(p.x,p.y)]?.wall
+  const anchor=legal(point)?point:goal
+  const heading=dist(center,anchor)>1?Math.atan2(anchor.y-center.y,anchor.x-center.x):-PI/2
+  const slots=kind==='mass'
+    ?group.map((_,i)=>({x:Math.cos(i*2.4)*Math.sqrt(i)*17,y:Math.sin(i*2.4)*Math.sqrt(i)*17}))
+    :formationOffsets(kind,n,heading)
+  const wanted=slots.map(p=>({x:p.x+anchor.x,y:p.y+anchor.y}))
+  const accepted=[],missing=[]
+  const apart=p=>accepted.every(q=>(p.x-q.x)**2+(p.y-q.y)**2>=24*24)
+  const costs=field(goal)
+  for(const p of wanted){
+    if(legal(p)&&apart(p)&&costs[index(p.x,p.y)]*sz/10<dist(p,goal)*1.65+36)accepted.push(p)
+    else missing.push(p)
+  }
+  if(missing.length){
+    // Walk links out from the rally marker, never across the river directly.
+    // Set aside room for intact ranks before moving any displaced soldiers.
+    const local=[goal],visited=new Set(local),backups=[]
+    for(let j=0;j<local.length;j++){
+      const q=local[j]
+      if(apart(q)&&backups.every(p=>(p.x-q.x)**2+(p.y-q.y)**2>=24*24))backups.push(q)
+      if(backups.length>=missing.length*2+12&&costs[q.i]>140)break
+      for(const p of q.links)if(!p.wall&&!visited.has(p)){local.push(p);visited.add(p)}
+    }
+    for(const p of missing){
+      let which=-1,score=Infinity
+      for(let i=0;i<backups.length;i++){
+        const q=backups[i],value=dist(p,q)+costs[q.i]*.36
+        if(value<score){score=value;which=i}
+      }
+      accepted.push(which<0?goal:backups.splice(which,1)[0])
+    }
+  }
+  return formationAssignment(group,accepted)
+}
+function formationPath(u,goal){
+  if(!u.dest||dist(u,u.dest)<u.breakAt){
+    u.dest=null
+    if(!(u.align>time)&&clearLine(u,goal,5))return goal
+    return route(u,goal)
+  }
+  return route(u,u.dest)
+}
+
+// Standards and drill-table miniatures use only the supplied drawing context.
+const {drawPennant,drawDrill}=(()=>{
+  const navy='#101c30',gold='#efb555',ivory='#fff4c2'
+  function polygon(g,points,fill,stroke,width=1){
+    g.beginPath();g.moveTo(points[0],points[1])
+    for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
+    g.closePath();g.fillStyle=fill;g.fill()
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}
+  }
+  function oval(g,x,y,rx,ry,color){
+    g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()
+  }
+  function numeral(g,i,small){
+    // Outlined vector numerals keep their proportions on every platform.
+    g.save();g.translate(7,-17.4)
+    if(small)g.scale(1.19,1.21)
+    g.beginPath()
+    if(i===0){
+      g.moveTo(-2.1,-2.2);g.lineTo(.4,-4);g.lineTo(.4,4)
+      g.moveTo(-2.1,4);g.lineTo(2.6,4)
+    }else if(i===1){
+      g.moveTo(-2.6,-2.35);g.bezierCurveTo(-1.4,-5.5,3.6,-4.35,2.4,-1.3)
+      g.quadraticCurveTo(2,.15,-2.6,4);g.lineTo(2.8,4)
+    }else{
+      g.moveTo(-2.6,-3.9);g.lineTo(2.2,-3.9);g.lineTo(-.55,-.6)
+      g.bezierCurveTo(4.4,-1.2,3.5,6.3,-2.6,3.4)
+    }
+    g.strokeStyle=navy;g.lineWidth=small?3.5:3.9;g.stroke()
+    g.strokeStyle='#fffce6';g.lineWidth=small?2.2:1.94;g.stroke()
+    g.restore()
+  }
+  function drawPennant(ctx,x,y,slot,tint,clock,scale=1){
+    if(!(scale>0))return
+    const g=ctx,i=Math.max(0,Math.min(2,slot|0))
+    g.save();g.translate(x,y);g.scale(scale,scale)
+    g.lineJoin=g.lineCap='round';g.setLineDash([])
+    g.beginPath();g.rect(-2,-29,22,29);g.clip()
+    const m=g.getTransform(),small=scale<.78||Math.hypot(m.a,m.b)<.78
+    const t=(clock||0)*3.3+i*.79,wave=Math.sin(t)*(small?.8:1.54),fold=Math.sin(t+1)*.6
+    g.fillStyle=navy;g.fillRect(-1.5,-27,3,27)
+    g.fillStyle=gold;g.fillRect(-.8,-27,1.45,26.8)
+    polygon(g,[-1.58,-26.4,0,-28.6,1.58,-26.4,0,-24.5],ivory,navy,.78)
+    const tails=[
+      [19.2,-17.5+wave],
+      [19.1,-24.7+wave,15.2,-17.5+wave*.7,19.1,-10.2+wave],
+      [19,-24.8+wave,19,-20.9+wave,16,-20.2+wave,19.1,-19.2+wave,
+        19.1,-15.8+wave,16,-14.95+wave,19,-14.2+wave,19,-10+wave]
+    ]
+    const cloth=[.65,-25.1,6,-25.9+fold,12,-24.9+fold,...tails[i],12,-10.1+fold,6,-9.6+fold,.65,-10.8]
+    polygon(g,cloth,tint||'#a6dbff',navy,1.55)
+    if(small){
+      g.fillStyle=navy;g.fillRect(2,-24,10,13)
+    }else{
+      g.save();g.clip()
+      const fabric=g.createLinearGradient(0,0,19,0)
+      fabric.addColorStop(0,'#10112575');fabric.addColorStop(.31,'#ffffff40')
+      fabric.addColorStop(.62,'#10123150');fabric.addColorStop(1,'#ffffff3f')
+      g.fillStyle=fabric;g.fillRect(0,-28,21,21)
+      g.strokeStyle='#ffe7a1';g.lineWidth=1.12;g.stroke()
+      g.restore()
+      polygon(g,[2.1,-23.3,7,-24,11.7,-23.4,11.5,-13.2,7,-10.8,2.4,-12.9],'#101e35e0',gold,.75)
+      g.fillStyle=ivory;g.fillRect(-.85,-24,.75,20)
+      for(let cy of [-24.8,-11,-2])oval(g,0,cy,1.36,.88,gold)
+    }
+    // One lance, two forks or three streamers. The bars echo the silhouette.
+    for(let j=0;j<=i;j++){
+      const cy=-17.5+(j-i*.5)*(i===1?9.4:4.9)
+      const x=i===2?17.35:16.65
+      g.beginPath();g.moveTo(13.15,cy+fold);g.lineTo(x,cy+wave)
+      g.strokeStyle=navy;g.lineWidth=small?2.4:2.5;g.stroke()
+      if(!small){g.strokeStyle=ivory;g.lineWidth=.95;g.stroke()}
+    }
+    numeral(g,i,small);g.restore()
+  }
+  const ranks={
+    mass:[[42,23],[56,23],[70,23],[35,36],[49,36],[63,36],[77,36],[42,49],[56,49],[70,49]],
+    line:Array.from({length:9},(_,j)=>[8+j*12,37]),
+    wedge:[[56,20],[45,28],[67,28],[34,36],[78,36],[23,44],[89,44],[12,52],[100,52]],
+    pincer:[[31,20],[81,20],[21,27],[91,27],[16,37],[96,37],[18,47],[94,47],[26,54],[86,54]]
+  }
+  function pawn(g,x,y,tint,t,lead){
+    g.save();g.translate(x,y)
+    const lift=.6*Math.sin(t*5.8+x*.31+y*.19)
+    oval(g,.45,4.1,5.9,2.45,'#03102799')
+    g.translate(0,lift)
+    oval(g,0,2.8,5.65,2.8,navy);oval(g,0,2.7,4.95,2.1,lead?gold:'#7d9eae')
+    polygon(g,[-4.4,2.5,-2.35,-2.1,2.35,-2.1,4.45,2.5,2.2,3.4,-2.2,3.4],tint,navy,.82)
+    polygon(g,[.4,-1.7,2.3,-1.9,4.2,2.4,.8,3.2],'#0d25497d')
+    polygon(g,[-3.6,2.4,-2.1,-1.4,-1.4,-1.4,-2,2.9],'#ffffffa6')
+    oval(g,0,-3.8,4.4,4.35,navy)
+    oval(g,0,-3.85,3.45,3.34,tint)
+    oval(g,.56,-3.35,2.91,2.8,'#0b1a424a')
+    oval(g,-.6,-4.75,2.65,2.23,tint)
+    oval(g,-1.36,-5.46,1.28,.83,'#ffffefda')
+    if(lead)polygon(g,[-2.6,-7.1,-1,-6.8,0,-8.9,1,-6.8,2.6,-7.1,1.8,-5.8,-1.8,-5.8],gold,navy,.45)
+    g.restore()
+  }
+  function arrow(g,x,y,angle,k,t){
+    g.save();g.translate(x,y);g.rotate(angle);g.scale(k,k)
+    const dy=1.1*Math.sin(t*3.4)
+    g.translate(0,dy)
+    polygon(g,[-6.6,6.2,0,-.4,6.6,6.2,0,3.65],gold,navy,1.4)
+    polygon(g,[-5,5,0,.05,0,3],ivory)
+    g.globalAlpha*=.52
+    polygon(g,[-4.7,10,0,5.8,4.7,10,0,8.6],gold)
+    g.restore()
+  }
+  function drawDrill(ctx,kind,tint,clock){
+    const g=ctx,t=clock||0,r=ranks[kind]||ranks.mass,color=tint||'#9bddff'
+    g.save();g.setLineDash([]);g.lineCap=g.lineJoin='round'
+    const guide=(points)=>{
+      g.beginPath();g.moveTo(points[0],points[1])
+      for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
+      g.strokeStyle='#dda76463';g.lineWidth=1.7;g.stroke()
+    }
+    if(kind==='line'){
+      for(let x of [20,56,92]){
+        guide([x,55,x,19]);arrow(g,x,8,0,1.05,t)
+      }
+    }else if(kind==='wedge'){
+      guide([11,55,56,22,101,55])
+      guide([56,52,56,35])
+      arrow(g,56,2.5,0,.9,t);arrow(g,56,30,0,.81,t)
+    }else if(kind==='pincer'){
+      for(let s of [-1,1]){
+        guide([56+30*s,54,56+41*s,37,56+36*s,27,56+25*s,20,56+13*s,11])
+        arrow(g,56+10*s,7,-s*.96,1,t)
+      }
+    }else{
+      guide([56,55,56,12]);arrow(g,56,3.2,0,1,t)
+    }
+    for(const [x,y] of r)pawn(g,x,y,color,t,y===r[0][1]&&(kind==='pincer'||x===56))
+    g.restore()
+  }
+  return {drawPennant,drawDrill}
+})()
+
+// Field orders are per match. Keep membership on live troops so a recruit
+// never inherits a dead soldier's job, even when Reset restores the army.
+const drillUI={"label":"Squads","title":"Field orders","back":"Resume","idle":"free","guard":"holding","count":"selected","hold":"Hold on arrival","active":"✓ Hold on arrival","holdHint":"For ground orders only. Each soldier digs in after reaching their spot.","assign":"Assign","replace":"Replace","remove":"Clear","select":"Select","empty":"Empty","squad":"Squad {n}","names":["Mass","Line","Wedge","Pincer"],"notes":["Rally around the marker. A good fit for the tight circle at a ferry landing.","Face the march in shallow ranks. Hold the far end of a bridge to block the road.","Lead with a point and keep the reserves close. Aim just beyond the gap you want to cross.","Close from both sides. Flank the same soldier at 120° or more for +50% damage."],"help":"Box a group, choose a formation and assign a number. Tap a saved squad to select it, tap again to find it. A soldier can serve in one squad.","keys":"F opens orders. Shift + 1–3 assigns. Press 1–3 to select, twice to locate.","guide":"The current formation applies to ground orders. Squads remember the formation they were assigned. Hold on arrival takes effect for each soldier at their post. Attacks, recalls and escort duties override it.","choose":"Select soldiers first.","cleared":"Squad cleared","saved":"Squad saved","holders":"Hold","quotes":[["A thousand orders used to cost a fortune. This one fits on a flag.","A short line saves boots and bandages. I checked both ledgers.","The first three get hot soup. I budgeted for the rest, too.","Two wings for the price of one. You can check my arithmetic."],["I've numbered the regiments. No, I haven't reset them.","A fine line, Sire. I'll leave a gap for the postman.","I drew the arrow. You choose where it points.","Left and right have the same orders. I checked the context twice."],["The roster is in order. I took the liberty of declining the duplicates.","The line holds here. Petitions to cross may be filed in triplicate.","I'll sign this order once the first rank has read it.","Two witnesses, one target. The angle is admissible."],["They fit in one box. May I keep the box?","One long windowsill and a very good view.","Pointy end forward. My ears came up with the plan.","I saw both flanks at once. Someone still has to watch the fish."]],"all":"Select all"}
+const drillPanel=$('drillPanel'),drillKinds=['mass','line','wedge','pincer']
+const drillButtons=['drillMass','drillLine','drillWedge','drillPincer']
+const drillSlots=[0,1,2],squadKinds=[]
+let drillKind='mass',holdOnArrival=false,drillTouchReset=null,drillFrame=-100
+let orderMarkers=[],orderUntil=0,orderDefensive=false
+const squadName=i=>drillUI.squad.replace('{n}',String(i+1))
+function drillReset(){
+  drillKind='mass';holdOnArrival=false;orderMarkers=[];orderUntil=0
+  for(let s of drillSlots)squadKinds[s]='mass'
+  if(drillPanel.open)drillPanel.close()
+}
+function squadMembers(slot){
+  return units.filter(u=>u.team===me&&u.hp>0&&u.squad===slot)
+}
+function drillCounts(){
+  const army=mine(),held=army.filter(u=>u.hold).length
+  return [drillUI.count+' '+selected.length,drillUI.idle+' '+(army.length-held),drillUI.guard+' '+held].join(' · ')
+}
+function drillHud(){
+  const button=$('formation'),bar=$('squadBar')
+  if(mode!=='play'){bar.hidden=true;return}
+  const kind=drillKinds.indexOf(drillKind)
+  const title=drillUI.label+' · '+drillUI.names[kind]+' · '+drillCounts()+(holdOnArrival?' · '+drillUI.hold:'')
+  button.title=title;button.setAttribute?.('aria-label',title)
+  const mobile=!!drillTouchReset
+  const count=selected.length||mine().filter(u=>!u.hold).length
+  button.textContent=(mobile&&kind?drillUI.names[kind]:drillUI.label)+(mobile||!kind?'':' · '+drillUI.names[kind])+' · '+count+(holdOnArrival?' ◆':'')
+  let any=false
+  for(const slot of drillSlots){
+    const handle=$('squad'+slot),group=squadMembers(slot),size=group.length
+    if(size)any=true
+    handle.disabled=!size
+    handle.setAttribute?.('aria-pressed',String(!!size&&selected.length===size&&selected.every(u=>u.squad===slot)))
+    handle.title=squadName(slot)+' · '+(size?size+' · '+drillUI.names[drillKinds.indexOf(squadKinds[slot])]:drillUI.empty)
+    handle.setAttribute?.('aria-label',handle.title)
+    handle.textContent=(slot+1)+'·'+(size||'–')
+  }
+  bar.hidden=!any
+}
+function renderDrill(message){
+  const ui=drillUI,idx=drillKinds.indexOf(drillKind)
+  $('drillCounts').textContent=drillCounts()
+  $('drillNote').textContent=ui.notes[idx]
+  $('drillHold').textContent=holdOnArrival?ui.active:ui.hold
+  $('drillHold').setAttribute?.('aria-pressed',String(holdOnArrival))
+  $('drillHold').title=ui.holdHint
+  $('drillQuote').textContent=message||teams[me].name+' · '+ui.quotes[me][idx]
+  $('drillHow').textContent=ui.help+(drillTouchReset?'':' '+ui.keys)
+  drillButtons.forEach((id,i)=>$(id).setAttribute?.('aria-pressed',String(idx===i)))
+  for(let s of drillSlots){
+    const n=squadMembers(s).length,save=$('squadSave'+s),pick=$('squadPick'+s)
+    $('squadName'+s).textContent=squadName(s)+' · '+(n||'–')
+    $('squadPlan'+s).textContent=n?ui.names[drillKinds.indexOf(squadKinds[s])] : ''
+    save.disabled=!n&&!selected.length
+    save.textContent=!n?ui.assign:selected.length?ui.replace:ui.remove
+    pick.disabled=!n;pick.textContent=n?ui.select:ui.empty
+    pick.title=ui.select+' · '+squadName(s)
+    pick.setAttribute?.('aria-label',pick.title+' · '+$('squadPlan'+s).textContent)
+  }
+}
+function animateDrill(ms){
+  if(ms-drillFrame<42&&ms>=drillFrame)return
+  drillFrame=ms
+  drillKinds.forEach((kind,i)=>{
+    let g=$('drillArt'+i).getContext?.('2d')
+    if(!g)return
+    g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,112,62)
+    drawDrill(g,kind,teams[me].light,ms/1000)
+  })
+}
+function clearFieldInput(){
+  keys.clear();aim=false;targets=[];drag=panning=null
+  if(drillTouchReset)drillTouchReset()
+  else if(pan)$('pan').click()
+}
+function openDrill(){
+  if(mode!=='play'||drillPanel.open||panel.open||story.open||feed.open||skinPanel.open||campaign.isOpen()||viewer.open||collection.open)return
+  clearFieldInput();hud()
+  drillPanel.style.setProperty('--army',teams[me].light)
+  renderDrill();drillFrame=-100;animateDrill(0)
+  drillPanel.showModal();drillPanel.scrollTop=0
+}
+function closeDrill(){
+  if(drillPanel.open)drillPanel.close()
+  hud()
+}
+function saveSquad(slot,allowClear=false){
+  if(mode!=='play'||!drillSlots.includes(slot))return
+  const group=selected.filter(u=>u.hp>0&&u.team===me&&units.includes(u))
+  if(!group.length&&!allowClear){say(drillUI.choose);return}
+  for(const u of squadMembers(slot))delete u.squad
+  for(const u of group)u.squad=slot
+  squadKinds[slot]=drillKind
+  const text=(group.length?drillUI.saved:drillUI.cleared)+' · '+squadName(slot)
+  if(drillPanel.open)renderDrill(text)
+  else say(text)
+  hud()
+}
+function squadCenter(group){
+  const sum=group.reduce((a,u)=>({x:a.x+u.x,y:a.y+u.y}),{x:0,y:0})
+  return {x:sum.x/group.length,y:sum.y/group.length}
+}
+function standardBearer(group){
+  const center=squadCenter(group)
+  return group.reduce((a,u)=>dist(a,center)<=dist(u,center)?a:u)
+}
+function pickSquad(slot){
+  if(mode!=='play'||!drillSlots.includes(slot))return
+  const group=squadMembers(slot)
+  if(!group.length){say(squadName(slot)+' · '+drillUI.empty);return}
+  const again=group.length===selected.length&&selected.every(u=>u.squad===slot)
+  clearFieldInput()
+  selected=group;drillKind=squadKinds[slot]
+  closeDrill()
+  if(again)focusField(standardBearer(group))
+  say(squadName(slot)+' · '+drillUI.names[drillKinds.indexOf(drillKind)]+' · '+group.length)
+}
+function drillShortcut(e){
+  if(mode!=='play'||panel.open||e.ctrlKey||e.metaKey||e.altKey)return false
+  const key=/^(?:Digit|Numpad)([123])$/.exec(e.code)
+  if(!key&&e.code!=='KeyF')return false
+  e.preventDefault?.()
+  if(!e.repeat){
+    if(!key)openDrill()
+    else if(e.shiftKey)saveSquad(+key[1]-1)
+    else pickSquad(+key[1]-1)
+  }
+  return true
+}
+function drawSquads(){
+  if(mode!=='play')return
+  if(time<orderUntil){
+    const fade=Math.min(1,(orderUntil-time)*2),color=teams[me].light
+    c.save();c.globalAlpha=fade
+    for(const p of orderMarkers){
+      oval(p.x,p.y,7,5,'#101c31ab')
+      oval(p.x,p.y,4,3,orderDefensive?'#ffda8e':color)
+    }
+    c.restore()
+  }
+  if($('squadBar').hidden)return
+  const placed=[],scale=Math.max(.8,Math.min(3,.8/cam.k))
+  for(let s of drillSlots){
+    const group=squadMembers(s)
+    if(!group.length)continue
+    const u=standardBearer(group)
+    let x=u.x-7*scale,y=u.y-19
+    if(y<30*scale)y+=40+30*scale
+    for(let point of placed)if(Math.abs(x-point.x)<20*scale&&Math.abs(y-point.y)<24*scale)x=point.x+21*scale
+    placed.push({x,y});drawPennant(c,x,y,s,teams[me].light,time,scale)
+  }
+}
+$('formation').onclick=openDrill
+$('drillClose').onclick=closeDrill
+drillPanel.oncancel=e=>{e.preventDefault();closeDrill()}
+$('drillTitle').textContent=drillUI.title
+$('drillClose').textContent=drillUI.back
+drillButtons.forEach((id,i)=>{
+  $('drillName'+i).textContent=drillUI.names[i]
+  $(id).onclick=()=>{drillKind=drillKinds[i];renderDrill()}
+})
+$('drillHold').onclick=()=>{holdOnArrival=!holdOnArrival;renderDrill(drillUI.holdHint)}
+for(let s of drillSlots){
+  $('squadSave'+s).onclick=()=>saveSquad(s,true)
+  $('squadPick'+s).onclick=$('squad'+s).onclick=()=>pickSquad(s)
+}
+const helpBeforeDrill=$('help').onclick
+$('help').onclick=()=>{
+  helpBeforeDrill()
+  const p=document.createElement('p')
+  p.innerHTML='<strong>'+drillUI.title+'</strong>　'+drillUI.help+' '+drillUI.guide+(drillTouchReset?'':' '+drillUI.keys)
+  $('detail').prepend(p)
+}
+
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
@@ -4829,6 +5484,7 @@ break}
 v=best}
 return v}
 function pathTo(u,goal){
+if(u.breakAt)return formationPath(u,goal)
 if(u.dest&&dist(u,u.dest)<85)u.dest=null
 let p=u.dest||goal
 if(!(u.align>time)&&dist(p,u)<58&&clearLine(u,p))return p
@@ -5364,7 +6020,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset()
+ferry.reset();watch.reset();campaign.reset();drillReset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -5427,7 +6083,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.mail=null;u.rushUntil=0;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
 if(mode!='play'||story.open||panel.open||skinPanel.open)return
@@ -5482,12 +6138,22 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通�
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
 for(let v of units)if(v.target===goal){v.target=null;v.dest=null}
 }}
-function order(group,p){
+function order(group,p,plan){
 if(!group.length)return
 let target=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
 let goal=snap(target||p)
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan):null
+if(plan){
+  orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
+}
 group.forEach((u,j)=>{
-u.mail=null;u.rushUntil=0;u.hold=false;u.dig=0
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0
+if(positions){
+  let v=positions[j]
+  u.tx=v.x;u.ty=v.y;u.target=null;u.dest=goal;u.breakAt=Math.max(85,dist(v,goal)+35)
+  u.fallIn=holdOnArrival;u.wing=plan==='pincer'
+  return
+}
 let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
 if(target?.rock){x=target.x+(u.x<target.x?1:-1)*(66+l);y=target.y+Math.sin(angle)*17}
 let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
@@ -5552,7 +6218,11 @@ if(u.hp<=0)return
 u.flash-=dt;u.cd-=dt
 if(u.rushUntil&&!watch.sprint(u))u.rushUntil=0
 if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2)bond(1,10,'驻守成形','guard')}
-let ox=u.x,oy=u.y,near=null,best=u.post?74:42,k=hash(u.x,u.y)
+if(u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
+  u.dest=null;u.breakAt=0;u.wing=false
+  if(u.fallIn)hold(u,true)
+}
+let ox=u.x,oy=u.y,near=null,best=u.post?74:u.wing?32.001:42,k=hash(u.x,u.y)
 nearby.length=0
 for(let dy=-64;dy<=64;dy+=64)for(let dx=-1;dx<=1;dx++){
 let bin=bins.get(k+dy+dx)
@@ -5606,7 +6276,7 @@ if(!cast(teams[me],targets.concat(p)))say('请瞄准视野内的敌军')
 return}
 
 if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?'选中 '+selected.length+' 名 · 点击目的地':'已取消选择')}
-else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p);fx.push({...p,life:.55,ring:true});selected=[]}
+else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p,drillKind);fx.push({...p,life:.55,ring:true});selected=[]}
 hud()}
 
 function hit(p){fx.push({x:p.x,y:p.y,life:.24})}
@@ -5703,10 +6373,10 @@ return face}
 function profile(i){let f=avatar(i);f.className='headshot';return f}
 function tacticsHud(){radioTick()
 ferry.hud()
-let group=selected.length?selected:mine(),count=mine().filter(u=>u.hold).length
+let group=selected.length?selected:mine()
 $('hold').disabled=!group.length
 $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · 解除驻守':'H · 就地驻守'
-$('formation').textContent=(selected.length?'已选 '+selected.length+' 人':'机动 '+(mine().length-count))+'　驻守 '+count
+drillHud()
 $('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
 $('forecast').textContent=Math.max(1,Math.ceil(changeAt-time))+' 秒后 '+climates[forecast].label
 $('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
@@ -5793,6 +6463,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
+drawSquads()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
@@ -5803,10 +6474,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(drillPanel.open||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
 if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!feed.open){
 let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
@@ -8510,6 +9182,517 @@ const campaign=(()=>{
   return {animate,active:()=>!!run,stage:()=>run?.stage,reset:()=>{run=null},setup,hud,draw,radar,step:stepMission,
     isOpen:()=>menu.open}
 })()
+
+// Local forward/right coordinates. The destination is always the squad centroid.
+function formationOffsets(kind,count,heading=0){
+  if(!Number.isInteger(count)||count<0||count>50)throw new RangeError('Expected 0 to 50 troops')
+  if(count===0)return []
+  if(count===1)return [{x:0,y:0}]
+  const pitch=26,slots=[]
+  if(kind==='pincer'){
+    // Pair left/right slots in assignment order. Four inner tips fit in melee
+    // range. The wider ranks behind them taper off to keep the wings compact.
+    let pairs=Math.floor(count/2),side=25
+    for(const capacity of [2,5,7,7,4]){
+      const size=Math.min(capacity,pairs)
+      for(let j=0;j<size;j++){
+        const f=((size-1)/2-j)*pitch
+        slots.push([f,-side],[f,side])
+      }
+      pairs-=size
+      if(!pairs)break
+      side+=pitch
+    }
+    // The odd soldier closes the rear without filling the space between the tips.
+    if(count%2)slots.push([count===3?-36:-30,0])
+  }else{
+    const ranks=[]
+    if(kind==='line'){
+      const depth=Math.ceil(count/10)
+      for(let j=0;j<depth;j++)ranks.push(Math.floor(count/depth)+(j<count%depth?1:0))
+    }else if(kind==='wedge'){
+      if(count===2)ranks.push(2)
+      else{
+        // Start with a full arrowhead, then trim excess soldiers across several
+        // ranks. This avoids an isolated tail just after a new rank is added.
+        let spare=-count
+        while(spare<0){
+          const width=Math.min(9,2*ranks.length+1)
+          ranks.push(width);spare+=width
+        }
+        while(spare>0){
+          for(let i=ranks.length-1;i>0&&spare>0;i--){
+            if(ranks[i]>Math.max(2,ranks[i-1])){ranks[i]--;spare--}
+          }
+        }
+      }
+    }else throw new RangeError('Unknown formation')
+    ranks.forEach((size,i)=>{
+      for(let j=0;j<size;j++)slots.push([-i*pitch,(j-(size-1)/2)*pitch])
+    })
+  }
+  // Symmetric ranks already have zero lateral moment. Center before rotation.
+  const center=slots.reduce((sum,p)=>sum+p[0],0)/count
+  const cos=Math.cos(heading),sin=Math.sin(heading)
+  return slots.map(([f,s])=>({x:(f-center)*cos-s*sin,y:(f-center)*sin+s*cos}))
+}
+
+// Match units to distinct, already walkable world-space slots. Only call on
+// a new order. Returned references preserve any formation or terrain metadata.
+function formationAssignment(units,positions){
+  const n=units.length,m=positions.length
+  if(!n)return []
+  if(n>m)throw new RangeError('Each unit needs a formation slot')
+  for(const list of [units,positions])for(const p of list){
+    if(!Number.isFinite(p.x)||!Number.isFinite(p.y))throw new TypeError('Invalid formation coordinate')
+  }
+
+  // Minimum total Euclidean length rules out proper segment crossings by
+  // the triangle inequality. Squared lengths do not have this property.
+  const cost=new Float64Array(n*m),rows=new Float64Array(n+1),cols=new Float64Array(m+1)
+  const forward=new Float64Array(m)
+  if(n===m){
+    // Subtract the advance along the march axis during initial reduction.
+    // Every full matching uses all slots, so this changes no optimum, but
+    // prevents an entire army from competing for the nearest corner first.
+    let dx=0,dy=0
+    for(let i=0;i<n;i++){dx+=positions[i].x-units[i].x;dy+=positions[i].y-units[i].y}
+    const length=Math.hypot(dx,dy)||1
+    dx/=length;dy/=length
+    for(let j=0;j<m;j++)forward[j]=positions[j].x*dx+positions[j].y*dy
+    cols.fill(Infinity,1)
+  }
+  for(let i=0;i<n;i++){
+    const u=units[i],base=i*m
+    let min=Infinity
+    for(let j=0;j<m;j++){
+      const dx=u.x-positions[j].x,dy=u.y-positions[j].y
+      const d=Math.sqrt(dx*dx+dy*dy)
+      if(!Number.isFinite(d))throw new RangeError('Formation outside world bounds')
+      cost[base+j]=d
+      if(d-forward[j]<min)min=d-forward[j]
+    }
+    rows[i+1]=min
+    // Column reduction is only valid when every slot must be used.
+    if(n===m)for(let j=0;j<m;j++){
+      const d=cost[base+j]-min
+      if(d<cols[j+1])cols[j+1]=d
+    }
+  }
+
+  // Shortest augmenting paths, Hungarian algorithm. Slot zero is a sentinel.
+  const owner=new Int32Array(m+1),prev=new Int32Array(m+1)
+  const slack=new Float64Array(m+1),pool=new Int32Array(m)
+  for(let i=1;i<=n;i++){
+    owner[0]=i
+    slack.fill(Infinity)
+    for(let j=0;j<m;j++)pool[j]=j+1
+    let slot=0,distance=0,left=m
+    do{
+      const row=owner[slot],base=(row-1)*m-1
+      let best=Infinity,index=0
+      for(let k=0;k<left;k++){
+        const j=pool[k],d=cost[base+j]-rows[row]-cols[j]+distance
+        if(d<slack[j]){slack[j]=d;prev[j]=slot}
+        if(slack[j]<best||(slack[j]===best&&owner[pool[index]]&&!owner[j])){
+          index=k;best=slack[j]
+        }
+      }
+      slot=pool[index];distance=best
+      pool[index]=pool[--left];pool[left]=slot
+    }while(owner[slot])
+    // Only relax visited potentials once, at the end of each search.
+    rows[i]+=distance
+    for(let k=left+1;k<m;k++){
+      const j=pool[k],delta=distance-slack[j]
+      rows[owner[j]]+=delta;cols[j]-=delta
+    }
+    while(slot){
+      const old=prev[slot]
+      owner[slot]=owner[old];slot=old
+    }
+  }
+  const result=new Int32Array(n)
+  for(let j=1;j<=m;j++)if(owner[j])result[owner[j]-1]=j-1
+
+  // In a straight column several permutations can have identical length.
+  // Preserve marching order instead of having the rear overtake the front.
+  const order=Array.from({length:n},(_,i)=>i)
+  order.sort((a,b)=>units[a].x-units[b].x||units[a].y-units[b].y)
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+    const i=order[p],j=order[q],a=result[i],b=result[j]
+    const before=cost[i*m+a]+cost[j*m+b],after=cost[i*m+b]+cost[j*m+a]
+    if(Math.abs(before-after)>4*Number.EPSILON*Math.max(before,after))continue
+    const dx=units[i].x-units[j].x,dy=units[i].y-units[j].y
+    if(dx*(positions[a].x-positions[b].x)+dy*(positions[a].y-positions[b].y)<0){
+      result[i]=b;result[j]=a
+    }
+  }
+  return Array.from(result,j=>positions[j])
+}
+
+// Lay out an order around its landing point. Keep fractional coordinates on
+// clear ground. A snapped point on the wrong bank can be a whole bridge away,
+// so consider the shared movement field as well as straight-line distance.
+function formationPositions(group,point,goal,kind){
+  const center=squadCenter(group),n=group.length
+  const legal=p=>!blocked(p.x,p.y)&&!cells[index(p.x,p.y)]?.wall
+  const anchor=legal(point)?point:goal
+  const heading=dist(center,anchor)>1?Math.atan2(anchor.y-center.y,anchor.x-center.x):-PI/2
+  const slots=kind==='mass'
+    ?group.map((_,i)=>({x:Math.cos(i*2.4)*Math.sqrt(i)*17,y:Math.sin(i*2.4)*Math.sqrt(i)*17}))
+    :formationOffsets(kind,n,heading)
+  const wanted=slots.map(p=>({x:p.x+anchor.x,y:p.y+anchor.y}))
+  const accepted=[],missing=[]
+  const apart=p=>accepted.every(q=>(p.x-q.x)**2+(p.y-q.y)**2>=24*24)
+  const costs=field(goal)
+  for(const p of wanted){
+    if(legal(p)&&apart(p)&&costs[index(p.x,p.y)]*sz/10<dist(p,goal)*1.65+36)accepted.push(p)
+    else missing.push(p)
+  }
+  if(missing.length){
+    // Walk links out from the rally marker, never across the river directly.
+    // Set aside room for intact ranks before moving any displaced soldiers.
+    const local=[goal],visited=new Set(local),backups=[]
+    for(let j=0;j<local.length;j++){
+      const q=local[j]
+      if(apart(q)&&backups.every(p=>(p.x-q.x)**2+(p.y-q.y)**2>=24*24))backups.push(q)
+      if(backups.length>=missing.length*2+12&&costs[q.i]>140)break
+      for(const p of q.links)if(!p.wall&&!visited.has(p)){local.push(p);visited.add(p)}
+    }
+    for(const p of missing){
+      let which=-1,score=Infinity
+      for(let i=0;i<backups.length;i++){
+        const q=backups[i],value=dist(p,q)+costs[q.i]*.36
+        if(value<score){score=value;which=i}
+      }
+      accepted.push(which<0?goal:backups.splice(which,1)[0])
+    }
+  }
+  return formationAssignment(group,accepted)
+}
+function formationPath(u,goal){
+  if(!u.dest||dist(u,u.dest)<u.breakAt){
+    u.dest=null
+    if(!(u.align>time)&&clearLine(u,goal,5))return goal
+    return route(u,goal)
+  }
+  return route(u,u.dest)
+}
+
+// Standards and drill-table miniatures use only the supplied drawing context.
+const {drawPennant,drawDrill}=(()=>{
+  const navy='#101c30',gold='#efb555',ivory='#fff4c2'
+  function polygon(g,points,fill,stroke,width=1){
+    g.beginPath();g.moveTo(points[0],points[1])
+    for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
+    g.closePath();g.fillStyle=fill;g.fill()
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}
+  }
+  function oval(g,x,y,rx,ry,color){
+    g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()
+  }
+  function numeral(g,i,small){
+    // Outlined vector numerals keep their proportions on every platform.
+    g.save();g.translate(7,-17.4)
+    if(small)g.scale(1.19,1.21)
+    g.beginPath()
+    if(i===0){
+      g.moveTo(-2.1,-2.2);g.lineTo(.4,-4);g.lineTo(.4,4)
+      g.moveTo(-2.1,4);g.lineTo(2.6,4)
+    }else if(i===1){
+      g.moveTo(-2.6,-2.35);g.bezierCurveTo(-1.4,-5.5,3.6,-4.35,2.4,-1.3)
+      g.quadraticCurveTo(2,.15,-2.6,4);g.lineTo(2.8,4)
+    }else{
+      g.moveTo(-2.6,-3.9);g.lineTo(2.2,-3.9);g.lineTo(-.55,-.6)
+      g.bezierCurveTo(4.4,-1.2,3.5,6.3,-2.6,3.4)
+    }
+    g.strokeStyle=navy;g.lineWidth=small?3.5:3.9;g.stroke()
+    g.strokeStyle='#fffce6';g.lineWidth=small?2.2:1.94;g.stroke()
+    g.restore()
+  }
+  function drawPennant(ctx,x,y,slot,tint,clock,scale=1){
+    if(!(scale>0))return
+    const g=ctx,i=Math.max(0,Math.min(2,slot|0))
+    g.save();g.translate(x,y);g.scale(scale,scale)
+    g.lineJoin=g.lineCap='round';g.setLineDash([])
+    g.beginPath();g.rect(-2,-29,22,29);g.clip()
+    const m=g.getTransform(),small=scale<.78||Math.hypot(m.a,m.b)<.78
+    const t=(clock||0)*3.3+i*.79,wave=Math.sin(t)*(small?.8:1.54),fold=Math.sin(t+1)*.6
+    g.fillStyle=navy;g.fillRect(-1.5,-27,3,27)
+    g.fillStyle=gold;g.fillRect(-.8,-27,1.45,26.8)
+    polygon(g,[-1.58,-26.4,0,-28.6,1.58,-26.4,0,-24.5],ivory,navy,.78)
+    const tails=[
+      [19.2,-17.5+wave],
+      [19.1,-24.7+wave,15.2,-17.5+wave*.7,19.1,-10.2+wave],
+      [19,-24.8+wave,19,-20.9+wave,16,-20.2+wave,19.1,-19.2+wave,
+        19.1,-15.8+wave,16,-14.95+wave,19,-14.2+wave,19,-10+wave]
+    ]
+    const cloth=[.65,-25.1,6,-25.9+fold,12,-24.9+fold,...tails[i],12,-10.1+fold,6,-9.6+fold,.65,-10.8]
+    polygon(g,cloth,tint||'#a6dbff',navy,1.55)
+    if(small){
+      g.fillStyle=navy;g.fillRect(2,-24,10,13)
+    }else{
+      g.save();g.clip()
+      const fabric=g.createLinearGradient(0,0,19,0)
+      fabric.addColorStop(0,'#10112575');fabric.addColorStop(.31,'#ffffff40')
+      fabric.addColorStop(.62,'#10123150');fabric.addColorStop(1,'#ffffff3f')
+      g.fillStyle=fabric;g.fillRect(0,-28,21,21)
+      g.strokeStyle='#ffe7a1';g.lineWidth=1.12;g.stroke()
+      g.restore()
+      polygon(g,[2.1,-23.3,7,-24,11.7,-23.4,11.5,-13.2,7,-10.8,2.4,-12.9],'#101e35e0',gold,.75)
+      g.fillStyle=ivory;g.fillRect(-.85,-24,.75,20)
+      for(let cy of [-24.8,-11,-2])oval(g,0,cy,1.36,.88,gold)
+    }
+    // One lance, two forks or three streamers. The bars echo the silhouette.
+    for(let j=0;j<=i;j++){
+      const cy=-17.5+(j-i*.5)*(i===1?9.4:4.9)
+      const x=i===2?17.35:16.65
+      g.beginPath();g.moveTo(13.15,cy+fold);g.lineTo(x,cy+wave)
+      g.strokeStyle=navy;g.lineWidth=small?2.4:2.5;g.stroke()
+      if(!small){g.strokeStyle=ivory;g.lineWidth=.95;g.stroke()}
+    }
+    numeral(g,i,small);g.restore()
+  }
+  const ranks={
+    mass:[[42,23],[56,23],[70,23],[35,36],[49,36],[63,36],[77,36],[42,49],[56,49],[70,49]],
+    line:Array.from({length:9},(_,j)=>[8+j*12,37]),
+    wedge:[[56,20],[45,28],[67,28],[34,36],[78,36],[23,44],[89,44],[12,52],[100,52]],
+    pincer:[[31,20],[81,20],[21,27],[91,27],[16,37],[96,37],[18,47],[94,47],[26,54],[86,54]]
+  }
+  function pawn(g,x,y,tint,t,lead){
+    g.save();g.translate(x,y)
+    const lift=.6*Math.sin(t*5.8+x*.31+y*.19)
+    oval(g,.45,4.1,5.9,2.45,'#03102799')
+    g.translate(0,lift)
+    oval(g,0,2.8,5.65,2.8,navy);oval(g,0,2.7,4.95,2.1,lead?gold:'#7d9eae')
+    polygon(g,[-4.4,2.5,-2.35,-2.1,2.35,-2.1,4.45,2.5,2.2,3.4,-2.2,3.4],tint,navy,.82)
+    polygon(g,[.4,-1.7,2.3,-1.9,4.2,2.4,.8,3.2],'#0d25497d')
+    polygon(g,[-3.6,2.4,-2.1,-1.4,-1.4,-1.4,-2,2.9],'#ffffffa6')
+    oval(g,0,-3.8,4.4,4.35,navy)
+    oval(g,0,-3.85,3.45,3.34,tint)
+    oval(g,.56,-3.35,2.91,2.8,'#0b1a424a')
+    oval(g,-.6,-4.75,2.65,2.23,tint)
+    oval(g,-1.36,-5.46,1.28,.83,'#ffffefda')
+    if(lead)polygon(g,[-2.6,-7.1,-1,-6.8,0,-8.9,1,-6.8,2.6,-7.1,1.8,-5.8,-1.8,-5.8],gold,navy,.45)
+    g.restore()
+  }
+  function arrow(g,x,y,angle,k,t){
+    g.save();g.translate(x,y);g.rotate(angle);g.scale(k,k)
+    const dy=1.1*Math.sin(t*3.4)
+    g.translate(0,dy)
+    polygon(g,[-6.6,6.2,0,-.4,6.6,6.2,0,3.65],gold,navy,1.4)
+    polygon(g,[-5,5,0,.05,0,3],ivory)
+    g.globalAlpha*=.52
+    polygon(g,[-4.7,10,0,5.8,4.7,10,0,8.6],gold)
+    g.restore()
+  }
+  function drawDrill(ctx,kind,tint,clock){
+    const g=ctx,t=clock||0,r=ranks[kind]||ranks.mass,color=tint||'#9bddff'
+    g.save();g.setLineDash([]);g.lineCap=g.lineJoin='round'
+    const guide=(points)=>{
+      g.beginPath();g.moveTo(points[0],points[1])
+      for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
+      g.strokeStyle='#dda76463';g.lineWidth=1.7;g.stroke()
+    }
+    if(kind==='line'){
+      for(let x of [20,56,92]){
+        guide([x,55,x,19]);arrow(g,x,8,0,1.05,t)
+      }
+    }else if(kind==='wedge'){
+      guide([11,55,56,22,101,55])
+      guide([56,52,56,35])
+      arrow(g,56,2.5,0,.9,t);arrow(g,56,30,0,.81,t)
+    }else if(kind==='pincer'){
+      for(let s of [-1,1]){
+        guide([56+30*s,54,56+41*s,37,56+36*s,27,56+25*s,20,56+13*s,11])
+        arrow(g,56+10*s,7,-s*.96,1,t)
+      }
+    }else{
+      guide([56,55,56,12]);arrow(g,56,3.2,0,1,t)
+    }
+    for(const [x,y] of r)pawn(g,x,y,color,t,y===r[0][1]&&(kind==='pincer'||x===56))
+    g.restore()
+  }
+  return {drawPennant,drawDrill}
+})()
+
+// Field orders are per match. Keep membership on live troops so a recruit
+// never inherits a dead soldier's job, even when Reset restores the army.
+const drillUI={"label":"编队","title":"点兵布阵","back":"继续指挥","idle":"机动","guard":"驻守","count":"已选","hold":"抵达后驻守","active":"✓ 抵达后驻守","holdHint":"只影响向地面下达的命令。各自到位后开始构筑防御。","assign":"编入","replace":"改编","remove":"解编","select":"选中","empty":"空","squad":"第 {n} 队","names":["集结","横阵","锋矢","两翼"],"notes":["围绕落点集结。渡船靠岸时，让更多人站进金圈。","横向列阵，正面朝向行进方向。抵达后驻守，适合封住桥口。","尖兵在前，后队沿两侧展开。要穿过狭口，就把落点放在狭口后方。","从两侧合拢。两兵近身夹击同一敌兵，夹角达 120° 时伤害增加 50%。"],"help":"框选后选阵型、编入队伍。点队号选中，再点一次定位。每名士兵只归一队。","keys":"F 打开布阵。Shift 加 1 至 3 编队，按数字选队，连按两次定位。","guide":"地面命令使用当前阵型，各队记住编入时的阵型。「抵达后驻守」开启时，每名士兵各自就位后开始防御。攻城、破障、回援和护送优先。","choose":"先框选一批士兵。","cleared":"已解编","saved":"编队已记下","holders":"守","quotes":[["以前千军万马要传多少道令。陛下，一面旗就够了。","少走几步，省鞋也省药。两笔账臣都算过了。","尖兵先喝热汤。后队那碗也在预算里。","一份军费，两路包抄。陛下要看算式吗？"],["陛下，臣给兵册编了号。没重置，放心。","好一道横阵。臣给送信的留个缺口。","箭头臣画好了，指向哪里，您定。","左右两翼收到的军令一致。臣核了两遍上下文。"],["名册已齐。重复上报的那几位，臣替您驳回了。","横阵到此为止。借道的申请请一式三份。","请前排将士先过目，臣再落印。","证人两名，目标一个。这个夹角，臣准了。"],["一只框就装下了！陛下，这个空框能留给我吗？","好长一排窗台，能看好远。","尖尖的朝前。这一计是耳朵想的。","两翼我都看着呢。谁帮我看一下鱼？"]],"all":"全选军团"}
+const drillPanel=$('drillPanel'),drillKinds=['mass','line','wedge','pincer']
+const drillButtons=['drillMass','drillLine','drillWedge','drillPincer']
+const drillSlots=[0,1,2],squadKinds=[]
+let drillKind='mass',holdOnArrival=false,drillTouchReset=null,drillFrame=-100
+let orderMarkers=[],orderUntil=0,orderDefensive=false
+const squadName=i=>drillUI.squad.replace('{n}',String(i+1))
+function drillReset(){
+  drillKind='mass';holdOnArrival=false;orderMarkers=[];orderUntil=0
+  for(let s of drillSlots)squadKinds[s]='mass'
+  if(drillPanel.open)drillPanel.close()
+}
+function squadMembers(slot){
+  return units.filter(u=>u.team===me&&u.hp>0&&u.squad===slot)
+}
+function drillCounts(){
+  const army=mine(),held=army.filter(u=>u.hold).length
+  return [drillUI.count+' '+selected.length,drillUI.idle+' '+(army.length-held),drillUI.guard+' '+held].join(' · ')
+}
+function drillHud(){
+  const button=$('formation'),bar=$('squadBar')
+  if(mode!=='play'){bar.hidden=true;return}
+  const kind=drillKinds.indexOf(drillKind)
+  const title=drillUI.label+' · '+drillUI.names[kind]+' · '+drillCounts()+(holdOnArrival?' · '+drillUI.hold:'')
+  button.title=title;button.setAttribute?.('aria-label',title)
+  const mobile=!!drillTouchReset
+  const count=selected.length||mine().filter(u=>!u.hold).length
+  button.textContent=(mobile&&kind?drillUI.names[kind]:drillUI.label)+(mobile||!kind?'':' · '+drillUI.names[kind])+' · '+count+(holdOnArrival?' ◆':'')
+  let any=false
+  for(const slot of drillSlots){
+    const handle=$('squad'+slot),group=squadMembers(slot),size=group.length
+    if(size)any=true
+    handle.disabled=!size
+    handle.setAttribute?.('aria-pressed',String(!!size&&selected.length===size&&selected.every(u=>u.squad===slot)))
+    handle.title=squadName(slot)+' · '+(size?size+' · '+drillUI.names[drillKinds.indexOf(squadKinds[slot])]:drillUI.empty)
+    handle.setAttribute?.('aria-label',handle.title)
+    handle.textContent=(slot+1)+'·'+(size||'–')
+  }
+  bar.hidden=!any
+}
+function renderDrill(message){
+  const ui=drillUI,idx=drillKinds.indexOf(drillKind)
+  $('drillCounts').textContent=drillCounts()
+  $('drillNote').textContent=ui.notes[idx]
+  $('drillHold').textContent=holdOnArrival?ui.active:ui.hold
+  $('drillHold').setAttribute?.('aria-pressed',String(holdOnArrival))
+  $('drillHold').title=ui.holdHint
+  $('drillQuote').textContent=message||teams[me].name+' · '+ui.quotes[me][idx]
+  $('drillHow').textContent=ui.help+(drillTouchReset?'':' '+ui.keys)
+  drillButtons.forEach((id,i)=>$(id).setAttribute?.('aria-pressed',String(idx===i)))
+  for(let s of drillSlots){
+    const n=squadMembers(s).length,save=$('squadSave'+s),pick=$('squadPick'+s)
+    $('squadName'+s).textContent=squadName(s)+' · '+(n||'–')
+    $('squadPlan'+s).textContent=n?ui.names[drillKinds.indexOf(squadKinds[s])] : ''
+    save.disabled=!n&&!selected.length
+    save.textContent=!n?ui.assign:selected.length?ui.replace:ui.remove
+    pick.disabled=!n;pick.textContent=n?ui.select:ui.empty
+    pick.title=ui.select+' · '+squadName(s)
+    pick.setAttribute?.('aria-label',pick.title+' · '+$('squadPlan'+s).textContent)
+  }
+}
+function animateDrill(ms){
+  if(ms-drillFrame<42&&ms>=drillFrame)return
+  drillFrame=ms
+  drillKinds.forEach((kind,i)=>{
+    let g=$('drillArt'+i).getContext?.('2d')
+    if(!g)return
+    g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,112,62)
+    drawDrill(g,kind,teams[me].light,ms/1000)
+  })
+}
+function clearFieldInput(){
+  keys.clear();aim=false;targets=[];drag=panning=null
+  if(drillTouchReset)drillTouchReset()
+  else if(pan)$('pan').click()
+}
+function openDrill(){
+  if(mode!=='play'||drillPanel.open||panel.open||story.open||feed.open||skinPanel.open||campaign.isOpen()||viewer.open||collection.open)return
+  clearFieldInput();hud()
+  drillPanel.style.setProperty('--army',teams[me].light)
+  renderDrill();drillFrame=-100;animateDrill(0)
+  drillPanel.showModal();drillPanel.scrollTop=0
+}
+function closeDrill(){
+  if(drillPanel.open)drillPanel.close()
+  hud()
+}
+function saveSquad(slot,allowClear=false){
+  if(mode!=='play'||!drillSlots.includes(slot))return
+  const group=selected.filter(u=>u.hp>0&&u.team===me&&units.includes(u))
+  if(!group.length&&!allowClear){say(drillUI.choose);return}
+  for(const u of squadMembers(slot))delete u.squad
+  for(const u of group)u.squad=slot
+  squadKinds[slot]=drillKind
+  const text=(group.length?drillUI.saved:drillUI.cleared)+' · '+squadName(slot)
+  if(drillPanel.open)renderDrill(text)
+  else say(text)
+  hud()
+}
+function squadCenter(group){
+  const sum=group.reduce((a,u)=>({x:a.x+u.x,y:a.y+u.y}),{x:0,y:0})
+  return {x:sum.x/group.length,y:sum.y/group.length}
+}
+function standardBearer(group){
+  const center=squadCenter(group)
+  return group.reduce((a,u)=>dist(a,center)<=dist(u,center)?a:u)
+}
+function pickSquad(slot){
+  if(mode!=='play'||!drillSlots.includes(slot))return
+  const group=squadMembers(slot)
+  if(!group.length){say(squadName(slot)+' · '+drillUI.empty);return}
+  const again=group.length===selected.length&&selected.every(u=>u.squad===slot)
+  clearFieldInput()
+  selected=group;drillKind=squadKinds[slot]
+  closeDrill()
+  if(again)focusField(standardBearer(group))
+  say(squadName(slot)+' · '+drillUI.names[drillKinds.indexOf(drillKind)]+' · '+group.length)
+}
+function drillShortcut(e){
+  if(mode!=='play'||panel.open||e.ctrlKey||e.metaKey||e.altKey)return false
+  const key=/^(?:Digit|Numpad)([123])$/.exec(e.code)
+  if(!key&&e.code!=='KeyF')return false
+  e.preventDefault?.()
+  if(!e.repeat){
+    if(!key)openDrill()
+    else if(e.shiftKey)saveSquad(+key[1]-1)
+    else pickSquad(+key[1]-1)
+  }
+  return true
+}
+function drawSquads(){
+  if(mode!=='play')return
+  if(time<orderUntil){
+    const fade=Math.min(1,(orderUntil-time)*2),color=teams[me].light
+    c.save();c.globalAlpha=fade
+    for(const p of orderMarkers){
+      oval(p.x,p.y,7,5,'#101c31ab')
+      oval(p.x,p.y,4,3,orderDefensive?'#ffda8e':color)
+    }
+    c.restore()
+  }
+  if($('squadBar').hidden)return
+  const placed=[],scale=Math.max(.8,Math.min(3,.8/cam.k))
+  for(let s of drillSlots){
+    const group=squadMembers(s)
+    if(!group.length)continue
+    const u=standardBearer(group)
+    let x=u.x-7*scale,y=u.y-19
+    if(y<30*scale)y+=40+30*scale
+    for(let point of placed)if(Math.abs(x-point.x)<20*scale&&Math.abs(y-point.y)<24*scale)x=point.x+21*scale
+    placed.push({x,y});drawPennant(c,x,y,s,teams[me].light,time,scale)
+  }
+}
+$('formation').onclick=openDrill
+$('drillClose').onclick=closeDrill
+drillPanel.oncancel=e=>{e.preventDefault();closeDrill()}
+$('drillTitle').textContent=drillUI.title
+$('drillClose').textContent=drillUI.back
+drillButtons.forEach((id,i)=>{
+  $('drillName'+i).textContent=drillUI.names[i]
+  $(id).onclick=()=>{drillKind=drillKinds[i];renderDrill()}
+})
+$('drillHold').onclick=()=>{holdOnArrival=!holdOnArrival;renderDrill(drillUI.holdHint)}
+for(let s of drillSlots){
+  $('squadSave'+s).onclick=()=>saveSquad(s,true)
+  $('squadPick'+s).onclick=$('squad'+s).onclick=()=>pickSquad(s)
+}
+const helpBeforeDrill=$('help').onclick
+$('help').onclick=()=>{
+  helpBeforeDrill()
+  const p=document.createElement('p')
+  p.innerHTML='<strong>'+drillUI.title+'</strong>　'+drillUI.help+' '+drillUI.guide+(drillTouchReset?'':' '+drillUI.keys)
+  $('detail').prepend(p)
+}
 
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
