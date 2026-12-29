@@ -18,7 +18,7 @@ function enter(html,href,storage=new Map(),allow=false) {
  assert.equal(env.document.documentElement.lang,active==='en'?'en':'zh-CN')
  assert.equal(env.document.title,active==='en'?'Model Wars':'模型争霸')
  if(link)assert.equal(new URL(link.href).searchParams.get('lang'),active)
- return {api,data}
+ return {api,data,link}
 }
 for(const type of ['Desktop','Mobile']) {
  const online=fs.readFileSync(type.toLowerCase()+'.html','utf8')
@@ -34,6 +34,15 @@ for(const type of ['Desktop','Mobile']) {
    assert(journey.api.campaign);assert.equal(journey.api.hero,2)
    journey.api.switchLanguage(false)
    assert.equal(new URL(journey.data.changed).searchParams.get('mode'),'campaign')
+   const atlas=enter(html,url+'&seed=147&hero=gpt')
+   assert.equal(atlas.api.seed,147)
+   assert.equal(enter(html,url+'&seed=2147483646').api.seed,0)
+   assert.equal(enter(html,url+'&seed=21.0').api.seed,0)
+   atlas.api.rememberMap(82,3);atlas.api.switchLanguage(false)
+   for(const loc of [atlas.data.changed,atlas.link?.href].filter(Boolean)){
+     const query=new URL(loc).searchParams
+     assert.equal(query.get('seed'),'82');assert.equal(query.get('hero'),'gemini')
+   }
    const memory=new Map()
    let session=enter(html,url,memory)
    assert.equal(session.api.language,'en')
@@ -57,13 +66,14 @@ for(const type of ['Desktop','Mobile']) {
 }
 const root=fs.readFileSync('index.html','utf8')
 const script=root.split('<script>')[1].split('</script>')[0]
-for(const [agent,points,query,expected] of [['Desktop',0,'','desktop'],['Android',3,'?lang=zh','mobile'],['Macintosh',4,'?lang=en','mobile'],['iPhone',4,'?device=desktop&lang=zh','desktop'],['Desktop',0,'?device=mobile','mobile'],['Android',3,'?mode=campaign&lang=zh&hero=GPT','mobile'],['Desktop',0,'?mode=campaign&hero=gemini','desktop'],['Desktop',0,'?mode=bogus&hero=none','desktop']]){
+for(const [agent,points,query,expected] of [['Desktop',0,'','desktop'],['Android',3,'?lang=en&hero=gpt&seed=147','mobile'],['Desktop',0,'?seed=1e5','desktop'],['Android',3,'?lang=zh','mobile'],['Macintosh',4,'?lang=en','mobile'],['iPhone',4,'?device=desktop&lang=zh','desktop'],['Desktop',0,'?device=mobile','mobile'],['Android',3,'?mode=campaign&lang=zh&hero=GPT','mobile'],['Desktop',0,'?mode=campaign&hero=gemini','desktop'],['Desktop',0,'?mode=bogus&hero=none','desktop']]){
  let target
  vm.runInNewContext(script,{URL,URLSearchParams,location:{search:query,replace:to=>target=new URL(to)},
  navigator:{userAgent:agent,maxTouchPoints:points},document:{getElementById:id=>({href:origin+id+'.html'})}})
  assert(target.pathname.endsWith('/'+expected+'.html'))
  const params=new URLSearchParams(query)
  assert.equal(target.searchParams.get('mode'),params.get('mode')==='campaign'?'campaign':null)
+ assert.equal(target.searchParams.get('seed'),params.get('seed')==='147'?'147':null)
  const hero=params.get('hero')?.toLowerCase()
  assert.equal(target.searchParams.get('hero'),['deepseek','gpt','claude','gemini'].includes(hero)?hero:null)
  assert.equal(target.searchParams.get('lang'),new URLSearchParams(query).get('lang'))

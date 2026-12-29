@@ -12,7 +12,7 @@ const noop=()=>{},els={},el=()=>({children:[],classList:{toggle:noop},style:{set
 let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},setPointerCapture:noop,setAttribute:noop,getBoundingClientRect(){return {left:0,top:0,width:w,height:h}}})
 global.document={getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
-els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
 assert.equal(Object.keys(els).filter(k=>/^(asset|ending)/.test(k)).length,13)
 const en=process.argv[2]==='en'
@@ -195,7 +195,7 @@ raiders[0].cd=0;time+=1.1;strike(raiders[0],capital,[]);assert.equal(capital.hp,
 time+=19.7;watch.scan();assert.equal(watch.protection(me),0)
 time+=.31;watch.scan();assert.equal(watch.protection(me),6)
 $('pause').click();assert(panel.open)
-const table=$('detail').children.at(-1)
+const table=$('detail').children.findLast(child=>child.className==='war-table')
 assert.equal(table.className,'war-table')
 const landmark=table.children[0].children[0].children[0]
 assert(landmark.title);landmark.click();assert(!panel.open)
@@ -521,6 +521,47 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   assert(causeways.lanes.length>=10)
   assert.equal(c,ctx)
   console.log('Fourteen passable roads, shared speed, recall, guards, grid and rendered bridge passed')
+}
+{
+  const key='ModelWars.atlas.v1',originalWrite=localStorage.setItem
+  me=1;init(147)
+  const sample=()=>JSON.stringify([teams.map(t=>[t.x,t.y]),camps.map(t=>[t.x,t.y]),bridges,ferry.next().y,river(52),forecast])
+  const one=sample(),n=mapSeed
+  assert.equal(n,147)
+  const weather=()=>Array.from({length:5},()=>{time=changeAt;weatherStep();return [climate,forecast]})
+  const sequence=weather()
+  init(89);assert.notEqual(sample(),one)
+  init(n);assert.deepEqual(weather(),sequence)
+  init(n);assert.equal(sample(),one)
+  assert.equal(readMapNumber(' 147 '),147)
+  for(const invalid of [0,2147483646,Infinity,-1,'1e3','4-1','',null,'1.0','00000000147'])assert.equal(readMapNumber(invalid),0)
+  assert.equal(shareMapLink(n,me,'zh'),'https://kevinyao0901.github.io/Pinned-Realms/?seed=147&hero=gpt&lang=zh')
+  saved.set(key,'[null,"1",1,1,-4,0,7.8,200,{},3,4,5,6,7]')
+  assert.deepEqual(charts.read(),[1,200,3,4,5,6])
+  $('atlasOpen').click();assert(charts.isOpen())
+  assert.equal($('mapNumber').value,'147')
+  $('keepMap').click();assert.deepEqual(charts.read(),[1,200,3,4,5,6])
+  saved.set(key,'broken')
+  localStorage.setItem=()=>{throw Error('blocked')}
+  $('keepMap').click();assert.deepEqual(charts.read(),[])
+  localStorage.setItem=originalWrite
+  $('keepMap').click();assert.deepEqual(charts.read(),[n])
+  assert(!charts.load('oops'));assert.equal(mapSeed,n)
+  assert(charts.load(89));assert.notEqual(mapSeed,n)
+  $('savedMaps').children[0].click();assert.equal(sample(),one)
+  $('keepMap').click();assert.deepEqual(charts.read(),[])
+  $('atlasClose').click();assert(!charts.isOpen())
+  $('plot').checked=false;go.click();$('pause').click()
+  assert(panel.open);$('detail').children.at(-1).children[0].click()
+  assert(charts.isOpen());assert($('atlasInput').hidden)
+  assert(!charts.load(89));assert.equal(mapSeed,n);assert.equal(mode,'play')
+  $('atlasClose').click();assert(panel.open);panel.close()
+  mode='end'
+  const holder=el();charts.link(holder,true)
+  holder.children[0].children[1].click()
+  assert.equal(mode,'play');assert.equal(time,0);assert.equal(mapSeed,n)
+  assert.equal(sample(),one)
+  console.log('Atlas seed, safe sharing, storage, paused access and rematch passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')

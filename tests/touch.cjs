@@ -7,7 +7,7 @@ let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},parentElement:{},setPo
 global.document={body:{dataset:{}},querySelector:()=>Object.values(els).find(e=>e.open),getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 let listeners={}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f;global.addEventListener=(e,f)=>listeners[e]=f
-els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 let w0=362,h0=402
 els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
@@ -60,7 +60,7 @@ let guard=mine()[0];hold(guard,true);$('muster').click()
 assert(guard.hold&&!watch.sprint(guard));assert(mine().some(u=>watch.sprint(u)))
 assert($('muster').disabled);draw(235)
 $('pause').click();assert(panel.open)
-let table=$('detail').children.at(-1)
+let table=$('detail').children.findLast(child=>child.className==='war-table')
 table.children[1].click();assert(!panel.open)
 const [cx,cy]=toScreen(mid)
 assert(Math.abs(cx-w0/2)<1&&Math.abs(cy-h0/2)<1)
@@ -138,6 +138,21 @@ console.log('Mobile campaign, mission camera and half-army escort passed')
   $('treatyBack').click()
   assert.deepEqual(army,selected)
   console.log('Mobile truce, rival switching, paused clock and selection retention passed')
+}
+{
+  init(147);$('atlasOpen').click()
+  assert(charts.isOpen());assert.equal(mode,'pick')
+  let range
+  $('atlasLink').setSelectionRange=(a,b)=>range=[a,b]
+  await $('copyMap').onclick()
+  assert.deepEqual(range,[0,$('atlasLink').value.length])
+  window.onkeydown({code:'Space',preventDefault:noop});frame(450)
+  assert.equal(mode,'pick')
+  $('mapNumber').value='89';$('mapNumber').onkeydown({code:'Enter',preventDefault:noop})
+  assert.notEqual(mapSeed,147)
+  $('atlas').oncancel({preventDefault:noop});assert(!charts.isOpen())
+  assert.equal(mode,'pick');assert(!selected.length)
+  console.log('Mobile atlas, keyboard guard and manual copy fallback passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')
