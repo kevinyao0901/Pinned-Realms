@@ -120,6 +120,16 @@ for(let p of cells)if(!seen.has(p))p.wall=true
 return !blocked(mid.x,mid.y)&&teams.concat(camps).every(t=>!blocked(t.x,t.y)&&seen.has(cells[index(t.x,t.y)]))&&passes.every(q=>[-1,1].every(k=>!cells[index(q.x+37*k,q.y)].wall))
 }
 function generate(requested=0){
+// Keep the static artwork and roads for immediate rematches on the same map.
+// Outpost and barricade objects belong to the battle that just ended.
+if(requested&&requested===mapSeed){
+  const open=passes.some(p=>p.hp<=0)
+  camps=camps.map(({x,y})=>({x,y,timer:14,progress:0,owner:-1}))
+  passes=passes.map(({x,y,max})=>({x,y,hp:max,max,rock:true}))
+  if(open)rebuild()
+  else fields.clear()
+  return
+}
 causeways.reset()
 for(let attempt=0;attempt<60;attempt++){
 // Retry impassable layouts deterministically. Only the accepted map number is shared.
@@ -220,7 +230,23 @@ if(u.dest&&dist(u,u.dest)<85)u.dest=null
 let p=u.dest||goal
 if(!(u.align>time)&&dist(p,u)<58&&clearLine(u,p))return p
 return route(u,p)}
-function approach(u,q){return {x:q.x+(u.x<q.x?-36:36),y:q.y}}
+// The two cells at +/-37 are checked by rebuild(). Compare the actual
+// walk to each face once per order. Straight approaches need no fields.
+function breachOrder(q){
+  const west={x:q.x-37,y:q.y,side:-1},east={x:q.x+37,y:q.y,side:1}
+  let westCost,eastCost
+  const direct=(u,p)=>clearLine(u,p,7)&&clearLine(u,p,1)
+  return u=>{
+    const first=u.x<q.x?west:east,second=first===west?east:west
+    if(direct(u,first))return first
+    if(direct(u,second))return second
+    westCost??=field(snap(west))
+    eastCost??=field(snap(east))
+    const i=snap(u).i
+    if(westCost[i]===eastCost[i])return u.x<river(u.y)?west:east
+    return westCost[i]<eastCost[i]?west:east
+  }
+}
 
 
 function paint(){
@@ -603,14 +629,16 @@ host.append(b)
 
 
 /* END STORY */
-function init(requested=0){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
+function init(requested=0){
+if(typeof modelWars!=='undefined'&&mapSeed)modelWars.setRoute('',!!readMapNumber(requested))
+sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
 ferry.reset();watch.reset();campaign.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
-for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
+for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
 
 for(let p of camps)for(let j=0;j<4;j++){
 let a=j*1.57+.75,x=p.x+Math.cos(a)*37,y=p.y+Math.sin(a)*33
@@ -671,7 +699,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.breach=u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
 if(mode!='play'||story.open||panel.open||skinPanel.open)return
@@ -724,7 +752,7 @@ if(!goal.hp&&goal.name&&goal.i===me)radioPush('fallen')
 if(!goal.hp&&goal.rock){
 rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通捷径','pass'+Number(met.has('pass0')));radioPush('bridge')}
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
-for(let v of units)if(v.target===goal){v.target=null;v.dest=null}
+for(let v of units)if(v.target===goal){v.breach=v.target=v.dest=null}
 }}
 function order(group,p,plan){
 if(!group.length)return
@@ -734,12 +762,13 @@ if(target?.name&&parley.friends(group[0].team,target.i)){
   return false
 }
 let goal=snap(target||p)
+const entry=target?.rock?breachOrder(target):null
 let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan):null
 if(plan){
   orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
 }
 group.forEach((u,j)=>{
-u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0;u.breach=null
 if(positions){
   let v=positions[j]
   u.tx=v.x;u.ty=v.y;u.target=null;u.dest=goal;u.breakAt=Math.max(85,dist(v,goal)+35)
@@ -747,7 +776,10 @@ if(positions){
   return
 }
 let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
-if(target?.rock){x=target.x+(u.x<target.x?1:-1)*(66+l);y=target.y+Math.sin(angle)*17}
+if(entry){
+  u.breach=entry(u)
+  x=target.x-u.breach.side*(66+l);y=target.y+Math.sin(angle)*17
+}
 let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
 })
 if(target?.rock&&group[0].team==me)say('拆除石障 · 破障后自动过桥')
@@ -837,7 +869,7 @@ let f=(24-d)*dt*6/d;u.x+=x*f;u.y+=y*f}
 }}
 let base=!u.post&&!u.hold&&teams.find(t=>t.i!=u.team&&t.hp&&!parley.friends(t.i,u.team)&&dist(u,t)<44)
 let rock=u.target?.rock&&u.target.hp?u.target:null
-let target=near||base||(rock?approach(u,rock):u.target?.hp?u.target:{x:u.tx,y:u.ty})
+let target=near||base||(rock?u.breach:u.target?.hp?u.target:{x:u.tx,y:u.ty})
 let d=dist(u,target)
 if(near&&best<=32)strike(u,near,nearby)
 else if(!near&&base)strike(u,base,nearby)
@@ -877,20 +909,67 @@ else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say(
 hud()}
 
 function hit(p){fx.push({x:p.x,y:p.y,life:.24})}
+// One bit per side. Bit 4 also vetoes a claim when the original guard
+// is still alive but has chased an enemy beyond this outpost's radius.
+const updateSites=(()=>{
+  const masks=[],strength=[0,0,0,0]
+  let crown
+  function inside(u,p,r){
+    const x=u.x-p.x,y=u.y-p.y
+    if(Math.abs(x)>=r||Math.abs(y)>=r)return false
+    const d=x*x+y*y-r*r
+    // Preserve the original strict Math.hypot test at the rounding boundary.
+    return Math.abs(d)<1e-9?dist(u,p)<r:d<0
+  }
+  function count(u,first){
+    const bit=1<<u.team
+    if(u.team!==4){
+      strength[u.team]++
+      if(inside(u,mid,55))crown|=bit
+    }
+    for(let j=first;j<camps.length;j++){
+      const p=camps[j]
+      if(u.post===p)masks[j]|=16
+      else if(inside(u,p,64))masks[j]|=bit
+    }
+  }
+  function sole(mask){
+    return mask&&mask<16&&!(mask&(mask-1))?31-Math.clz32(mask):-1
+  }
+  return dt=>{
+    masks.length=camps.length;masks.fill(0);strength.fill(0);crown=0
+    for(const u of units)count(u,0)
+    for(let j=0;j<camps.length;j++){
+      const p=camps[j]
+      if(p.owner>=0){
+        const t=teams[p.owner]
+        if(!t.hp&&!strength[p.owner])p.owner=-1
+        else if(t.hp&&(p.timer-=dt)<=0){
+          p.timer=watch.interval(p)
+          if(strength[t.i]<50){
+            spawn(t)
+            const u=units.at(-1),v=snap({x:p.x,y:p.y+22})
+            u.tx=u.x=v.x;u.ty=u.y=v.y
+            // A new defender counts immediately at this site and all later
+            // sites, never retroactively at an already resolved site.
+            count(u,j)
+          }
+        }
+      }
+      const i=sole(masks[j])
+      if(i<0||i===p.owner||parley.friends(i,p.owner)){p.progress=0;continue}
+      if(p.claim!==i){p.progress=0;p.claim=i}
+      if((p.progress+=dt)>=2){if(p.owner===me)say('一座哨站失守');watch.claim(p,i)}
+    }
+    return sole(crown)
+  }
+})()
 function step(dt){
 time+=dt;parley.update();weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
 
-for(let p of camps){
-if(p.owner>=0){let t=teams[p.owner]
-if(!t.hp&&!mine(p.owner).length)p.owner=-1
-else if(t.hp&&(p.timer-=dt)<=0){p.timer=watch.interval(p);if(mine(t.i).length<50){spawn(t);let u=units.at(-1),v=snap({x:p.x,y:p.y+22});u.tx=u.x=v.x;u.ty=u.y=v.y}}}
-let present=new Set(units.filter(u=>dist(u,p)<64).map(u=>u.team))
-let i=present.size==1?[...present][0]:-1
-if(i<0||i==4||i==p.owner||parley.friends(i,p.owner)||units.some(u=>u.post==p)){p.progress=0;continue}
-if(p.claim!=i){p.progress=0;p.claim=i}
-if((p.progress+=dt)>=2){if(p.owner===me)say('一座哨站失守');watch.claim(p,i)}}
+const crownOwner=updateSites(dt)
 watch.scan()
-let on=new Set(units.filter(u=>u.team!=4&&dist(u,mid)<55).map(u=>u.team));owner=on.size==1?[...on][0]:-1;recordProgress(dt)
+owner=crownOwner;recordProgress(dt)
 for(let t of teams){
 if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+2}
 if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?.85:1.85)/(t.i==0?1.1:1)}

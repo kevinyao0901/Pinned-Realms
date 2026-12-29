@@ -54,6 +54,7 @@ const campaign=(()=>{
     drawLetterFinale(canvas.getContext('2d'),w,h,ending,me,ms/1000)
   }
   function endMenu(){
+    if(typeof modelWars!=='undefined')modelWars.setRoute('')
     menu.close();artFrame=null
     if(mode==='end')init()
   }
@@ -72,6 +73,7 @@ const campaign=(()=>{
     $('campaignTask').textContent=goal
     avatar(me,$('campaignFace'))
     for(const id of ['campaignStages','campaignActions','campaignFoot'])$(id).replaceChildren()
+    if(typeof modelWars!=='undefined')modelWars.setRoute('campaign')
     if(!menu.open)menu.showModal()
     menu.scrollTop=0
   }

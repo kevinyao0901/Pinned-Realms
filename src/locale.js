@@ -19,23 +19,41 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
-  let currentSeed=seed,currentHero=hero
+  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':''
+  let pinned=!!seed
   function preserveMap(url){
+    if(currentMode)url.searchParams.set('mode',currentMode)
+    else url.searchParams.delete('mode')
     if(currentSeed)url.searchParams.set('seed',String(currentSeed))
     if(currentHero>=0)url.searchParams.set('hero',roster[currentHero])
   }
-  function rememberMap(n,i){
-    if(currentSeed===n&&currentHero===i)return
-    currentSeed=n;currentHero=i
+  function updateLinks(){
+    // Keep explicitly loaded charts in the address bar. Unseeded visits
+    // should continue to roll a new map on refresh.
+    try{
+      const url=new URL(location.href)
+      if(url.protocol==='https:'||url.protocol==='http:'){
+        preserveMap(url)
+        if(!pinned)url.searchParams.delete('seed')
+        if(url.href!==location.href)history.replaceState(history.state,'',url.href)
+      }
+    }catch{}
     if(editionLink){
       const url=new URL(editionLink.href)
       preserveMap(url);editionLink.href=url.href
     }
   }
+  function rememberMap(n,i){
+    if(currentSeed===n&&currentHero===i)return
+    currentSeed=n;currentHero=i;updateLinks()
+  }
+  function setRoute(name,keep=pinned){
+    if(currentMode===name&&pinned===keep)return
+    currentMode=name;pinned=keep;updateLinks()
+  }
   if (editionLink) {
     const url = new URL(editionLink.href)
     url.searchParams.set('lang', language)
-    if (campaign) url.searchParams.set('mode','campaign')
     preserveMap(url)
     editionLink.href = url.href
   }
@@ -50,5 +68,5 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, hero, seed, rememberMap }
+  return { language, switchLanguage, campaign, hero, seed, rememberMap, setRoute }
 })()

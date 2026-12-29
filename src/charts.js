@@ -81,6 +81,7 @@ const charts=(()=>{
     const n=readMapNumber(value)
     if(!n){status(ui.invalid);number.select?.();return false}
     if(n!==mapSeed)init(n)
+    else if(typeof modelWars!=='undefined')modelWars.setRoute('',true)
     display();status(n===mapSeed?ui.loaded:ui.replaced)
     return true
   }
