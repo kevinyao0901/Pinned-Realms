@@ -274,8 +274,8 @@ if(blocked(x,y)||cells[index(x,y)]?.wall){let p=snap({x,y});x=p.x;y=p.y}units.pu
 
 function eyes(i){
 let t=teams[i],sources=mine(i).map(u=>({x:u.x,y:u.y,r:142}))
-if(t.hp)sources.push({x:t.x,y:t.y,r:214})
-for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:144});for(let p of sources)p.r*=sky().sight;return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
+if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
+for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
 function sees(p,s){return s.some(v=>(v.x-p.x)**2+(v.y-p.y)**2<v.r*v.r)}
 function available(t){return t.i&&time>=t.ready&&(t.i!=1||t.hp&&mine(1).length<20)}
 function cast(t,points){
@@ -631,7 +631,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset()
+ferry.reset();watch.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -652,6 +652,7 @@ button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'取消瞄准':(me?'Q · ':'被动 · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'点击视野内的敌群，右键取消':'点击第 '+(targets.length+1)+' 个侦察点，右键取消'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · 主城已失守':mine(1).length>=20?' · 兵力充足':''):'')
+watch.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'？'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -693,7 +694,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
+u.rushUntil=0;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
 if(mode!='play'||story.open||panel.open||skinPanel.open)return
@@ -727,6 +728,7 @@ if(goal.blows.length>=4){u.cd=.2;return}
 goal.blows.push(time)
 if(goal.i==me){radioPush('hurt');if(time-underFire>6)say('主城遇袭！点击「主城」返回');underFire=time}
 goal.healAt=time+10
+if(watch.defend(goal)){hit(goal);return}
 }else if(!goal.rock){
 if(flank(u,goal,nearby)){
 amount=1.5;goal.cross=time+.65
@@ -752,7 +754,7 @@ if(!group.length)return
 let target=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
 let goal=snap(target||p)
 group.forEach((u,j)=>{
-u.hold=false;u.dig=0
+u.rushUntil=0;u.hold=false;u.dig=0
 let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
 if(target?.rock){x=target.x+(u.x<target.x?1:-1)*(66+l);y=target.y+Math.sin(angle)*17}
 let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
@@ -767,14 +769,18 @@ let best=visible.map(u=>({x:u.x,y:u.y,n:visible.filter(v=>dist(v,u)<76).length})
 if(t.i==3&&time>4)cast(t,[mid,teams[Math.floor(Math.random()*3)]])
 let army=mine(t.i),enemies=teams.filter(v=>v!=t&&(v.hp||mine(v.i).length))
 if(!army.length||!enemies.length)return
+if(watch.alarm(t))watch.recall(t)
 let danger=visible.filter(u=>u.team!=4&&dist(u,t)<160).sort((a,b)=>dist(t,a)-dist(t,b))[0]
 if(t.hp&&danger){
-order(army.filter(u=>!dug(u)||dist(u,danger)>32),danger)
+// A lone scout should not pull the entire siege column away from a gate.
+const local=army.filter(u=>!watch.sprint(u)&&(!dug(u)||dist(u,danger)>32)).sort((a,b)=>dist(a,t)-dist(b,t))
+const raiders=visible.filter(u=>!u.post&&dist(u,t)<160).length
+order(local.slice(0,Math.max(5,raiders+4)),danger)
 return}
 army.sort((a,b)=>dist(a,t)-dist(b,t))
 let count=t.hp&&army.length>=12&&time<115?Math.min(5,Math.floor(army.length/5)):0
 for(let u of army.slice(0,count))if(!u.hold&&dist(t,u)<75)hold(u,true)
-let mobile=army.slice(count)
+let mobile=army.slice(count).filter(u=>!watch.sprint(u))
 mobile=ferry.escort(t,mobile)
 if(time<36){
 let near=camps.filter(p=>p.owner!=t.i).sort((a,b)=>dist(t,a)-dist(t,b))[0]
@@ -786,7 +792,13 @@ let leader=mobile[Math.floor(mobile.length/2)]
 let goals=enemies.map(v=>v.hp?v:visible.find(u=>u.team==v.i)).filter(Boolean)
 if(!goals.length)goals=[...visible.filter(u=>u.team!=4),...camps.filter(p=>p.owner>=0&&p.owner!=t.i)]
 if(!goals.length)goals=[{x:150+Math.random()*(W-300),y:100+Math.random()*(H-200)}]
-if(t.i==3&&visible.length&&time<90)goals.push(...visible.filter(u=>!u.post))
+// When they can spare a patrol, rivals contest strategic sites after the opening.
+if(time>=55&&mobile.length>=17&&time<165){
+  let posts=camps.filter(p=>p.owner!==t.i&&dist(leader,p)<490)
+  let goal=posts.sort((a,b)=>dist(leader,a)-dist(leader,b))[0]
+  if(!goal&&Math.abs(leader.x-mid.x)<660&&(!sees(mid,view)||owner!==t.i))goal=mid
+  if(goal)order(mobile.splice(0,5),goal)
+}
 let p=goals.sort((a,b)=>dist(leader,a)-dist(leader,b))[0]
 if(time<66&&Math.random()<.14&&owner!=t.i)p=mid
 let pass=passes.find(q=>q.hp&&(p.x-q.x)*(leader.x-q.x)<0&&Math.abs((p.y+leader.y)/2-q.y)<145)
@@ -805,6 +817,7 @@ const nearby=[]
 function act(u,dt){
 if(u.hp<=0)return
 u.flash-=dt;u.cd-=dt
+if(u.rushUntil&&!watch.sprint(u))u.rushUntil=0
 if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2)bond(1,10,'驻守成形','guard')}
 let ox=u.x,oy=u.y,near=null,best=u.post?74:42,k=hash(u.x,u.y)
 nearby.length=0
@@ -831,7 +844,7 @@ else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
 let q=near?target:pathTo(u,target)
-let f=Math.min(1,dt*sky().speed*(u.post?43:68)/(dist(u,q)||1))
+let f=Math.min(1,dt*sky().speed*(u.post?43:watch.sprint(u)?102:68)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
 if(blocked(u.x,u.y)){
@@ -870,12 +883,13 @@ time+=dt;weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=
 for(let p of camps){
 if(p.owner>=0){let t=teams[p.owner]
 if(!t.hp&&!mine(p.owner).length)p.owner=-1
-else if(t.hp&&(p.timer-=dt)<=0){p.timer=14;if(mine(t.i).length<50){spawn(t);let u=units.at(-1);u.tx=u.x=p.x;u.ty=u.y=p.y+22}}}
+else if(t.hp&&(p.timer-=dt)<=0){p.timer=watch.interval(p);if(mine(t.i).length<50){spawn(t);let u=units.at(-1),v=snap({x:p.x,y:p.y+22});u.tx=u.x=v.x;u.ty=u.y=v.y}}}
 let present=new Set(units.filter(u=>dist(u,p)<64).map(u=>u.team))
 let i=present.size==1?[...present][0]:-1
 if(i<0||i==4||i==p.owner||units.some(u=>u.post==p)){p.progress=0;continue}
 if(p.claim!=i){p.progress=0;p.claim=i}
-if((p.progress+=dt)>=2){if(i==me||p.owner==me)say(i==me?'已占领哨站 · 获得视野和援军':'一座哨站失守');p.owner=i;p.progress=0;p.timer=14}}
+if((p.progress+=dt)>=2){if(p.owner===me)say('一座哨站失守');watch.claim(p,i)}}
+watch.scan()
 let on=new Set(units.filter(u=>u.team!=4&&dist(u,mid)<55).map(u=>u.team));owner=on.size==1?[...on][0]:-1;recordProgress(dt)
 for(let t of teams){
 if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+2}
@@ -969,6 +983,7 @@ mini.hidden=mode!='play'||cam.k<=fit+.01
 
 function castle(t,visible){
 let {x,y,i}=t
+if(visible&&t.hp)drawWatchCity(t,watch.alarm(t),watch.protection(i))
 c.save();c.translate(x,y)
 oval(6,5,65,21,'#111a2499')
 if(t.hp||!visible){
@@ -1004,15 +1019,9 @@ c.lineWidth=.8;c.strokeStyle='#ffedb859';c.stroke()}
 
 
 function outpost(p,show){
-let color=show&&p.owner>=0?teams[p.owner].light:'#ffdf8b'
-c.save();c.translate(p.x,p.y);oval(2,9,27,12,'#1a161485')
-r(-15,-14,30,26,'#493425');r(-13,-12,26,22,'#e2b474')
-r(-5,-5,10,16,'#3a2720');r(-1,-43,3,26,ink)
-poly([1,-44,22,-40,1,-32],color,ink,1.5)
-poly([-23,-10,0,-32,23,-10],color,ink,2)
-poly([0,-32,23,-10,6,-10],'#211a1844')
-if(show&&p.progress){r(-24,17,48,5,ink);r(-23,18,46*p.progress/2,3,teams[p.claim].light)}
-c.restore()}
+drawPostModel(p.x,p.y,p.kind,show?p.owner:-1)
+if(show&&p.progress){r(p.x-24,p.y+17,48,5,ink);r(p.x-23,p.y+18,46*p.progress/2,3,teams[p.claim].light)}
+}
 function guard(){
 poly([-12,8,-10,-6,0,-15,10,-6,12,8,0,13],'#575268',ink,2)
 oval(0,-5,11,9,'#bdc7cc');r(-10,-6,20,5,ink);r(-6,-5,4,3,'#ffee72');r(2,-5,4,3,'#ffee72')
@@ -1026,9 +1035,7 @@ for(let j=0;j<22;j++){let y=(j*57+z*14)%H;if(bridges.every(b=>Math.abs(y-b)>30))
 ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
-let sy=mid.y-8+Math.sin(z)*4
-for(let k=-8;k<=8;k++){let w=[8,6,5,4,3,3,2,1,1][Math.abs(k)]*2;r(mid.x-w,sy+k*2,w*2,2,glow)}
-r(mid.x-2,sy-5,4,10,white);r(mid.x-5,sy-2,10,4,white)
+drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 if(mode=='play')mist(view)
 ferry.mark(seen)
@@ -1037,6 +1044,7 @@ let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
 
 
+for(let u of units)if(u.walk&&watch.sprint(u)&&seen(u))drawReturnTrail(u)
 for(let u of units.slice().sort((a,b)=>a.y-b.y)){if(!seen(u))continue
 let x=Math.round(u.x),y=Math.round(u.y)
 oval(x,y+10,14,5,'#17212b77')
@@ -1056,12 +1064,12 @@ if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
 }
 function show(title,html,id=-1){applyEnd(id);drag=null;$('title').textContent=title;$('detail').innerHTML=html;$('reset').hidden=mode=='pick';$('reset').style.display=mode=='pick'?'none':'flex';$('back').textContent=mode=='end'?'再战一局':mode=='pick'?'知道了':'继续战斗';panel.showModal();panel.scrollTop=0}
-$('help').onclick=()=>show('指挥手册','<p>你是一城之君。选择一位相国，也就选定了她所在的城邦与技能。另三人代表各自的城邦，在战场上是对手，在驿路上可以互助。夺取哨站，守住主城，消灭其他军团，争得全服首页。前两次对话提供战场支援。剧情可关闭或跳过，对话时交战暂停。</p><p><strong>四城通信</strong>　群聊里有四幕小剧场，天气、技能和战况也会触发新消息。点「信任」可查阅往来记录。战后，最信任你的人会送来公函或手书。来信不会改变相国的任命。隐藏邀请的线索在结局相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。六座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城连续 8 秒未受伤后开始修复，每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
+$('help').onclick=()=>show('指挥手册','<p>你是一城之君。选择一位相国，也就选定了她所在的城邦与技能。另三人代表各自的城邦，在战场上是对手，在驿路上可以互助。夺取哨站，守住主城，消灭其他军团，争得全服首页。前两次对话提供战场支援。剧情可关闭或跳过，对话时交战暂停。</p><p><strong>四城通信</strong>　群聊里有四幕小剧场，天气、技能和战况也会触发新消息。点「信任」可查阅往来记录。战后，最信任你的人会送来公函或手书。来信不会改变相国的任命。隐藏邀请的线索在结局相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。六座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人，粮仓只需 10 秒。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城连续 8 秒未受伤后开始修复，每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
 $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -1071,6 +1079,7 @@ while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play
 if(ms-last>150){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
 let focusField=p=>{cam.k=1.25;cam.x=p.x-500/cam.k;cam.y=p.y-240/cam.k;clampCam()}
 /* FERRY */
+/* WATCH */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){

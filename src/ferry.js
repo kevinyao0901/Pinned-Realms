@@ -1,7 +1,7 @@
 // A public sailing schedule. Orders, defenders and unloading stay under fog.
 const ferry=(()=>{
   const ui=/* TEXT */, stories=/* STORY */
-  const radius=83, dwell=12, crossing=15, holdFor=3
+  const radius=83, dwell=12, crossing=15, holdFor=2
   const button=$('ferry'), originalHelp=$('help').onclick
   let route, direction, counts, decision, shipments
   function reset(){
@@ -105,7 +105,7 @@ const ferry=(()=>{
     if(distance>Math.min(1110,(s.depart-time-holdFor)*61*sky().speed))return army
     if(s.owner>=0&&sees(s,eyes(t.i)))return army
     if(s.arrival-time>6+distance/55)return army
-    const n=Math.min(7,Math.floor(army.length*.35))
+    const n=Math.min(6,Math.floor(army.length*.35))
     let squad=army.slice().sort((a,b)=>dist(a,s)-dist(b,s)).slice(0,n)
     if(squad.length<3)return army
     order(squad,s)

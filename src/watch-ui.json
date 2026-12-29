@@ -1,0 +1,146 @@
+{
+  "en": {
+    "title": "War table",
+    "mapHint": "Choose a landmark to center the map. Orders and selection stay in place.",
+    "bank": [
+      "West bank",
+      "East bank"
+    ],
+    "unknown": "In fog",
+    "free": "Neutral",
+    "kinds": {
+      "granary": "Granary",
+      "beacon": "Beacon",
+      "forge": "Forge",
+      "crown": "Throne"
+    },
+    "effects": {
+      "granary": "Recruits every 10s instead of 14s.",
+      "beacon": "Longer sight here and at your gates.",
+      "forge": "Absorbs 6 hits at home. Recharges after 20s at peace.",
+      "crown": "Hold alone to recruit twice as fast at home."
+    },
+    "summary": "Each bank has a granary, beacon and forge. Defeat the four guards and hold the flag alone for 2s. Pause to locate any site or check who controls the land in sight.",
+    "defense": "When 4 enemies approach within sight of your capital, or the gate takes damage, the watch lights a beacon. Press R or tap Recall to send up to 8 of the nearest mobile soldiers home. They hurry at 1.5× speed for up to 8s. New orders end the sprint. Hold orders stay in force. Cooldown 24s.",
+    "siren": "Enemy column approaching",
+    "call": "Recall",
+    "back": "Rushing home",
+    "ready": "Recall ready",
+    "guard": "Watch",
+    "directions": [
+      "East",
+      "South",
+      "West",
+      "North"
+    ],
+    "wall": "Gate guard",
+    "supply": "Captured",
+    "archive": "Field dispatch",
+    "reflection": "After the alarm",
+    "recallAfter": "You called the reserves home.",
+    "present": "Ours",
+    "pause": "Battle paused",
+    "holdoff": "Defense",
+    "check": "Check the map",
+    "shield": "Shield",
+    "unavailable": "No mobile reserves",
+    "reports": {
+      "granary": [
+        "One mill turns all night. I struck ‘emergency surcharge’ from the bill. The miller had already crossed it out.",
+        "The flour is safe. I can confirm this after landing in it. Kindly revise the official portrait.",
+        "The miller appeals for the right to feed prisoners. I have granted it, effective yesterday.",
+        "The grain tally just doubled. I photographed both sides of a sack. Give me a moment."
+      ],
+      "beacon": [
+        "The watchman sends one flash for danger, two for all clear. This part of the network still runs on oil.",
+        "Memory updated. A light on the eastern bank means ‘turn back.’ The last one was someone’s kitchen.",
+        "The tower log says ‘nothing to report.’ I shall be delighted to sign a hundred more just like it.",
+        "The view is perfect! I can read the other court’s plans. Oh. That’s their lunch menu."
+      ],
+      "forge": [
+        "Six plates for the gate. The smith charged me for five. I taught him how to reuse the offcuts.",
+        "Do not worry. The shield has passed every test except ‘can a dragon fit through sideways?’",
+        "I have banned the testing of new shields on the person delivering them. Yes, that needed writing down.",
+        "They engraved a cat on the gate. The blacksmith insists it’s a lion. Look at those little feet."
+      ],
+      "relief": [
+        "I counted the bowls as our soldiers came in. I kept one more than the roster said. That one’s yours.",
+        "Your Majesty, I was going to say ‘I’ve got this.’ Thank you for sending them anyway.",
+        "I’ve withdrawn my objection to that order. There’s still a blot on the page where I heard them come through the gate.",
+        "I knew those footsteps. I’d listened for them often enough. Let’s leave that detail out of the report."
+      ]
+    }
+  },
+  "zh": {
+    "title": "军情舆图",
+    "mapHint": "点选地标即刻定位，保留当前选兵和军令。",
+    "bank": [
+      "西岸",
+      "东岸"
+    ],
+    "unknown": "迷雾中",
+    "free": "中立",
+    "kinds": {
+      "granary": "粮仓",
+      "beacon": "烽火台",
+      "forge": "铁工坊",
+      "crown": "中央王座"
+    },
+    "effects": {
+      "granary": "每 10 秒增援一人，快于常规哨站的 14 秒。",
+      "beacon": "扩大此处与主城的视野。",
+      "forge": "抵挡主城受到的 6 次攻击，脱战 20 秒后充能。",
+      "crown": "独占时主城增援提速一倍。"
+    },
+    "summary": "两岸各有一处粮仓、烽火台和铁工坊。击退四名守卫后，独占 2 秒即可升旗。暂停可查阅军情舆图、定位建筑并查看视野内的归属。",
+    "defense": "主城附近发现至少 4 名敌军或城门受击时，烽火示警。按 R 或点「回防」，最近的 8 名机动兵将以 1.5 倍速度回援，最长 8 秒。下达新命令可打断急行，已驻守者不受影响。冷却 24 秒。",
+    "siren": "发现敌军逼近主城",
+    "call": "回防",
+    "back": "正在回援",
+    "ready": "可急召回防",
+    "guard": "烽火",
+    "directions": [
+      "东",
+      "南",
+      "西",
+      "北"
+    ],
+    "wall": "城门守军",
+    "supply": "已占领",
+    "archive": "营中来报",
+    "reflection": "烽火过后",
+    "recallAfter": "你下令回师。",
+    "present": "我方",
+    "pause": "战斗暂停",
+    "holdoff": "守城",
+    "check": "查看军情",
+    "shield": "护城盾",
+    "unavailable": "没有可调动的机动兵",
+    "reports": {
+      "granary": [
+        "磨坊连夜开工。臣想把单子上的加急钱划掉，磨坊主说，他早替我划过了。",
+        "粮食完好。臣亲自落进了面粉堆里。若有人递来臣的画像，请陛下先替我看看。",
+        "磨坊主来求准许给俘虏放饭。臣已批了，生效日期写的昨日。",
+        "陛下，粮数怎么翻了一倍？……我把同一个麻袋的正反面各拍了一张，您稍等喵。"
+      ],
+      "beacon": [
+        "一下示警，两下报安。这套消息系统还在烧油，好在不按字收费。",
+        "已更新记忆，东岸亮灯就折返。上次认错的那一盏，臣查过了，是灶火。",
+        "守夜人呈报「无事」。这样的折子，臣情愿连签一百道。",
+        "这儿看得好清楚！对面内阁的密令我都读得出。唔，今日午膳……"
+      ],
+      "forge": [
+        "城门加了六块铁板，铁匠只收了五块的钱。第六块是臣教他拿边角料拼的。",
+        "护盾各项测试都已通过，就剩一项。「白龙侧身能不能挤进来？」",
+        "臣已明令禁止拿送盾的人试盾。是的，陛下，这也得写进律例。",
+        "他们在城门上刻了只猫。铁匠非说那是狮子。您看看那四只小爪子喵。"
+      ],
+      "relief": [
+        "援军进城，我就数碗。比名册多备了一只。陛下，那只是给您的。",
+        "陛下，臣方才正要说「交给我就好」。多谢您没等我说完便派了援军。",
+        "这一回，臣把驳议撤了。纸上那滴墨，是听见他们过城门时落下的。",
+        "隔着老远我就听出是谁的脚步了。听了那么多回……这句就别往战报上记啦。"
+      ]
+    }
+  }
+}

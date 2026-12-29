@@ -18,8 +18,8 @@
 .mobile #ferry{top:5px;left:5px;gap:4px;min-height:40px;padding:4px 7px 5px 4px;font-size:12px}
 .mobile #ferry svg{width:22px;height:22px}
 .mobile #ferry small{font-size:10.5px}
-@media(max-width:810px){
- article:has(#ferry:not([hidden])) #msg{left:auto;right:5px;max-width:calc(100% - 149px);transform:none;top:6px;padding:5px 7px;white-space:normal;line-height:1.25}
+@media(max-width:1024px){
+ article:has(#ferry:not([hidden])) #msg{left:auto;right:5px;max-width:calc(100% - 159px);transform:none;top:6px;padding:5px 7px;white-space:normal;line-height:1.25}
 }
 @media(max-width:475px){
  .mobile #ferry svg{width:20px;height:20px}

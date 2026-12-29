@@ -1,0 +1,39 @@
+#muster{
+ position:absolute;bottom:59px;right:9px;min-height:46px;
+ align-items:center;gap:6px;padding:5px 10px 5px 6px;text-align:left;
+ border:1px solid #ffd082;background:linear-gradient(110deg,#87282bf7,#470e26f2);
+ color:#fff2c1;line-height:1.2;font-size:14px;box-shadow:0 2px 7px #1a0d1c88;
+}
+#muster:disabled{background:#451e2bea;color:#ffeddd;cursor:default}
+#muster[hidden]{display:none}
+#muster svg{height:28px;width:26px}
+#muster small,#muster b{display:block}
+#muster small{color:#ffd1ad;letter-spacing:0;font:600 11px/1.3 system-ui,sans-serif}
+body.mobile #muster{right:6px;bottom:calc(var(--touch) + 13px);padding:4px 7px 5px 5px;font-size:12px;min-height:42px}
+body.mobile #muster svg{height:23px;width:22px}
+body.mobile #muster small{font-size:10px}
+.war-table{border-top:1px solid #ffffff24;padding-top:10px;font-size:13px}
+.war-table>b{color:#f7da92;font-size:17px}
+.war-table p{margin:8px 0 2px;color:#becde3;line-height:1.4}
+.war-table p b{color:#f9dda6}
+.river-banks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.river-banks strong{display:block;text-align:center;font-weight:500;font-size:12px}
+#panel .war-table button{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px;
+ margin-top:5px;min-height:40px;border-radius:6px;border:1px solid #8596a557;
+ border-left:3px solid var(--post);background:#131e31;box-shadow:none;
+ padding:6px 8px;font:600 13px/1.15 system-ui,sans-serif}
+#panel .war-table button small{display:block;color:var(--post);font:500 11px/1.2 system-ui,sans-serif;letter-spacing:0}
+#panel:has(.war-table) #detail>p:first-child{margin:1px 0 9px}
+@media (max-width:420px){#panel .war-table button{padding:4px 6px;font-size:12px}
+.river-banks{gap:6px}}
+@media (max-height:510px) and (orientation:landscape){
+ #panel:has(.war-table){width:min(86vw,670px);padding:11px 15px}
+ #panel:has(.war-table) #detail>p:first-child{display:none}
+ #panel:has(.war-table) h2{font-size:18px}
+ #panel:has(.war-table) .river-banks>div{display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
+ .river-banks strong{grid-column:span 3}
+ .river-banks{margin-top:3px}
+ #panel .war-table button{padding:5px;font-size:12px;min-height:34px}
+ .war-table{padding-top:3px;font-size:12px}
+ .war-table>b{display:none}
+}
