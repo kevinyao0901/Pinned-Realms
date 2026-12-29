@@ -1,0 +1,120 @@
+{
+  "zh": {
+    "title": "相国夜翻宫墙",
+    "tag": "夜市番外",
+    "start": "开演",
+    "leave": "离场",
+    "retry": "重演",
+    "resume": "继续",
+    "girl": "说书姑娘",
+    "vendor": "阿婆",
+    "king": "陛下",
+    "tip": "75 秒内讲完三折，每折累计清静 10 秒。",
+    "rule": "也可把巡兵拖到指定位置。走近路会穿过黄圈，自己人也会打断说书。",
+    "own": "我军快退到圈外！",
+    "enemy": "敌军抢答中",
+    "clear": "清静",
+    "time": "剩余时间",
+    "acts": [
+      "开讲",
+      "卖关子",
+      "抖包袱"
+    ],
+    "ends": {
+      "win": "满堂彩",
+      "lose": "且听下回分解",
+      "secret": "散场后的悄悄话"
+    },
+    "tease": "三折从头到尾无人插话，兴许还能听段后话。",
+    "interruptions": "打断次数",
+    "postscript": "返回主线",
+    "flashes": [
+      "肃静！……哦，喊话的是我。",
+      "这段我熟！……您接着讲。",
+      "报！我军已包围馄饨摊！"
+    ],
+    "go": "开演",
+    "pause": "暂停",
+    "record": "夜市手札",
+    "pauseNote": "更鼓暂歇",
+    "noEntry": "守在黄圈外，留一刻清静给台上的姑娘。",
+    "gate": [
+      "西街",
+      "东巷",
+      "南门"
+    ],
+    "order": "点亮起的路口派兵拦人。两队巡兵沿圈跑，拦住一次后自动回岗。",
+    "guarded": "已布防",
+    "stopped": "拦下",
+    "waiting": "待命",
+    "empty": "还没听完第一折。",
+    "entry": "夜市番外 · 相国夜翻宫墙",
+    "pauseHint": "电脑按 1、2、3 派兵，空格暂停或继续。点巡兵可指定调哪一队。",
+    "note": "点巡兵指定队伍，点路口行动。",
+    "appeal": "红灯一亮，快派人到对应路口！",
+    "read": "重温三折",
+    "short": "换位相国",
+    "shout": "已到台前",
+    "retreat": "点任一路口，带她们退出黄圈。",
+    "busy": "巡兵护送中，稍候再派。"
+  },
+  "en": {
+    "title": "The Chancellor’s Midnight Climb",
+    "tag": "Night market",
+    "start": "Begin",
+    "leave": "Leave",
+    "retry": "Replay",
+    "resume": "Resume",
+    "girl": "Storyteller",
+    "vendor": "Granny",
+    "king": "Your Majesty",
+    "tip": "You have 75s to give each of the three acts 10s of quiet in total.",
+    "rule": "Drag a patrol for a direct route. A shortcut through the gold ring will interrupt the story too.",
+    "own": "Pull your troops out!",
+    "enemy": "Heckler!",
+    "clear": "Quiet",
+    "time": "Time left",
+    "acts": [
+      "Setup",
+      "Suspense",
+      "Punchline"
+    ],
+    "ends": {
+      "win": "A Round of Applause",
+      "lose": "To Be Continued",
+      "secret": "After the Crowd Leaves"
+    },
+    "tease": "Get through all three acts without a single interruption and you might hear a little more.",
+    "interruptions": "Interruptions",
+    "postscript": "Back to Main Story",
+    "flashes": [
+      "Quiet! Oh. That was me.",
+      "I know this bit! Sorry, go on.",
+      "We’ve surrounded the wonton stall!"
+    ],
+    "go": "Start the show",
+    "pause": "Pause",
+    "record": "Market scrapbook",
+    "pauseNote": "Intermission",
+    "noEntry": "Hold outside the gold ring so the storyteller can finish.",
+    "gate": [
+      "West",
+      "East",
+      "South"
+    ],
+    "order": "Tap a flashing gate to intercept. Your two patrols follow the ring and return to base after a catch.",
+    "guarded": "Posted",
+    "stopped": "Stopped",
+    "waiting": "Ready",
+    "empty": "The first act is still being told.",
+    "entry": "Night Market · The Chancellor’s Midnight Climb",
+    "pauseHint": "On a keyboard use 1, 2 or 3 to dispatch a patrol and Space to pause. Select a patrol to send a particular pair.",
+    "note": "Tap a patrol to pick a pair. Then choose a gate.",
+    "appeal": "Watch for a red light. Tap that gate to post a patrol!",
+    "read": "Hear the story again",
+    "short": "Change chancellor",
+    "shout": "At the stage",
+    "retreat": "Choose a gate to lead them out of the ring.",
+    "busy": "Both patrols are escorting guests. Try again shortly."
+  }
+}

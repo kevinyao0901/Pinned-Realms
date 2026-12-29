@@ -1,0 +1,47 @@
+<dialog id="fair" aria-labelledby="fairTitle">
+  <div class="fair-head">
+    <div><span id="fairKicker"></span><h2 id="fairTitle"></h2></div>
+    <button id="fairPause" hidden></button>
+    <button id="fairClose"></button>
+  </div>
+  <div id="fairStart">
+    <div class="fair-tabs" id="fairTabs"></div>
+    <div class="fair-scenes">
+      <canvas id="fairPoster" width="880" height="316" aria-hidden="true"></canvas>
+      <div id="fairSpeech"></div>
+    </div>
+    <div class="fair-manual"><b id="fairGoal"></b><div id="fairHint"></div><div id="fairRule"></div></div>
+    <details id="fairShelf"><summary id="fairSaved"></summary><div id="fairBooks"></div></details>
+    <button id="fairPlay" class="gold"></button>
+  </div>
+  <div id="fairRun" hidden>
+    <div class="fair-square">
+      <canvas id="fairField" width="1320" height="920"></canvas>
+    </div>
+    <div class="fair-desk">
+      <div class="fair-meter">
+        <b id="fairAct"></b><span id="fairTime"></span>
+        <div id="fairProgress"><i></i><i></i><i></i></div>
+      </div>
+      <div class="fair-gates">
+        <button id="fairGate0"></button>
+        <button id="fairGate1"></button>
+        <button id="fairGate2"></button>
+      </div>
+      <div id="fairState"></div>
+      <div id="fairLine" role="status"><b id="fairWho"></b><span id="fairText"></span></div>
+    </div>
+  </div>
+  <div id="fairBreak" hidden>
+    <div class="fair-manual"><b id="fairBreakTitle"></b><p id="fairBreakHelp"></p></div>
+    <div id="fairJournal"></div>
+    <button id="fairResume" class="gold"></button>
+  </div>
+  <div id="fairResult" hidden>
+    <canvas id="fairPicture" width="880" height="308" aria-hidden="true"></canvas>
+    <div id="fairSummary"></div>
+    <div id="fairLetters"></div>
+    <details id="fairRecap"><summary id="fairRewind"></summary><div id="fairReview"></div></details>
+    <div id="fairEndButtons"><button id="fairHome"></button><button id="fairRetry" class="gold"></button></div>
+  </div>
+</dialog>

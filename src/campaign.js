@@ -62,7 +62,7 @@ const campaign=(()=>{
   menu.oncancel=e=>{e.preventDefault();endMenu()}
   function card(stage,title,setting,words,goal){
     keys.clear();drag=panning=null
-    ending=-1
+    ending=-1;nightMarket.link(false)
     menu.style.setProperty('--hero',teams[me].light)
     $('campaignMode').textContent=ui.campaign+'  /  0'+(stage+1)+' · '+tale.acts[stage].title
     $('campaignTitle').textContent=title
@@ -92,6 +92,7 @@ const campaign=(()=>{
     let goal=ui.task[pick]+' '+ui.keep+' '+ui.time+' '+limits[pick]+'s'
     if(pick>0)goal+='\n'+ui.bonus+' · '+ui.effects[pick-1][m.kit[pick-1]]
     card(pick,tale.name,act.setting,act.brief[me],goal)
+    nightMarket.link(true)
     ui.names.forEach((name,i)=>{
       let b=action('campaignStages','',()=>list(i)),num=document.createElement('b')
       num.textContent=i<m.done?'✓':'0'+(i+1)

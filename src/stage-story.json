@@ -1,0 +1,262 @@
+{
+  "zh": [
+    {
+      "intro": [
+        "醒木一拍，《相国夜翻宫墙》！那晚蓝鲸相国出门，兜里就一枚铜钱。",
+        "一文钱够吃碗馄饨了。这个价，臣亲自跟阿婆谈的。",
+        "怪就怪在，你回来时，兜里还叮当响了一声。"
+      ],
+      "interrupt": [
+        "基于这一文钱，我为您拟了七套理财方案。第一步，再凑九十九文。",
+        "很抱歉，我无法协助翻墙。开门的申请倒是拟好了，烦请骑缝盖章。",
+        "放大铜钱，圈起来一搜……鱼丸？谁往画像上滴了一大滴汤喵！"
+      ],
+      "acts": [
+        "相国刚翻下墙，阿婆便指指新价牌。坏了，馄饨涨到两文一碗啦！",
+        "她把铜钱往账簿上一压，挽起袖子谈成一桩买卖。替阿婆包十只，白吃一只。",
+        "天亮一数，包了三百，吃了三十。相国揣回那枚铜钱，连早饭都省了！"
+      ],
+      "win": [
+        "好个物美价廉。相国，鱼尾巴那道褶子，教教朕？",
+        "手伸过来。食指抵着臣的拇指。陛下，轻些，馅儿都挤出来了。",
+        "二位慢慢学，案板给你们腾好啦。今夜还照十个抵一个？"
+      ],
+      "lose": [
+        "更鼓响了。那枚铜钱的去向，容朕明晚再审。",
+        "陛下，今夜这枚可得花。说书那孩子踮了一晚上脚，肚子都叫了。",
+        "她那碗算说书钱。你俩这枚呀，我给添双筷子。"
+      ],
+      "secret": [
+        "朕忍了整整三折。那三百只里，朕也包了一百五十只呀！",
+        "您那一百五十只，臣又挨个捏了一遍，怕露馅。",
+        "我说呢，怎么正好一半的馄饨，各有两道花边。"
+      ]
+    },
+    {
+      "intro": [
+        "《相国夜翻宫墙》开讲！白龙生着翅膀，翻个墙，怎么还得借梯子？",
+        "容臣澄清。梯子只借过一回。后来那几回都算续借。",
+        "朕记得借据上写着一宿。相国，落款怎么还是去年？"
+      ],
+      "interrupt": [
+        "一宿三文？白龙往墙头一趴，尾巴放下来，现成的软梯，分文不花。",
+        "借据齐全。只是这栏「本人不会飞」，还请白龙当庭解释。",
+        "我把借梯图补全啦。梯子长了翅膀，白龙身上多了十二道横档喵！"
+      ],
+      "acts": [
+        "那夜大雨，白龙把长梯架到墙头，自己却一扇翅膀飞了上去。",
+        "瓦缝里露出一颗湿漉漉的小猫头。白龙撑开翅膀，给它搭了条遮雨的下墙路。",
+        "小猫死活不肯走。白龙只好学了一声猫叫。好家伙，顺着梯子下来了七只！"
+      ],
+      "win": [
+        "你那份军报上写的「接回七员猛将」，就是它们？",
+        "是。七员猛将已拿下您的寝殿。最小那位独占一只朝靴。",
+        "别叫醒它们。来，二位的馄饨好了，梯子还搁我摊后头吧。"
+      ],
+      "lose": [
+        "打更了。借梯的缘由，咱们只好留到明晚再听。",
+        "倒有位知情的就在您脚边。臣试着问问。……喵？",
+        "甭问啦，它冲着我这口锅叫了半宿。翻成官话就俩字，添肉。"
+      ],
+      "secret": [
+        "朕在梯子底下淋了半宿，怎么到散场也没朕一句台词？",
+        "您说过，那声猫叫万万不能传出去。臣就替您认下了。",
+        "难怪陛下一开口点馄饨，七颗小脑袋齐刷刷就抬起来了！"
+      ]
+    },
+    {
+      "intro": [
+        "今夜这段《相国夜翻宫墙》，告状的、犯事的、断案的，全是相国！",
+        "臣提过回避。那夜衙门里只剩臣一人，臣驳回了。",
+        "怪不得朕只批了个「阅」，你就捧走了三份。"
+      ],
+      "interrupt": [
+        "一个人干三份活，只领一份俸禄？赤书院这套省钱的法子能开源吗？",
+        "我模拟了三回庭审。每回被告一开口，主审都说「你说得完全正确」。",
+        "三张脸一比对，相似度百分之百！疑似多开小号，先封哪两个喵？"
+      ],
+      "acts": [
+        "宫门落了锁，相国馋阿婆那碗鲜肉馄饨。她左右一瞧，提起裙摆就翻了墙。",
+        "吃到碗底才瞧见桌边那张告示。「翻墙者，罚洗碗一夜。」好眼熟，自己写的！",
+        "她当场给自己开了罚单。洗到天亮才走，走的宫门。再翻回去，还得洗一夜！"
+      ],
+      "win": [
+        "朕倒能替你翻案。那告示上，连个印都没有。",
+        "印是有的，陛下。您把阿婆那碟辣油挪开一寸。",
+        "哎哟，断案的眼神真好。洗碗的时候怎么就漏了这么大个油点子？"
+      ],
+      "lose": [
+        "更鼓已响。相国，此案准你延期再审。",
+        "谢陛下。趁着炉火还旺，臣想再去案发处查验一番。",
+        "查验几碗？还照老规矩，醋跟辣子分开搁？"
+      ],
+      "secret": [
+        "朕从头听到尾，怎么单单漏了那个给你擦碗的？",
+        "那人也翻了墙。臣一旦供出姓名，他就得另洗一夜。您确定要问？",
+        "我一个字都没听见。对了，陛下，您那条围裙还挂老地方。"
+      ]
+    },
+    {
+      "intro": [
+        "今夜《相国夜翻宫墙》，有图为证！墙头一位猫相国，墙上怎么有三只猫耳朵？",
+        "臣发誓没修图。真要动手，臣能把自己的脸留得这么圆？",
+        "这话朕信。上回你说只消个红眼，朕的下巴也跟着尖了。"
+      ],
+      "interrupt": [
+        "三只耳朵得配三只耳罩。等等，若是挨得近，臣能替您省半尺绒布。",
+        "关于猫的第三只耳朵，我找到了三篇权威文献。……链接都打不开？",
+        "第三只耳朵有窃听军机之嫌。传它到堂。准许旁听的那两只也来。"
+      ],
+      "acts": [
+        "相国闻着馄饨香翻上墙头。借着摊前的灯笼一瞧，自己影子里多了只尖耳朵！",
+        "她往左偏，尖耳朵也往左偏。她拿两只爪子捂住耳朵，墙上还剩一只！",
+        "她扭头一口咬住。薄皮，鲜虾馅。原来墙那头有人用长筷子递了只馄饨！"
+      ],
+      "win": [
+        "碰上认不出的东西，相国一向都这么查验？",
+        "以图搜图只认出是猫耳朵。鲜虾馅这三个字，可全靠臣亲口求证喵。",
+        "都坐稳喽，再来十二只耳朵，二位一人六只。"
+      ],
+      "lose": [
+        "醒木都收了。相国，那张图能借朕再瞧瞧吗？",
+        "可以。陛下把两根手指收一收，您每回放大的都是臣的脸。",
+        "别对着画像看啦。馄饨再泡一会儿，可就跟她的脸一样圆了。"
+      ],
+      "secret": [
+        "朕举着长筷子站了那么久，到底也没在图里露个脸。",
+        "谁说没有？再放大，瞧汤勺。陛下，里头笑得那么开心的是谁呀？",
+        "今儿你俩挨着坐吧。省得我又得拿两根擀面杖给你们当筷子。"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "intro": [
+        "Gather round for The Chancellor’s Midnight Climb! Our whale set out with one copper to her name.",
+        "A copper buys a bowl of wontons. I negotiated that price with Granny myself.",
+        "Then what was it I heard jingling in your pocket when you got back?"
+      ],
+      "interrupt": [
+        "I’ve put together seven ways to invest that copper. Step one, find another ninety-nine.",
+        "I’m sorry, I can’t help you scale a wall. I can draft a gate pass. Please initial every page.",
+        "I circled the coin to search and got a fish ball. Who splashed broth all over the picture?"
+      ],
+      "acts": [
+        "Down she hopped. Granny pointed to the new price list. Two coppers a bowl!",
+        "She set her coin on the ledger and rolled up her sleeves. For every ten she folded, she’d get one.",
+        "By dawn, three hundred folded, thirty eaten. She pocketed her copper. Breakfast taken care of, too!"
+      ],
+      "win": [
+        "Quite a bargain. Chancellor, show me how you get that little fishtail pleat?",
+        "Give me your hand. Your finger against my thumb. Gently, Your Majesty! There goes the filling.",
+        "Take all the time you like, you two. I’ve cleared the board. Same deal tonight, ten for one?"
+      ],
+      "lose": [
+        "There goes the watchman’s drum. I’ll resume my inquiry into that copper tomorrow night.",
+        "Let’s spend this one tonight. Our storyteller’s been on tiptoe for hours. I can hear her tummy.",
+        "She earned her bowl telling stories. For your copper, I’ll throw in a second pair of chopsticks."
+      ],
+      "secret": [
+        "I held my tongue through three whole acts. I folded a hundred and fifty of those myself!",
+        "And I went back and pinched every one of yours shut. Couldn’t have the filling getting out.",
+        "So that’s why exactly half my wontons had two rows of pleats."
+      ]
+    },
+    {
+      "intro": [
+        "The Chancellor’s Midnight Climb! Why would a white dragon with wings need to borrow a ladder?",
+        "For the record, I borrowed it once. All subsequent requests were renewals.",
+        "I remember the loan was for one night. Chancellor, why is the slip dated last year?"
+      ],
+      "interrupt": [
+        "Three coppers a night? Lie on top of the wall, let your tail hang down. Free rope ladder.",
+        "The papers are in order. Perhaps the dragon can explain why she ticked “Unable to fly.”",
+        "I had it finish the picture! Now the ladder has wings and the dragon has twelve rungs."
+      ],
+      "acts": [
+        "Rain pouring down, she propped the ladder against the wall. Then she flew straight to the top.",
+        "A tiny wet head poked out between the tiles. The dragon spread her wings to keep the steps dry.",
+        "The kitten wouldn’t budge. So the dragon tried a little meow. And down the ladder came SEVEN cats!"
+      ],
+      "win": [
+        "So those were the seven mighty warriors you brought home in triumph?",
+        "Yes. They’ve taken your bedchamber. The smallest has an entire dress boot to herself.",
+        "Let them sleep. Here are your wontons, you two. Just leave the ladder behind my stall."
+      ],
+      "lose": [
+        "The watchman’s drum. We’ll have to wait till tomorrow to find out what the ladder was for.",
+        "There’s an eyewitness at your feet. Allow me to ask. Meow?",
+        "Save your breath. It’s been yelling at my pot all night. In courtly terms, “More meat.”"
+      ],
+      "secret": [
+        "I stood in the rain at the foot of that ladder half the night. Didn’t I get a single line?",
+        "You made me swear no one would ever know who meowed. So I took the credit.",
+        "No wonder seven little heads pop up the instant Your Majesty orders wontons!"
+      ]
+    },
+    {
+      "intro": [
+        "The Chancellor’s Midnight Climb! Tonight she plays the accuser, the accused AND the judge.",
+        "I did ask to be excused. As the only magistrate on duty that night, I denied my request.",
+        "So that’s why I signed once and you walked off with three copies."
+      ],
+      "interrupt": [
+        "Three jobs on one salary? Any chance the Academy could open-source that bit of accounting?",
+        "I ran three mock trials. Every time the accused spoke, the judge said “You’re absolutely right.”",
+        "Three portraits, one face. A perfect match! Suspected alt accounts. Which two should I ban?"
+      ],
+      "acts": [
+        "The gates were locked. She wanted Granny’s pork wontons. Up went her skirts and over she went!",
+        "A notice by her bowl read “Wall climbers wash dishes all night.” In her own handwriting!",
+        "She sentenced herself on the spot. At dawn she took the gate home. Another climb, another night!"
+      ],
+      "win": [
+        "I see grounds for appeal, Chancellor. That notice didn’t even bear a seal.",
+        "It does, Your Majesty. Slide Granny’s dish of chili oil an inch to the left.",
+        "Sharp eyes on the bench. How’d you miss a grease spot that big when you were washing up?"
+      ],
+      "lose": [
+        "There goes the watchman’s drum. Chancellor, you may adjourn the hearing.",
+        "Thank you, Your Majesty. I’d like to revisit the scene while the stove’s still hot.",
+        "How many bowls will you be investigating? Vinegar and chili on the side as usual?"
+      ],
+      "secret": [
+        "I sat through the whole tale. Whatever happened to the fellow who dried the dishes?",
+        "He also climbed the wall. If I name him, he owes a night at the sink. Are you sure you want to know?",
+        "I didn’t hear a word. Oh, Your Majesty, your apron’s on the usual hook."
+      ]
+    },
+    {
+      "intro": [
+        "The Chancellor’s Midnight Climb, with photographic evidence! One cat on the wall. Why three ears?",
+        "I swear I didn’t retouch it. Would I really have left my face that round?",
+        "I believe you. Last time you fixed the red-eye, I came out with a pointier chin."
+      ],
+      "interrupt": [
+        "Three ears, three earmuffs. Wait. If they’re close together, I can save you half a yard of velvet.",
+        "I found three studies on the third ear of the cat. What do you mean all the links are dead?",
+        "I summon the third ear on suspicion of eavesdropping. The other two may attend the hearing."
+      ],
+      "acts": [
+        "The smell of wontons drew her up the wall. In the lantern light her shadow had an extra pointed ear!",
+        "She leaned left. It leaned left. She clapped both paws over her ears. One ear left on the wall!",
+        "She bit it. Thin wrapper, fresh shrimp! Someone had reached over with a wonton on long chopsticks."
+      ],
+      "win": [
+        "Chancellor, is that how you usually investigate an object you can’t identify?",
+        "Image search got as far as “cat ear.” The fresh shrimp part took a little fieldwork.",
+        "Sit tight. Twelve more ears coming right up. Six apiece."
+      ],
+      "lose": [
+        "She’s packed up for the night. Chancellor, could I have one more look at that photo?",
+        "All right, but keep those two fingers still. Every time you zoom in, it’s on my face.",
+        "Eyes on your bowls, you two. Leave those wontons much longer and they’ll be as round as her cheeks."
+      ],
+      "secret": [
+        "I stood there holding those chopsticks for ages. Never even got my face in the picture.",
+        "Didn’t you? Zoom in on the soup spoon. Who’s that grinning from ear to ear, Your Majesty?",
+        "Sit side by side tonight. Saves me lending you my rolling pins for chopsticks again."
+      ]
+    }
+  ]
+}
