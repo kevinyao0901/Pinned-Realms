@@ -1,0 +1,28 @@
+{
+  "zh": {
+    "title":"行军令","name":"行军令","tip":"暂停规划 · M","close":"取消","half":"半数",
+    "fit":"全图","home":"回到部队","out":"缩小","in":"放大","undo":"撤一旗","go":"出发",
+    "soldiers":"人","paused":"战斗暂停","empty":"尚无可派兵力。可先框选驻守队。",
+    "order":"依次点地图落旗，最后一面金旗是终点。最多 4 旗。可拖动移图，双指或滚轮缩放。",
+    "keys":"方向键移动准星，回车落旗，退格撤销。",
+    "timing":"按旗手行程估算，交战、拥堵、敌寨与破障时间另计。",
+    "limit":"已有 4 旗，可撤去末旗后重选。","blocked":"此处有石障。可把它设作终点。",
+    "invalid":"请先撤去石障旗，或立即出发破障。","land":"该处无法落脚，请另选陆地。",
+    "unreachable":"此路难通，请撤旗后另选地点。","truce":"停战期间不可围攻盟城。",
+    "breach":"破障","siege":"围城","position":"抵达","hold":"驻守","route":"行军",
+    "bridge":"桥","ford":"浅滩","seconds":"秒","approx":"约","flags":"旗","sent":"已出发","ready":"请在地图上选终点。"
+  },
+  "en": {
+    "title":"March orders","name":"Route","tip":"Pause and plot · M","close":"Cancel","half":"Half",
+    "fit":"Fit","home":"Find troops","out":"Zoom out","in":"Zoom in","undo":"Undo","go":"March",
+    "soldiers":"troops","paused":"Paused","empty":"No mobile troops. Select a garrison first.",
+    "order":"Tap to drop up to 4 flags. The last gold flag is the destination. Drag to pan. Pinch or scroll to zoom.",
+    "keys":"Move with arrows, Enter drops a flag, Backspace undoes it.",
+    "timing":"Bearer’s estimate. Combat, crowds, enemy works and demolition can add time.",
+    "limit":"Four flags placed. Undo the last flag to choose again.","blocked":"Stone barrier. Make it your final flag.",
+    "invalid":"Undo the barrier flag or dispatch the squad to clear it.","land":"No footing. Pick a point on land.",
+    "unreachable":"Route blocked. Undo the last flag and try nearby land.","truce":"You cannot besiege a truce partner.",
+    "breach":"Breach","siege":"Siege","position":"Arrive","hold":"Hold","route":"March",
+    "bridge":"Bridge","ford":"Ford","seconds":"s","approx":"≈","flags":"flags","sent":"On the march","ready":"Choose a destination."
+  }
+}

@@ -1,0 +1,59 @@
+#marchBook{width:min(96vw,980px);max-width:none;max-height:96vh;max-height:96dvh;overflow:auto;border:1px solid #ac9169;
+ padding:16px;background:linear-gradient(145deg,#1a374b,#102031 60%,#16243b);box-shadow:0 12px 62px #020a14b8;font:14px/1.35 system-ui,sans-serif}
+#marchBook::backdrop{background:#020a19bd}
+#marchBook .march-head,.march-actions,.march-controls{display:flex;align-items:center;gap:6px}
+#marchBook .march-head{justify-content:space-between;margin-bottom:10px}
+#marchBook .march-head>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#marchTitle{color:#ffdb90;font:700 23px/1.16 Georgia,serif}
+#marchGroup{color:#c6deee;font-size:13px}
+#marchBook button,#panel .march-start,#drillPanel #marchOpen{
+  width:auto;min-height:38px;border-radius:7px;box-shadow:none;border:1px solid #557286;
+  background:#253d53;padding:5px 12px;margin:0;font:650 14px/1.25 system-ui;color:#e0eefa
+}
+#panel .march-start,#drillPanel #marchOpen{background:linear-gradient(#235958,#194345);border-color:#72b6a8;color:#ccfff1}
+#panel .march-start{width:100%;margin-bottom:6px}
+#marchBook button:disabled,#panel .march-start:disabled,#drillPanel #marchOpen:disabled{opacity:.5}
+#marchBook button:focus-visible,#marchBook canvas:focus-visible{outline:2px solid #ffe9ac;outline-offset:1px}
+#marchBook #marchBack{flex:none;min-height:36px}
+.march-battle{display:grid;min-width:0;border:1px solid #ae9465;border-radius:8px;overflow:hidden;background:#0d1c2d}
+#marchView{width:100%;height:clamp(210px,min(43vw,55svh),460px);image-rendering:auto;cursor:crosshair;touch-action:none}
+.march-controls{width:100%;padding:5px;justify-content:flex-end}
+#marchBook #marchMinus,#marchBook #marchPlus{min-width:44px;font-size:20px;line-height:1;padding-block:2px}
+#marchBook #marchFit{margin-left:auto}
+#marchTimeline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:9px}
+#marchTimeline span{padding:4px 8px;border-radius:5px;background:#28415b;font-size:13px;font-variant-numeric:tabular-nums}
+#marchTimeline .eta{background:#604831;color:#ffdf87;font-weight:bold}
+#marchTimeline .water{background:#1a464e;color:#b5f7ef}
+#marchTips{font-size:13px;color:#c0cedf;min-height:28px;margin:6px 0}
+#marchBook .march-actions button{flex:1}
+#marchBook #marchGo{flex:1.35;background:#ffd171;color:#371d0b;border-color:#ffe9a9}
+#marchBook #marchHalf[aria-pressed=true]{background:#155957;border-color:#8de6d2;color:#ccfff6}
+@media(max-width:650px){
+ #marchBook{padding:10px;font-size:12.5px}
+ #marchBook .march-head>div{display:grid;gap:3px}
+ #marchBook #marchTitle{font-size:19px}
+ #marchBook #marchGroup{font-size:12px}
+ #marchBook button{padding-inline:7px;font-size:13px;min-height:40px}
+ #marchView{height:clamp(205px,42svh,400px)}
+ #marchTips{font-size:12px}
+ #marchTimeline span{padding:4px 6px;font-size:12px}
+ #drillPanel .drill-header{gap:4px;flex-wrap:wrap}
+ #drillPanel .drill-header>div{flex:1 0 100%;display:flex;align-items:baseline;gap:8px}
+ #drillPanel .drill-header button{flex:1;min-height:36px;font-size:12px;padding:4px}
+}
+@media(orientation:landscape) and (max-height:545px) and (min-width:515px){
+ #marchBook[open]{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px 10px;padding:8px;width:97vw}
+ #marchBook .march-head{grid-column:1/-1;margin:0}
+ #marchBook .march-head>div{display:flex;gap:5px}
+ #marchBook #marchTitle{font-size:17px}
+ #marchBook #marchBack,#marchBook button{min-height:30px;font-size:12px;padding:3px 6px}
+ #marchBook .march-battle{grid-template-rows:1fr auto;align-self:start}
+ #marchBook #marchView{height:clamp(155px,calc(94svh - 102px),330px)}
+ .march-controls{padding:3px;gap:4px}
+ #marchBook .march-info{display:flex;flex-direction:column}
+ #marchTimeline{margin:0;gap:3px}
+ #marchTimeline span{font-size:11px;padding:3px}
+ #marchTips{font-size:11.5px}
+ .march-actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ #marchBook #marchGo{grid-column:1/-1;min-height:34px}
+}

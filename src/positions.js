@@ -1,8 +1,8 @@
 // Lay out an order around its landing point. Keep fractional coordinates on
 // clear ground. A snapped point on the wrong bank can be a whole bridge away,
 // so consider the shared movement field as well as straight-line distance.
-function formationPositions(group,point,goal,kind){
-  const center=squadCenter(group),n=group.length
+function formationPositions(group,point,goal,kind,approach=null){
+  const center=approach||squadCenter(group),n=group.length
   const legal=p=>!blocked(p.x,p.y)&&!cells[index(p.x,p.y)]?.wall
   const anchor=legal(point)?point:goal
   const heading=dist(center,anchor)>1?Math.atan2(anchor.y-center.y,anchor.x-center.x):-PI/2

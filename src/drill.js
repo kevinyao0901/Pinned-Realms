@@ -41,6 +41,7 @@ function drillHud(){
   bar.hidden=!any
 }
 function renderDrill(message){
+  marchBook.sync()
   const ui=drillUI,idx=drillKinds.indexOf(drillKind)
   $('drillCounts').textContent=drillCounts()
   $('drillNote').textContent=ui.notes[idx]

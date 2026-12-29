@@ -20,6 +20,7 @@
         ["Phone", "Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],
         ["Camera", "On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],
         ["Squads", "Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],
+        ["March orders", "Open Squads → Route or press M. Place up to 4 flags and check bridge times. The gold flag is your destination."],
         ["Hold", "Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],
         ["Flank", "Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]
       ]
@@ -83,6 +84,7 @@
         ["手机框选", "点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],
         ["移动视角", "手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],
         ["编队", "点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],
+        ["行军令", "点「编队」再选「行军令」，或按 M。依次点图，最多 4 旗，金旗是终点，可预估过桥时间。"],
         ["就地驻守", "点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],
         ["两面夹击", "两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]
       ]

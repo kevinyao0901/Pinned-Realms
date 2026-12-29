@@ -9,6 +9,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   $('tools').insertBefore(half,selection)
   const tips='轻点下令 · 单指移图 · 长按拖框 · 双指缩放'
   let splitNext=false
+  marchSplit=()=>splitNext
   const fingers=new Map()
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)

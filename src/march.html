@@ -1,0 +1,18 @@
+<dialog id="marchBook" aria-labelledby="marchTitle">
+  <div class="march-head">
+    <div><h2 id="marchTitle"></h2><b id="marchGroup"></b></div>
+    <button id="marchBack"></button>
+  </div>
+  <div class="march-battle">
+    <canvas id="marchView" width="1200" height="576" tabindex="0"></canvas>
+    <div class="march-controls">
+      <button id="marchMinus">−</button><button id="marchPlus">+</button>
+      <button id="marchFit"></button><button id="marchHome"></button>
+    </div>
+  </div>
+  <div class="march-info">
+    <div id="marchTimeline" aria-live="polite"></div>
+    <div id="marchTips"></div>
+    <div class="march-actions"><button id="marchHalf" aria-pressed="false"></button><button id="marchUndo"></button><button id="marchGo"></button></div>
+  </div>
+</dialog>

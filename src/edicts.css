@@ -4,9 +4,9 @@
 #edictOpen[hidden],article:has(#msg:not(:empty)) #edictOpen{display:none!important}
 #panel:has(.edict-board){width:min(94vw,640px);background:linear-gradient(152deg,#284156,#142237 60%);border:1px solid #d7b77c;padding:18px;max-height:95dvh}
 #panel:has(.edict-board) #title{font:700 clamp(18px,3vw,24px)/1.2 Georgia,serif}
-#panel:has(.edict-board) #reset{display:none}
+#panel:has(.edict-board) #reset{display:none!important}
 #panel:has(.edict-board) #actions{display:block;margin:0}
-#panel:has(.edict-board) #back{background:none;border:0;box-shadow:none;color:#cbd9f4;font-size:14px;margin-top:5px;padding:5px}
+#panel:has(.edict-board) #back{width:100%;justify-content:center;background:none;border:0;box-shadow:none;color:#cbd9f4;font-size:14px;margin-top:5px;padding:5px}
 #panel .edict-board{font:14px/1.45 system-ui;color:#ebeee9}
 .edict-audience{margin:12px 0;display:flex;gap:14px;align-items:center;color:#ffedc7}
 .edict-audience canvas{width:65px;height:65px;flex:none;image-rendering:auto;border:1px solid #cfa96d;border-radius:50%}
