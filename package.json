@@ -1,10 +1,11 @@
 {
   "name": "pinned-realms",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
+    "test:river": "node tests/river-scene.cjs",
     "test:league": "node tests/league.cjs",
     "test:glass": "node tests/glass.cjs",
     "test:mail": "node tests/town-mail.cjs",

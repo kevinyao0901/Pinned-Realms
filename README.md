@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 4.1 · Down by the river
+
+Sunlight follows the river bends. Reeds grow between the stones, ducks gather in sheltered pools, and rain turns the glints on the water into ripples. Scenic details have their own random sequence, so the same map still plays the same way. Far views skip fine details and the reduced motion setting stills the water.
+
+**河湾生灵**　晴日有粼粼波光，雨天有涟漪。远离桥梁的静水里会出现带雏鸭的绿头鸭。两岸的草石错落分布，视野缩小时会省略细节。景物不消耗战局随机数，开启减少动态效果可停住动画。
+
 ### 4.0 · [Four-City League](https://kevinyao0901.github.io/Pinned-Realms/?mode=league&lang=en)
 
 Appoint a chancellor and open **Battle rules → Four-City League**. Keep the same chancellor through Rush, Conquest and Standard on three different maps. Once you fall, the round ends immediately. Results give 5 / 3 / 1 / 0 points by place. Look in the league hall for a breakdown of the rankings, the final-round target and the trophy ceremony. Each chancellor gets a separate save in this browser. Closing a battle lets you restart that round on its original map.

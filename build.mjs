@@ -95,6 +95,7 @@ function buildLanguage(english, mobile, offline) {
       .replace('/* STORY */', () => localizedData('prints-tales',lang)))
     .replace('/* SELECTION LENS */', () => mobile ? ['glass-plan.js','glass-draw.js','glass.js'].map(read).join('\n')
       .replace('/* GLASS TEXT */', () => localizedData('glass-ui',lang)) : '')
+    .replace('/* RIVER SCENE */', () => ['river-scene.js','river-life.js'].map(read).join('\n'))
     .replace('/* LEAGUE */', () => ['league-rule.js','cup-art.js','league.js'].map(read).join('\n')
       .replace('/* LEAGUE LABELS */', () => localizedData('league-ui',lang))
       .replace('/* LEAGUE TALES */', () => localizedData('league-lines',lang)))
