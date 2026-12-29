@@ -32,7 +32,7 @@ function battleArchive(){
     const prev=frames[frames.length-1]
     for(let i=0;i<4;i++){
       peaks[i]=Math.max(peaks[i],totals[i])
-      if(prev?.hp[i]&&!hp[i]&&fall[i]===null){fall[i]=t;note(t,'fallen',i)}
+      if(prev?.hp[i]&&!hp[i]){fall[i]??=t;note(t,'fallen',i)}
     }
     if(prev&&crown>=0&&prev.crown!==crown)note(t,'throne',crown,'',10)
     if(prev&&weather!==prev.weather)note(t,'sky',-1,weather)

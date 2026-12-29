@@ -16,6 +16,13 @@ const doctrines=(()=>{
     }))
     horns=new Set();signalAt=0
   }
+  function reopened(i){
+    // Only the defending commander knows immediately. Opponents
+    // must see the new walls before treating that gate as a target.
+    const r=reports[i]
+    r.fallenAt=r.lostAt=null;r.rally=false;r.target=-1;r.until=0
+    horns.delete(i)
+  }
   function patrol(t,r,n){
     return r.patrols[n]??=makePatrol(W,H,t.i+n*4,snap,[...camps,...bridgesOpen,...teams])
   }
@@ -33,7 +40,9 @@ const doctrines=(()=>{
   function observe(t,r,view){
     const enemy=i=>i!==t.i&&i<4&&!parley.friends(t.i,i)
     for(const v of teams){
-      if(enemy(v.i)&&!r.ruins.has(v.i)&&sees(v,view)&&v.hp<=0)r.ruins.add(v.i)
+      if(!enemy(v.i)||!sees(v,view))continue
+      if(v.hp>0)r.ruins.delete(v.i)
+      else r.ruins.add(v.i)
     }
     const visible=units.filter(u=>enemy(u.team)&&u.hp>0&&sees(u,view))
     if(r.last&&(time>=r.last.expires||!enemy(r.last.team)))r.last=null
@@ -169,8 +178,8 @@ const doctrines=(()=>{
   }
   function advance(t,r,army,view,visible){
     const leader=standardBearer(army)
-    // A previously scouted ruin stays a ruin. There is no fort repair
-    // after destruction. Unvisited starting positions remain valid routes.
+    // Use only the last visible state of a gate. Unvisited starting
+    // positions remain valid routes, including after a recovery.
     const towns=teams.filter(v=>v!==t&&!parley.friends(t.i,v.i)&&!r.ruins.has(v.i))
     let gate=towns.find(v=>v.i===r.target)
     if(!gate||time>=r.until){
@@ -220,6 +229,8 @@ const doctrines=(()=>{
     const visible=observe(t,r,view)
     if(i===2)snare(t,army,visible)
     if(!t.hp){
+      army=homecoming.reserve(t,army,view,visible)
+      if(!army.length)return
       r.fallenAt??=time
       if(visible.some(v=>army.some(u=>dist(u,v)<180))){r.lostAt=time;r.rally=false}
       r.lostAt??=time
@@ -320,5 +331,5 @@ const doctrines=(()=>{
     help()
     if(panel.open)intel($('detail'),false)
   }
-  return {reset,think,animate}
+  return {reset,think,animate,reopened}
 })()

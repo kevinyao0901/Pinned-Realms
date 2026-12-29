@@ -1,0 +1,108 @@
+{
+  "zh": {
+    "label": "归城",
+    "switch": "城破后复建",
+    "on": "开",
+    "off": "关",
+    "hint": "自由战默认关闭，四方各一次。城破后 90 秒内，保住一座哨站，让五名未被禁锢的士兵在废墟圈内施工 16 秒。敌军进圈即停工，中断超过三秒会倒退。残兵全灭直接出局。复建后城防为 25%，十秒内不自动修复。",
+    "ready": "复建中",
+    "crew": "缺人",
+    "post": "缺哨站",
+    "blocked": "敌军封锁",
+    "late": "复建期已过",
+    "breach": "主城已破",
+    "built": "城门重开",
+    "return": "派兵归城",
+    "watch": "查看废墟",
+    "remain": "剩余",
+    "s": "秒",
+    "now": "守军",
+    "send": "归城令已发",
+    "notice": "请在暂停菜单调兵",
+    "noRoom": "附近没有可调动的兵力",
+    "tip": "派出至多七名机动兵，驻守部队和信使留在原处。",
+    "lines": [
+      [
+        "陛下，砌新城太贵。倒下的砖按大小排好，咱们拿原料再盖一遍。",
+        "账算完了，省下来的砖还能砌个灶台。陛下，今晚喝粥吗？",
+        "最后一块砖臣留下了。回去垫账本，免得又写歪。"
+      ],
+      [
+        "城门坏了。您先别按 Reset，臣这还有一份手写的修缮图。",
+        "门立起来了。图纸上的六根手指，工匠说就当是门闩。",
+        "没能按期完工。陛下，咱们还有兵，请允许臣给出第二种方案。"
+      ],
+      [
+        "陛下，臣查过了，户籍尚在。此城只是暂时停止受理入城申请。",
+        "臣拟的复城告示有一万二千字。您只写了四个字，『欢迎回家』。准了。",
+        "城池可以封存。守城人的名字，臣会一笔一画另誊一册。"
+      ],
+      [
+        "城墙塌了，猫洞还在。臣钻过去看了一眼，五个人就能把绞盘扶正。",
+        "城楼重开。陛下，别问臣为何留了两扇小门，进出总得分流喵。",
+        "屋脊给人占了。陛下，把地图铺低些，臣陪您挑个新的落脚点。"
+      ]
+    ],
+    "art": "归城留影",
+    "alt": "晨光穿过新砌的拱门，父女牵手走回河港。",
+    "quotes": [
+      "臣算过每一块砖的价钱。那孩子跑进门的脚步声，账本里可没地方填。",
+      "臣把这一幕存好了。下次您问「家在哪里」，臣就把这张画交给您。",
+      "复城文书上，头一个签名是一朵红纸风车。臣破例认了。",
+      "臣在城楼上数了两遍。陛下，出去是两个人，回来还多了一阵风。"
+    ]
+  },
+  "en": {
+    "label": "Homecoming",
+    "switch": "Rebuild fallen capitals",
+    "on": "On",
+    "off": "Off",
+    "hint": "Off by default in free battles. After your capital falls, keep one post and five unbound troops in the ruins for 16s. Enemies halt work. Progress slips after a 3s break. Each realm gets one 90s window. Lose all survivors and you're out. Rebuild at 25% HP. Automatic repairs resume after 10s.",
+    "ready": "Rebuilding",
+    "crew": "Need troops",
+    "post": "Need a post",
+    "blocked": "Contested",
+    "late": "Rebuild window closed",
+    "breach": "Capital lost",
+    "built": "Gates reopened",
+    "return": "Send troops home",
+    "watch": "View ruins",
+    "remain": "Time left",
+    "s": "s",
+    "now": "Guard",
+    "send": "Troops returning",
+    "notice": "Send help from the pause menu",
+    "noRoom": "No troops available",
+    "tip": "Send up to seven mobile troops. Entrenched units and couriers stay put.",
+    "lines": [
+      [
+        "New walls cost a fortune. Sort the old bricks by size and we can use the lot again.",
+        "Enough bricks left for a stove, Your Majesty. Porridge tonight?",
+        "I saved the last brick. It’ll prop up our ledger so the sums stop sloping downhill."
+      ],
+      [
+        "The gate’s down. Hold off on Reset, Your Majesty. I drew a repair plan by hand.",
+        "Gate’s up. The builders took the sixth finger on the sketch for a door bolt.",
+        "We missed the deadline, but we still have troops. May I offer a second approach?"
+      ],
+      [
+        "I checked the census. Everyone’s still on the rolls. Admission to the city is temporarily on hold.",
+        "My reopening decree ran to twelve thousand words. Yours said “Welcome home.” Approved.",
+        "We can close the city records. I’ll copy each defender’s name into a book of its own."
+      ],
+      [
+        "The wall fell, but the cat flap held. I had a peek. Five people could right that winch.",
+        "The tower’s back. Why two cat flaps? One for each direction, obviously.",
+        "They’ve taken the rooftop. Put the map on the floor and we’ll pick our next perch together."
+      ]
+    ],
+    "art": "A picture from home",
+    "alt": "In the morning light a father and daughter walk back through the rebuilt gate.",
+    "quotes": [
+      "I priced every brick. There’s no column in my ledger for the sound of that child running home.",
+      "I’ve saved this moment. Next time Your Majesty asks where home is, I’ll give you this painting.",
+      "The first signature on our city charter was a red paper pinwheel. I made an exception.",
+      "I counted twice from the tower. Two people went out, Your Majesty. They brought the wind back with them."
+    ]
+  }
+}
