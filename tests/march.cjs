@@ -12,6 +12,8 @@ function checkRoute(source){
   ok(run.ok&&run.legs.length===3&&Math.abs(run.seconds-5)<1e-6,'one bearer along three segments')
   ok(run.marks.length===2&&run.marks[0].type==='ford'&&run.marks[1].type==='bridge','ford then bridge')
   ok(Math.abs(run.marks[1].seconds-3)<.01,'turn on bridge')
+  const early=traceMarch(f1,[f2,f1],{...nav,passRadius:22})
+  ok(early.ok&&early.distance<160&&!early.marks.length,'turn short of flag')
   const turn=traceMarch(f1,[f2,f1],nav)
   ok(turn.ok&&!turn.marks.length,'touching center and returning is not a crossing')
   ok(!traceMarch(f1,[f3],{...nav,route:a=>a}).ok,'detected stall')
