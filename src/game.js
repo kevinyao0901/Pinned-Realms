@@ -1261,6 +1261,7 @@ let consumeSplit=()=>false
 /* DOCTRINES */
 /* ACADEMY */
 /* NIGHT MARKET */
+/* SELECTION LENS */
 /* MOBILE */
 /* GUIDE */
 /* COURT */

@@ -1,0 +1,10 @@
+#panel .glass-options{
+ border:1px solid #5c7991;border-radius:9px;margin:8px 0;
+ background:#142339;color:#dbeaf9;font:13px/1.5 system-ui;white-space:normal;text-align:left
+}
+#panel .glass-options summary{padding:11px 12px;color:#ffdf97;font-weight:700;cursor:pointer}
+#panel .glass-options>div{padding:0 10px 10px}
+#panel .glass-options>div:first-of-type{display:flex;gap:7px}
+#panel .glass-options button{flex:1;white-space:normal;min-width:0;min-height:44px;justify-content:center;font:650 14px/1.24 system-ui;background:#243951;color:#e3eefd;box-shadow:none;border-radius:7px;padding:7px}
+#panel .glass-options button[aria-pressed=true]{color:#adffeb;background:#114347;border-color:#3e9592}
+#panel .glass-options button[hidden]{display:none!important}

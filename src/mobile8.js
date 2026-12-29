@@ -12,6 +12,16 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   marchSplit=()=>splitNext
   const fingers=new Map()
   touchInUse=()=>fingers.size>0
+  const lens=commandGlass()
+  const normalStep=step
+  step=function(dt){
+    // Scale only world time. The camera, touch events and edge scrolling
+    // follow the browser's own clock, even with deliberate tactical pause.
+    const dragging=!!(drag&&startTouch?.box&&startTouch.moved&&fingers.size===1)
+    if(!dragging)return normalStep(dt)
+    const speed=lens.pace(true)
+    if(speed>0)return normalStep(dt*speed)
+  }
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
   drillTouchReset=(keepHalf=false)=>{
@@ -195,6 +205,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
       $('formation').textContent='框选 '+group.length+' 人'
     }
     c.restore()
+    if(group&&drag)lens.paint(w,h,group,drag.q)
   }
   miniCamera=function(e){
     if(mode!=='play'||!cameraFree())return
