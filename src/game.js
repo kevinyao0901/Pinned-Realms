@@ -1135,13 +1135,16 @@ for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));fo
 engineers.draw(seen)
 if(mode=='play')mist(view)
 if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw()}
-for(let p of zones.concat(sights))if(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p)){
+for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
 
 
 for(let u of units)if(u.walk&&watch.sprint(u)&&seen(u))drawReturnTrail(u)
 for(let u of units.slice().sort((a,b)=>a.y-b.y)){if(!seen(u))continue
+// The opening atlas labels must remain legible at the full-world zoom.
+// Muster outside the selected gate once the player gives the opening order.
+if(mode==='pick'&&!u.post)continue
 let x=Math.round(u.x),y=Math.round(u.y)
 causeways.dust(c,u)
 oval(x,y+10,14,5,'#17212b77')

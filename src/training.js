@@ -54,9 +54,10 @@ const academy=(()=>{
     if(typeof modelWars!=='undefined')modelWars.setRoute('practice')
     keys.clear();drag=panning=null;selected=[];fx=[];time=0;plot=false
     mode='play';active=true;stage=0;start.hidden=true;room.hidden=false
+    charts.hud();daily.hud()
     if(document.body?.dataset)document.body.dataset.lesson='yes'
     // Reserve an obviously lit training lane even in maps with distant forts.
-    sights=[{...focus,r:243,end:Infinity,team:me}]
+    sights=[{...focus,r:243,end:Infinity,team:me,lesson:true}]
     avatar(me,$('lessonFace'))
     hud();focusField(focus);sync()
   }

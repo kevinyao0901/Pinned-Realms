@@ -3,7 +3,7 @@
 #bar #lessonStart{background:linear-gradient(#1c4c51,#143336);border:1px solid #86ccb6;color:#cbffed;justify-content:center;text-align:center;padding:2px 3px;box-shadow:inset 0 -2px #0c2223;line-height:1.1;font:bold 14px system-ui}
 @media(min-width:751px){
   body.desktop #bar:has(#lessonStart:not([hidden])){display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) clamp(102px,12vw,155px);grid-template-rows:1fr 1fr;row-gap:6px}
-  body.desktop #bar:has(#lessonStart:not([hidden]))>button:not(#go,#lessonStart){grid-row:1/3;min-width:0;height:100%;min-height:74px;overflow:hidden}
+  body.desktop #bar:has(#lessonStart:not([hidden]))>button:not(#go,#lessonStart){grid-row:1/3;min-width:0;height:100%;min-height:74px;overflow:visible}
   body.desktop #bar:has(#lessonStart:not([hidden]))>button canvas{height:auto;max-height:79px;max-width:34%}
   body.desktop #bar:has(#lessonStart:not([hidden])) #go,body.desktop #bar #lessonStart{grid-column:5;height:100%;min-height:35px;box-shadow:none}
   body.desktop #bar #lessonStart{grid-row:2}
@@ -34,6 +34,10 @@ body[data-lesson] #hud{display:flex;justify-content:center;border:none}
 body[data-lesson] #hold{min-width:140px;min-height:40px;opacity:.6;font-size:15px;margin:0}
 body[data-lesson] #hold.lesson-ready{background:#ffda75;border-color:#fff1b3;color:#432b12;box-shadow:0 0 12px #ffc55e44;opacity:1}
 body[data-lesson] h1{display:block}
+body[data-lesson] header>.row:after{content:'Field school';font:600 13px system-ui;color:#8feaca}
+html[lang^=zh] body[data-lesson] header>.row:after{content:'校场点兵'}
+body[data-lesson] header>.row{gap:8px}
+@media(max-width:345px){body[data-lesson] header>.row:after{font-size:11px}}
 #medalBox{text-align:center;max-height:93dvh;overflow:auto;width:min(438px,94vw);padding:16px 22px 21px;background:radial-gradient(ellipse at 50% 30%,#30536b,#101e31);border:1px solid #cda962}
 #medalBox h2{line-height:1.4}#medalBox b{display:block;color:#ffe8b4;font-size:16px;line-height:1.4}
 #medalBox p{font-size:14px;line-height:1.45;margin:9px 0 0;color:#d3e5f6}
