@@ -213,7 +213,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
       mc.lineWidth=11;mc.strokeRect(t.x-44,t.y-44,88,88)
       if(t.i===me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-60,t.y-60,120,120)}
     }
-    ferry.radar();campaign.radar()
+    ferry.radar();campaign.radar();engineers.radar(seen)
     let x=Math.max(cam.x,0),y=Math.max(cam.y,0)
     mc.lineWidth=16;mc.strokeStyle='#ffedbc'
     mc.strokeRect(x,y,Math.min(W,touchMap.w/cam.k),Math.min(H,touchMap.h/cam.k))

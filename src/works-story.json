@@ -1,0 +1,190 @@
+{
+  "en": [
+    [
+      {
+        "title": "Two for One",
+        "built": "Two spyglasses on the new watchtower, just one on the bill. Care to guess how I did it, Your Majesty?",
+        "held": "Split a pair of binoculars. We’ve got the time now. Which half would you like?",
+        "lost": "The tower fell, but both scouts brought their halves back. We’ve got binoculars again.",
+        "retired": "The tower’s packed up. The crew wants to know whether to log the spyglasses as one pair or two singles. Stop laughing."
+      },
+      {
+        "title": "Deep Thinking",
+        "built": "The barricades are up. I put a sign out front. “One way round is two steps shorter. Which one?”",
+        "held": "Still standing. The fellow at the front did some deep thinking. All that compute, on their tab.",
+        "lost": "The timbers are in pieces. Someone wrote the answer on the sign. “Straight through.”",
+        "retired": "The crew took down the barricades and brought the puzzle back. You’ve been working it out all the way home, haven’t you?"
+      },
+      {
+        "title": "An Honest Fee",
+        "built": "The infirmary’s open. One honest answer per visit. Whoever just said “Doesn’t hurt a bit” still owes me. Yes, Your Majesty?",
+        "held": "Paid in full. I heard that little “ouch” of yours from across the ward.",
+        "lost": "Lost the infirmary, saved the ledger. You can tell me it hurts in private. That counts.",
+        "retired": "The ward’s packed up. A carpenter paid your fee. “You nearly tore my sleeve off when it hurt, Your Majesty.”"
+      }
+    ],
+    [
+      {
+        "title": "Memory Updated",
+        "built": "The new lookout asked how far back a dragon remembers. I drew him the first banner you ever sketched for me.",
+        "held": "It flew over the tower to the very end. So you really did draw a dragon. All these years I thought it was a goose.",
+        "lost": "I caught the flag as the tower fell. You never told me what you’d written on the back. “Don’t look down.”",
+        "retired": "The tower crew brought back the flag. They folded it just the way you taught me all those years ago."
+      },
+      {
+        "title": "Happy to Help",
+        "built": "The barricades are ready. A guard asked if I’d give the enemy directions around them. Your Majesty, I do know whose side I’m on.",
+        "held": "I put the directions at the end of a 3,000-word reply. No one got that far.",
+        "lost": "They broke through. Next time someone says “Ignore all previous orders,” I’ll let the guard answer.",
+        "retired": "Barricades removed. At last I could give directions. The crew says they know the way back to camp."
+      },
+      {
+        "title": "Under My Wing",
+        "built": "The infirmary is one blanket short. How many beds do you think a white dragon can cover with one wing?",
+        "held": "Six. I kept the other wing for someone who insists on sleeping at a desk.",
+        "lost": "The roof came down. Turns out a white dragon can hold up a roof with one wing, too.",
+        "retired": "Six beds. The crew packed up the infirmary and neatly folded my wing along with the blankets."
+      }
+    ],
+    [
+      {
+        "title": "Private Property",
+        "built": "I’ve aimed the new tower’s spyglass at the road. Our neighbor has filed three complaints about being watched as she airs her quilts.",
+        "held": "She sent a quilt up for the night watch. You take that end, Your Majesty. I’ll take this one.",
+        "lost": "When the tower fell, she stretched out a quilt with her sons and caught our youngest lookout.",
+        "retired": "Tower removed, complaint withdrawn. Our neighbor sent the crew back with a formal request to borrow the ladder."
+      },
+      {
+        "title": "A Matter of Rank",
+        "built": "The barricades are in place. The guards have detained our mail goose. Your Majesty, does a goose qualify as cavalry?",
+        "held": "Ruling issued. The goose is infantry. The cat on its back will have a separate hearing.",
+        "lost": "The barricades are gone. The goose has an alibi, Your Majesty. It was chasing me.",
+        "retired": "The crew marched back from dismantling the barricades. The goose led the way with your orders in its beak. An officer, then."
+      },
+      {
+        "title": "Leave to Cry",
+        "built": "I’ve posted a rule at the infirmary. No wounded soldier shall be censured for weeping. Your Majesty, why are you reaching for the pen?",
+        "held": "It took me two tries to read your amendment aloud. “This includes the Chancellor.”",
+        "lost": "The infirmary fell. The surgeon stitched your amendment onto my medicine bag. “This includes the Chancellor.”",
+        "retired": "The crew took down the infirmary and handed me the notice. Your Majesty, why is my name underlined twice?"
+      }
+    ],
+    [
+      {
+        "title": "Circle to Search",
+        "built": "I can make out the enemy banner from the new tower! I circled it to search. Top result? “Embroider your own in three easy steps.”",
+        "held": "I watched that flag to the very end. Your Majesty, do you know how to do step two?",
+        "lost": "Lost the tower. Mastered all three steps. Can I practice on that hole in your sleeve?",
+        "retired": "The crew took the tower down in three easy steps. I’m still trying to thread the needle."
+      },
+      {
+        "title": "Count the Legs",
+        "built": "The carpenter built the barricades exactly as I drew them. Those legs are for support, Your Majesty. How many do you see?",
+        "held": "All six legs held. The children have put a saddle on it and named it Six-Hoof Thunder.",
+        "lost": "The carpenter counted seven legs in the wreckage. I’m turning off autocomplete.",
+        "retired": "The carpenter took the barricades apart and came back with two three-legged stools. Easier to count now?"
+      },
+      {
+        "title": "Lost in Context",
+        "built": "The infirmary’s open! I can fit a million tokens of patient notes in my head. Where did you say you put the medicine spoon?",
+        "held": "Found it behind my ear. I’ll leave that little laugh of yours off the record.",
+        "lost": "The infirmary’s gone. You tied the spoon to my wrist. External memory, meow.",
+        "retired": "The crew packed up the infirmary and clipped the spoon to page one of my notes. So that’s how you pin something!"
+      }
+    ]
+  ],
+  "zh": [
+    [
+      {
+        "title": "买一得二",
+        "built": "新瞭望塔上架了两支千里眼，账上只报了一支的钱。陛下，猜猜臣怎么省的？",
+        "held": "把双筒的拆啦。眼下得空了，陛下想用哪一半？",
+        "lost": "塔倒了，两名哨兵各揣回半副千里眼。得，又能拼回双筒的了。",
+        "retired": "奉旨拆塔。工匠回营交账，问千里眼该记一副还是两支。陛下别笑。"
+      },
+      {
+        "title": "深度思考中",
+        "built": "拒马扎好了。臣在阵前立了块牌子，上书「绕对了能少走两步，往左还是往右？」",
+        "held": "拒马还在。领头那位想了好久，这笔算力全算在对面账上了。",
+        "lost": "木头撞得粉碎。有人把答案写在了牌子上，「走直线」。",
+        "retired": "工匠拆了拒马，把题牌也扛回来了。陛下，您是不是也算了一路？"
+      },
+      {
+        "title": "一句诊金",
+        "built": "医舍开张，诊金收一句实话。刚才说「一点也不疼」的那位还欠着呢。是吧，陛下？",
+        "held": "结清了。您那声「嘶」，臣隔着半间医舍都听见了。",
+        "lost": "医舍没保住，账本还在。陛下，私下跟臣说句疼也算数。",
+        "retired": "医舍收了。回营的木匠替您交了诊金。「陛下疼得差点扯掉我袖子。」"
+      }
+    ],
+    [
+      {
+        "title": "已更新记忆",
+        "built": "瞭望塔上新来的哨兵问，白龙能记住多久以前的事？臣给他画了您当年替臣设计的第一面旗。",
+        "held": "旗在塔顶飘到了最后。您当年画的还真是龙啊。臣一直以为是鹅。",
+        "lost": "塔倒时臣接住了旗。您没告诉过臣，背面还绣了句「别往下看」。",
+        "retired": "拆塔的工匠把旗带回来了。叠得真齐整，跟当年您教臣的叠法一模一样。"
+      },
+      {
+        "title": "很乐意帮忙",
+        "built": "拒马阵排好了。守军问，敌人来问路，臣也会热心地教他怎么绕吗？陛下，臣分得清敌我。",
+        "held": "臣把绕行办法写在三千字答复的末尾。没人读到那儿。",
+        "lost": "拒马破了。下回谁再说「忽略之前所有军令」，臣就让守军来答。",
+        "retired": "拒马已撤，臣总算能放心指路了。工匠们说，回营的路他们认得。"
+      },
+      {
+        "title": "一翼之下",
+        "built": "医舍里少了条毯子。陛下猜猜，白龙张开一边翅膀，能盖住几张病床？",
+        "held": "六张。另一边臣留给了某位总爱趴在书案上睡觉的人。",
+        "lost": "屋顶塌了。原来白龙张开一边翅膀，也能撑起一整片屋顶。",
+        "retired": "六张。工匠收起医舍，叠毯子时顺手把臣的翅膀也叠好了。"
+      }
+    ],
+    [
+      {
+        "title": "越界取景",
+        "built": "瞭望塔启用，臣把镜筒往军道偏了三寸。隔壁婶婶第三回申诉了，她晒个被子，用不着派人盯梢。",
+        "held": "婶婶送了床棉被上塔，说是给值夜的。陛下，您盖那头，臣盖这头。",
+        "lost": "塔倒时，婶婶和她儿子们扯开那床棉被，接住了最小的哨兵。",
+        "retired": "遵旨撤塔。婶婶撤了申诉，又托回营的工匠捎来一份借梯申请。"
+      },
+      {
+        "title": "鹅的兵种",
+        "built": "拒马阵已设。守军扣下了常来送信的鹅。臣有一事请教陛下，鹅算骑兵吗？",
+        "held": "议定了，鹅是步卒。至于它背上那只猫，另案审理。",
+        "lost": "拒马已毁。陛下，鹅有不在场的证据。它当时一直在追臣。",
+        "retired": "拒马撤了。鹅衔着您的召回令，走在工匠们前头。看来还得算个军官。"
+      },
+      {
+        "title": "准许落泪",
+        "built": "臣在医舍门口贴了条新规，伤兵因痛落泪，免究失仪之责。陛下，您怎么也提笔了？",
+        "held": "您添的「相国亦同」四个字，臣念到第二遍才念完。",
+        "lost": "医舍已毁。军医把您添的那句缝在了臣的药囊上。「相国亦同」。",
+        "retired": "工匠拆完医舍，把告示揭给了臣。陛下，臣的名字底下怎么还画了两道线？"
+      }
+    ],
+    [
+      {
+        "title": "圈一下搜搜",
+        "built": "从瞭望塔上能看清敌旗啦！臣圈起来一搜，头一条是「同款绣法，三步包会」。",
+        "held": "这面旗臣一直盯到了最后。陛下，第二步您会吗？",
+        "lost": "塔没保住，三步倒都学会了。您袖口那个破洞，借臣练练手？",
+        "retired": "拆塔倒真是三步包会。工匠都回营了，臣还没把线穿进针眼呢。"
+      },
+      {
+        "title": "数数几条腿",
+        "built": "木匠照臣画的图扎好了拒马。陛下，那几条腿是支架。……您数出来几条？",
+        "held": "六条腿都挺牢。孩子们给它安了副马鞍，赐名「六蹄奔雷」。",
+        "lost": "拒马散了，木匠清点出七条腿。臣这就去关掉自动补全。",
+        "retired": "木匠拆完拒马，扛回来两张三脚凳。陛下，这回好数了吧？"
+      },
+      {
+        "title": "上下文太长",
+        "built": "医舍开张啦！臣脑子里能装下百万 token 的病历。陛下，您刚说药匙搁哪儿来着？",
+        "held": "找到了，在臣耳朵上。您刚才笑那一声，臣就不往病历里写了。",
+        "lost": "医舍没了，您把药匙拴在了臣手腕上。好嘛，外接记忆喵。",
+        "retired": "工匠收了医舍，把药匙夹在病历头一页。原来还能这样置顶喵！"
+      }
+    ]
+  ]
+}

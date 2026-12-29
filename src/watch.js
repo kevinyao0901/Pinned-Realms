@@ -28,9 +28,10 @@ const watch=(()=>{
   }
   function claim(p,i){
     p.progress=0;p.owner=i;p.timer=interval(p);p.shield=p.kind==='forge'?6:0
+    const opportunity=engineers.arrive(p,i)
     if(i===me){
       report(p.kind)
-      say(ui.supply+' · '+ui.kinds[p.kind])
+      if(!opportunity)say(ui.supply+' · '+ui.kinds[p.kind])
       fx.push({x:p.x,y:p.y-22,tag:ui.kinds[p.kind],life:.85})
     }
   }
