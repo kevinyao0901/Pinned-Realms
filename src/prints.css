@@ -1,0 +1,95 @@
+/* Album. Keep the host interface in place under the native modal dialog. */
+#voteAlbum:not([open]){display:none}
+#voteAlbum[open]{
+  display:block;box-sizing:border-box;position:fixed;inset:0;margin:auto;
+  width:min(980px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;
+  max-width:none;padding:0 14px 14px;border:1px solid #dcb87688;
+  box-shadow:0 14px 80px #0008;border-radius:17px;color:#fbebc9;text-align:left;
+  background:radial-gradient(120% 85% at 50% 0,#293956,#121b2d 73%);overflow:auto;
+  font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;
+  white-space:normal;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom
+}
+#voteAlbum::backdrop{background:#020917c9}
+#voteAlbum *{box-sizing:border-box}
+#voteAlbum button,.ink-link,.ink-open{
+  display:block;position:static;width:auto;height:auto;min-width:0;min-height:42px;margin:0;
+  font:600 14px/1.35 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:normal;
+  padding:8px 14px;white-space:normal;cursor:pointer;border:1px solid #f7d18c60;
+  background:#162640;color:#ffdfa6;border-radius:10px;text-shadow:none;
+  touch-action:manipulation;box-shadow:none;transform:none
+}
+#voteAlbum button:hover:not(:disabled),.ink-link:hover,.ink-open:hover{background:#2d4464;border-color:#ffe0a0}
+#voteAlbum button:focus-visible,.ink-link:focus-visible,.ink-open:focus-visible{outline:2px solid #ffebaf;outline-offset:1px}
+#voteAlbum button:disabled{opacity:.66;cursor:default;filter:none}
+#voteAlbum .ink-header{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;position:sticky;
+  top:0;padding:10px 0;z-index:2;background:#172338;box-shadow:0 0 0 14px #172338
+}
+#voteAlbum .ink-header b{font-size:16px;text-align:center;letter-spacing:.04em}
+#voteAlbum .ink-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0 0}
+#voteAlbum .ink-tile{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px 6px 12px;color:#fff0d7}
+#voteAlbum .ink-tile b{font-size:16px}
+.ink-by{font-weight:650;letter-spacing:.03em;color:var(--ink-color);font-size:13px}
+.ink-cut,.ink-scene{
+  width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  aspect-ratio:16 / 9;overflow:hidden;border-radius:6px;gap:2px;color:#d6c7af;
+  background:repeating-linear-gradient(45deg,#ffe5b008 0 1px,transparent 1px 7px),#091425
+}
+.ink-cut img,.ink-scene img{
+  display:block;width:100%;height:100%;min-height:0;min-width:0;max-width:none;max-height:none;
+  object-fit:contain;object-position:center;border:none;border-radius:0;opacity:1;position:static;
+  filter:none;transform:none;box-shadow:none;pointer-events:auto;touch-action:auto;user-select:none
+}
+.ink-cut.unavailable,.ink-scene.unavailable{padding:8px;font-size:13px}
+#voteAlbum .ink-seal{font-size:36px;color:var(--ink-color);font-weight:400;line-height:.95}
+#voteAlbum .ink-note,.ink-result .ink-note{display:block;color:#f2dcc0;font-size:13px;margin:10px 0 2px}
+#voteAlbum .ink-sheet{padding-top:15px}
+#voteAlbum .ink-crop{
+  background:#07111e;border-radius:9px;overflow:hidden;touch-action:pan-x pan-y pinch-zoom;
+  overscroll-behavior:contain;cursor:zoom-in
+}
+#voteAlbum .ink-scene{width:min(100%,103vh);width:min(100%,103dvh);margin:auto}
+#voteAlbum .ink-zoom{
+  height:min(68vh,820px);height:min(68dvh,820px);
+  overflow:auto;cursor:grab;scrollbar-color:#d6ae71 #192939
+}
+#voteAlbum .ink-zoom:active{cursor:grabbing}
+#voteAlbum .ink-zoom .ink-scene{width:clamp(1100px,210%,1960px);max-width:none}
+#voteAlbum .ink-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px}
+#voteAlbum .ink-copy{margin:auto;max-width:720px;text-align:center;padding:6px 4px}
+#voteAlbum .ink-copy h3{font:600 23px/1.2 Georgia,"Songti SC","SimSun",serif;color:#ffe0a6;margin:6px auto}
+#voteAlbum .ink-copy p{margin:5px 0 0;font-size:16px}
+#voteAlbum .ink-pair{
+  display:flex;align-items:center;gap:12px;background:#080f1d60;border:1px solid #b28e6244;
+  border-radius:11px;padding:10px 13px;font-size:14px;text-align:left;margin-top:12px
+}
+#voteAlbum .ink-pair img,#voteAlbum .ink-pair canvas{width:42px;height:42px;flex:none;object-fit:cover;position:static;border-radius:50%}
+.ink-link,.ink-open{width:100%;margin-top:9px}
+.ink-open{max-width:470px;margin-inline:auto;text-align:center;padding:6px}
+.ink-open .ink-cut{width:100%;margin-bottom:6px}
+@media(max-width:720px){
+ #voteAlbum[open]{padding:0 9px 9px}
+ #voteAlbum .ink-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+ #voteAlbum button{font-size:13px;padding:6px 9px;min-height:44px}
+ #voteAlbum .ink-tile{padding:4px 4px 8px}
+ #voteAlbum .ink-tile b{font-size:14px}
+ #voteAlbum .ink-header{gap:6px;padding:7px 0;box-shadow:0 0 0 9px #172338}
+ #voteAlbum .ink-header b{letter-spacing:normal;font-size:14px}
+ #voteAlbum .ink-copy h3{font-size:21px}
+ #voteAlbum .ink-sheet{padding-top:10px}
+ #voteAlbum .ink-by{font-size:12px}
+ #voteAlbum .ink-pair{gap:9px;padding:9px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #voteAlbum .ink-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #voteAlbum .ink-header{position:static;box-shadow:none}
+ #voteAlbum .ink-scene{width:min(100%,137vh);width:min(100%,137dvh)}
+ #voteAlbum .ink-sheet{padding-top:0}
+ #voteAlbum .ink-controls{padding-top:6px}
+}
+@media(max-width:365px){
+ #voteAlbum .ink-header b{font-size:12px}
+ #voteAlbum .ink-header button{padding:5px 7px}
+ #voteAlbum .ink-seal{font-size:23px}
+ #voteAlbum .ink-controls button{font-size:12px;padding:6px}
+}

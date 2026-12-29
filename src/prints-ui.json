@@ -1,0 +1,58 @@
+{
+  "zh": {
+    "label": "首页画集",
+    "tag": "公投后日谈",
+    "close": "合上",
+    "return": "返回目录",
+    "next": "后一幅",
+    "prev": "前一幅",
+    "unseen": "尚未收录",
+    "won": "当选",
+    "lost": "落选",
+    "saved": "本局新收录",
+    "again": "重看插画",
+    "expand": "放大",
+    "reduce": "还原",
+    "locked": "在标准局或快局中拜她为相。公投选出首页时，按她当选或落选收录一幅。攻破城池直接获胜不计入画集。",
+    "volatile": "此页暂时无法保存，关闭后新收录的画作会丢失。",
+    "missing": "原画暂未载入，题记仍可阅读。",
+    "hint": "点画面放大，拖动查看细节。",
+    "image": "原画",
+    "retry": "重试",
+    "both": "已收齐同一位相国的两面故事",
+    "pairs": [
+      "林婶把那两把葱做成了饼，捎话让陛下和臣亲自去吃。这次的过桥钱，臣算进早膳里了。",
+      "阿齐要谢您，量了两个人的肩宽。陛下，您猜得没错，他在给御书房做一条长凳。",
+      "先用大章驳回了自己通宵办公的提议。陛下，外头雨还没停，伞往您那边偏一点。",
+      "那张合照臣洗了两份。您留清楚的那张，糊的这张嘛，玻璃上能看见您在笑。"
+    ]
+  },
+  "en": {
+    "label": "Front Page album",
+    "tag": "After the vote",
+    "close": "Close",
+    "return": "All prints",
+    "next": "Next",
+    "prev": "Previous",
+    "unseen": "Not collected",
+    "won": "Elected",
+    "lost": "Outvoted",
+    "saved": "New print",
+    "again": "View print",
+    "expand": "Zoom in",
+    "reduce": "Fit",
+    "locked": "Appoint this chancellor in Standard or Rush. Finish by a vote to collect a print for her election or defeat. Conquest endings belong to a different story.",
+    "volatile": "Saving is unavailable. New prints will last until this tab closes.",
+    "missing": "The print is unavailable. You can still read its inscription.",
+    "hint": "Tap the picture to zoom and drag to explore.",
+    "image": "Illustration",
+    "retry": "Retry",
+    "both": "Collected both sides of her story",
+    "pairs": [
+      "Mrs. Lin made us pancakes with those scallions. We have to pick them up in person. I’ve charged the bridge toll to breakfast.",
+      "Qi measured both our shoulders for his thank-you gift. You guessed it, Your Majesty. One long bench for the study.",
+      "I used the big stamp to veto my own night shift. It’s still raining. Here, have a bit more of the umbrella.",
+      "I made two prints. Take the sharp one. I like this blurry one. The glass caught your smile."
+    ]
+  }
+}

@@ -74,6 +74,7 @@ const election=(()=>{
       line.append(avatar(me),node('span','',quotes[me][i===me?'won':'lost']))
       block.append(line)
     }
+    ballotPrints.award(me,i,block,plot)
     detail.prepend(block)
   }
   function updateLabel(){
@@ -142,6 +143,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    ballotPrints.link(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
   }
