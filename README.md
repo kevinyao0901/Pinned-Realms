@@ -8,6 +8,14 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 1.8 · Roads and rivers
+
+Use **Grid** to trace the gold roads between cities, outposts and crossings. Marching within 15 world units of the road center gives any army a **15% speed bonus**. Rain still slows troops. The bonus does not stack with the emergency recall sprint. Watch for the dust behind soldiers on the road.
+
+The north bridge is timber, the throne rests on a stone arch, and lanterns mark the roofed southern bridge. The two blocked crossings still need to be cleared. Road bends follow the same terrain as the troops. The map draws each ridge, coast, lake and tributary from its terrain data.
+
+**山河驿道**　打开网格查看金色驿道。敌我沿路行军都可提速 15%，回援冲刺不叠加。北走木桁桥，中争石拱桥，南过灯廊，另两条近路需要先清除石障。
+
 ### 1.7 · Bridge truce
 
 A teahouse suspended a user for rejecting all cookies. Claude would like thirty seconds of peace to hear the appeal.

@@ -54,6 +54,7 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* CAMPAIGN */', () => read('campaign-art.js')+'\n'+read('finale-art.js')+'\n'+read('campaign.js')
       .replace('/* TEXT */', () => localizedData('campaign-ui',lang))
       .replace('/* STORY */', () => localizedData('campaign-tale',lang)))
+    .replace('/* ATLAS */', () => ['roads.js','causeways.js','water-art.js','highlands.js'].map(read).join('\n'))
     .replace('/* DRILL */', () => ['formation-shapes.js','formation-assignment.js','positions.js','pennants.js','drill.js']
       .map(file => read(file).replace('/* TEXT */', () => localizedData('drill-ui',lang))).join('\n'))
     .replace('/* PARLEY */', () => read('parley-art.js')+'\n'+read('parley.js')
