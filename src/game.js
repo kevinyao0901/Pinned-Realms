@@ -635,7 +635,7 @@ host.append(b)
 
 
 /* END STORY */
-function init(requested=0){
+function init(requested=0){league.reset();
 if(typeof modelWars!=='undefined'&&mapSeed)modelWars.setRoute('',!!readMapNumber(requested))
 sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
@@ -759,7 +759,7 @@ if(u.team==me&&time-flankAt>3){flankAt=time;chronicle.event('flank',me,'',8);bon
 }
 goal.hp=Math.max(0,goal.hp-amount)
 if(goal.hp<.00001)goal.hp=0
-hit(goal);goal.flash=.15
+hit(goal);if(!goal.rock&&!goal.post)league.clash(u.team);goal.flash=.15
 if(u.team===me&&!goal.hp){
  if(goal.name)bond(goal.i,-4,'主城失守','down'+goal.i)
  else if(!goal.rock&&!goal.post&&teams[me].hp&&dist(teams[me],goal)<160)bond(1,8,'主城解围','rescue')
@@ -1021,6 +1021,7 @@ const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
 if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
+league.observe(dt,live,owner,election.result(),decided)
 chronicle.capture()
 if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
@@ -1214,13 +1215,14 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(league.isOpen())return;if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
 if(chronicle.isOpen()){chronicle.animate(ms);requestAnimationFrame(frame);return}
 if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
+if(league.isOpen()){league.animate(ms);requestAnimationFrame(frame);return}
 if(hearings.isOpen()){hearings.animate(ms);requestAnimationFrame(frame);return}
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
@@ -1277,6 +1279,7 @@ let consumeSplit=()=>false
 /* LAMPS */
 /* APPEAL */
 /* TOWNMAIL */
+/* LEAGUE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){
@@ -1290,6 +1293,7 @@ if(modelWars.practice)academy.open()
 if(modelWars.market)nightMarket.open()
 if(modelWars.backup)lastBackup.open()
 if(modelWars.appeal)hearings.open()
+if(modelWars.league)league.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')

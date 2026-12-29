@@ -1,0 +1,88 @@
+#cupHall{
+  width:min(652px,95vw);max-width:95vw;max-height:94dvh;padding:0;margin:auto;
+  background:radial-gradient(ellipse at 4% 0,#213c52 0,transparent 58%),#0d1b2d;
+  border:1px solid #b89253;border-radius:17px;color:#e2edf9;text-align:left;
+  font:15px/1.46 system-ui,"Microsoft YaHei",sans-serif;
+  box-shadow:0 26px 90px #000b;overflow:auto;overscroll-behavior:contain
+}
+#cupHall::backdrop{background:#050e1ee6;backdrop-filter:blur(6px)}
+#cupHall *{box-sizing:border-box;letter-spacing:0}
+#cupHall .league-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #ddb06c55}
+#cupHall :is(h2,h3){margin:0;line-height:1.14;font-family:Georgia,"Songti SC",serif;font-size:clamp(21px,4.6vw,29px);color:#ffe8b3;outline:none}
+#cupHall button,#panel .league-report button,#panel .vote-board .league-door{
+  position:static;display:flex;align-items:center;justify-content:center;
+  width:auto;margin:0;min-height:42px;padding:8px 14px;cursor:pointer;
+  color:#f5e2b9;font:650 14px/1.3 system-ui,sans-serif;letter-spacing:0;
+  border:1px solid #b48f59;background:#223046;border-radius:8px;box-shadow:none;
+  white-space:normal;touch-action:manipulation
+}
+#cupHall .league-bar button{width:auto!important;max-width:36%;flex:none}
+#cupHall button:hover,#panel .league-report button:hover,#panel .vote-board .league-door:hover{filter:brightness(1.17)}
+#cupHall :is(button,summary):focus-visible,#panel .league-report button:focus-visible,#panel .vote-board .league-door:focus-visible{outline:3px solid #ffe7a5;outline-offset:2px}
+#cupHall .league-sheet{display:grid;gap:12px;padding:14px 20px 20px;grid-template-columns:minmax(0,1fr)}
+#cupHall .league-intro{display:grid;grid-template-columns:25% minmax(0,1fr);align-items:center;gap:18px}
+#cupHall .league-intro canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 10px #0005)}
+#cupHall small{display:block;font-size:13px;color:#b6cbdd;line-height:1.42}
+#cupHall .league-intro small{color:#f2c783;margin-bottom:6px}
+#cupHall .league-objective{color:#d1e0ee;margin-top:7px}
+#cupHall .league-speech{display:flex;gap:13px;align-items:center;padding:11px 13px;background:#0a122990;border-radius:9px;border:1px solid #789bb243}
+#cupHall .league-speech canvas{width:55px;height:auto;border-radius:8px;flex:none}
+#cupHall .league-table{width:100%;font:14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#cupHall .league-table :is(th,td){padding:8px 6px;color:#d4e3f2;text-align:center;border-bottom:1px solid #7494af44}
+#cupHall .league-table thead th{font-size:13px;font-weight:550;color:#9eb9cf}
+#cupHall .league-table th:nth-child(2){text-align:left}
+#cupHall .league-table td:last-child{color:#ffdd92;font-weight:800}
+#cupHall .league-table .league-self{background:#a17b343d;box-shadow:inset 3px 0 #ecc272}
+#cupHall .league-note,#cupHall .league-alert{padding:7px 8px;color:#f8d998;font-size:14px;text-align:center}
+#cupHall .league-alert{color:#ffcbbe;background:#6d273857;border-radius:7px}
+#cupHall .league-actions{display:flex;gap:10px}
+#cupHall .league-actions button{flex:1;min-height:45px}
+#cupHall .league-main{color:#412509;background:linear-gradient(105deg,#ffedb3,#e5ac59);border-color:#ffe1a0;font-size:16px}
+#cupHall details{background:#08162b8f;padding:0 11px;border-radius:8px;border:1px solid #6b8cad46}
+#cupHall details[open]{padding-bottom:10px}
+#cupHall summary{cursor:pointer;font-weight:600;min-height:42px;line-height:1.45;padding:10px 0;color:#f7d597}
+#cupHall h4,#cupHall p{margin:8px 0}
+#cupHall h4{color:#b8cde4;font-size:13px}
+#panel .vote-board button.league-door{width:100%;background:linear-gradient(115deg,#513035,#6d442d);color:#ffeac0;font-size:15px;flex-direction:row;margin:10px 0}
+#panel .league-report,#panel .league-pause{display:grid;gap:7px;padding:10px;margin-bottom:10px;background:#382d29;border:1px solid #c5975a88;color:#ffe3a5;border-radius:10px;font:600 14px/1.4 system-ui,sans-serif}
+#panel .league-report button{width:100%}
+@media(max-width:530px),(max-height:520px){
+  #cupHall{font-size:14px}
+  #cupHall .league-sheet{padding:10px 13px;gap:9px}
+  #cupHall .league-bar{padding:9px 13px}
+  #cupHall .league-intro{gap:10px}
+  #cupHall .league-speech{padding:8px;gap:10px}
+  #cupHall .league-speech canvas{width:44px}
+  #cupHall .league-table :is(th,td){padding:6px 2px;font-size:12.5px}
+  #cupHall .league-table thead th{font-size:11.5px}
+  #cupHall .league-bar button{font-size:13px;padding:7px 10px}
+  #cupHall small{font-size:12px}
+}
+@media(max-width:360px){
+  #cupHall .league-table :is(th,td){font-size:11px}
+  #cupHall .league-sheet{padding:9px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #cupHall{width:min(95vw,810px);max-height:95dvh}
+  #cupHall .league-sheet{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+  #cupHall .league-intro{grid-column:1;grid-row:1}
+  #cupHall .league-speech{grid-column:1;grid-row:2}
+  #cupHall .league-points{grid-column:2;grid-row:1/3}
+  #cupHall .league-sheet>:is(.league-alert,details,small,.league-actions,.league-note){grid-column:1/-1}
+  #cupHall .league-bar{padding-block:5px}
+  #cupHall :is(h2,h3){font-size:20px}
+}
+#cupHall .league-paint{
+  position:relative;width:100%;min-height:90px;display:block;overflow:hidden;
+  padding:0;border-color:#deb06675;grid-column:1/-1
+}
+#cupHall .league-paint img{display:block;width:100%;height:clamp(145px,29dvh,272px);object-fit:cover;object-position:center 51%}
+#cupHall .league-paint span{position:absolute;right:8px;bottom:8px;background:#0d152bcd;font-size:13px;border:1px solid #e6c38b99;border-radius:22px;padding:5px 9px}
+#cupHall[data-art=full]{width:min(1160px,97vw);max-width:97vw;padding:10px}
+#cupHall[data-art=full]>img{width:100%;max-height:calc(92dvh - 80px);object-fit:contain;display:block;border-radius:8px}
+#cupHall[data-art=full]>button{margin-bottom:8px;min-height:42px}
+#panel.epilogue #detail:has(.league-report){flex-wrap:wrap}
+#panel.epilogue .league-report{flex:1 1 100%;min-width:0;width:100%;overflow-wrap:anywhere}
+#panel.epilogue:has(.league-report) #back{white-space:normal}
+#cupHall details[open]{overflow-x:auto}
+#cupHall .league-paint img{min-width:0}

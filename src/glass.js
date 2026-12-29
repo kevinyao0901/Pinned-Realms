@@ -7,7 +7,7 @@ function commandGlass(){
       on=opt.on;speed=opt.speed
     }
   }catch{}
-  const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
+  const free=()=>mode==='play'&&!league.active()&&!academy.active()&&!campaign.active()&&!daily.active()
   function pace(dragging){
     return selectionPace(speed,dragging,free())
   }

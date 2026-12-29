@@ -1,0 +1,46 @@
+{
+  "zh": [
+    {
+      "intro": "陛下，三轮规矩各异，您那句「朕信你」倒是通用。容臣存进缓存，省点算力。",
+      "win": "夺冠的赏赐，臣只讨您写着「朕信你」的那张纸。缓存会过期，它不会。",
+      "loss": "您又添了句「下回还拜你为相」。这回没命中缓存，臣得从头高兴一遍。"
+    },
+    {
+      "intro": "臣给三轮赛程添了条自定义指令。陛下说不紧张时，记得替您扶稳茶杯。",
+      "win": "庆功时臣扶稳了您的杯子。奇怪，您怎么也伸手扶住了臣那只？",
+      "loss": "听完名次，茶洒了半桌。遵照陛下的意见，自定义指令末尾已添上「备两块帕子」。"
+    },
+    {
+      "intro": "场边发言额度有限。臣举起白手套表示赞同，摘下来就请陛下再想想。",
+      "win": "宣布咱们夺冠时，臣摘了手套。陛下慌什么，臣只是想痛痛快快给您鼓掌。",
+      "loss": "您说没拿冠军，全怪您。陛下，臣的发言额度恢复了，头一句就是反对。"
+    },
+    {
+      "intro": "三轮比赛全城直播。陛下，咱们用耳朵传暗号吧。……您动不了？",
+      "win": "夺冠回放里，全城都在研究您怎么学会了动耳朵。幸好没人瞧见王冠后头的臣。",
+      "loss": "复盘看清了。臣说动左耳，您问谁的左边。陛下，下回咱俩朝一个方向坐喵。"
+    }
+  ],
+  "en": [
+    {
+      "intro": "Three rounds, three sets of rules. Your “I trust you” works for all three, Your Majesty. Let me cache it to save on compute.",
+      "win": "For winning the league, I’d like the scrap of paper you wrote “I trust you” on. A cache expires. Paper keeps.",
+      "loss": "You added “I’ll appoint you again next time.” A cache miss! I get to be delighted all over again."
+    },
+    {
+      "intro": "One custom instruction for all three rounds. Whenever Your Majesty says “I’m not nervous,” steady the royal teacup.",
+      "win": "I steadied your cup at the victory banquet. How did you know to reach across and steady mine, too?",
+      "loss": "They read the standings. Tea went everywhere. As requested, I’ve amended my custom instructions to include “Bring two handkerchiefs.”"
+    },
+    {
+      "intro": "My message allowance is limited. White gloves raised mean I approve. If I take them off, please reconsider.",
+      "win": "Yes, I took off my gloves when they named us champions. No need for alarm, Your Majesty. I wanted to give you a proper round of applause.",
+      "loss": "You blame yourself for missing the title. My message allowance just reset, Your Majesty, and my first words are “I object.”"
+    },
+    {
+      "intro": "All three rounds are streaming live. Let’s signal with our ears, Your Majesty. Wait. Yours don’t move?",
+      "win": "Everyone’s studying the victory replay to see how you learned to twitch your ears. Nobody spotted me behind your crown.",
+      "loss": "Found the problem in the replay. I said left ear. You asked whose left. Next time let’s sit facing the same way, meow."
+    }
+  ]
+}

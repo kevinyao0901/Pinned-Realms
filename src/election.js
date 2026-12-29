@@ -156,6 +156,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,desc);refreshGoal()
+    league.entry(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -212,5 +213,5 @@ const election=(()=>{
     b.onclick=inspect;detail.prepend(b)
   }
   entry.onclick=options;badge.onclick=inspect;updateLabel()
-  return {reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
+  return {useRule(key){rule=rules.includes(key)?key:rules[0];reset();updateLabel()},reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
 })()
