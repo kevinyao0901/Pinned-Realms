@@ -23,7 +23,7 @@ let cities=new Image(),ground=new Image(),portraits=new Image()
 
 for(const t of teams){
 t.icon=surface(80,80);let el=t.el=document.createElement('button');el.style.setProperty('--c',t.light);t.face=surface(240,240);el.append(t.face);el.insertAdjacentHTML('beforeend','<span><b>'+t.name+'</b>'+t.role+'<i>'+skills[t.i]+'</i></span><em></em>');$('bar').insertBefore(el,go)
-el.onclick=()=>{if(go.disabled&&mode==='pick')return;if(mode=='pick'){me=t.i;hud()}else if(mode=='play'&&me==t.i)all()}}
+el.onclick=()=>{if(go.disabled&&mode==='pick')return;if(mode=='pick'){me=t.i;hud()}else if(mode=='play'){if(me==t.i)all();else parley.open(t.i)}}}
 
 const land=surface(3250,1560),fog=surface(1300,624)
 let river,bridges,cliffs,widthAt
@@ -274,6 +274,9 @@ if(start){x=t.x+(t.x<mid.x?1:-1)*(78+j%5*29);y=t.y+(Math.floor(j/5)-1.5)*30+(j%2
 if(blocked(x,y)||cells[index(x,y)]?.wall){let p=snap({x,y});x=p.x;y=p.y}units.push({x,y,team:t.i,tx:x,ty:y,hp:4,cd:0,flash:0,phase:a})}
 
 function eyes(i){
+let other=parley.partner(i)
+return other<0?ownEyes(i):ownEyes(i).concat(ownEyes(other))}
+function ownEyes(i){
 let t=teams[i],sources=mine(i).map(u=>({x:u.x,y:u.y,r:142}))
 if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
 for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
@@ -285,7 +288,7 @@ let i=t.i
 if(i==1){let count=20-mine(i).length;for(let j=0;j<count;j++){spawn(t);let u=units.at(-1),v=snap({x:t.x+(t.x<mid.x?1:-1)*(48+j%5*20),y:t.y+Math.floor(j/5)*22-33});u.x=u.tx=v.x;u.y=u.ty=v.y}
 zones.push({...mid,x:t.x,y:t.y,r:78,team:i,end:time+1})}
 if(i==2){let p=points[0];if(!p||!sees(p,eyes(i)))return false
-let trapped=units.filter(u=>u.team!=i&&dist(u,p)<=76)
+let trapped=units.filter(u=>u.team!=i&&!parley.friends(i,u.team)&&dist(u,p)<=76)
 if(!trapped.some(u=>sees(u,eyes(i))))return false
 for(let u of trapped)u.lock=time+4
 zones.push({...p,team:i,r:76,end:time+4})}
@@ -632,7 +635,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();drillReset()
+ferry.reset();watch.reset();campaign.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -657,6 +660,7 @@ watch.hud();campaign.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'？'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
+parley.hudCards()
 $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v).padStart(2,'0')).join(':')
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
@@ -719,7 +723,7 @@ let x=v.x-target.x,y=v.y-target.y,dd=x*x+y*y,dot=ax*x+ay*y
 if(dd>=1&&dd<=32*32&&dot<0&&4*dot*dot>=aa*dd&&clearLine(v,target))return true}
 return false}
 function strike(u,goal,nearby){
-if(u.cd>0)return
+if(u.cd>0||(!goal.rock&&parley.friends(u.team,goal.name?goal.i:goal.team)))return
 u.cd=.54+Math.random()*.16
 let amount=1
 if(goal.name){
@@ -729,7 +733,7 @@ if(goal.blows.length>=4){u.cd=.2;return}
 goal.blows.push(time)
 if(goal.i==me){radioPush('hurt');if(time-underFire>6)say('主城遇袭！点击「主城」返回');underFire=time}
 goal.healAt=time+10
-if(watch.defend(goal)){hit(goal);return}
+if(watch.defend(goal,u.team)){hit(goal);return}
 }else if(!goal.rock){
 if(flank(u,goal,nearby)){
 amount=1.5;goal.cross=time+.65
@@ -752,7 +756,11 @@ for(let v of units)if(v.target===goal){v.target=null;v.dest=null}
 }}
 function order(group,p,plan){
 if(!group.length)return
-let target=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
+let target=p.team!=null?null:passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
+if(target?.name&&parley.friends(group[0].team,target.i)){
+  if(group[0].team===me)parley.protectedGate()
+  return false
+}
 let goal=snap(target||p)
 let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan):null
 if(plan){
@@ -773,12 +781,17 @@ let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
 if(target?.rock&&group[0].team==me)say('拆除石障 · 破障后自动过桥')
 }
 function bot(t){
-let view=eyes(t.i),visible=units.filter(u=>u.team!=t.i&&sees(u,view))
+if(!t.hp&&!units.some(u=>u.team===t.i&&u.hp>0))return
+let view=eyes(t.i),visible=units.filter(u=>u.team!=t.i&&!parley.friends(t.i,u.team)&&sees(u,view))
 if(t.i==1&&mine(1).length<=9)cast(t,[])
 if(t.i==2&&visible.length>=3&&available(t)){
 let best=visible.map(u=>({x:u.x,y:u.y,n:visible.filter(v=>dist(v,u)<76).length})).sort((a,b)=>b.n-a.n)[0];cast(t,[best])}
-if(t.i==3&&time>4)cast(t,[mid,teams[Math.floor(Math.random()*3)]])
-let army=mine(t.i),enemies=teams.filter(v=>v!=t&&(v.hp||mine(v.i).length))
+let army=mine(t.i),enemies=teams.filter(v=>v!=t&&!parley.friends(t.i,v.i)&&(v.hp||mine(v.i).length))
+if(t.i===3&&time>4&&available(t)){
+  let far=enemies.filter(v=>v.hp&&!sees(v,view))
+  if(!far.length)far=enemies.filter(v=>v.hp)
+  if(far.length)cast(t,[mid,far[Math.floor(Math.random()*far.length)]])
+}
 if(!army.length||!enemies.length)return
 if(watch.alarm(t))watch.recall(t)
 let danger=visible.filter(u=>u.team!=4&&dist(u,t)<160).sort((a,b)=>dist(t,a)-dist(t,b))[0]
@@ -794,18 +807,18 @@ for(let u of army.slice(0,count))if(!u.hold&&dist(t,u)<75)hold(u,true)
 let mobile=army.slice(count).filter(u=>!watch.sprint(u))
 mobile=ferry.escort(t,mobile)
 if(time<36){
-let near=camps.filter(p=>p.owner!=t.i).sort((a,b)=>dist(t,a)-dist(t,b))[0]
+let near=camps.filter(p=>p.owner!=t.i&&!parley.friends(t.i,p.owner)).sort((a,b)=>dist(t,a)-dist(t,b))[0]
 if(near&&dist(t,near)<920)order(mobile.slice(0,11),near)
 else order(mobile.slice(0,11),mid)
 order(mobile.slice(11),mid);return}
 if(!mobile.length)return
 let leader=mobile[Math.floor(mobile.length/2)]
 let goals=enemies.map(v=>v.hp?v:visible.find(u=>u.team==v.i)).filter(Boolean)
-if(!goals.length)goals=[...visible.filter(u=>u.team!=4),...camps.filter(p=>p.owner>=0&&p.owner!=t.i)]
+if(!goals.length)goals=[...visible.filter(u=>u.team!=4),...camps.filter(p=>p.owner>=0&&p.owner!=t.i&&!parley.friends(t.i,p.owner))]
 if(!goals.length)goals=[{x:150+Math.random()*(W-300),y:100+Math.random()*(H-200)}]
 // When they can spare a patrol, rivals contest strategic sites after the opening.
 if(time>=55&&mobile.length>=17&&time<165){
-  let posts=camps.filter(p=>p.owner!==t.i&&dist(leader,p)<490)
+  let posts=camps.filter(p=>p.owner!==t.i&&!parley.friends(t.i,p.owner)&&dist(leader,p)<490)
   let goal=posts.sort((a,b)=>dist(leader,a)-dist(leader,b))[0]
   if(!goal&&Math.abs(leader.x-mid.x)<660&&(!sees(mid,view)||owner!==t.i))goal=mid
   if(goal)order(mobile.splice(0,5),goal)
@@ -845,12 +858,12 @@ let x=u.x-v.x,y=u.y-v.y,d2=x*x+y*y
 if(d2>5700)continue
 if(u.team==v.team)nearby.push(v)
 let d=Math.sqrt(d2)||.01
-if(v.team!=u.team&&d<best&&(!u.post||dist(v,u.post)<86)&&clearLine(u,v)){near=v;best=d}
+if(v.team!=u.team&&d<best&&!parley.friends(v.team,u.team)&&(!u.post||dist(v,u.post)<86)&&clearLine(u,v)){near=v;best=d}
 if(d<24&&!u.hold){
 if(d2<.01){x=Math.cos(u.phase);y=Math.sin(u.phase);d=1}
 let f=(24-d)*dt*6/d;u.x+=x*f;u.y+=y*f}
 }}
-let base=!u.post&&!u.hold&&teams.find(t=>t.i!=u.team&&t.hp&&dist(u,t)<44)
+let base=!u.post&&!u.hold&&teams.find(t=>t.i!=u.team&&t.hp&&!parley.friends(t.i,u.team)&&dist(u,t)<44)
 let rock=u.target?.rock&&u.target.hp?u.target:null
 let target=near||base||(rock?approach(u,rock):u.target?.hp?u.target:{x:u.tx,y:u.ty})
 let d=dist(u,target)
@@ -888,12 +901,12 @@ if(!cast(teams[me],targets.concat(p)))say('请瞄准视野内的敌军')
 return}
 
 if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?'选中 '+selected.length+' 名 · 点击目的地':'已取消选择')}
-else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p,drillKind);fx.push({...p,life:.55,ring:true});selected=[]}
+else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return false}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));if(order(g,p,drillKind)===false)return false;fx.push({...p,life:.55,ring:true});selected=[]}
 hud()}
 
 function hit(p){fx.push({x:p.x,y:p.y,life:.24})}
 function step(dt){
-time+=dt;weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
+time+=dt;parley.update();weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
 
 for(let p of camps){
 if(p.owner>=0){let t=teams[p.owner]
@@ -901,7 +914,7 @@ if(!t.hp&&!mine(p.owner).length)p.owner=-1
 else if(t.hp&&(p.timer-=dt)<=0){p.timer=watch.interval(p);if(mine(t.i).length<50){spawn(t);let u=units.at(-1),v=snap({x:p.x,y:p.y+22});u.tx=u.x=v.x;u.ty=u.y=v.y}}}
 let present=new Set(units.filter(u=>dist(u,p)<64).map(u=>u.team))
 let i=present.size==1?[...present][0]:-1
-if(i<0||i==4||i==p.owner||units.some(u=>u.post==p)){p.progress=0;continue}
+if(i<0||i==4||i==p.owner||parley.friends(i,p.owner)||units.some(u=>u.post==p)){p.progress=0;continue}
 if(p.claim!=i){p.progress=0;p.claim=i}
 if((p.progress+=dt)>=2){if(p.owner===me)say('一座哨站失守');watch.claim(p,i)}}
 watch.scan()
@@ -912,7 +925,7 @@ if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
 groupUnits();for(let u of units)act(u,dt)
 units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
-ferry.update(dt)
+parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
@@ -1054,8 +1067,8 @@ circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 if(mode=='play')mist(view)
-ferry.mark(seen);campaign.draw()
-for(let p of zones.concat(sights))if(p.team==me||p.team!=3&&seen(p)){
+ferry.mark(seen);campaign.draw();parley.draw()
+for(let p of zones.concat(sights))if(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p)){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
 
@@ -1086,10 +1099,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(drillPanel.open||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
 if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
 if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!feed.open){
@@ -1102,6 +1116,7 @@ let focusField=p=>{cam.k=1.25;cam.x=p.x-500/cam.k;cam.y=p.y-240/cam.k;clampCam()
 let consumeSplit=()=>false
 /* CAMPAIGN */
 /* DRILL */
+/* PARLEY */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){

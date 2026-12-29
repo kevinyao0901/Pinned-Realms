@@ -9,13 +9,13 @@ const watch=(()=>{
       const bank=camps.filter(p=>(p.x<W/2?0:1)===side).sort((a,b)=>a.y-b.y)
       bank.forEach((p,j)=>{p.kind=types[(offset+step*j)%3];p.shield=0;p.timer=interval(p)})
     }
-    for(let t of teams)Object.assign(t,{alarmUntil:-1,recallAt:0,alert:null,quietSince:0})
+    for(let t of teams)Object.assign(t,{alarmUntil:-1,alarmFrom:-1,recallAt:0,alert:null,quietSince:0})
   }
   function interval(p){return p.kind==='granary'?10:14}
   function vision(i){return camps.some(p=>p.owner===i&&p.kind==='beacon')?310:214}
   function protection(i){let n=0;for(const p of camps)if(p.owner===i&&p.kind==='forge')n+=p.shield;return n}
-  function defend(t){
-    t.alarmUntil=time+4;t.quietSince=time
+  function defend(t,attacker=-1){
+    t.alarmUntil=time+4;t.alarmFrom=attacker;t.quietSince=time
     const p=camps.find(p=>p.owner===t.i&&p.kind==='forge'&&p.shield>0)
     if(p){p.shield--;return true}
     return false
@@ -74,7 +74,7 @@ const watch=(()=>{
       if(time-t.quietSince>=20){
         for(let p of camps)if(p.owner===t.i&&p.kind==='forge')p.shield=6
       }
-      const near=units.filter(u=>u.team<4&&u.team!==t.i&&u.hp>0&&dist(u,t)<280)
+      const near=units.filter(u=>u.team<4&&u.team!==t.i&&!parley.friends(u.team,t.i)&&u.hp>0&&dist(u,t)<280)
       if(near.length>=4){
         let eyesHere=eyes(t.i),vis=near.filter(u=>sees(u,eyesHere))
         if(vis.length>=4){
@@ -82,7 +82,7 @@ const watch=(()=>{
           const angle=Math.atan2(v.y-t.y,v.x-t.x)
           const direction=ui.directions[(Math.round(angle/(PI/2))+4)%4]
           if(t.i===me&&!alarm(t))say(ui.siren+' · '+direction)
-          t.alert={angle,direction};t.alarmUntil=time+3
+          t.alert={angle,direction};t.alarmUntil=time+3;t.alarmFrom=v.team
         }
       }
       if(!alarm(t))t.alert=null

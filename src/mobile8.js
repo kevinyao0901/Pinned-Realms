@@ -308,8 +308,8 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     // Short taps should not accidentally become rectangular selections when zoomed out.
     let wasAim=aim
     drag={p,q:p}
-    normalRelease({clientX:e.clientX,clientY:e.clientY,button:0,shiftKey:splitNext||e.shiftKey})
-    if(!wasAim)splitNext=false
+    const accepted=normalRelease({clientX:e.clientX,clientY:e.clientY,button:0,shiftKey:splitNext||e.shiftKey})
+    if(!wasAim&&accepted!==false)splitNext=false
     syncButtons()
   }
   map.onpointercancel=clearTouches

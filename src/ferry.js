@@ -200,5 +200,5 @@ const ferry=(()=>{
     }
     return '<div class="ferry-log"><b>'+ui.topic+'</b>'+body+'</div>'
   }
-  return {reset,update,escort,draw,mark,radar,hud,epilogue,next,boat}
+  return {reset,update,escort,draw,mark,radar,hud,epilogue,next,boat,radius}
 })()

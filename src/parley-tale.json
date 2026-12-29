@@ -1,0 +1,110 @@
+{
+  "en": [
+    {
+      "offer": "One man, two meal tickets. We both counted him as a new user. Truce for 30 seconds to check the books?",
+      "accept": "Both tickets are good. Count him once, feed him twice. I’ll cover the second bowl.",
+      "part": "Time’s up. He took the spare bowl to your sentry. Good. I’d hate to fight a hungry man.",
+      "private": "I saw what you wrote on the ticket. “Put it on my tab.” Your Majesty, let me treat you for once.",
+      "advice": "We get one truce, Your Majesty. Spend it where two sets of eyes can save us a march.",
+      "counter": [
+        "I know that trick. Check the back of the ticket before you offer to pay.",
+        "If the white dragon asks for a search party, start with her tail. It sweeps up all sorts of things.",
+        "I’ll pay for the cookies. The Academy can cover the legal fees.",
+        "She can price a fish from a sketch. Ask her how much she’d pay for the boat."
+      ]
+    },
+    {
+      "offer": "A new user asked a white dragon to fetch a paper windmill. Truce for 30 seconds? You light the bank, I’ll fly.",
+      "accept": "Caught it, safe and sound. Could someone check which bit of my tail it’s caught on?",
+      "part": "The windmill’s spinning again. There’s the bell, Your Majesty. You’ll have to beat me to the ferry.",
+      "private": "He wrote “Ask the dragon again” on one blade. I’d like to save that to memory, if I may.",
+      "advice": "Give me 30 seconds of shared sight. I’ll mark our way back before either side draws a bow again.",
+      "counter": [
+        "She counts him once and feeds him twice. I was going to suggest that. In considerably more words.",
+        "I know that look. She’s on draft six of a one-word answer.",
+        "Let her argue the case. I’ve seen her win a pardon for a day-old cookie.",
+        "She has a sketch of a fish. Let’s see the whole river before we send a fleet after it."
+      ]
+    },
+    {
+      "offer": "A user declined all cookies. The teahouse suspended her account. May we have 30 seconds of peace to hear her?",
+      "accept": "I’ve heard her appeal. Her sole objection, as it turns out, was to raisins.",
+      "part": "Her account is restored. Our truce has expired. I’m afraid I’ll still be contesting the throne.",
+      "private": "She left us two butter cookies. Take the whole one, Your Majesty. I like crumbs on my ice cream.",
+      "advice": "Your Majesty, neutral posts are fair game. If our captains need the finer points explained, send them to me.",
+      "counter": [
+        "Two tickets, one guest. I shall defend his right to seconds.",
+        "The dragon has submitted a flight plan. I’ve struck out the part where you catch her.",
+        "I do hope she’s brought the short version of her brief. It’s only 30 seconds.",
+        "The cat has drawn a fish in the witness box. I’ll allow it, pending identification."
+      ]
+    },
+    {
+      "offer": "A new user drew a fish on a paper boat. Truce for 30 seconds? Let’s stitch our river views together!",
+      "accept": "Lens says carp. Image search says bass. Hang on, zoom in on that sail across the river!",
+      "part": "He was looking for his dad’s fishing boat. Found it! Truce is over. Now let’s see if I can find you.",
+      "private": "He drew us on the back of the paper boat. Your Majesty, I swear you already had those ears when I got it.",
+      "advice": "We’ll both see where the other one is, Your Majesty. Come a little closer. You’re blocking my map.",
+      "counter": [
+        "Two meal tickets? Ask her if a cat counts as a new user. Just curious.",
+        "I can see the windmill from here. Shall I circle it, or would that embarrass the dragon?",
+        "If I accept all cookies, do I get the whole tin? Ask her for me, Your Majesty.",
+        "I know how she thinks. Try turning the picture upside down."
+      ]
+    }
+  ],
+  "zh": [
+    {
+      "offer": "桥上那人攥着两张饭票，咱俩都算他是新用户。停战三十秒，借个光对对账？",
+      "accept": "两张票都认。人算一位，饭吃两碗。多的那碗我请。",
+      "part": "时辰到。他把第二碗端给您家哨兵了。也好，省得我跟饿肚子的人打仗。",
+      "private": "票背后那句「记我账上」，是您的字吧？陛下，偶尔也让我请一回。",
+      "advice": "陛下，咱们只够签一回。挑个两边灯一照，能少走十里路的地方。",
+      "counter": [
+        "这招我熟。陛下，您掏钱之前，先把饭票翻个面。",
+        "白龙要是来借搜寻的人手，先查她的尾巴。那上头什么都能挂。",
+        "饼干钱咱们出。打官司的钱，劳驾赤书院自己想办法。",
+        "她看幅画就能报出鱼价。陛下，问问她那条船值多少？"
+      ]
+    },
+    {
+      "offer": "有位新用户托白龙找回纸风车。停战三十秒，您照河岸，我从空中找？",
+      "accept": "稳稳地接住了。劳驾，谁替我看看，挂在尾巴哪一截？",
+      "part": "风车又转起来了。钟响了，陛下。待会儿争渡口，我可不会让您。",
+      "private": "风车叶上写着「下回还问白龙」。这一条，请容我存进记忆。",
+      "advice": "陛下，借对方的眼睛看三十秒，臣就能把您回城的路标清楚。",
+      "counter": [
+        "人算一位，饭吃两碗。臣也是这个意思，就是原本打算分七点讲。",
+        "这个眼神我认得。回一个「好」字，她已经拟到第六稿了。",
+        "由她去辩吧。臣亲眼见过她替一块隔夜饼干免了死罪。",
+        "她手里只有一张鱼的画像。陛下，咱们看清了河面再调水师。"
+      ]
+    },
+    {
+      "offer": "一位用户点了「拒绝所有饼干」，茶馆竟封了她的号。请停战三十秒，听她申诉。",
+      "accept": "申诉听完了。她唯一反对的，是往饼干里放葡萄干。",
+      "part": "她的账号已解封。两军之约也已期满。王座一事，恕我仍要与您一争。",
+      "private": "她留了两块黄油饼干。陛下，您拿整的那块。碎的归我，正好撒进冰酪里。",
+      "advice": "陛下，中立哨站照旧可争。谁要问能不能趁机偷哨，叫他来见臣。",
+      "counter": [
+        "一人两票。若有人质疑他添饭的权利，臣愿代为申辩。",
+        "白龙递了份飞行方略。写到由您在桥下接住她那一条，臣划了。",
+        "但愿她带的是驳议的简本。咱们一共才有三十秒。",
+        "猫儿在证人一栏画了条鱼。臣姑且准了，身份容后再核。"
+      ]
+    },
+    {
+      "offer": "新用户放来只纸船，船上画了条鱼。停战三十秒，咱们把两岸拼张全景图？",
+      "accept": "识图说鲤鱼，搜图说鲈鱼。等等，把对岸那面船帆放大给我看看！",
+      "part": "原来他在找爹爹的渔船。找着啦！停战结束，接下来轮到我找陛下了喵。",
+      "private": "他在纸船背面画了咱俩。陛下，您那对猫耳朵，我拿到手时就有了！",
+      "advice": "陛下，开了双窗，咱们在哪儿她也瞧得见。您往臣这儿挪挪，挡着图啦。",
+      "counter": [
+        "两张饭票？劳驾陛下问一句，猫算不算新用户？臣就问问。",
+        "我都瞧见风车了。圈出来给她看，会不会太伤龙的面子？",
+        "要是点「接受所有饼干」，能拿走一整罐吗？陛下替臣问问嘛。",
+        "我知道她在想什么。陛下，您试试把画倒过来看。"
+      ]
+    }
+  ]
+}
