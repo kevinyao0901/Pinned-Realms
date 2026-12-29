@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.7.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.8.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1371,9 +1371,9 @@ body[data-court] #courtModes{grid-area:choices;display:grid;grid-template-column
 #edictOpen[hidden],article:has(#msg:not(:empty)) #edictOpen{display:none!important}
 #panel:has(.edict-board){width:min(94vw,640px);background:linear-gradient(152deg,#284156,#142237 60%);border:1px solid #d7b77c;padding:18px;max-height:95dvh}
 #panel:has(.edict-board) #title{font:700 clamp(18px,3vw,24px)/1.2 Georgia,serif}
-#panel:has(.edict-board) #reset{display:none}
+#panel:has(.edict-board) #reset{display:none!important}
 #panel:has(.edict-board) #actions{display:block;margin:0}
-#panel:has(.edict-board) #back{background:none;border:0;box-shadow:none;color:#cbd9f4;font-size:14px;margin-top:5px;padding:5px}
+#panel:has(.edict-board) #back{width:100%;justify-content:center;background:none;border:0;box-shadow:none;color:#cbd9f4;font-size:14px;margin-top:5px;padding:5px}
 #panel .edict-board{font:14px/1.45 system-ui;color:#ebeee9}
 .edict-audience{margin:12px 0;display:flex;gap:14px;align-items:center;color:#ffedc7}
 .edict-audience canvas{width:65px;height:65px;flex:none;image-rendering:auto;border:1px solid #cfa96d;border-radius:50%}
@@ -1407,6 +1407,66 @@ body[data-court] #courtModes{grid-area:choices;display:grid;grid-template-column
   .edict-audience,.edict-hint,.edict-pledge{margin:0}
   .edict-audience canvas{display:none}
   #panel .edict-board .edict-confirm{grid-column:1/-1;margin:0}
+}
+
+#marchBook{width:min(96vw,980px);max-width:none;max-height:96vh;max-height:96dvh;overflow:auto;border:1px solid #ac9169;
+ padding:16px;background:linear-gradient(145deg,#1a374b,#102031 60%,#16243b);box-shadow:0 12px 62px #020a14b8;font:14px/1.35 system-ui,sans-serif}
+#marchBook::backdrop{background:#020a19bd}
+#marchBook .march-head,.march-actions,.march-controls{display:flex;align-items:center;gap:6px}
+#marchBook .march-head{justify-content:space-between;margin-bottom:10px}
+#marchBook .march-head>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#marchTitle{color:#ffdb90;font:700 23px/1.16 Georgia,serif}
+#marchGroup{color:#c6deee;font-size:13px}
+#marchBook button,#panel .march-start,#drillPanel #marchOpen{
+  width:auto;min-height:38px;border-radius:7px;box-shadow:none;border:1px solid #557286;
+  background:#253d53;padding:5px 12px;margin:0;font:650 14px/1.25 system-ui;color:#e0eefa
+}
+#panel .march-start,#drillPanel #marchOpen{background:linear-gradient(#235958,#194345);border-color:#72b6a8;color:#ccfff1}
+#panel .march-start{width:100%;margin-bottom:6px}
+#marchBook button:disabled,#panel .march-start:disabled,#drillPanel #marchOpen:disabled{opacity:.5}
+#marchBook button:focus-visible,#marchBook canvas:focus-visible{outline:2px solid #ffe9ac;outline-offset:1px}
+#marchBook #marchBack{flex:none;min-height:36px}
+.march-battle{display:grid;min-width:0;border:1px solid #ae9465;border-radius:8px;overflow:hidden;background:#0d1c2d}
+#marchView{width:100%;height:clamp(210px,min(43vw,55svh),460px);image-rendering:auto;cursor:crosshair;touch-action:none}
+.march-controls{width:100%;padding:5px;justify-content:flex-end}
+#marchBook #marchMinus,#marchBook #marchPlus{min-width:44px;font-size:20px;line-height:1;padding-block:2px}
+#marchBook #marchFit{margin-left:auto}
+#marchTimeline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:9px}
+#marchTimeline span{padding:4px 8px;border-radius:5px;background:#28415b;font-size:13px;font-variant-numeric:tabular-nums}
+#marchTimeline .eta{background:#604831;color:#ffdf87;font-weight:bold}
+#marchTimeline .water{background:#1a464e;color:#b5f7ef}
+#marchTips{font-size:13px;color:#c0cedf;min-height:28px;margin:6px 0}
+#marchBook .march-actions button{flex:1}
+#marchBook #marchGo{flex:1.35;background:#ffd171;color:#371d0b;border-color:#ffe9a9}
+#marchBook #marchHalf[aria-pressed=true]{background:#155957;border-color:#8de6d2;color:#ccfff6}
+@media(max-width:650px){
+ #marchBook{padding:10px;font-size:12.5px}
+ #marchBook .march-head>div{display:grid;gap:3px}
+ #marchBook #marchTitle{font-size:19px}
+ #marchBook #marchGroup{font-size:12px}
+ #marchBook button{padding-inline:7px;font-size:13px;min-height:40px}
+ #marchView{height:clamp(205px,42svh,400px)}
+ #marchTips{font-size:12px}
+ #marchTimeline span{padding:4px 6px;font-size:12px}
+ #drillPanel .drill-header{gap:4px;flex-wrap:wrap}
+ #drillPanel .drill-header>div{flex:1 0 100%;display:flex;align-items:baseline;gap:8px}
+ #drillPanel .drill-header button{flex:1;min-height:36px;font-size:12px;padding:4px}
+}
+@media(orientation:landscape) and (max-height:545px) and (min-width:515px){
+ #marchBook[open]{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px 10px;padding:8px;width:97vw}
+ #marchBook .march-head{grid-column:1/-1;margin:0}
+ #marchBook .march-head>div{display:flex;gap:5px}
+ #marchBook #marchTitle{font-size:17px}
+ #marchBook #marchBack,#marchBook button{min-height:30px;font-size:12px;padding:3px 6px}
+ #marchBook .march-battle{grid-template-rows:1fr auto;align-self:start}
+ #marchBook #marchView{height:clamp(155px,calc(94svh - 102px),330px)}
+ .march-controls{padding:3px;gap:4px}
+ #marchBook .march-info{display:flex;flex-direction:column}
+ #marchTimeline{margin:0;gap:3px}
+ #marchTimeline span{font-size:11px;padding:3px}
+ #marchTips{font-size:11.5px}
+ .march-actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ #marchBook #marchGo{grid-column:1/-1;min-height:34px}
 }
 
 </style></head><body class="mobile">
@@ -1623,7 +1683,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.7.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.8.0">Desktop</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -1694,6 +1754,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <dialog id="drillPanel" aria-labelledby="drillTitle">
   <div class="drill-header">
     <div><b id="drillTitle"></b><small id="drillCounts"></small></div>
+    <button id="marchOpen"></button>
     <button id="worksDrill" hidden></button>
     <button id="drillClose"></button>
   </div>
@@ -1825,6 +1886,24 @@ body[data-phase] #bar b{white-space:nowrap}
     <div id="fairEndButtons"><button id="fairHome"></button><button id="fairRetry" class="gold"></button></div>
   </div>
 </dialog>
+<dialog id="marchBook" aria-labelledby="marchTitle">
+  <div class="march-head">
+    <div><h2 id="marchTitle"></h2><b id="marchGroup"></b></div>
+    <button id="marchBack"></button>
+  </div>
+  <div class="march-battle">
+    <canvas id="marchView" width="1200" height="576" tabindex="0"></canvas>
+    <div class="march-controls">
+      <button id="marchMinus">−</button><button id="marchPlus">+</button>
+      <button id="marchFit"></button><button id="marchHome"></button>
+    </div>
+  </div>
+  <div class="march-info">
+    <div id="marchTimeline" aria-live="polite"></div>
+    <div id="marchTips"></div>
+    <div class="march-actions"><button id="marchHalf" aria-pressed="false"></button><button id="marchUndo"></button><button id="marchGo"></button></div>
+  </div>
+</dialog>
 
 </template>
 <template id="layout-zh">
@@ -1864,7 +1943,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.7.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.8.0">电脑版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -1910,6 +1989,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <dialog id="drillPanel" aria-labelledby="drillTitle">
   <div class="drill-header">
     <div><b id="drillTitle"></b><small id="drillCounts"></small></div>
+    <button id="marchOpen"></button>
     <button id="worksDrill" hidden></button>
     <button id="drillClose"></button>
   </div>
@@ -2039,6 +2119,24 @@ body[data-phase] #bar b{white-space:nowrap}
     <div id="fairLetters"></div>
     <details id="fairRecap"><summary id="fairRewind"></summary><div id="fairReview"></div></details>
     <div id="fairEndButtons"><button id="fairHome"></button><button id="fairRetry" class="gold"></button></div>
+  </div>
+</dialog>
+<dialog id="marchBook" aria-labelledby="marchTitle">
+  <div class="march-head">
+    <div><h2 id="marchTitle"></h2><b id="marchGroup"></b></div>
+    <button id="marchBack"></button>
+  </div>
+  <div class="march-battle">
+    <canvas id="marchView" width="1200" height="576" tabindex="0"></canvas>
+    <div class="march-controls">
+      <button id="marchMinus">−</button><button id="marchPlus">+</button>
+      <button id="marchFit"></button><button id="marchHome"></button>
+    </div>
+  </div>
+  <div class="march-info">
+    <div id="marchTimeline" aria-live="polite"></div>
+    <div id="marchTips"></div>
+    <div class="march-actions"><button id="marchHalf" aria-pressed="false"></button><button id="marchUndo"></button><button id="marchGo"></button></div>
   </div>
 </dialog>
 
@@ -2146,6 +2244,7 @@ function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(
 function disk(x,y,w,h,col){for(let j=-h;j<=h;j+=2){let a=Math.round(w*Math.sqrt(1-j*j/(h*h)));r(x-a,y+j,a*2,2,col)}}
 const ink='#20203c',cream='#ffedcf',white='#fffef4'
 const teams=[['DeepSeek','Whale Maiden','#70caff','#3885f1','#244cb3',137,131],['GPT','White Dragon','#ffffff','#edf2ff','#637089',863,131],['Claude','Noble Lady','#ffa178','#ef6846','#ac3841',137,370],['Gemini','Catgirl','#d1a2ff','#a06bf0','#6033a6',863,370]].map(([name,role,light,color,dark,x,y],i)=>({name,role,light,color,dark,x,y,i}))
+let marchSplit=null
 let me=0,mode='pick',units=[],time=0,selected=[],drag=null,owner=-1,fx=[],notice=0
 let seed=7388,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 function poly(p,col,line,w=1){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.closePath();c.fillStyle=col;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
@@ -2893,7 +2992,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -2965,6 +3064,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
+u.trail=null;u.waypoint=0
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.breach=u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
@@ -3021,7 +3121,7 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'Cleared
 if(sees(goal,eyes(me)))say('Rocks cleared · Shortcut open')
 for(let v of units)if(v.target===goal){v.breach=v.target=v.dest=null}
 }}
-function order(group,p,plan){
+function order(group,p,plan,trail=null){
 if(!group.length)return
 let target=p.team!=null?null:passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
 if(target?.name&&parley.friends(group[0].team,target.i)){
@@ -3030,11 +3130,13 @@ if(target?.name&&parley.friends(group[0].team,target.i)){
 }
 let goal=snap(target||p)
 const entry=target?.rock?breachOrder(target):null
-let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan):null
+const approach=trail?.length?trail[trail.length-1]:null
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan,approach):null
 if(plan){
   orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
 }
 group.forEach((u,j)=>{
+u.trail=approach?trail:null;u.waypoint=0
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0;u.breach=null
 if(positions){
   let v=positions[j]
@@ -3044,7 +3146,7 @@ if(positions){
 }
 let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
 if(entry){
-  u.breach=entry(u)
+  u.breach=entry(approach||u)
   x=target.x-u.breach.side*(66+l);y=target.y+Math.sin(angle)*17
 }
 let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
@@ -3115,11 +3217,12 @@ if(u.hp<=0)return
 u.flash-=dt;u.cd-=dt
 if(u.rushUntil&&!watch.sprint(u))u.rushUntil=0
 if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2&&!academy.active())bond(1,10,'Held position for 2s','guard')}
-if(u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
+const via=advanceTrail(u)
+if(!via&&u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
   u.dest=null;u.breakAt=0;u.wing=false
   if(u.fallIn)hold(u,true)
 }
-let ox=u.x,oy=u.y,near=null,best=u.post?74:u.wing?32.001:42,k=hash(u.x,u.y)
+let ox=u.x,oy=u.y,near=null,best=u.post?74:!via&&u.wing?32.001:42,k=hash(u.x,u.y)
 nearby.length=0
 for(let dy=-64;dy<=64;dy+=64)for(let dx=-1;dx<=1;dx++){
 let bin=bins.get(k+dy+dx)
@@ -3136,14 +3239,14 @@ if(d2<.01){x=Math.cos(u.phase);y=Math.sin(u.phase);d=1}
 let f=(24-d)*dt*6/d;u.x+=x*f;u.y+=y*f}
 }}
 let base=!u.post&&!u.hold&&teams.find(t=>t.i!=u.team&&t.hp&&!parley.friends(t.i,u.team)&&dist(u,t)<44)
-let rock=u.target?.rock&&u.target.hp?u.target:null
-let target=near||base||(rock?u.breach:u.target?.hp?u.target:{x:u.tx,y:u.ty})
+let rock=!via&&u.target?.rock&&u.target.hp?u.target:null
+let target=near||base||via||(rock?u.breach:u.target?.hp?u.target:{x:u.tx,y:u.ty})
 let d=dist(u,target)
 if(near&&best<=32)strike(u,near,nearby)
 else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
-let q=near?target:pathTo(u,target)
+let q=near?target:via?route(u,via):pathTo(u,target)
 let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
@@ -3428,7 +3531,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads();engineers.mark();academy.draw()
+drawSquads();engineers.mark();academy.draw();marchBook.overlay()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
@@ -3439,11 +3542,12 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
+if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
 if(panel.open){doctrines.animate(ms);decrees.animate(ms)}
@@ -7229,8 +7333,8 @@ function formationAssignment(units,positions){
 // Lay out an order around its landing point. Keep fractional coordinates on
 // clear ground. A snapped point on the wrong bank can be a whole bridge away,
 // so consider the shared movement field as well as straight-line distance.
-function formationPositions(group,point,goal,kind){
-  const center=squadCenter(group),n=group.length
+function formationPositions(group,point,goal,kind,approach=null){
+  const center=approach||squadCenter(group),n=group.length
   const legal=p=>!blocked(p.x,p.y)&&!cells[index(p.x,p.y)]?.wall
   const anchor=legal(point)?point:goal
   const heading=dist(center,anchor)>1?Math.atan2(anchor.y-center.y,anchor.x-center.x):-PI/2
@@ -7455,6 +7559,7 @@ function drillHud(){
   bar.hidden=!any
 }
 function renderDrill(message){
+  marchBook.sync()
   const ui=drillUI,idx=drillKinds.indexOf(drillKind)
   $('drillCounts').textContent=drillCounts()
   $('drillNote').textContent=ui.notes[idx]
@@ -14149,6 +14254,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   $('tools').insertBefore(half,selection)
   const tips='Tap to order · Drag to pan · Hold to select · Pinch to zoom'
   let splitNext=false
+  marchSplit=()=>splitNext
   const fingers=new Map()
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
@@ -14474,7 +14580,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Destroy all three rival capitals and defeat their remaining troops. Neutral guards don’t count."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Royal edict","Free battle only. Capture an outpost or last 45s, then tap Edict or press V. Sign once for stronger roads, sight or repairs."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
+  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Destroy all three rival capitals and defeat their remaining troops. Neutral guards don’t count."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["March orders","Open Squads → Route or press M. Place up to 4 flags and check bridge times. The gold flag is your destination."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Royal edict","Free battle only. Capture an outpost or last 45s, then tap Edict or press V. Sign once for stronger roads, sight or repairs."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -15442,6 +15548,515 @@ const decrees=(()=>{
   return {reset,range,repair,road,draw,epilogue,animate,sync,open}
 })()
 
+// 46 x 58, with the point of the ground pin at (16,55).
+function drawMarchFlag(g,i,final,color,clock=0){
+  const ink='#0c1528',night='#162439',ivory='#fff9db',gold='#ffcd46'
+  const silk=final?gold:(color||'#67caff')
+  const phase=clock*3.2+i*.72,wave=Math.sin(phase)*1.44,fold=Math.cos(phase)*.47
+  function path(p,fill,edge,width=1){
+    g.beginPath();g.moveTo(p[0],p[1])
+    for(let j=2;j<p.length;j+=2)g.lineTo(p[j],p[j+1])
+    if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+    if(edge){g.strokeStyle=edge;g.lineWidth=width;g.stroke()}
+  }
+  function line(p,c,w){path(p,null,c,w)}
+  g.save()
+  g.lineJoin=g.lineCap='round';g.setLineDash([])
+  // The counter-streamers give a pale standard its silhouette in fog.
+  path([15,9,9,9.7+fold,2,7.9+wave,5,12+wave,1.8,15.8+wave,8,16.6+fold,15,14.6],
+    silk,ink,1.83)
+  path([15,12.2,12,21.6,6.8,26.48-wave,6.6,20.1-wave,10.2,14.2],silk,ink,1.61)
+  line([3.1,9.1+wave,9,11+fold,14,10.3],ivory,.91)
+  // A high-contrast shaft terminates at the exact destination, not its shadow.
+  line([16,6,16,49],ink,4.96)
+  line([16,6,16,49],final?gold:'#e5c68a',2.32)
+  line([15.5,8,15.5,48],ivory,.81)
+  path([12.7,46,19.3,46,16,55],ink)
+  path([14.34,47.1,17.66,47.1,16,52.7],final?gold:ivory)
+  for(let y of [34.3,44.9]){
+    line([13.65,y,18.35,y],ink,3.12);line([13.65,y-.18,18.35,y-.18],silk,1.18)
+  }
+  // Keep the lower edge and fly in motion without moving the numeral.
+  const end=final?[44.4,9+wave,41.4,19.7+wave,44.4,31+wave]:
+    [44.4,8.82+wave,40.87,20+wave,44.4,31.3+wave]
+  const cloth=[16.87,8.31,24,7.21+fold,34,8.63+fold,...end,34,31.77+fold,25,31.38,16.87,32.64]
+  path(cloth,silk,ink,2.21)
+  line([17.84,9.28,24,8.19+fold,34,9.61+fold,43,10+wave],ivory,1.04)
+  line([17.8,31.13,25,29.88,34,30.43+fold,42.89,30+wave],final?'#a95818':'#16234265',1.14)
+  line([17.9,10.6,17.9,29.78],'#1b1b366b',1.06)
+  if(final){
+    path([10.43,1.98,13.51,4.1,16,1.08,18.49,4.1,21.57,1.98,20.21,8.86,11.79,8.86],
+      gold,ink,1.58)
+    line([12.41,7.24,19.59,7.24],ivory,1.24)
+    path([16,3.2,17.31,5.05,16,6.49,14.69,5.05],'#9b3b19')
+    path([35.45,30.04,40.3,30.26,42.01,38.26,38.74,36.18,36.33,39.19],gold,ink,1.49)
+    line([37.69,31.22,38.06,34.58],ivory,.94)
+  }else{
+    path([16,1.52,19.74,5.49,16,9.95,12.26,5.49],silk,ink,1.54)
+    path([16,2.51,16,8.31,13.41,5.46],ivory)
+  }
+  // A common dark enamel field keeps every team, including white, legible.
+  path([20.49,10.47,28.71,9.6,37.26,10.89,36.96,26.89,28.8,31.01,20.49,27.03],
+    night,final?ivory:ink,1.07)
+  g.translate(28.85,19.77)
+  g.beginPath()
+  switch(i){
+    case 1:
+      g.moveTo(-3.14,-3.07);g.lineTo(.66,-6.32);g.lineTo(.66,6.06)
+      g.moveTo(-3.03,6.06);g.lineTo(4.04,6.06)
+      break
+    case 2:
+      g.moveTo(-4.06,-3.55)
+      g.bezierCurveTo(-2.87,-8.41,5.91,-7.02,3.76,-1.97)
+      g.quadraticCurveTo(2.99,.06,-4.06,6.03);g.lineTo(4.17,6.03)
+      break
+    case 3:
+      g.moveTo(-3.81,-5.33)
+      g.bezierCurveTo(3.89,-9.44,7.58,-.72,-.86,-.41)
+      g.bezierCurveTo(7.64,-.51,4.92,9.71,-4.11,5.27)
+      break
+    case 4:
+      g.moveTo(2.16,6.36);g.lineTo(2.16,-6.56)
+      g.lineTo(-4.73,2.08);g.lineTo(4.72,2.08)
+      break
+  }
+  g.lineWidth=3.19;g.strokeStyle=final?'#ffdf6f':'#fffefa';g.stroke()
+  g.restore()
+}
+
+// Each marcher advances independently. A flag across the river is never
+// skipped merely because it is close on the map.
+function advanceTrail(u){
+  if(!u.trail)return null
+  while(u.waypoint<u.trail.length){
+    const next=u.trail[u.waypoint]
+    if(dist(u,next)>22||!clearLine(u,next,1))return next
+    u.waypoint++
+  }
+  u.trail=null
+  return null
+}
+
+// Measure one standard bearer's route, without orders, unit state or fog data.
+// Stops are reachable coordinates, including the final gate / breach approach.
+// An incomplete trace returns only its safe prefix and completed legs, ok=false.
+function traceMarch(origin,stops,nav){
+  const {route,clearLine,blocked,speed,river,bridges=[],creek,fords=[],branch}=nav
+  const points=[],marks=[],legs=[]
+  let seconds=0,distance=0,hops=2048,samples=4096
+  const result=ok=>({points,marks,legs,seconds,distance,ok})
+  const xy=p=>({x:p.x,y:p.y})
+  const open=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&!blocked(p.x,p.y)
+  if(!open(origin)||!Array.isArray(stops))return result(false)
+  let p=xy(origin)
+  points.push(p)
+
+  // Remember the bank across leg boundaries. Touching the centerline and
+  // turning back is not a crossing. Require a small margin against jitter.
+  const water=[]
+  function channel(type,offset,gates,axis){
+    if(!gates.length)return
+    const d=offset(p)
+    water.push({type,offset,gates,axis,d,pending:null,side:Math.sign(d)})
+  }
+  if(river)channel('bridge',q=>q.x-river(q.y),bridges,'y')
+  if(creek&&branch!==0)channel('ford',q=>q.y-creek(q.x),fords,'x')
+  function crossing(w,a,b,dt,leg){
+    const d=w.offset(b),last=w.d
+    w.d=d
+    if(!w.side){w.side=Math.sign(d);return}
+    if(w.side*d>0){w.pending=null;return}
+    if(w.side*last>0){
+      // Bisect the signed distance on the actual segment, not a straight
+      // chord joining the order's endpoints. Both waterways are curved.
+      const at=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})
+      let lo=0,hi=1
+      for(let i=0;i<10&&d!==0;i++){
+        const t=(lo+hi)/2
+        if(w.side*w.offset(at(t))>0)lo=t
+        else hi=t
+      }
+      const q=at(hi),bridge=w.type==='bridge'
+      const index=w.gates.findIndex(g=>{
+        const gap=Math.abs(q[w.axis]-(typeof g==='number'?g:g[w.axis]))
+        return bridge?gap<=25:gap<21
+      })
+      const bank=bridge||!branch||!river||(branch===1?q.x<=river(q.y):q.x>=river(q.y))
+      w.pending=index>=0&&bank?{...q,type:w.type,index,leg,seconds:seconds+dt*hi}:null
+    }
+    if(Math.abs(d)>=3){
+      if(w.pending)marks.push(w.pending)
+      w.pending=null;w.side=-w.side
+    }
+  }
+
+  const legal=v=>open(v)&&(v.x!==p.x||v.y!==p.y)&&
+    Math.hypot(v.x-p.x,v.y-p.y)<=samples*7&&clearLine(p,v,1)
+  for(let leg=0;leg<stops.length;leg++){
+    if(--hops<0||!open(stops[leg]))return result(false)
+    const end=xy(stops[leg]),from=points.length-1,start=seconds,base=distance
+    let previous=null
+    while(p.x!==end.x||p.y!==end.y){
+      if(--hops<0)return result(false)
+      const gap=Math.hypot(end.x-p.x,end.y-p.y)
+      // Match pathTo's short approach, then route's three-cell lookahead.
+      // A grazing lake or river corner needs the one-cell alignment fallback.
+      let q=end
+      if(gap>=58||!clearLine(p,end,1)){
+        q=route(p,end)
+        if(!legal(q)){
+          q=route({...p,align:Infinity},end)
+          if(!legal(q))return result(false)
+        }
+      }
+      if(previous&&q.x===previous.x&&q.y===previous.y)return result(false)
+      previous=p
+      q=xy(q)
+      const len=Math.hypot(q.x-p.x,q.y-p.y),n=Math.ceil(len/7)
+      if(n>samples)return result(false)
+      samples-=n
+      let a=p
+      for(let i=1;i<=n;i++){
+        const b=i===n?q:{x:p.x+(q.x-p.x)*i/n,y:p.y+(q.y-p.y)*i/n}
+        const v=speed({x:(a.x+b.x)/2,y:(a.y+b.y)/2},seconds)
+        const dt=len/n/v
+        if(!(Number.isFinite(v)&&v>0&&Number.isFinite(seconds+dt))){
+          if(a!==p)points.push(a)
+          return result(false)
+        }
+        for(const w of water)crossing(w,a,b,dt,leg)
+        seconds+=dt;distance+=len/n
+        a=b
+      }
+      // Drop only straight continuations. Keep every turn and every flag.
+      const prev=points[points.length-2]
+      if(points.length-1>from&&(p.x-prev.x)*(q.y-p.y)===(p.y-prev.y)*(q.x-p.x)&&
+         (p.x-prev.x)*(q.x-p.x)+(p.y-prev.y)*(q.y-p.y)>0)points.pop()
+      points.push(q);p=q
+    }
+    legs.push({...end,from,to:points.length-1,seconds:seconds-start,elapsed:seconds,distance:distance-base})
+  }
+  return result(true)
+}
+
+// A paused, fog-safe map. Its only moving layer is the proposed route.
+// Keep the chart separate from the battlefield camera and radar.
+function makeMarchChart(canvas,place,ui){
+  const g=canvas.getContext('2d'),bounded=(x,a,b)=>Math.max(a,Math.min(x,b))
+  let w=0,h=0,k=1,ratio=1,zoom=1,center={x:W/2,y:H/2},base=null,focus=null
+  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let last=-100,dirty=true,cursor=null,origin=null,gesture=null,stops=[],trace=null
+  const fingers=new Map()
+  function prepare(){
+    base=surface(1560,749)
+    const bg=base.getContext('2d'),view=eyes(me),seen=p=>sees(p,view)
+    bg.scale(base.width/W,base.height/H);bg.drawImage(land,0,0,W,H)
+    // Reduce unknown terrain contrast and leave the public geography legible.
+    const shroud=surface(base.width,base.height),m=shroud.getContext('2d')
+    m.scale(base.width/W,base.height/H);m.fillStyle='#0719368e';m.fillRect(0,0,W,H)
+    m.globalCompositeOperation='destination-out'
+    for(const p of view){
+      let d=p.r+10
+      m.drawImage(veil,p.x-d,p.y-d,d*2,d*2)
+    }
+    bg.drawImage(shroud,0,0,W,H)
+    for(const t of teams){
+      if(seen(t)&&!t.hp)continue
+      bg.drawImage(t.city,t.x-83,t.y-116,166,144)
+      bg.fillStyle=t.light;bg.fillRect(t.x-63,t.y+18,126,8)
+    }
+    for(const p of camps){
+      bg.fillStyle='#142234';bg.strokeStyle=seen(p)&&p.owner>=0?teams[p.owner].light:'#e5ce90'
+      bg.lineWidth=6;bg.beginPath();bg.arc(p.x,p.y,26,0,Math.PI*2);bg.fill();bg.stroke()
+      bg.fillStyle=bg.strokeStyle
+      bg.beginPath();bg.moveTo(p.x,p.y-17);bg.lineTo(p.x+14,p.y-3);bg.lineTo(p.x+11,p.y+11);bg.lineTo(p.x-11,p.y+11);bg.lineTo(p.x-14,p.y-3);bg.fill()
+    }
+    for(const gate of passes)if(gate.hp){
+      bg.beginPath();bg.arc(gate.x,gate.y,32,0,7)
+      bg.fillStyle='#192035';bg.fill();bg.lineWidth=4;bg.strokeStyle='#dcae71';bg.stroke()
+      bg.beginPath();bg.moveTo(gate.x-14,gate.y+13);bg.lineTo(gate.x+10,gate.y-14)
+      bg.moveTo(gate.x-10,gate.y-19);bg.quadraticCurveTo(gate.x+14,gate.y-20,gate.x+17,gate.y+6)
+      bg.lineWidth=8;bg.strokeStyle='#ffd37e';bg.stroke()
+    }
+    for(const u of units)if(!u.post&&seen(u)){
+      bg.beginPath();bg.arc(u.x,u.y,11,0,7);bg.fillStyle=teams[u.team].light;bg.fill()
+      bg.lineWidth=2;bg.strokeStyle='#030f1f';bg.stroke()
+    }
+  }
+  const local=e=>{const b=canvas.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}}
+  const world=p=>({x:center.x+(p.x-w/2)/k,y:center.y+(p.y-h/2)/k})
+  const pixel=p=>({x:(p.x-center.x)*k+w/2,y:(p.y-center.y)*k+h/2})
+  function frame(){
+    k=Math.min(w/W,h/H)*zoom
+    const dx=Math.min(w/k,W)/2,dy=Math.min(h/k,H)/2
+    center.x=bounded(center.x,dx,W-dx);center.y=bounded(center.y,dy,H-dy)
+    dirty=true
+  }
+  function resize(){
+    const r=canvas.getBoundingClientRect()
+    if(r.width<4||r.height<4)return
+    if(w===r.width&&h===r.height)return
+    w=r.width;h=r.height
+    ratio=Math.min(2,window.devicePixelRatio||1)
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+    frame()
+  }
+  function setZoom(value,p={x:w/2,y:h/2},anchor=world(p)){
+    zoom=bounded(value,1,6)
+    frame()
+    center={x:anchor.x-(p.x-w/2)/k,y:anchor.y-(p.y-h/2)/k};frame()
+  }
+  function home(){if(focus)setZoom(Math.max(2.5,zoom),{x:w/2,y:h/2},focus)}
+  function fit(){zoom=1;frame()}
+  function crosshair(p){
+    const {x,y}=pixel(p)
+    g.beginPath();g.moveTo(x-12,y);g.lineTo(x+12,y);g.moveTo(x,y-12);g.lineTo(x,y+12)
+    g.strokeStyle='#18253c';g.lineWidth=4;g.stroke()
+    g.strokeStyle='white';g.lineWidth=1.5;g.stroke()
+  }
+  function animate(ms){
+    if(!base)return
+    resize()
+    if(w<2||h<2||!dirty&&(ms-last<67||reduce?.matches||!stops.length))return
+    last=ms;dirty=false
+    const t=reduce?.matches?0:ms*.001
+    g.setTransform(ratio,0,0,ratio,0,0)
+    const x=w/2-center.x*k,y=h/2-center.y*k
+    g.fillStyle='#091525';g.fillRect(0,0,w,h)
+    g.drawImage(base,x,y,W*k,H*k)
+    function dot(p,r,inside,edge){
+      const {x,y}=pixel(p)
+      g.beginPath();g.arc(x,y,r,0,Math.PI*2)
+      g.fillStyle=inside;g.fill();g.strokeStyle=edge;g.lineWidth=1.7;g.stroke()
+    }
+    g.lineCap=g.lineJoin='round'
+    // Draw the throne and major waypoints at a readable screen size.
+    const a=pixel(mid)
+    g.font='bold 17px Georgia';g.textAlign='center';g.fillStyle='#ffdb7e';g.strokeStyle='#36233d';g.lineWidth=3
+    g.strokeText('★',a.x,a.y+5);g.fillText('★',a.x,a.y+5)
+    if(trace&&trace.points.length){
+      g.beginPath()
+      trace.points.forEach((p,i)=>{const q=pixel(p);if(i)g.lineTo(q.x,q.y);else g.moveTo(q.x,q.y)})
+      g.strokeStyle='#061120dd';g.lineWidth=5;g.stroke()
+      g.strokeStyle=trace.ok?'#fce184':'#f8a58b';g.lineWidth=2.6;g.stroke()
+      g.setLineDash([2,13]);g.strokeStyle='#fff';g.lineDashOffset=-t*16;g.stroke();g.setLineDash([])
+      for(const p of trace.marks)dot(p,4,'#a4ffff','#135568')
+    }
+    if(focus){
+      dot(focus,10+Math.sin(t*4),'#eaffe638','#d5fffc')
+      dot(focus,5,teams[me].light,'#103c4c')
+    }
+    const scale=bounded(w/830,.61,.95)
+    stops.forEach((p,i)=>{
+      const q=pixel(p),end=i===stops.length-1,above=q.y<38*scale
+      g.save();g.translate(q.x,q.y);g.scale(scale,scale)
+      if(above){g.beginPath();g.strokeStyle='#ffe6b2';g.lineWidth=2;g.moveTo(0,0);g.lineTo(0,51);g.stroke();g.translate(0,53)}
+      g.translate(-16,-55);drawMarchFlag(g,i+1,end,teams[me].light,t)
+      g.restore()
+      dot(p,3,end?'#ffdd62':'#e2f1ff','#341b12')
+    })
+    if(cursor)crosshair(cursor)
+  }
+  function pair(){
+    const [a,b]=fingers.values()
+    return {point:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},length:Math.max(12,Math.hypot(a.x-b.x,a.y-b.y))}
+  }
+  canvas.onpointerdown=e=>{
+    if(e.button!==0)return
+    e.preventDefault();cursor=null;const p=local(e)
+    fingers.set(e.pointerId,p);canvas.setPointerCapture?.(e.pointerId)
+    if(fingers.size===1)origin={p,at:world(p),moved:false}
+    if(fingers.size===2){
+      const {point,length}=pair()
+      gesture={zoom,length,at:world(point)};origin=null
+    }
+  }
+  canvas.onpointermove=e=>{
+    if(!fingers.has(e.pointerId))return
+    const p=local(e);fingers.set(e.pointerId,p)
+    if(gesture&&fingers.size===2){
+      const {point,length}=pair()
+      setZoom(gesture.zoom*length/gesture.length,point,gesture.at);return
+    }
+    if(!origin||fingers.size>1)return
+    if(Math.hypot(p.x-origin.p.x,p.y-origin.p.y)>7)origin.moved=true
+    if(origin.moved)setZoom(zoom,p,origin.at)
+  }
+  canvas.onpointerup=e=>{
+    if(!fingers.has(e.pointerId))return
+    fingers.delete(e.pointerId)
+    const p=local(e)
+    if(origin&&!origin.moved&&!gesture&&Math.hypot(origin.p.x-p.x,origin.p.y-p.y)<9)place(world(p))
+    origin=null
+    if(!fingers.size)gesture=null
+  }
+  function release(){fingers.clear();origin=gesture=cursor=null}
+  canvas.onpointercancel=release
+  canvas.onlostpointercapture=e=>{if(fingers.has(e.pointerId))release()}
+  canvas.onwheel=e=>{e.preventDefault();setZoom(zoom*(e.deltaY>0?.8:1.25),local(e))}
+  canvas.onkeydown=e=>{
+    if(e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)place(cursor||center);return}
+    if(!e.key.startsWith('Arrow'))return
+    e.preventDefault();cursor??={...center}
+    const delta=(e.shiftKey?25:7)/k
+    cursor.x=bounded(cursor.x+delta*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),14,W-14)
+    cursor.y=bounded(cursor.y+delta*((e.key==='ArrowDown')-(e.key==='ArrowUp')),14,H-14)
+    let q=pixel(cursor)
+    if(q.x<0||q.y<0||q.x>w||q.y>h){center={...cursor};frame()}
+    dirty=true
+  }
+  return {
+    animate,home,fit,
+    more:factor=>setZoom(zoom*factor),
+    prepare(){prepare();release();resize();fit()},
+    change(bearer,flags,route){focus=bearer;stops=flags;trace=route;dirty=true;animate(0)},
+    clear(){release();base=trace=focus=null;stops=[]}
+  }
+}
+
+// The planning table runs while the simulation is paused. The selected army
+// is captured once. A smaller or dead group can never turn into an all-order.
+const marchBook=(()=>{
+  const ui={"title":"March orders","name":"Route","tip":"Pause and plot · M","close":"Cancel","half":"Half","fit":"Fit","home":"Find troops","out":"Zoom out","in":"Zoom in","undo":"Undo","go":"March","soldiers":"troops","paused":"Paused","empty":"No mobile troops. Select a garrison first.","order":"Tap to drop up to 4 flags. The last gold flag is the destination. Drag to pan. Pinch or scroll to zoom.","keys":"Move with arrows, Enter drops a flag, Backspace undoes it.","timing":"Bearer’s estimate. Combat, crowds, enemy works and demolition can add time.","limit":"Four flags placed. Undo the last flag to choose again.","blocked":"Stone barrier. Make it your final flag.","invalid":"Undo the barrier flag or dispatch the squad to clear it.","land":"No footing. Pick a point on land.","unreachable":"Route blocked. Undo the last flag and try nearby land.","truce":"You cannot besiege a truce partner.","breach":"Breach","siege":"Siege","position":"Arrive","hold":"Hold","route":"March","bridge":"Bridge","ford":"Ford","seconds":"s","approx":"≈","flags":"flags","sent":"On the march","ready":"Choose a destination."},modal=$('marchBook'),table=$('marchView')
+  const undo=$('marchUndo'),send=$('marchGo'),split=$('marchHalf')
+  const log=$('marchTimeline'),tip=$('marchTips')
+  const launch=$('marchOpen')
+  let chart=null,party=[],flags=[],path=null,half=false
+  const active=()=>mode==='play'&&!academy.active()
+  const members=()=>half?party.slice(0,Math.ceil(party.length/2)):party
+  const troops=()=>selected.length?selected:mine().filter(u=>!u.hold)
+  const valid=u=>u.hp>0&&u.team===me&&units.includes(u)
+  const xy=({x,y})=>({x,y})
+  const terminal=()=>flags[flags.length-1]
+  const foe=p=>teams.find(t=>t.i!==me&&dist(t,p)<54)
+  function targetLabel(){
+    const last=terminal()
+    return last.pass?ui.breach:foe(last)?ui.siege:holdOnArrival?ui.hold:ui.position
+  }
+  function measure(bearer){
+    if(!flags.length)return null
+    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(flags[i-1]||bearer):snap(p))
+    function speed(p,elapsed){
+      // Use only public roads and the next forecast. Hidden palisades
+      // and enemy contacts never influence the route estimate.
+      const move=causeways.on(p)?decrees.road(me):68
+      const weather=time+elapsed<changeAt?sky():climates[forecast]
+      return move*weather.speed
+    }
+    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch})
+  }
+  const fmt=seconds=>ui.approx+Math.max(1,Math.round(seconds))+ui.seconds
+  function update(){
+    const group=members(),bearer=standardBearer(group)
+    path=measure(bearer)
+    chart.change(bearer,flags,path)
+    $('marchGroup').textContent=group.length+' '+ui.soldiers+' · '+drillUI.names[drillKinds.indexOf(drillKind)]+' · '+ui.paused
+    undo.disabled=!flags.length;send.disabled=!path?.ok
+    split.disabled=party.length<2
+    split.setAttribute('aria-pressed',String(half))
+    log.replaceChildren()
+    const add=(s,cls)=>{const el=document.createElement('span');el.className=cls;el.textContent=s;log.append(el)}
+    if(path?.ok){
+      add(targetLabel()+' '+fmt(path.seconds),'eta')
+      add(flags.length+'/4 '+ui.flags,'count')
+      for(const mark of path.marks.slice(0,4))add(ui[mark.type]+' '+fmt(mark.seconds),'water')
+      if(path.marks.length>4)add('+'+(path.marks.length-4),'water')
+    }else add(path?ui.unreachable:ui.ready,'empty')
+    tip.textContent=path?(terminal()?.pass?ui.blocked+' ':'')+ui.timing:ui.order
+  }
+  function place(p){
+    if(!modal.open||p.x<0||p.x>W||p.y<0||p.y>H)return
+    if(flags.length>=4){tip.textContent=ui.limit;return}
+    if(terminal()?.pass){tip.textContent=ui.invalid;return}
+    let pass=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
+    if(pass)flags.push({...xy(pass),pass})
+    else{
+      const city=teams.find(t=>Math.abs(t.x-p.x)<62&&p.y<t.y+45&&p.y>t.y-95)
+      const post=camps.find(v=>dist(v,p)<34)
+      const goal=city||post||(dist(mid,p)<42?mid:snap(p))
+      if(!city&&!post&&dist(goal,p)>76){tip.textContent=ui.land;return}
+      flags.push(xy(goal))
+    }
+    update()
+  }
+  function open(){
+    if(!active()||modal.open)return
+    party=troops().filter(valid)
+    if(!party.length){say(ui.empty);return}
+    half=!!marchSplit?.()&&party.length>1
+    if(panel.open)panel.close()
+    if(drillPanel.open)closeDrill()
+    keys.clear();drag=panning=null
+    flags=[];path=null
+    chart??=makeMarchChart(table,place,ui)
+    modal.showModal();modal.scrollTop=0;chart.prepare();update()
+  }
+  function close(){
+    if(modal.open)modal.close()
+    chart?.clear();party=[];flags=[];path=null;keys.clear()
+  }
+  function dispatch(){
+    if(!modal.open||!active()||!path?.ok||!flags.length)return
+    const group=members().filter(valid)
+    if(!group.length){close();hud();say(ui.empty);return}
+    const last=terminal(),waypoints=flags.slice(0,-1).map(p=>xy(snap(p)))
+    if(order(group,xy(last),drillKind,waypoints)===false){tip.textContent=ui.truce;return}
+    const count=flags.length
+    close();clearFieldInput();selected=[]
+    fx.push({...xy(last),life:.55,ring:true});hud()
+    say(group.length+' '+ui.soldiers+' · '+count+' '+ui.flags+' · '+ui.sent)
+  }
+  function shortcut(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return
+    if(e.code==='Backspace'){e.preventDefault();undo.click()}
+    if(e.code==='KeyM'){e.preventDefault();if(!e.repeat)close()}
+  }
+  function undoFlag(){if(flags.length){flags.pop();update()}}
+  function overlay(){
+    if(mode!=='play'||!selected.length)return
+    const u=selected.find(v=>v.trail)
+    if(!u)return
+    const pending=u.trail.slice(u.waypoint)
+    const end=u.breach||u.target||u.dest||{x:u.tx,y:u.ty}
+    c.save();c.strokeStyle='#fff3c5cd';c.lineWidth=1.7/cam.k;c.setLineDash([5/cam.k,5/cam.k])
+    c.beginPath();c.moveTo(u.x,u.y)
+    for(const p of pending)c.lineTo(p.x,p.y)
+    c.lineTo(end.x,end.y);c.stroke();c.setLineDash([])
+    const scale=Math.min(2.1,.57/cam.k)
+    pending.concat(end).forEach((p,i)=>{
+      c.save();c.translate(p.x,p.y);c.scale(scale,scale);c.translate(-16,-55)
+      drawMarchFlag(c,i+u.waypoint+1,i===pending.length,teams[me].light,time);c.restore()
+    })
+    c.restore()
+  }
+  function label(id,s,callback){
+    const b=$(id);b.textContent=s;b.onclick=callback
+  }
+  $('marchTitle').textContent=ui.title
+  table.setAttribute?.('aria-label',ui.order+' '+ui.keys)
+  table.title=ui.keys
+  label('marchOpen',ui.name,open);launch.title=ui.tip
+  label('marchHalf',ui.half,()=>{half=!half;update()})
+  label('marchUndo',ui.undo,undoFlag);label('marchGo',ui.go,dispatch)
+  label('marchFit',ui.fit,()=>chart.fit());label('marchHome',ui.home,()=>chart.home())
+  label('marchBack',ui.close,close)
+  $('marchPlus').onclick=()=>chart.more(1.55)
+  $('marchMinus').onclick=()=>chart.more(1/1.55)
+  $('marchPlus').setAttribute?.('aria-label',ui.in);$('marchMinus').setAttribute?.('aria-label',ui.out)
+  modal.oncancel=e=>{e.preventDefault();close()}
+  const oldPause=$('pause').onclick
+  $('pause').onclick=()=>{
+    oldPause()
+    if(!active()||!panel.open)return
+    const b=document.createElement('button')
+    b.textContent=ui.title+' · M';b.className='march-start';b.onclick=open
+    b.disabled=!troops().some(valid);b.title=b.disabled?ui.empty:ui.tip
+    $('detail').prepend(b)
+  }
+  return {open,close,shortcut,overlay,isOpen:()=>!!modal.open,animate:ms=>chart?.animate(ms),
+    sync:()=>{launch.disabled=!active()||!troops().some(valid)}}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -15481,6 +16096,7 @@ function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(
 function disk(x,y,w,h,col){for(let j=-h;j<=h;j+=2){let a=Math.round(w*Math.sqrt(1-j*j/(h*h)));r(x-a,y+j,a*2,2,col)}}
 const ink='#20203c',cream='#ffedcf',white='#fffef4'
 const teams=[['DeepSeek','鲸鱼娘','#70caff','#3885f1','#244cb3',137,131],['GPT','白龙娘','#ffffff','#edf2ff','#637089',863,131],['Claude','大小姐','#ffa178','#ef6846','#ac3841',137,370],['Gemini','猫娘','#d1a2ff','#a06bf0','#6033a6',863,370]].map(([name,role,light,color,dark,x,y],i)=>({name,role,light,color,dark,x,y,i}))
+let marchSplit=null
 let me=0,mode='pick',units=[],time=0,selected=[],drag=null,owner=-1,fx=[],notice=0
 let seed=7388,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 function poly(p,col,line,w=1){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.closePath();c.fillStyle=col;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
@@ -16228,7 +16844,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -16300,6 +16916,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
+u.trail=null;u.waypoint=0
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.breach=u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
@@ -16356,7 +16973,7 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通�
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
 for(let v of units)if(v.target===goal){v.breach=v.target=v.dest=null}
 }}
-function order(group,p,plan){
+function order(group,p,plan,trail=null){
 if(!group.length)return
 let target=p.team!=null?null:passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
 if(target?.name&&parley.friends(group[0].team,target.i)){
@@ -16365,11 +16982,13 @@ if(target?.name&&parley.friends(group[0].team,target.i)){
 }
 let goal=snap(target||p)
 const entry=target?.rock?breachOrder(target):null
-let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan):null
+const approach=trail?.length?trail[trail.length-1]:null
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan,approach):null
 if(plan){
   orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
 }
 group.forEach((u,j)=>{
+u.trail=approach?trail:null;u.waypoint=0
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0;u.breach=null
 if(positions){
   let v=positions[j]
@@ -16379,7 +16998,7 @@ if(positions){
 }
 let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
 if(entry){
-  u.breach=entry(u)
+  u.breach=entry(approach||u)
   x=target.x-u.breach.side*(66+l);y=target.y+Math.sin(angle)*17
 }
 let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
@@ -16450,11 +17069,12 @@ if(u.hp<=0)return
 u.flash-=dt;u.cd-=dt
 if(u.rushUntil&&!watch.sprint(u))u.rushUntil=0
 if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2&&!academy.active())bond(1,10,'驻守成形','guard')}
-if(u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
+const via=advanceTrail(u)
+if(!via&&u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
   u.dest=null;u.breakAt=0;u.wing=false
   if(u.fallIn)hold(u,true)
 }
-let ox=u.x,oy=u.y,near=null,best=u.post?74:u.wing?32.001:42,k=hash(u.x,u.y)
+let ox=u.x,oy=u.y,near=null,best=u.post?74:!via&&u.wing?32.001:42,k=hash(u.x,u.y)
 nearby.length=0
 for(let dy=-64;dy<=64;dy+=64)for(let dx=-1;dx<=1;dx++){
 let bin=bins.get(k+dy+dx)
@@ -16471,14 +17091,14 @@ if(d2<.01){x=Math.cos(u.phase);y=Math.sin(u.phase);d=1}
 let f=(24-d)*dt*6/d;u.x+=x*f;u.y+=y*f}
 }}
 let base=!u.post&&!u.hold&&teams.find(t=>t.i!=u.team&&t.hp&&!parley.friends(t.i,u.team)&&dist(u,t)<44)
-let rock=u.target?.rock&&u.target.hp?u.target:null
-let target=near||base||(rock?u.breach:u.target?.hp?u.target:{x:u.tx,y:u.ty})
+let rock=!via&&u.target?.rock&&u.target.hp?u.target:null
+let target=near||base||via||(rock?u.breach:u.target?.hp?u.target:{x:u.tx,y:u.ty})
 let d=dist(u,target)
 if(near&&best<=32)strike(u,near,nearby)
 else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
-let q=near?target:pathTo(u,target)
+let q=near?target:via?route(u,via):pathTo(u,target)
 let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
@@ -16763,7 +17383,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads();engineers.mark();academy.draw()
+drawSquads();engineers.mark();academy.draw();marchBook.overlay()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
@@ -16774,11 +17394,12 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
+if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
 if(panel.open){doctrines.animate(ms);decrees.animate(ms)}
@@ -20564,8 +21185,8 @@ function formationAssignment(units,positions){
 // Lay out an order around its landing point. Keep fractional coordinates on
 // clear ground. A snapped point on the wrong bank can be a whole bridge away,
 // so consider the shared movement field as well as straight-line distance.
-function formationPositions(group,point,goal,kind){
-  const center=squadCenter(group),n=group.length
+function formationPositions(group,point,goal,kind,approach=null){
+  const center=approach||squadCenter(group),n=group.length
   const legal=p=>!blocked(p.x,p.y)&&!cells[index(p.x,p.y)]?.wall
   const anchor=legal(point)?point:goal
   const heading=dist(center,anchor)>1?Math.atan2(anchor.y-center.y,anchor.x-center.x):-PI/2
@@ -20790,6 +21411,7 @@ function drillHud(){
   bar.hidden=!any
 }
 function renderDrill(message){
+  marchBook.sync()
   const ui=drillUI,idx=drillKinds.indexOf(drillKind)
   $('drillCounts').textContent=drillCounts()
   $('drillNote').textContent=ui.notes[idx]
@@ -27484,6 +28106,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   $('tools').insertBefore(half,selection)
   const tips='轻点下令 · 单指移图 · 长按拖框 · 双指缩放'
   let splitNext=false
+  marchSplit=()=>splitNext
   const fingers=new Map()
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
@@ -27808,7 +28431,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城，消灭各方残兵。中立守卫不影响胜负。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["御前议策","自由战占领一处哨站或坚持 45 秒后，点「颁诏」或按 V。巡驿、烽火、守土三选一，本局一直有效。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
+  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城，消灭各方残兵。中立守卫不影响胜负。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["行军令","点「编队」再选「行军令」，或按 M。依次点图，最多 4 旗，金旗是终点，可预估过桥时间。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["御前议策","自由战占领一处哨站或坚持 45 秒后，点「颁诏」或按 V。巡驿、烽火、守土三选一，本局一直有效。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -28774,6 +29397,515 @@ const decrees=(()=>{
   entry.onclick=open
   entry.hidden=true
   return {reset,range,repair,road,draw,epilogue,animate,sync,open}
+})()
+
+// 46 x 58, with the point of the ground pin at (16,55).
+function drawMarchFlag(g,i,final,color,clock=0){
+  const ink='#0c1528',night='#162439',ivory='#fff9db',gold='#ffcd46'
+  const silk=final?gold:(color||'#67caff')
+  const phase=clock*3.2+i*.72,wave=Math.sin(phase)*1.44,fold=Math.cos(phase)*.47
+  function path(p,fill,edge,width=1){
+    g.beginPath();g.moveTo(p[0],p[1])
+    for(let j=2;j<p.length;j+=2)g.lineTo(p[j],p[j+1])
+    if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+    if(edge){g.strokeStyle=edge;g.lineWidth=width;g.stroke()}
+  }
+  function line(p,c,w){path(p,null,c,w)}
+  g.save()
+  g.lineJoin=g.lineCap='round';g.setLineDash([])
+  // The counter-streamers give a pale standard its silhouette in fog.
+  path([15,9,9,9.7+fold,2,7.9+wave,5,12+wave,1.8,15.8+wave,8,16.6+fold,15,14.6],
+    silk,ink,1.83)
+  path([15,12.2,12,21.6,6.8,26.48-wave,6.6,20.1-wave,10.2,14.2],silk,ink,1.61)
+  line([3.1,9.1+wave,9,11+fold,14,10.3],ivory,.91)
+  // A high-contrast shaft terminates at the exact destination, not its shadow.
+  line([16,6,16,49],ink,4.96)
+  line([16,6,16,49],final?gold:'#e5c68a',2.32)
+  line([15.5,8,15.5,48],ivory,.81)
+  path([12.7,46,19.3,46,16,55],ink)
+  path([14.34,47.1,17.66,47.1,16,52.7],final?gold:ivory)
+  for(let y of [34.3,44.9]){
+    line([13.65,y,18.35,y],ink,3.12);line([13.65,y-.18,18.35,y-.18],silk,1.18)
+  }
+  // Keep the lower edge and fly in motion without moving the numeral.
+  const end=final?[44.4,9+wave,41.4,19.7+wave,44.4,31+wave]:
+    [44.4,8.82+wave,40.87,20+wave,44.4,31.3+wave]
+  const cloth=[16.87,8.31,24,7.21+fold,34,8.63+fold,...end,34,31.77+fold,25,31.38,16.87,32.64]
+  path(cloth,silk,ink,2.21)
+  line([17.84,9.28,24,8.19+fold,34,9.61+fold,43,10+wave],ivory,1.04)
+  line([17.8,31.13,25,29.88,34,30.43+fold,42.89,30+wave],final?'#a95818':'#16234265',1.14)
+  line([17.9,10.6,17.9,29.78],'#1b1b366b',1.06)
+  if(final){
+    path([10.43,1.98,13.51,4.1,16,1.08,18.49,4.1,21.57,1.98,20.21,8.86,11.79,8.86],
+      gold,ink,1.58)
+    line([12.41,7.24,19.59,7.24],ivory,1.24)
+    path([16,3.2,17.31,5.05,16,6.49,14.69,5.05],'#9b3b19')
+    path([35.45,30.04,40.3,30.26,42.01,38.26,38.74,36.18,36.33,39.19],gold,ink,1.49)
+    line([37.69,31.22,38.06,34.58],ivory,.94)
+  }else{
+    path([16,1.52,19.74,5.49,16,9.95,12.26,5.49],silk,ink,1.54)
+    path([16,2.51,16,8.31,13.41,5.46],ivory)
+  }
+  // A common dark enamel field keeps every team, including white, legible.
+  path([20.49,10.47,28.71,9.6,37.26,10.89,36.96,26.89,28.8,31.01,20.49,27.03],
+    night,final?ivory:ink,1.07)
+  g.translate(28.85,19.77)
+  g.beginPath()
+  switch(i){
+    case 1:
+      g.moveTo(-3.14,-3.07);g.lineTo(.66,-6.32);g.lineTo(.66,6.06)
+      g.moveTo(-3.03,6.06);g.lineTo(4.04,6.06)
+      break
+    case 2:
+      g.moveTo(-4.06,-3.55)
+      g.bezierCurveTo(-2.87,-8.41,5.91,-7.02,3.76,-1.97)
+      g.quadraticCurveTo(2.99,.06,-4.06,6.03);g.lineTo(4.17,6.03)
+      break
+    case 3:
+      g.moveTo(-3.81,-5.33)
+      g.bezierCurveTo(3.89,-9.44,7.58,-.72,-.86,-.41)
+      g.bezierCurveTo(7.64,-.51,4.92,9.71,-4.11,5.27)
+      break
+    case 4:
+      g.moveTo(2.16,6.36);g.lineTo(2.16,-6.56)
+      g.lineTo(-4.73,2.08);g.lineTo(4.72,2.08)
+      break
+  }
+  g.lineWidth=3.19;g.strokeStyle=final?'#ffdf6f':'#fffefa';g.stroke()
+  g.restore()
+}
+
+// Each marcher advances independently. A flag across the river is never
+// skipped merely because it is close on the map.
+function advanceTrail(u){
+  if(!u.trail)return null
+  while(u.waypoint<u.trail.length){
+    const next=u.trail[u.waypoint]
+    if(dist(u,next)>22||!clearLine(u,next,1))return next
+    u.waypoint++
+  }
+  u.trail=null
+  return null
+}
+
+// Measure one standard bearer's route, without orders, unit state or fog data.
+// Stops are reachable coordinates, including the final gate / breach approach.
+// An incomplete trace returns only its safe prefix and completed legs, ok=false.
+function traceMarch(origin,stops,nav){
+  const {route,clearLine,blocked,speed,river,bridges=[],creek,fords=[],branch}=nav
+  const points=[],marks=[],legs=[]
+  let seconds=0,distance=0,hops=2048,samples=4096
+  const result=ok=>({points,marks,legs,seconds,distance,ok})
+  const xy=p=>({x:p.x,y:p.y})
+  const open=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&!blocked(p.x,p.y)
+  if(!open(origin)||!Array.isArray(stops))return result(false)
+  let p=xy(origin)
+  points.push(p)
+
+  // Remember the bank across leg boundaries. Touching the centerline and
+  // turning back is not a crossing. Require a small margin against jitter.
+  const water=[]
+  function channel(type,offset,gates,axis){
+    if(!gates.length)return
+    const d=offset(p)
+    water.push({type,offset,gates,axis,d,pending:null,side:Math.sign(d)})
+  }
+  if(river)channel('bridge',q=>q.x-river(q.y),bridges,'y')
+  if(creek&&branch!==0)channel('ford',q=>q.y-creek(q.x),fords,'x')
+  function crossing(w,a,b,dt,leg){
+    const d=w.offset(b),last=w.d
+    w.d=d
+    if(!w.side){w.side=Math.sign(d);return}
+    if(w.side*d>0){w.pending=null;return}
+    if(w.side*last>0){
+      // Bisect the signed distance on the actual segment, not a straight
+      // chord joining the order's endpoints. Both waterways are curved.
+      const at=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})
+      let lo=0,hi=1
+      for(let i=0;i<10&&d!==0;i++){
+        const t=(lo+hi)/2
+        if(w.side*w.offset(at(t))>0)lo=t
+        else hi=t
+      }
+      const q=at(hi),bridge=w.type==='bridge'
+      const index=w.gates.findIndex(g=>{
+        const gap=Math.abs(q[w.axis]-(typeof g==='number'?g:g[w.axis]))
+        return bridge?gap<=25:gap<21
+      })
+      const bank=bridge||!branch||!river||(branch===1?q.x<=river(q.y):q.x>=river(q.y))
+      w.pending=index>=0&&bank?{...q,type:w.type,index,leg,seconds:seconds+dt*hi}:null
+    }
+    if(Math.abs(d)>=3){
+      if(w.pending)marks.push(w.pending)
+      w.pending=null;w.side=-w.side
+    }
+  }
+
+  const legal=v=>open(v)&&(v.x!==p.x||v.y!==p.y)&&
+    Math.hypot(v.x-p.x,v.y-p.y)<=samples*7&&clearLine(p,v,1)
+  for(let leg=0;leg<stops.length;leg++){
+    if(--hops<0||!open(stops[leg]))return result(false)
+    const end=xy(stops[leg]),from=points.length-1,start=seconds,base=distance
+    let previous=null
+    while(p.x!==end.x||p.y!==end.y){
+      if(--hops<0)return result(false)
+      const gap=Math.hypot(end.x-p.x,end.y-p.y)
+      // Match pathTo's short approach, then route's three-cell lookahead.
+      // A grazing lake or river corner needs the one-cell alignment fallback.
+      let q=end
+      if(gap>=58||!clearLine(p,end,1)){
+        q=route(p,end)
+        if(!legal(q)){
+          q=route({...p,align:Infinity},end)
+          if(!legal(q))return result(false)
+        }
+      }
+      if(previous&&q.x===previous.x&&q.y===previous.y)return result(false)
+      previous=p
+      q=xy(q)
+      const len=Math.hypot(q.x-p.x,q.y-p.y),n=Math.ceil(len/7)
+      if(n>samples)return result(false)
+      samples-=n
+      let a=p
+      for(let i=1;i<=n;i++){
+        const b=i===n?q:{x:p.x+(q.x-p.x)*i/n,y:p.y+(q.y-p.y)*i/n}
+        const v=speed({x:(a.x+b.x)/2,y:(a.y+b.y)/2},seconds)
+        const dt=len/n/v
+        if(!(Number.isFinite(v)&&v>0&&Number.isFinite(seconds+dt))){
+          if(a!==p)points.push(a)
+          return result(false)
+        }
+        for(const w of water)crossing(w,a,b,dt,leg)
+        seconds+=dt;distance+=len/n
+        a=b
+      }
+      // Drop only straight continuations. Keep every turn and every flag.
+      const prev=points[points.length-2]
+      if(points.length-1>from&&(p.x-prev.x)*(q.y-p.y)===(p.y-prev.y)*(q.x-p.x)&&
+         (p.x-prev.x)*(q.x-p.x)+(p.y-prev.y)*(q.y-p.y)>0)points.pop()
+      points.push(q);p=q
+    }
+    legs.push({...end,from,to:points.length-1,seconds:seconds-start,elapsed:seconds,distance:distance-base})
+  }
+  return result(true)
+}
+
+// A paused, fog-safe map. Its only moving layer is the proposed route.
+// Keep the chart separate from the battlefield camera and radar.
+function makeMarchChart(canvas,place,ui){
+  const g=canvas.getContext('2d'),bounded=(x,a,b)=>Math.max(a,Math.min(x,b))
+  let w=0,h=0,k=1,ratio=1,zoom=1,center={x:W/2,y:H/2},base=null,focus=null
+  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let last=-100,dirty=true,cursor=null,origin=null,gesture=null,stops=[],trace=null
+  const fingers=new Map()
+  function prepare(){
+    base=surface(1560,749)
+    const bg=base.getContext('2d'),view=eyes(me),seen=p=>sees(p,view)
+    bg.scale(base.width/W,base.height/H);bg.drawImage(land,0,0,W,H)
+    // Reduce unknown terrain contrast and leave the public geography legible.
+    const shroud=surface(base.width,base.height),m=shroud.getContext('2d')
+    m.scale(base.width/W,base.height/H);m.fillStyle='#0719368e';m.fillRect(0,0,W,H)
+    m.globalCompositeOperation='destination-out'
+    for(const p of view){
+      let d=p.r+10
+      m.drawImage(veil,p.x-d,p.y-d,d*2,d*2)
+    }
+    bg.drawImage(shroud,0,0,W,H)
+    for(const t of teams){
+      if(seen(t)&&!t.hp)continue
+      bg.drawImage(t.city,t.x-83,t.y-116,166,144)
+      bg.fillStyle=t.light;bg.fillRect(t.x-63,t.y+18,126,8)
+    }
+    for(const p of camps){
+      bg.fillStyle='#142234';bg.strokeStyle=seen(p)&&p.owner>=0?teams[p.owner].light:'#e5ce90'
+      bg.lineWidth=6;bg.beginPath();bg.arc(p.x,p.y,26,0,Math.PI*2);bg.fill();bg.stroke()
+      bg.fillStyle=bg.strokeStyle
+      bg.beginPath();bg.moveTo(p.x,p.y-17);bg.lineTo(p.x+14,p.y-3);bg.lineTo(p.x+11,p.y+11);bg.lineTo(p.x-11,p.y+11);bg.lineTo(p.x-14,p.y-3);bg.fill()
+    }
+    for(const gate of passes)if(gate.hp){
+      bg.beginPath();bg.arc(gate.x,gate.y,32,0,7)
+      bg.fillStyle='#192035';bg.fill();bg.lineWidth=4;bg.strokeStyle='#dcae71';bg.stroke()
+      bg.beginPath();bg.moveTo(gate.x-14,gate.y+13);bg.lineTo(gate.x+10,gate.y-14)
+      bg.moveTo(gate.x-10,gate.y-19);bg.quadraticCurveTo(gate.x+14,gate.y-20,gate.x+17,gate.y+6)
+      bg.lineWidth=8;bg.strokeStyle='#ffd37e';bg.stroke()
+    }
+    for(const u of units)if(!u.post&&seen(u)){
+      bg.beginPath();bg.arc(u.x,u.y,11,0,7);bg.fillStyle=teams[u.team].light;bg.fill()
+      bg.lineWidth=2;bg.strokeStyle='#030f1f';bg.stroke()
+    }
+  }
+  const local=e=>{const b=canvas.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}}
+  const world=p=>({x:center.x+(p.x-w/2)/k,y:center.y+(p.y-h/2)/k})
+  const pixel=p=>({x:(p.x-center.x)*k+w/2,y:(p.y-center.y)*k+h/2})
+  function frame(){
+    k=Math.min(w/W,h/H)*zoom
+    const dx=Math.min(w/k,W)/2,dy=Math.min(h/k,H)/2
+    center.x=bounded(center.x,dx,W-dx);center.y=bounded(center.y,dy,H-dy)
+    dirty=true
+  }
+  function resize(){
+    const r=canvas.getBoundingClientRect()
+    if(r.width<4||r.height<4)return
+    if(w===r.width&&h===r.height)return
+    w=r.width;h=r.height
+    ratio=Math.min(2,window.devicePixelRatio||1)
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+    frame()
+  }
+  function setZoom(value,p={x:w/2,y:h/2},anchor=world(p)){
+    zoom=bounded(value,1,6)
+    frame()
+    center={x:anchor.x-(p.x-w/2)/k,y:anchor.y-(p.y-h/2)/k};frame()
+  }
+  function home(){if(focus)setZoom(Math.max(2.5,zoom),{x:w/2,y:h/2},focus)}
+  function fit(){zoom=1;frame()}
+  function crosshair(p){
+    const {x,y}=pixel(p)
+    g.beginPath();g.moveTo(x-12,y);g.lineTo(x+12,y);g.moveTo(x,y-12);g.lineTo(x,y+12)
+    g.strokeStyle='#18253c';g.lineWidth=4;g.stroke()
+    g.strokeStyle='white';g.lineWidth=1.5;g.stroke()
+  }
+  function animate(ms){
+    if(!base)return
+    resize()
+    if(w<2||h<2||!dirty&&(ms-last<67||reduce?.matches||!stops.length))return
+    last=ms;dirty=false
+    const t=reduce?.matches?0:ms*.001
+    g.setTransform(ratio,0,0,ratio,0,0)
+    const x=w/2-center.x*k,y=h/2-center.y*k
+    g.fillStyle='#091525';g.fillRect(0,0,w,h)
+    g.drawImage(base,x,y,W*k,H*k)
+    function dot(p,r,inside,edge){
+      const {x,y}=pixel(p)
+      g.beginPath();g.arc(x,y,r,0,Math.PI*2)
+      g.fillStyle=inside;g.fill();g.strokeStyle=edge;g.lineWidth=1.7;g.stroke()
+    }
+    g.lineCap=g.lineJoin='round'
+    // Draw the throne and major waypoints at a readable screen size.
+    const a=pixel(mid)
+    g.font='bold 17px Georgia';g.textAlign='center';g.fillStyle='#ffdb7e';g.strokeStyle='#36233d';g.lineWidth=3
+    g.strokeText('★',a.x,a.y+5);g.fillText('★',a.x,a.y+5)
+    if(trace&&trace.points.length){
+      g.beginPath()
+      trace.points.forEach((p,i)=>{const q=pixel(p);if(i)g.lineTo(q.x,q.y);else g.moveTo(q.x,q.y)})
+      g.strokeStyle='#061120dd';g.lineWidth=5;g.stroke()
+      g.strokeStyle=trace.ok?'#fce184':'#f8a58b';g.lineWidth=2.6;g.stroke()
+      g.setLineDash([2,13]);g.strokeStyle='#fff';g.lineDashOffset=-t*16;g.stroke();g.setLineDash([])
+      for(const p of trace.marks)dot(p,4,'#a4ffff','#135568')
+    }
+    if(focus){
+      dot(focus,10+Math.sin(t*4),'#eaffe638','#d5fffc')
+      dot(focus,5,teams[me].light,'#103c4c')
+    }
+    const scale=bounded(w/830,.61,.95)
+    stops.forEach((p,i)=>{
+      const q=pixel(p),end=i===stops.length-1,above=q.y<38*scale
+      g.save();g.translate(q.x,q.y);g.scale(scale,scale)
+      if(above){g.beginPath();g.strokeStyle='#ffe6b2';g.lineWidth=2;g.moveTo(0,0);g.lineTo(0,51);g.stroke();g.translate(0,53)}
+      g.translate(-16,-55);drawMarchFlag(g,i+1,end,teams[me].light,t)
+      g.restore()
+      dot(p,3,end?'#ffdd62':'#e2f1ff','#341b12')
+    })
+    if(cursor)crosshair(cursor)
+  }
+  function pair(){
+    const [a,b]=fingers.values()
+    return {point:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},length:Math.max(12,Math.hypot(a.x-b.x,a.y-b.y))}
+  }
+  canvas.onpointerdown=e=>{
+    if(e.button!==0)return
+    e.preventDefault();cursor=null;const p=local(e)
+    fingers.set(e.pointerId,p);canvas.setPointerCapture?.(e.pointerId)
+    if(fingers.size===1)origin={p,at:world(p),moved:false}
+    if(fingers.size===2){
+      const {point,length}=pair()
+      gesture={zoom,length,at:world(point)};origin=null
+    }
+  }
+  canvas.onpointermove=e=>{
+    if(!fingers.has(e.pointerId))return
+    const p=local(e);fingers.set(e.pointerId,p)
+    if(gesture&&fingers.size===2){
+      const {point,length}=pair()
+      setZoom(gesture.zoom*length/gesture.length,point,gesture.at);return
+    }
+    if(!origin||fingers.size>1)return
+    if(Math.hypot(p.x-origin.p.x,p.y-origin.p.y)>7)origin.moved=true
+    if(origin.moved)setZoom(zoom,p,origin.at)
+  }
+  canvas.onpointerup=e=>{
+    if(!fingers.has(e.pointerId))return
+    fingers.delete(e.pointerId)
+    const p=local(e)
+    if(origin&&!origin.moved&&!gesture&&Math.hypot(origin.p.x-p.x,origin.p.y-p.y)<9)place(world(p))
+    origin=null
+    if(!fingers.size)gesture=null
+  }
+  function release(){fingers.clear();origin=gesture=cursor=null}
+  canvas.onpointercancel=release
+  canvas.onlostpointercapture=e=>{if(fingers.has(e.pointerId))release()}
+  canvas.onwheel=e=>{e.preventDefault();setZoom(zoom*(e.deltaY>0?.8:1.25),local(e))}
+  canvas.onkeydown=e=>{
+    if(e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)place(cursor||center);return}
+    if(!e.key.startsWith('Arrow'))return
+    e.preventDefault();cursor??={...center}
+    const delta=(e.shiftKey?25:7)/k
+    cursor.x=bounded(cursor.x+delta*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),14,W-14)
+    cursor.y=bounded(cursor.y+delta*((e.key==='ArrowDown')-(e.key==='ArrowUp')),14,H-14)
+    let q=pixel(cursor)
+    if(q.x<0||q.y<0||q.x>w||q.y>h){center={...cursor};frame()}
+    dirty=true
+  }
+  return {
+    animate,home,fit,
+    more:factor=>setZoom(zoom*factor),
+    prepare(){prepare();release();resize();fit()},
+    change(bearer,flags,route){focus=bearer;stops=flags;trace=route;dirty=true;animate(0)},
+    clear(){release();base=trace=focus=null;stops=[]}
+  }
+}
+
+// The planning table runs while the simulation is paused. The selected army
+// is captured once. A smaller or dead group can never turn into an all-order.
+const marchBook=(()=>{
+  const ui={"title":"行军令","name":"行军令","tip":"暂停规划 · M","close":"取消","half":"半数","fit":"全图","home":"回到部队","out":"缩小","in":"放大","undo":"撤一旗","go":"出发","soldiers":"人","paused":"战斗暂停","empty":"尚无可派兵力。可先框选驻守队。","order":"依次点地图落旗，最后一面金旗是终点。最多 4 旗。可拖动移图，双指或滚轮缩放。","keys":"方向键移动准星，回车落旗，退格撤销。","timing":"按旗手行程估算，交战、拥堵、敌寨与破障时间另计。","limit":"已有 4 旗，可撤去末旗后重选。","blocked":"此处有石障。可把它设作终点。","invalid":"请先撤去石障旗，或立即出发破障。","land":"该处无法落脚，请另选陆地。","unreachable":"此路难通，请撤旗后另选地点。","truce":"停战期间不可围攻盟城。","breach":"破障","siege":"围城","position":"抵达","hold":"驻守","route":"行军","bridge":"桥","ford":"浅滩","seconds":"秒","approx":"约","flags":"旗","sent":"已出发","ready":"请在地图上选终点。"},modal=$('marchBook'),table=$('marchView')
+  const undo=$('marchUndo'),send=$('marchGo'),split=$('marchHalf')
+  const log=$('marchTimeline'),tip=$('marchTips')
+  const launch=$('marchOpen')
+  let chart=null,party=[],flags=[],path=null,half=false
+  const active=()=>mode==='play'&&!academy.active()
+  const members=()=>half?party.slice(0,Math.ceil(party.length/2)):party
+  const troops=()=>selected.length?selected:mine().filter(u=>!u.hold)
+  const valid=u=>u.hp>0&&u.team===me&&units.includes(u)
+  const xy=({x,y})=>({x,y})
+  const terminal=()=>flags[flags.length-1]
+  const foe=p=>teams.find(t=>t.i!==me&&dist(t,p)<54)
+  function targetLabel(){
+    const last=terminal()
+    return last.pass?ui.breach:foe(last)?ui.siege:holdOnArrival?ui.hold:ui.position
+  }
+  function measure(bearer){
+    if(!flags.length)return null
+    const stops=flags.map((p,i)=>p.pass?breachOrder(p.pass)(flags[i-1]||bearer):snap(p))
+    function speed(p,elapsed){
+      // Use only public roads and the next forecast. Hidden palisades
+      // and enemy contacts never influence the route estimate.
+      const move=causeways.on(p)?decrees.road(me):68
+      const weather=time+elapsed<changeAt?sky():climates[forecast]
+      return move*weather.speed
+    }
+    return traceMarch(bearer,stops,{route,clearLine,blocked,speed,river,bridges,creek,fords,branch})
+  }
+  const fmt=seconds=>ui.approx+Math.max(1,Math.round(seconds))+ui.seconds
+  function update(){
+    const group=members(),bearer=standardBearer(group)
+    path=measure(bearer)
+    chart.change(bearer,flags,path)
+    $('marchGroup').textContent=group.length+' '+ui.soldiers+' · '+drillUI.names[drillKinds.indexOf(drillKind)]+' · '+ui.paused
+    undo.disabled=!flags.length;send.disabled=!path?.ok
+    split.disabled=party.length<2
+    split.setAttribute('aria-pressed',String(half))
+    log.replaceChildren()
+    const add=(s,cls)=>{const el=document.createElement('span');el.className=cls;el.textContent=s;log.append(el)}
+    if(path?.ok){
+      add(targetLabel()+' '+fmt(path.seconds),'eta')
+      add(flags.length+'/4 '+ui.flags,'count')
+      for(const mark of path.marks.slice(0,4))add(ui[mark.type]+' '+fmt(mark.seconds),'water')
+      if(path.marks.length>4)add('+'+(path.marks.length-4),'water')
+    }else add(path?ui.unreachable:ui.ready,'empty')
+    tip.textContent=path?(terminal()?.pass?ui.blocked+' ':'')+ui.timing:ui.order
+  }
+  function place(p){
+    if(!modal.open||p.x<0||p.x>W||p.y<0||p.y>H)return
+    if(flags.length>=4){tip.textContent=ui.limit;return}
+    if(terminal()?.pass){tip.textContent=ui.invalid;return}
+    let pass=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)
+    if(pass)flags.push({...xy(pass),pass})
+    else{
+      const city=teams.find(t=>Math.abs(t.x-p.x)<62&&p.y<t.y+45&&p.y>t.y-95)
+      const post=camps.find(v=>dist(v,p)<34)
+      const goal=city||post||(dist(mid,p)<42?mid:snap(p))
+      if(!city&&!post&&dist(goal,p)>76){tip.textContent=ui.land;return}
+      flags.push(xy(goal))
+    }
+    update()
+  }
+  function open(){
+    if(!active()||modal.open)return
+    party=troops().filter(valid)
+    if(!party.length){say(ui.empty);return}
+    half=!!marchSplit?.()&&party.length>1
+    if(panel.open)panel.close()
+    if(drillPanel.open)closeDrill()
+    keys.clear();drag=panning=null
+    flags=[];path=null
+    chart??=makeMarchChart(table,place,ui)
+    modal.showModal();modal.scrollTop=0;chart.prepare();update()
+  }
+  function close(){
+    if(modal.open)modal.close()
+    chart?.clear();party=[];flags=[];path=null;keys.clear()
+  }
+  function dispatch(){
+    if(!modal.open||!active()||!path?.ok||!flags.length)return
+    const group=members().filter(valid)
+    if(!group.length){close();hud();say(ui.empty);return}
+    const last=terminal(),waypoints=flags.slice(0,-1).map(p=>xy(snap(p)))
+    if(order(group,xy(last),drillKind,waypoints)===false){tip.textContent=ui.truce;return}
+    const count=flags.length
+    close();clearFieldInput();selected=[]
+    fx.push({...xy(last),life:.55,ring:true});hud()
+    say(group.length+' '+ui.soldiers+' · '+count+' '+ui.flags+' · '+ui.sent)
+  }
+  function shortcut(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return
+    if(e.code==='Backspace'){e.preventDefault();undo.click()}
+    if(e.code==='KeyM'){e.preventDefault();if(!e.repeat)close()}
+  }
+  function undoFlag(){if(flags.length){flags.pop();update()}}
+  function overlay(){
+    if(mode!=='play'||!selected.length)return
+    const u=selected.find(v=>v.trail)
+    if(!u)return
+    const pending=u.trail.slice(u.waypoint)
+    const end=u.breach||u.target||u.dest||{x:u.tx,y:u.ty}
+    c.save();c.strokeStyle='#fff3c5cd';c.lineWidth=1.7/cam.k;c.setLineDash([5/cam.k,5/cam.k])
+    c.beginPath();c.moveTo(u.x,u.y)
+    for(const p of pending)c.lineTo(p.x,p.y)
+    c.lineTo(end.x,end.y);c.stroke();c.setLineDash([])
+    const scale=Math.min(2.1,.57/cam.k)
+    pending.concat(end).forEach((p,i)=>{
+      c.save();c.translate(p.x,p.y);c.scale(scale,scale);c.translate(-16,-55)
+      drawMarchFlag(c,i+u.waypoint+1,i===pending.length,teams[me].light,time);c.restore()
+    })
+    c.restore()
+  }
+  function label(id,s,callback){
+    const b=$(id);b.textContent=s;b.onclick=callback
+  }
+  $('marchTitle').textContent=ui.title
+  table.setAttribute?.('aria-label',ui.order+' '+ui.keys)
+  table.title=ui.keys
+  label('marchOpen',ui.name,open);launch.title=ui.tip
+  label('marchHalf',ui.half,()=>{half=!half;update()})
+  label('marchUndo',ui.undo,undoFlag);label('marchGo',ui.go,dispatch)
+  label('marchFit',ui.fit,()=>chart.fit());label('marchHome',ui.home,()=>chart.home())
+  label('marchBack',ui.close,close)
+  $('marchPlus').onclick=()=>chart.more(1.55)
+  $('marchMinus').onclick=()=>chart.more(1/1.55)
+  $('marchPlus').setAttribute?.('aria-label',ui.in);$('marchMinus').setAttribute?.('aria-label',ui.out)
+  modal.oncancel=e=>{e.preventDefault();close()}
+  const oldPause=$('pause').onclick
+  $('pause').onclick=()=>{
+    oldPause()
+    if(!active()||!panel.open)return
+    const b=document.createElement('button')
+    b.textContent=ui.title+' · M';b.className='march-start';b.onclick=open
+    b.disabled=!troops().some(valid);b.title=b.disabled?ui.empty:ui.tip
+    $('detail').prepend(b)
+  }
+  return {open,close,shortcut,overlay,isOpen:()=>!!modal.open,animate:ms=>chart?.animate(ms),
+    sync:()=>{launch.disabled=!active()||!troops().some(valid)}}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')

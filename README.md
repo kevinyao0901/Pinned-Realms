@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.8 · March orders
+
+Select a squad and open **Squads → Route** or press **M**. The clock stops while you place up to three waypoints and a gold destination flag. Drag to pan, pinch or scroll to zoom. Undo a flag, split the force or cancel without sending troops. The estimate follows the standard bearer across bridges and fords, using road bonuses and the next weather forecast. Traffic, combat, hidden palisades and breaking rocks can delay arrival.
+
+**行军令**　框选部队后点「编队 → 行军令」或按 M。暂停落旗、估算过桥时刻，可派半数部队。前三面旗是途经点，最后一面金旗是目的地。阵型按末段方向展开，沿途遇敌仍会交战。新军令、驻守和召回会接管旧路线。
+
 ### 2.7 · Royal edicts
 
 In free battle, capture an outpost or hold on for 45 seconds to earn a seal. Tap **Edict**, press **V** or open **Pause**. The clock stops while you decide. Inspect all three proposals before signing one for the rest of the match. Your chancellor gains 4 Trust. With Story on, each decree has a different postscript in the battle report.
