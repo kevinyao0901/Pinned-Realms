@@ -122,7 +122,7 @@ for(let i=0;i<4;i++)for(let kind=0;kind<2;kind++){
  const advance=n=>{for(let j=0;j<n;j++){time+=.025;ferry.update(.025)}}
  assert.equal(ferry.boat().y,s.y-54)
  set(2,s);advance(125);assert.equal(s.progress,0)
- set(3,s);advance(119);assert.equal(s.owner,-1)
+ set(3,s);advance(79);assert.equal(s.owner,-1)
  enemy.x=s.x;enemy.y=s.y;advance(1);assert(s.contested);assert.equal(s.progress,0)
  enemy.x=100;advance(120);assert.equal(s.owner,me);assert.equal(affinity[me],start+4)
  advance(8);assert.equal(affinity[me],start+4);$('ferry').click()
@@ -154,6 +154,54 @@ for(let u of mine(rival).slice(0,3))Object.assign(u,{x:enemyBridge.x,y:enemyBrid
 ferry.update(3);assert.equal(enemyBridge.owner,rival);assert.equal(mine(rival)[0].hp,3)
 assert.equal(ferry.epilogue(),'')
 console.log('Lantern Ferry routes, choice branches, rivals, contention, rewards and limits passed')
+// The watch must respect fog and hold orders, including when the player
+// issues a manual command during an emergency sprint.
+init();me=1;$('plot').checked=true;go.click();press(0)
+for(const west of [false,true]){
+ const bank=camps.filter(p=>(p.x<W/2)===west)
+ assert.deepEqual(bank.map(p=>p.kind).sort(),['beacon','forge','granary'])
+}
+const capital=teams[me],leftGuard=mine()[0],dispatch=mine().slice(1)
+const raiders=mine(0).slice(0,4),sign=capital.x<W/2?1:-1
+units=[leftGuard,...dispatch,...raiders]
+hold(leftGuard,true)
+for(const u of mine())Object.assign(u,{x:capital.x+sign*74,y:capital.y+5})
+for(const u of raiders)Object.assign(u,{x:capital.x+sign*250,y:capital.y})
+climate=0;sights=[];watch.scan();assert(!watch.alarm(capital),'no invisible alarms')
+const tower=camps.find(p=>p.kind==='beacon'),mill=camps.find(p=>p.kind==='granary'),smiths=camps.filter(p=>p.kind==='forge')
+assert.equal(watch.vision(me),214)
+watch.claim(tower,me);assert.equal(watch.vision(me),310)
+time=.5;watch.scan();hud();assert(watch.alarm(capital));assert(!$('muster').hidden)
+assert.equal(watch.interval(tower),14);watch.claim(mill,me);assert.equal(mill.timer,10)
+assert(eyes(me).some(p=>p.r===246))
+selected=mine();$('muster').click()
+const coming=mine().filter(u=>watch.sprint(u))
+assert.equal(coming.length,8)
+assert.equal(selected.length,mine().length-8)
+assert(leftGuard.hold&&!watch.sprint(leftGuard))
+assert(!watch.recall(capital),'cooldown')
+order([coming[0]],mid);assert(!watch.sprint(coming[0]))
+coming[1].x=capital.x;time=1;watch.scan();assert(!watch.sprint(coming[1]))
+assert(broadcasts.some(r=>r[1].includes(en?'After the alarm':'烽火过后')))
+time=9;assert(!watch.sprint(coming[2]))
+climate=2;watch.scan();assert(!watch.alarm(capital),'fog limits the beacon')
+climate=0
+for(const p of smiths)watch.claim(p,me)
+assert.equal(watch.protection(me),12)
+for(let j=0;j<6;j++){raiders[0].cd=0;time+=1.1;strike(raiders[0],capital,[])}
+assert.equal(capital.hp,capital.max);assert.equal(watch.protection(me),6)
+watch.claim(smiths[1],0);assert.equal(watch.protection(me),0);assert.equal(watch.protection(0),6)
+raiders[0].cd=0;time+=1.1;strike(raiders[0],capital,[]);assert.equal(capital.hp,capital.max-1)
+time+=19.7;watch.scan();assert.equal(watch.protection(me),0)
+time+=.31;watch.scan();assert.equal(watch.protection(me),6)
+$('pause').click();assert(panel.open)
+const table=$('detail').children.at(-1)
+assert.equal(table.className,'war-table')
+const landmark=table.children[0].children[0].children[0]
+assert(landmark.title);landmark.click();assert(!panel.open)
+init();assert.equal(watch.protection(me),0);assert.equal(watch.vision(me),214)
+assert(!watch.alarm(teams[me]));assert($('muster').hidden)
+console.log('Matched banks, forge barriers, beacon sight, signal recall and war table passed')
 }
 eval(code.split('go.disabled=true;')[0]+'paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
 for(const edition of ['desktop','mobile']){
