@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.5 · Four capitals
+
+The Tide Treasury, Ivory Archive, Court of Appeals and Twin-Lens Observatory replace the capital sprites on the field and the march map. Open **Battle rules** to read the chancellor’s building notes. Fire on visible buildings signals 60% or 30% health. Watch for green repairs and a cooldown ring on your own gate. The fallback sprites remain available on slow connections.
+
+**四城地标**　水车粮仓、白龙沙漏、铜顶覆议院、双镜观星台各有独立造型。「战局规则」可展开相国的建筑小记。主城剩余六成、三成城防时分别燃起一处、两处火光，己方城门另有修复提示和主动技冷却环。
+
 ### 3.4 · The lookout
 
 **Battle rules → Lookout** cycles between Warn (default), Auto-pause and Off. Four visible soldiers from the same realm on a sustained approach trigger a bearing at the threatened post or capital. The estimate uses only observed movement, so a column can turn away. In Auto-pause the game stops at most once per 40 seconds.

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.4.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.5.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1809,6 +1809,14 @@ body[data-court] main #openHonors{
 #panel:has(.look-hall) #actions{display:block;margin-top:9px}
 #panel:has(.look-hall) #back{width:100%;min-height:44px}
 
+.hall-seat{margin-top:8px;padding:9px 12px;background:#101c30;color:#f1ddb9;border:1px solid #cda96f60;border-radius:10px;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;white-space:normal;text-align:left}
+.hall-seat summary{cursor:pointer;color:#ffde9f;font-weight:700;padding:5px 0}
+.hall-seat div{display:flex;gap:12px;align-items:center}
+.hall-seat canvas{display:block;position:static;flex:none;width:min(34%,170px);height:auto;border:0;box-shadow:none;object-fit:contain}
+.hall-seat small{display:block;font-size:13px;color:#b7d3e6;border-top:1px solid #65829855;padding-top:6px}
+.hall-seat p{margin:8px 0}
+@media(max-width:430px){.hall-seat div{gap:6px}.hall-seat canvas{width:32%}}
+
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -2023,7 +2031,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=3.4.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=3.5.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2360,7 +2368,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=3.4.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=3.5.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2648,7 +2656,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <img hidden loading="lazy" id="ending6" src="assets/ending6.webp">
 <img hidden loading="lazy" id="ending7" src="assets/ending7.webp">
 <img hidden loading="lazy" id="ending8" src="assets/ending8.webp">
-<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span></template>
+<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span><span data-city="0" data-src="assets/citadel0.webp"></span><span data-city="1" data-src="assets/citadel1.webp"></span><span data-city="2" data-src="assets/citadel2.webp"></span><span data-city="3" data-src="assets/citadel3.webp"></span></template>
 <script id="locale">
 // A URL override works for shared links and in browsers that block storage.
 const modelWars = (() => {
@@ -3496,7 +3504,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -3860,6 +3868,7 @@ engineers.update(dt)
 watch.scan()
 owner=crownOwner;recordProgress(dt)
 for(let t of teams){
+t.flash=Math.max(0,(t.flash||0)-dt)
 if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+decrees.repair(t)}
 if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
@@ -3869,10 +3878,13 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-honors.sample();lookout.update();election.update(dt)
+honors.sample();citadels.update()
+const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
+const decided=!live.includes(teams[me])||live.length===1
+// Count only one victory, even if the final assault coincides with the ballot.
+if(!decided){election.update(dt);if(election.result()<0)lookout.update()}
 chronicle.capture()
-let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
-if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
+if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
 endStory(won,'Time '+$('clock').textContent+' · Rank '+(won?1:live.length+1)+'/4');return}
 
@@ -3974,7 +3986,7 @@ c.save();c.translate(x,y)
 oval(6,5,65,21,'#111a2499')
 if(t.hp||!visible){
 c.shadowBlur=8;c.shadowColor='#101417aa';c.shadowOffsetY=4
-c.drawImage(t.city,-71,-109,142,126);c.shadowBlur=c.shadowOffsetY=0
+citadels.render(t,visible,c);c.shadowBlur=c.shadowOffsetY=0
 }else for(let j=-3;j<=3;j++)oval(j*9,Math.cos(j)*6,11,6,'#544939')
 let factor=Math.max(1,.84/cam.k);c.translate(0,12);c.scale(factor,factor);c.translate(0,-12)
 const cityLabel=(i==me?'◆ ':'')+names[i]+(visible&&!t.hp?' · Ruins':'')
@@ -15996,7 +16008,7 @@ function makeMarchChart(canvas,place,ui){
     bg.drawImage(shroud,0,0,W,H)
     for(const t of teams){
       if(seen(t)&&!t.hp)continue
-      bg.drawImage(t.city,t.x-83,t.y-116,166,144)
+      bg.drawImage(citadels.image(t),t.x-83,t.y-116,166,144)
       bg.fillStyle=t.light;bg.fillRect(t.x-63,t.y+18,126,8)
     }
     for(const p of camps){
@@ -16429,7 +16441,7 @@ const chronicle=(()=>{
     function tint(i){return teams[i]?.light||'#c0c7c8'}
     for(const t of teams){
       if(!frame.hp[t.i]){dot(t.x,t.y,11,'#562f36','#dea890');continue}
-      g.drawImage(t.city,t.x*.5-42,t.y*.5-62,84,78)
+      g.drawImage(citadels.image(t),t.x*.5-42,t.y*.5-62,84,78)
       g.fillStyle='#0e1627';g.fillRect(t.x*.5-46,t.y*.5+11,92,11)
       g.fillStyle=t.light;g.fillRect(t.x*.5-44,t.y*.5+13,88*frame.hp[t.i]/t.max,7)
     }
@@ -19674,6 +19686,7 @@ const election=(()=>{
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
     lookout.settings(b)
     ballotPrints.link(b)
+    citadels.describe(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
   }
@@ -20448,6 +20461,203 @@ const lookout=(()=>{
     entry.onclick=inspect;$('detail').prepend(entry)
   }
   return {update,draw,reset,settings,inspect}
+})()
+
+// Functional overlays use world coordinates, so they stay attached to the
+// lower walls at every zoom level. There are no new hit targets here.
+function drawStronghold(g,{faction,unique,damaged,healing,flash,charge,active,clock,color,zoom,moving}){
+  const tau=Math.PI*2,t=moving?clock:0
+  const fine=zoom>=.76
+  function spot(x,y,w,h,tint){
+    g.fillStyle=tint;g.beginPath();g.ellipse(x,y,w,h,0,0,tau);g.fill()
+  }
+  function stroke(pts,c,w){
+    g.beginPath();g.moveTo(pts[0],pts[1])
+    for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1])
+    g.strokeStyle=c;g.lineWidth=w;g.stroke()
+  }
+  function star(x,y,k,hue){
+    g.beginPath();g.moveTo(x,y-k);g.lineTo(x+k*.22,y-k*.2);g.lineTo(x+k*.8,y)
+    g.lineTo(x+k*.18,y+k*.22);g.lineTo(x,y+k);g.lineTo(x-k*.18,y+k*.22)
+    g.lineTo(x-k*.8,y);g.lineTo(x-k*.22,y-k*.2)
+    g.fillStyle=hue;g.closePath();g.fill()
+  }
+  function shine(x,y,r,c){
+    const grd=g.createRadialGradient(x,y,0,x,y,r)
+    grd.addColorStop(0,c);grd.addColorStop(1,'#ffffff00');spot(x,y,r,r,grd)
+  }
+  g.save();g.lineCap=g.lineJoin='round'
+  if(unique&&fine&&damaged<2){
+    if(faction===0){
+      // Water falling from the sluice beside the wooden wheel.
+      for(let j=0;j<4;j++){
+        const a=(t*1.6+j*.25)%1
+        const x=28+3*a+Math.sin(j*5),y=-17+11*a
+        spot(x,y,.85,1.4,'#c6faff')
+        spot(31+4*a,-6+.7*Math.cos(t*5+j),1.4,.64,'#e9fbff')
+      }
+    }else if(faction===1){
+      // A thread of sand falls through the neck of the Reset hourglass.
+      const q=(t*1.6)%1
+      shine(10,-86,9,'#53fafa88')
+      spot(10,-87+9*q,.75,1.5,'#e1ffff')
+      spot(10,-87+9*((q+.5)%1),.65,.92,'#ffffff')
+    }else if(faction===2){
+      // Hot copy at the printing press and a glint on the brass balance.
+      const q=(t*.6)%1
+      star(30,-99,2+Math.sin(t*2.2)*1.6,'#fff7b9')
+      if(moving&&q<.8){
+        g.save()
+        g.translate(25-4*q,-8+9*q);g.rotate(q*.55)
+        g.fillStyle='#ffeec3';g.fillRect(-3,-1.8,6,3.6)
+        g.fillStyle='#814d36';g.fillRect(-1.9,-.8,3.7,.6);g.restore()
+      }
+    }else if(faction===3){
+      for(const [x,y,offset] of [[-53,-75,0],[47,-71,3.14]]){
+        const q=2.8+Math.sin(t*2.8+offset)*2
+        shine(x,y,6+q,'#72eedd9c');star(x,y,q,'#e7ffff')
+      }
+      star(5,-98,3+Math.sin(t*3.6)*2,'#fffadc')
+    }
+  }
+  if(damaged){
+    const smoke=damaged===2?2:1
+    for(let i=0;i<smoke;i++){
+      const x=i===0?-36:34,y=i===0?-44:-35
+      if(fine){
+        for(let j=0;j<4;j++){
+          const q=(t*.46+j/4)%1
+          g.globalAlpha=.5*(1-q)
+          spot(x+16*q+Math.sin(q*8+i)*2,y-37*q,4.5+6*q,4+7*q,'#211622')
+        }
+        g.globalAlpha=1
+        shine(x,y,12,'#ff4f07b0')
+      }
+      for(let j=0;j<3;j++){
+        const a=(t*1.75+j/3+i*.58)%1
+        spot(x+3*(j-1),y-3-4*a,2.4-a,5-2*a,j===1?'#ffdf65':'#ed6827')
+      }
+      spot(x,y-2,1.7,3.1,'#fff1a2')
+    }
+  }
+  if(healing){
+    for(let j=0;j<2;j++){
+      const a=(t*.76+j*.5)%1,x=j?42:-41,y=-4-23*a
+      g.globalAlpha=.9-a*.5
+      stroke([x-2.5,y,x+2.5,y],'#74ffe0',1.8);stroke([x,y-2.5,x,y+2.5],'#74ffe0',1.8)
+    }
+    g.globalAlpha=1
+  }
+  if(flash>0&&moving){
+    g.globalAlpha=Math.min(.85,flash*5)
+    shine(0,-12,46,'#ffbea6')
+    g.globalAlpha=1
+  }
+  if(active){
+    const x=48,y=1,k=Math.min(1.6,1/Math.max(zoom,.5))
+    g.translate(x,y);g.scale(k,k)
+    spot(0,0,9,9,'#0b1726')
+    g.strokeStyle='#536780';g.lineWidth=1.5;g.beginPath();g.arc(0,0,6.9,0,tau);g.stroke()
+    if(charge>0){
+      g.strokeStyle=charge>=1?color:'#ffe69c';g.lineWidth=1.85;g.beginPath()
+      g.arc(0,0,6.9,-Math.PI/2,-Math.PI/2+tau*charge);g.stroke()
+    }
+    if(charge>=1)star(0,0,4.5,color)
+    else{
+      stroke([-2.3,-3.1,2.3,-3.1,-2.3,3.1,2.3,3.1,-2.3,-3.1],'#e9decb',1)
+    }
+  }
+  g.restore()
+}
+
+// New capitals stream independently. The existing tinted capital is always
+// available as a fallback. The old terrain, shadow and hit box are retained.
+const citadels=(()=>{
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const pictures=[],stats=new Map()
+  let repaint=null
+  const copy={"names":["Tide Treasury","The Ivory Archive","Court of Appeals","Twin-Lens Observatory"],"lines":["The vendor said the wheel milled only two pounds of rice a turn. Three sacks of research later, I realized she wanted the scales fixed.","The hourglass restores every name on the door. You asked me to make one exception. People may change their own names.","The doors bear two seals. One permits entry. The other denies any request to stop hearing appeals for the day.","One lens on the army. One on the grain. If the same ginger cat shows up in both, I’ll have to run image recognition again."],"rule":"One flame means at most 60% health and two mean at most 30%. Green sparks mark a repair at your capital. The ring by your gate tracks your active skill. A star means the cooldown is over."}
+  function reset(){stats.clear()}
+  function update(){
+    if(mode!=='play')return
+    for(const t of teams){
+      if(t.i!==me)continue
+      let record=stats.get(t.i)
+      if(!record||time<record.now){record={hp:t.hp,glow:-1,now:time};stats.set(t.i,record)}
+      if(t.hp>record.hp&&t.i===me)record.glow=time+1
+      else if(t.hp<record.hp)record.glow=-1
+      if(t.i===me&&t.ready>time&&record.until!==t.ready){
+        record.until=t.ready;record.period=t.ready-time
+      }
+      record.now=time;record.hp=t.hp
+    }
+  }
+  function fetchArt(i){
+    if(pictures[i]!==undefined)return pictures[i]
+    const tpl=$('printSources')
+    if(!tpl)return null
+    const src=tpl.content?.querySelector?.('[data-city="'+i+'"]')?.getAttribute('data-src')
+    if(!src||typeof Image==='undefined'){pictures[i]=null;return null}
+    const img=new Image()
+    pictures[i]=null
+    img.decoding='async'
+    img.onload=()=>{
+      if(!(img.naturalWidth>0&&img.naturalHeight>0))return
+      const tile=surface(456,456),g=tile.getContext('2d')
+      g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
+      const ratio=Math.min(tile.width/img.naturalWidth,tile.height/img.naturalHeight)
+      const w=img.naturalWidth*ratio,h=img.naturalHeight*ratio
+      g.drawImage(img,(tile.width-w)/2,tile.height-h,w,h)
+      pictures[i]=tile
+      if(i===me)repaint?.()
+    }
+    img.onerror=()=>{pictures[i]=null}
+    img.src=src
+    return null
+  }
+  function image(t){return fetchArt(t.i)||t.city}
+  function render(t,visible,g){
+    const art=fetchArt(t.i)
+    g.drawImage(art||t.city,-71,-109,142,126)
+    g.shadowBlur=g.shadowOffsetY=0
+    // Only ambient decoration is shown for a capital still in the fog.
+    const observed=visible&&mode==='play'
+    const own=observed&&t.i===me
+    const fraction=observed&&t.max?t.hp/t.max:1
+    const active=own&&t.i!==0
+    const left=active?Math.max(0,(t.ready||0)-time):0
+    const recharge=active?stats.get(t.i)?.period||0:0
+    const charge=left===0?1:recharge>0?Math.min(1,Math.max(0,1-left/recharge)):0
+    drawStronghold(g,{faction:t.i,color:t.light,unique:!!art,active,charge,
+      damaged:fraction<=.30?2:fraction<=.60?1:0,
+      healing:own&&stats.get(t.i)?.glow>time,flash:observed?t.flash||0:0,
+      clock:time||0,zoom:cam.k,moving:!reduced?.matches})
+  }
+  function describe(host){
+    const card=document.createElement('details')
+    card.className='hall-seat'
+    const label=document.createElement('summary'),hero=teams[me]
+    label.textContent=hero.name+' · '+copy.names[me];card.append(label)
+    const imageWrap=document.createElement('div')
+    const scene=surface(316,280),g=scene.getContext('2d')
+    const speech=document.createElement('p')
+    speech.textContent=copy.lines[me]
+    const hint=document.createElement('small')
+    hint.textContent=copy.rule
+    function refresh(){
+      if(!card.open)return
+      const art=image(hero)
+      if(!art)return
+      g.clearRect(0,0,316,280)
+      g.drawImage(art,0,0,316,280)
+    }
+    repaint=refresh
+    card.ontoggle=refresh
+    scene.setAttribute?.('aria-hidden','true')
+    imageWrap.append(scene,speech)
+    card.append(imageWrap,hint);host.append(card)
+  }
+  return {reset,update,image,render,describe}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
@@ -21239,7 +21449,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -21603,6 +21813,7 @@ engineers.update(dt)
 watch.scan()
 owner=crownOwner;recordProgress(dt)
 for(let t of teams){
+t.flash=Math.max(0,(t.flash||0)-dt)
 if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+decrees.repair(t)}
 if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
@@ -21612,10 +21823,13 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-honors.sample();lookout.update();election.update(dt)
+honors.sample();citadels.update()
+const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
+const decided=!live.includes(teams[me])||live.length===1
+// Count only one victory, even if the final assault coincides with the ballot.
+if(!decided){election.update(dt);if(election.result()<0)lookout.update()}
 chronicle.capture()
-let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
-if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
+if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
 endStory(won,'战斗用时 '+$('clock').textContent+'　排名第 '+(won?1:live.length+1)+' 名');return}
 
@@ -21717,7 +21931,7 @@ c.save();c.translate(x,y)
 oval(6,5,65,21,'#111a2499')
 if(t.hp||!visible){
 c.shadowBlur=8;c.shadowColor='#101417aa';c.shadowOffsetY=4
-c.drawImage(t.city,-71,-109,142,126);c.shadowBlur=c.shadowOffsetY=0
+citadels.render(t,visible,c);c.shadowBlur=c.shadowOffsetY=0
 }else for(let j=-3;j<=3;j++)oval(j*9,Math.cos(j)*6,11,6,'#544939')
 let factor=Math.max(1,.84/cam.k);c.translate(0,12);c.scale(factor,factor);c.translate(0,-12)
 const cityLabel=(i==me?'◆ ':'')+names[i]+(visible&&!t.hp?' · 废墟':'')
@@ -33739,7 +33953,7 @@ function makeMarchChart(canvas,place,ui){
     bg.drawImage(shroud,0,0,W,H)
     for(const t of teams){
       if(seen(t)&&!t.hp)continue
-      bg.drawImage(t.city,t.x-83,t.y-116,166,144)
+      bg.drawImage(citadels.image(t),t.x-83,t.y-116,166,144)
       bg.fillStyle=t.light;bg.fillRect(t.x-63,t.y+18,126,8)
     }
     for(const p of camps){
@@ -34172,7 +34386,7 @@ const chronicle=(()=>{
     function tint(i){return teams[i]?.light||'#c0c7c8'}
     for(const t of teams){
       if(!frame.hp[t.i]){dot(t.x,t.y,11,'#562f36','#dea890');continue}
-      g.drawImage(t.city,t.x*.5-42,t.y*.5-62,84,78)
+      g.drawImage(citadels.image(t),t.x*.5-42,t.y*.5-62,84,78)
       g.fillStyle='#0e1627';g.fillRect(t.x*.5-46,t.y*.5+11,92,11)
       g.fillStyle=t.light;g.fillRect(t.x*.5-44,t.y*.5+13,88*frame.hp[t.i]/t.max,7)
     }
@@ -37417,6 +37631,7 @@ const election=(()=>{
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
     lookout.settings(b)
     ballotPrints.link(b)
+    citadels.describe(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
   }
@@ -38191,6 +38406,203 @@ const lookout=(()=>{
     entry.onclick=inspect;$('detail').prepend(entry)
   }
   return {update,draw,reset,settings,inspect}
+})()
+
+// Functional overlays use world coordinates, so they stay attached to the
+// lower walls at every zoom level. There are no new hit targets here.
+function drawStronghold(g,{faction,unique,damaged,healing,flash,charge,active,clock,color,zoom,moving}){
+  const tau=Math.PI*2,t=moving?clock:0
+  const fine=zoom>=.76
+  function spot(x,y,w,h,tint){
+    g.fillStyle=tint;g.beginPath();g.ellipse(x,y,w,h,0,0,tau);g.fill()
+  }
+  function stroke(pts,c,w){
+    g.beginPath();g.moveTo(pts[0],pts[1])
+    for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1])
+    g.strokeStyle=c;g.lineWidth=w;g.stroke()
+  }
+  function star(x,y,k,hue){
+    g.beginPath();g.moveTo(x,y-k);g.lineTo(x+k*.22,y-k*.2);g.lineTo(x+k*.8,y)
+    g.lineTo(x+k*.18,y+k*.22);g.lineTo(x,y+k);g.lineTo(x-k*.18,y+k*.22)
+    g.lineTo(x-k*.8,y);g.lineTo(x-k*.22,y-k*.2)
+    g.fillStyle=hue;g.closePath();g.fill()
+  }
+  function shine(x,y,r,c){
+    const grd=g.createRadialGradient(x,y,0,x,y,r)
+    grd.addColorStop(0,c);grd.addColorStop(1,'#ffffff00');spot(x,y,r,r,grd)
+  }
+  g.save();g.lineCap=g.lineJoin='round'
+  if(unique&&fine&&damaged<2){
+    if(faction===0){
+      // Water falling from the sluice beside the wooden wheel.
+      for(let j=0;j<4;j++){
+        const a=(t*1.6+j*.25)%1
+        const x=28+3*a+Math.sin(j*5),y=-17+11*a
+        spot(x,y,.85,1.4,'#c6faff')
+        spot(31+4*a,-6+.7*Math.cos(t*5+j),1.4,.64,'#e9fbff')
+      }
+    }else if(faction===1){
+      // A thread of sand falls through the neck of the Reset hourglass.
+      const q=(t*1.6)%1
+      shine(10,-86,9,'#53fafa88')
+      spot(10,-87+9*q,.75,1.5,'#e1ffff')
+      spot(10,-87+9*((q+.5)%1),.65,.92,'#ffffff')
+    }else if(faction===2){
+      // Hot copy at the printing press and a glint on the brass balance.
+      const q=(t*.6)%1
+      star(30,-99,2+Math.sin(t*2.2)*1.6,'#fff7b9')
+      if(moving&&q<.8){
+        g.save()
+        g.translate(25-4*q,-8+9*q);g.rotate(q*.55)
+        g.fillStyle='#ffeec3';g.fillRect(-3,-1.8,6,3.6)
+        g.fillStyle='#814d36';g.fillRect(-1.9,-.8,3.7,.6);g.restore()
+      }
+    }else if(faction===3){
+      for(const [x,y,offset] of [[-53,-75,0],[47,-71,3.14]]){
+        const q=2.8+Math.sin(t*2.8+offset)*2
+        shine(x,y,6+q,'#72eedd9c');star(x,y,q,'#e7ffff')
+      }
+      star(5,-98,3+Math.sin(t*3.6)*2,'#fffadc')
+    }
+  }
+  if(damaged){
+    const smoke=damaged===2?2:1
+    for(let i=0;i<smoke;i++){
+      const x=i===0?-36:34,y=i===0?-44:-35
+      if(fine){
+        for(let j=0;j<4;j++){
+          const q=(t*.46+j/4)%1
+          g.globalAlpha=.5*(1-q)
+          spot(x+16*q+Math.sin(q*8+i)*2,y-37*q,4.5+6*q,4+7*q,'#211622')
+        }
+        g.globalAlpha=1
+        shine(x,y,12,'#ff4f07b0')
+      }
+      for(let j=0;j<3;j++){
+        const a=(t*1.75+j/3+i*.58)%1
+        spot(x+3*(j-1),y-3-4*a,2.4-a,5-2*a,j===1?'#ffdf65':'#ed6827')
+      }
+      spot(x,y-2,1.7,3.1,'#fff1a2')
+    }
+  }
+  if(healing){
+    for(let j=0;j<2;j++){
+      const a=(t*.76+j*.5)%1,x=j?42:-41,y=-4-23*a
+      g.globalAlpha=.9-a*.5
+      stroke([x-2.5,y,x+2.5,y],'#74ffe0',1.8);stroke([x,y-2.5,x,y+2.5],'#74ffe0',1.8)
+    }
+    g.globalAlpha=1
+  }
+  if(flash>0&&moving){
+    g.globalAlpha=Math.min(.85,flash*5)
+    shine(0,-12,46,'#ffbea6')
+    g.globalAlpha=1
+  }
+  if(active){
+    const x=48,y=1,k=Math.min(1.6,1/Math.max(zoom,.5))
+    g.translate(x,y);g.scale(k,k)
+    spot(0,0,9,9,'#0b1726')
+    g.strokeStyle='#536780';g.lineWidth=1.5;g.beginPath();g.arc(0,0,6.9,0,tau);g.stroke()
+    if(charge>0){
+      g.strokeStyle=charge>=1?color:'#ffe69c';g.lineWidth=1.85;g.beginPath()
+      g.arc(0,0,6.9,-Math.PI/2,-Math.PI/2+tau*charge);g.stroke()
+    }
+    if(charge>=1)star(0,0,4.5,color)
+    else{
+      stroke([-2.3,-3.1,2.3,-3.1,-2.3,3.1,2.3,3.1,-2.3,-3.1],'#e9decb',1)
+    }
+  }
+  g.restore()
+}
+
+// New capitals stream independently. The existing tinted capital is always
+// available as a fallback. The old terrain, shadow and hit box are retained.
+const citadels=(()=>{
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const pictures=[],stats=new Map()
+  let repaint=null
+  const copy={"names":["听潮仓","复刻白塔","覆议院","双眸台"],"lines":["阿婆说水车转一圈只磨两斤米。臣拿三袋米做了蒸馏，才听懂她是嫌秤不准。","沙漏倒过来，刻在门上的名字会按原样回来。陛下让臣添了个例外，许人自己改名。","覆议院的大门盖了两道章。第一道批准开门，第二道专门驳回「今日不接异议」。","东镜看大军，西镜看粮仓。要是两边都蹲着同一只橘猫，臣就得重做一次识图。"],"rule":"一处火光表示城防不高于 60%，两处表示不高于 30%。己方城门亮起绿光代表刚刚修复。己方城门旁的圆环标记主动技冷却，亮星表示冷却完毕。"}
+  function reset(){stats.clear()}
+  function update(){
+    if(mode!=='play')return
+    for(const t of teams){
+      if(t.i!==me)continue
+      let record=stats.get(t.i)
+      if(!record||time<record.now){record={hp:t.hp,glow:-1,now:time};stats.set(t.i,record)}
+      if(t.hp>record.hp&&t.i===me)record.glow=time+1
+      else if(t.hp<record.hp)record.glow=-1
+      if(t.i===me&&t.ready>time&&record.until!==t.ready){
+        record.until=t.ready;record.period=t.ready-time
+      }
+      record.now=time;record.hp=t.hp
+    }
+  }
+  function fetchArt(i){
+    if(pictures[i]!==undefined)return pictures[i]
+    const tpl=$('printSources')
+    if(!tpl)return null
+    const src=tpl.content?.querySelector?.('[data-city="'+i+'"]')?.getAttribute('data-src')
+    if(!src||typeof Image==='undefined'){pictures[i]=null;return null}
+    const img=new Image()
+    pictures[i]=null
+    img.decoding='async'
+    img.onload=()=>{
+      if(!(img.naturalWidth>0&&img.naturalHeight>0))return
+      const tile=surface(456,456),g=tile.getContext('2d')
+      g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
+      const ratio=Math.min(tile.width/img.naturalWidth,tile.height/img.naturalHeight)
+      const w=img.naturalWidth*ratio,h=img.naturalHeight*ratio
+      g.drawImage(img,(tile.width-w)/2,tile.height-h,w,h)
+      pictures[i]=tile
+      if(i===me)repaint?.()
+    }
+    img.onerror=()=>{pictures[i]=null}
+    img.src=src
+    return null
+  }
+  function image(t){return fetchArt(t.i)||t.city}
+  function render(t,visible,g){
+    const art=fetchArt(t.i)
+    g.drawImage(art||t.city,-71,-109,142,126)
+    g.shadowBlur=g.shadowOffsetY=0
+    // Only ambient decoration is shown for a capital still in the fog.
+    const observed=visible&&mode==='play'
+    const own=observed&&t.i===me
+    const fraction=observed&&t.max?t.hp/t.max:1
+    const active=own&&t.i!==0
+    const left=active?Math.max(0,(t.ready||0)-time):0
+    const recharge=active?stats.get(t.i)?.period||0:0
+    const charge=left===0?1:recharge>0?Math.min(1,Math.max(0,1-left/recharge)):0
+    drawStronghold(g,{faction:t.i,color:t.light,unique:!!art,active,charge,
+      damaged:fraction<=.30?2:fraction<=.60?1:0,
+      healing:own&&stats.get(t.i)?.glow>time,flash:observed?t.flash||0:0,
+      clock:time||0,zoom:cam.k,moving:!reduced?.matches})
+  }
+  function describe(host){
+    const card=document.createElement('details')
+    card.className='hall-seat'
+    const label=document.createElement('summary'),hero=teams[me]
+    label.textContent=hero.name+' · '+copy.names[me];card.append(label)
+    const imageWrap=document.createElement('div')
+    const scene=surface(316,280),g=scene.getContext('2d')
+    const speech=document.createElement('p')
+    speech.textContent=copy.lines[me]
+    const hint=document.createElement('small')
+    hint.textContent=copy.rule
+    function refresh(){
+      if(!card.open)return
+      const art=image(hero)
+      if(!art)return
+      g.clearRect(0,0,316,280)
+      g.drawImage(art,0,0,316,280)
+    }
+    repaint=refresh
+    card.ontoggle=refresh
+    scene.setAttribute?.('aria-hidden','true')
+    imageWrap.append(scene,speech)
+    card.append(imageWrap,hint);host.append(card)
+  }
+  return {reset,update,image,render,describe}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
