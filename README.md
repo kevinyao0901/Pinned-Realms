@@ -8,6 +8,22 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.0 · Daily Gazette
+
+[**Today’s challenge**](https://kevinyao0901.github.io/Pinned-Realms/?mode=daily&lang=en) · [**今日邸报**](https://kevinyao0901.github.io/Pinned-Realms/?mode=daily&lang=zh)
+
+The laundress says a sock went missing on the ferry. The ferryman says it left of its own accord. Claude would like to question the other sock.
+
+Pick any chancellor and take a **90-second** commission. Receive a ferry shipment, control two outposts at once or hold the throne for eight seconds in total. Every day brings one shared map and objective, four different letters and three possible seals. The map changes at midnight UTC+8. Finishing after midnight still counts toward the original day.
+
+- Complete the commission to earn one seal. Finish the task by 55 seconds for a second.
+- Complete the commission and keep the capital standing until 90 seconds for the defense seal. Losing the capital ends the attempt. The normal story bonuses are disabled.
+- Tap the Gazette during battle to pause, check progress or jump to the next objective. The seven-day strip shows your highest daily score across all four chancellors. Each chancellor’s best is recorded separately on the device. Play offline with the same device clock.
+
+**每日邸报**　[点这里直接接下今天的委托](https://kevinyao0901.github.io/Pinned-Realms/?mode=daily&lang=zh&hero=claude)。每天北京时间零点，四城在同一张舆图上收到同一桩差事。选一位相国接船、同时控制两处哨站，或累计独占王座 8 秒。点战场上的邸报可暂停、查看进度和定位目标。
+
+办妥委托得一枚印，55 秒内办妥加一枚，办妥且守住主城至 90 秒再加一枚。失守立即结算。邸报关闭常规剧情加成，独立于自由战和战役。十二则短篇各有成败两种回信，木刻插图随任务变化。成绩按相国分别保存在本机，近七日显示每天的最高成绩。
+
 **1.9.1** · Barricade orders now compare the routes to both banks and keep the chosen approach all the way through. Rematches reuse painted terrain and reset all six outposts and both barricades. Loading a map updates the web address.
 
 **1.9.1**　部队会比较两岸的实际路程，固定破障方向。原图再战复用地形绘制结果，复原六座哨站和两道石障。载入编号后刷新网页也能回到该图。
