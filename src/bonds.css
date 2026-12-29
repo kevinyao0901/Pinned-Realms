@@ -1,16 +1,14 @@
-#bonds{background:#412b40;color:#ffcae1;border-color:#835970}
+#bonds{background:#243d4b;color:#bce4e6;border-color:#567f8d}
 #headerbar{flex-wrap:wrap}#headerbar button{padding:6px 9px}
-#bar .bondScore{font:600 12px/1.2 system-ui;letter-spacing:0;display:inline-block;color:#ffbdd9;padding-right:6px}
-#bondToast{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);top:16%;padding:5px 12px;border-radius:7px;background:#331c35eb;color:#ffd6e5;border:1px solid #bc839c;max-width:94%;width:max-content;font-size:13px;text-align:center}
 .affGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;line-height:1.5;margin:10px 0}
 .affCard{border:1px solid #ffffff27;background:#0002;padding:10px;border-radius:9px;color:#becadf}
-.affCard b{color:var(--t);font-size:14px}.affCard strong{display:block;color:#ffd3de;font-weight:500}
+.affCard b{color:var(--t);font-size:14px}.affCard strong{display:block;color:#efcf94;font-weight:500}
 .meter{border-radius:4px;background:#070e1e;height:5px;margin:6px 0 8px}.meter i{height:100%;border-radius:inherit;display:block;background:var(--t)}
 .events{padding:0 8px;font-size:13px;max-height:20vh;overflow:auto;background:#101a2a99;border-radius:6px}
-.events p{margin:4px 0}.events p:first-child{color:#ffc7dc}
+.events p{margin:4px 0}.events p:first-child{color:#efcf94}
 #panel:has(.affGrid):not(.epilogue){width:min(560px,94vw);padding:18px}
 .guide{font-size:13px;color:#d1dff2;line-height:1.65;margin:6px 0}
-#barView #changeLine{white-space:nowrap;color:#ffd1de}
-#switchEdition{color:#e3bfcd;display:block;text-align:right;font-size:12px;margin:6px 0 0}
-@media(max-width:600px){.affGrid{gap:5px}.affCard{padding:7px}#barView{flex-wrap:wrap}#bondToast{font-size:12px;top:18%}}
+#barView #changeLine{white-space:nowrap;color:#efcf94}
+#switchEdition{color:#efcf94;display:block;text-align:right;font-size:12px;margin:6px 0 0}
+@media(max-width:600px){.affGrid{gap:5px}.affCard{padding:7px}#barView{flex-wrap:wrap}}
 footer #switchEdition{margin:0;white-space:nowrap;font-size:11px;text-align:center}footer{gap:5px;flex-wrap:wrap}

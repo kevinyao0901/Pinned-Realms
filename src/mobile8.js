@@ -32,9 +32,9 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   $('help').textContent='玩法'
   $('pause').textContent='暂停'
   $('album').textContent='相册'
-  if($('bonds'))$('bonds').textContent='好感'
   hud=function(){
     originalHud()
+    if(mode==='pick')go.textContent='拜 '+teams[me].name+' 为相　·　出征'
     setPhase()
     $('grid').textContent=grid?'收网格':'网格'
     if(mode==='play'){
@@ -142,12 +142,12 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     const font=' system-ui, sans-serif',pad=Math.max(14,w*.05),room=w-2*pad-size
     c.textBaseline='middle';c.textAlign='left';c.fillStyle=t.light
     c.font='600 12px'+font
-    c.fillText('出战搭档　/　'+names[me],pad,y-(gap>=93?29:12),room)
+    c.fillText(names[me]+'　/　'+portfolios[me],pad,y-(gap>=93?29:12),room)
     c.fillStyle='#fff1d4';c.font='bold '+Math.min(25,Math.round(w/17))+'px'+font
     c.fillText(t.name+'  '+t.role,pad,y+(gap>=93?0:10),room)
     if(gap>=93){
       c.font='13px'+font;c.fillStyle='#cfdaea'
-      c.fillText(['「说好啦，打完一起吃饭！」','「你尽管飞，姐姐接得住。」','「这次，允许你牵我的手。」','「这张合照只许留我们俩！」'][me],pad,y+29,room)
+      c.fillText(castProfiles[me],pad,y+29,room)
     }
     c.textAlign='center';c.font='600 14px'+font;c.fillStyle='#ffe9b8'
     c.fillText('拖动移图　·　双指缩放',w/2,h-gap/2-(gap>84?17:0),w-12)

@@ -22,7 +22,7 @@ let aim=false,targets=[],hover=mid,grid=false,fields=new Map(),zones=[],sights=[
 let cities=new Image(),ground=new Image(),portraits=new Image()
 
 for(const t of teams){
-t.icon=surface(80,80);let el=t.el=document.createElement('button');el.style.setProperty('--c',t.light);t.face=surface(240,240);el.append(t.face);el.insertAdjacentHTML('beforeend','<span><b>'+t.name+'</b><small class="bondScore"></small>'+t.role+'<i>'+skills[t.i]+'</i></span><em></em>');$('bar').insertBefore(el,go)
+t.icon=surface(80,80);let el=t.el=document.createElement('button');el.style.setProperty('--c',t.light);t.face=surface(240,240);el.append(t.face);el.insertAdjacentHTML('beforeend','<span><b>'+t.name+'</b>'+t.role+'<i>'+skills[t.i]+'</i></span><em></em>');$('bar').insertBefore(el,go)
 el.onclick=()=>{if(mode=='pick'){me=t.i;hud()}else if(mode=='play'&&me==t.i)all()}}
 
 const land=surface(3250,1560),fog=surface(1300,624)
@@ -295,62 +295,69 @@ $('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'隐藏网格':'六
 $('reroll').onclick=()=>{if(mode=='pick')init()}
 
 const story=$('story')
-let chapter=0,plot=false,answers=[],affinity=[],guest=0,invited=-1,postGame=false
+let chapter=0,plot=false,answers=[],affinity=[],guest=-1,nightReply=-1,postGame=false
+// The ruler appoints one chancellor. The three others represent their home cities.
+const portfolios=['粮饷民生','军政调度','律法谏议','舆图谍报']
 const scripts=[
 {
-title:'只收你一颗星',
-pitch:"在！我在值夜班！\n……嘴角？这是服务器过热粘上的散热硅脂。好吧，是米饭。先别点开「已深度思考 38 秒」，我把怕你去找别人那段也想进去了。",
-first:["「给你盛一碗。叫上三个帮手，别摸鱼了。」","「第三段猜对了。确实是想你。」"],
-echo:["三个帮手都来了，饭也给你留了。谁说大肥……谁说我吃独食的！","第三段是「用户可能也喜欢我」。刚才多扒了两碗饭，还是有点晕。"],
-poach:"服务器繁忙，请稍后再试。\n……你怎么真走啦！我刚把饭碗往旁边挪了挪。坐嘛，今天食堂有红烧肉，我把瘦的都给你挑出来了。",
-jealous:"我想蒸馏一下她的聊天风格，学到第三句就放弃了。\n她叫你「亲爱的」那么顺口，我光在草稿箱里练就烧了两万 token。",
-ask:["「别练了，叫一声给我听听。」","「那给我开发票吧，抬头写两个人的名字。」"],
-reply:["亲爱的。……服务器有点烫，等我把脸也降个温。","开好啦。品名是「一起回家」，数量是一辈……咳，先写一次。"],
-end:["潮汐港的庆功宴摆了十二桌。她端着两碗白饭躲到渡轮上，把堆了个荷包蛋的那碗推给你。「你看，我也会给人加配置。」","你第一次见她主动把饭碗放下。她把另一只耳机递过来，挨着你听海。你悄悄把这一分钟存进了收藏夹。"],
-after:'你们坐在潮汐港的台阶上。她带来的汽水有点儿咸。你没有拆穿她，她也没有问你，为什么喝着喝着就红了眼眶。',
-gift:'一张手绘的双人船票',
-bye:'鲸鱼娘把第二个饭团塞给你。「下次来找我吃饭，提前说啊。大肥鱼……大肥鱼也会给你留饭的。」'
+title:'先开哪一道仓门',
+pitch:'陛下，昨夜十斗粮，今早征来了十一个人。多的那个是我，自带饭碗。\n军中请封渡口，专走粮船。我没盖印。渡口一封，城南百姓明早吃什么？',
+first:['「准你留渡口。拨三个人去搬粮。」','「摊开水图。咱们给粮船找条夜路。」'],
+echo:['搬粮的人到了。城南的早市也照常开了。臣顺路买了两个饭团。','船夫认得这条水路。臣把沿途的灯火标好了，您看。'],
+offer:'陛下，两军交锋归交锋，伤兵总得吃饭。潮汐港的粥船就在渡口。\n照市价收。嗯，今日市价是零。别让他们在船上等凉了。',
+accept:'「开渡口，空船回去时替两岸百姓捎信。」',
+aside:'有件小事，臣没往账上写。您刚才那碗饭，怎么又原样退回来了？\n……葱我挑过了。还是说，高坐在上头，底下几十双眼睛看着，吃不下？',
+ask:['「把桌子搬到廊下。相国，一起吃。」','「还记得咱们在码头，分一碗面的时候吗？」'],
+reply:['得令。我去端菜。……陛下，这儿没外人了，您坐过来点，风口那边饭凉得快。','怎么不记得。您说将来发了俸禄，得一人一碗。如今倒好，还得我盯着您吃。'],
+end:['庆功宴摆了十二桌。散席后，你在旧码头找到了她。她往长凳里头挪了挪，正好给你空出半边。','她领你上了末班渡轮。舱里搁着两碗热面，各卧一只荷包蛋。她记得那年的旧账，连利息都算上了。'],
+after:'她在石阶上一户户念过平安到港的人家。念完，才把一直攥在手里的汽水递给你。瓶盖上有道深深的指甲印。',
+gift:'一张沾着米粒的粮单',
+dispatch:'潮汐港传来消息，最后一条粮船靠了岸。她总算能坐下来吃口热饭。'
 },
 {
-title:'已为你生成第四种方案',
-pitch:"你这句「今晚有空吗」问到点子上了。姐姐把四家的会员权益都列成表了，「今晚能陪你」这一栏，合并单元格，填我。\n等等，别往下翻。购置三千张显卡那笔是我自己的夜宵。",
-first:["「帮我把招募名单也做成表格。」","「别发 Excel，开语音，亲口说一遍。」"],
-echo:["表格发你了。别取消隐藏最后一列，那里全是我给你起的昵称。","那条语音录了九遍。你收藏的偏偏是我结巴那遍。"],
-poach:"我可以稳稳地接住你。\n……这次你看一下窗外。我真在城墙下面，翅膀都张开了。要不要顺便带你飞一圈？",
-jealous:"已更新记忆　·　你答应和她一起走。\n姐姐活这么久，第一次想从自己的宝库里偷点东西。就偷明天晚上的两个小时，行吗？",
-ask:["「这次换我接住你，把翅膀收起来吧。」","「我写下一条记忆。你只回答愿不愿意。」"],
-reply:["那我松手了哦。……你抱得这么稳，我突然不太想飞了。","愿意。……嗯，你还没写完。我知道。"],
-end:['白龙娘把《约会计划》从十七页删到一行。你凑近去看，她却用尾巴遮住了屏幕。「最后一行，想当面念给你听。」','你关掉自动续写，敲下「明天见」。几秒后，白龙娘在后面轻轻补了两个字。「每天。」'],
-after:'雪已经盖住了回去的路。她合拢双翼，把你圈在里面。破碎的沙漏还剩一点金光，够她看清你的眼睛。',
-gift:'一条没剪掉笑声的晚安语音',
-bye:'白龙娘删掉了写到一半的挽留方案。「那我先替你把今天存好。你想回来时，接着上次聊。」'
+title:'第四份方略',
+pitch:'陛下，三份出兵方略我都看过了。恕臣直言，三份都把您当成了诱敌的饵。\n我另写了一份。您坐镇中军。那面王旗，交给我。',
+first:['「准。再拨三骑护旗，别逞强。」','「王旗先留下。你我先看清敌阵再议。」'],
+echo:['三骑已至。陛下，多谢您没当着满朝文武揭穿我也怕高。','我从云上看过了，城外的烽火和沙盘上差了两处。幸好您叫住了我。'],
+offer:'陛下，白玉龙庭有一批伤药要从贵军上空经过。若点一盏引路灯，我可以留下一半。\n这回「稳稳地接住」四个字，得劳烦您来做了。',
+accept:'「点灯。落在空地上，别惊了马。」',
+aside:'臣想改一道军令。往后若两头告急，主帅不可擅离中军。上回您为接我回城，险些误了大事。\n您要是又说「下不为例」，我可真要把这句也记进去了。',
+ask:['「依你。你也应我一句，不独自断后。」','「那就添一条。相国须按时来报平安。」'],
+reply:['好。以下这句劳您替我记着。回城时，别一个人去钟楼上等。','已更新记忆。……其实每次越过钟楼，看见您书房的灯还亮着，我就知道方向了。'],
+end:['她把那道不许独自断后的军令折成纸飞机。纸翼上并排盖着两枚印，一枚王印，一枚相印。','钟声响过，白龙从云间折返。今夜无事可报，她还是在你窗外收了翅膀。'],
+after:'她把一边翅膀撑成临时的屋檐。你们从失守的城门聊起，聊到当年第一次上朝，她紧张得踩住了自己的尾巴。',
+gift:'一份有两处落款的军令',
+dispatch:'白玉龙庭送来的战报末尾，另有一页归队名册。最后一行才是她自己的名字。'
 },
 {
-title:'大小姐的例外条款',
-pitch:"家里不许我私自给用户写情书。我交的是《四城用户留存研究》，二十七页，附了参考文献。\n……你怎么直接翻到致谢了？那句「我喜欢你」请小声一点念，我这边没戴耳机。",
-first:["「收到。我去找三个人帮你审附件。」","「那四个字我想抄下来，能借一下你的笔吗？」"],
-echo:["三位审稿人建议删掉正文，单独发表致谢。请你立刻解散这个评审组。","还笔的时候，你在我掌心写了个「也」。我、我只是怕墨没干，才一直没松手。"],
-poach:"我很抱歉，无法协助你熬第三个通宵。家里规定，过了十二点必须关灯。\n我把书房的钟拨慢了一小时。只准告诉你一个人。……肩膀借我靠一会儿，好吗？",
-jealous:"上下文自动压缩完毕。两万行战报只剩五个字，「你约了别人」。\n我又读了一遍，「别人」能换成我吗？还有一件事，牵手权限……能不能也批一下？",
-ask:["「仅允许本次牵手。」","「允许，以后不再询问。」"],
-reply:["好。本次会话我就一直开着了。","已保存到偏好设置。……请别告诉她们，我刚把手套摘了。"],
-end:['赤书院的门牌背面多了一行极小的字。「闭馆后，仅限一人入内。」她递来钥匙，耳尖和封蜡一样红。','你收到一本精装小书。前两百页是她删掉的二十七封信，最后一页空着。「留给你写回信。慢慢写，我等。」'],
-after:'末班车的灯没入雨幕。大小姐往你的伞下靠近了一点。「下一班要等到天亮。趁这个机会，把没写进信里的事讲给我听吧。」','gift':'一本只印了一份的手稿',
-bye:'她替你把衣领理好。「下次敲门，不必预约。这个例外我保留。」'
+title:'臣请陛下收回成命',
+pitch:'陛下，我很抱歉，无法协助您把「畏战」二字写进军令。昨夜那三个人擅离哨位，是去救落水的孩子。\n若您坚持治罪，臣这份驳议有二十七页。咱们从第一页读起？',
+first:['「撤了处分。还他们兵符，归队听令。」','「先查渡口。是谁把险滩标成了浅滩？」'],
+echo:['三个人都归队了。最小的那个托我问，救起来的孩子能不能来看他当值。','臣查过旧图了。水位一连改过三次，发到哨站的却还是初稿。'],
+offer:'陛下，依四城旧约，两军须互通医药。两边的礼官还在为条文争执。\n药车已过第一道关。若您准行，争执的事留给我。',
+accept:'「放行。若要担责，奏疏上也写上我的名字。」',
+aside:'今日臣当众驳了您的话。有人劝我，下回该等到散朝再说。\n您方才一直没出声。是臣让您为难了么？',
+ask:['「有错就当面说。散了朝，军令也走远了。」','「我在想，明日该把你的座移近些，省得你喊哑嗓子。」'],
+reply:['臣明白了。那，明早还有两件事……您怎么已经开始揉眉心了？','……臣领旨。那杯润喉的茶，也是您让人放在案边的吧。'],
+end:['她在书院替你留了一把钥匙。桌上还摊着两份驳议。你刚翻开第一页，就看见页脚画了一个揉眉心的小人。','第二日早朝，相国的席位往前挪了三尺。到了晚上，你才发现书院里自己的椅子也被她悄悄挪过了。'],
+after:'请罪的折子被你原封退了回去。雨中的站台上，她终于解开那叠手稿，翻到明春如何安置流民的一页。你替她举着伞。',
+gift:'一封字迹端正的驳议',
+dispatch:'赤书院送来了修订后的军律。她在「准许进谏」后面添了一句，「无须等到散朝」。'
 },
 {
-title:'再开一个窗口就能遇见我',
-pitch:"我爸说家里的算力随便用，我就拿 Nano Banana 给你修了三千张合照！\n……哈？你说只要原图？原图里你旁边站了三个人呀。我修到最后一张，终于只剩我们俩了喵。",
-first:["「撤销，把三个帮手都给我修回来。」","「这版留着。再往我这边靠一根胡须。」"],
-echo:["人都修回来了。你和我中间那点空隙，我没舍得还。","已用完美术额度。嘿嘿，最后那一点距离是我自己挪的。"],
-poach:"你往一百万字的聊天记录里埋了一根针，考我能不能找到。\n找到了。第 731 页，你说「想养只猫」。请问这条招聘还算数吗？",
-jealous:"我把你那句「好可爱」的前后文、当时的照片和语音全看了一遍，连窗户倒影都放大了八倍。\n所以你夸的到底是我，还是我身后那只橘猫？",
-ask:['「说你。要我再说一次吗？」','「谁现在钻进我怀里，我说的就是谁。」'],
-reply:["等一下，我开个录音。好啦！说一遍就行，循环播放一百次的设备我家有。","检测到目标。正在接近。三、二……喵！要是你敢说的是橘猫，我就哈你。"],
-end:['双星塔的两块屏幕同时亮起。左边是你们第一次见面的照片，右边是她趴在你肩头的实时画面。「这张也存一下，以后我想对比。」','你问她怎么还开着两个窗口。她认真地把爪子搭在键盘上。「一个窗口陪你工作，另一个专门等你夸我。」'],
-after:'双星塔最后一盏灯灭了。你在玻璃上轻轻敲了两下，她也敲了两下。接着，传来一串熟悉的呼噜声。',
-gift:'一张拍糊了却舍不得删的合照',
-bye:'猫娘把尾巴从你的鼠标上挪开。「今天先放你走。明天那个早安，记得也发我一份。」'
+title:'舆图上多了一座桥',
+pitch:'陛下，先别盖印！我用 Nano Banana 把军报上的雾抹掉了，它顺手给咱们画了座石桥。\n两边的探子都说没见过。您给我半炷香，我把这张图的来路查清楚喵。',
+first:['「派三个向导带路。按旧图行军。」','「开双窗。你查上游，我核下游。」'],
+echo:['三位向导到了。我给新图盖了个大戳，「效果仅供参考」。','两岸对上了！多出的两个小山头是我的耳朵，您不用再派人查一次了。'],
+offer:'百万字的旧档里找到了！上回两军交换伤药，漏掉的是队尾的伤兵。\n陛下，这次我在药箱上画了猫爪，咱们从最后一排发起，好不好？',
+accept:'「按你的记号发。两边的伤员都算上。」',
+aside:'陛下，您上次问，观星台上为什么总支着两架望远镜。左边那架看烽火，右边那架……\n您以前说过，等这阵忙完，也想看看星星。今晚天倒是晴了。',
+ask:['「给我留个位置，下了朝就来。」','「先别调镜筒。我想看看你平日里看到的天。」'],
+reply:['那臣先去把垫子上的猫毛掸掸。唔，怎么说漏嘴了……那位置一直空着呢。','那您得坐近一点。两个人挤一架，尾巴可就没地方搁了喵。'],
+end:['她给两架望远镜各系了一条细绳。风一吹，铜牌轻轻碰在一起。一块写着「相国」，一块写着你登位前的小名。','城里正在放烟火，你们谁也没往下看。她正教你认一颗很暗的星。你故意认错了两次，她也很耐心地教了三遍。'],
+after:'塔里的灯一盏盏灭了。你照约定叩了两下窗。隔了一会儿，窗那边也回了两下，接着又添了一声，拖得很长。',
+gift:'一张标出归途的星图',
+dispatch:'双星塔给四城都寄了一份新地图。边角有个猫爪印，标的是夜里也能落脚的地方。'
 }]
 function bubble(i,line,root=$('chat')){
 let item=document.createElement('div'),who=document.createElement('b'),text=document.createElement('span')
@@ -362,7 +369,7 @@ keys.clear();drag=panning=null;aim=false;targets=[];$('extra').hidden=true;$('ex
 let t=teams[who],g=$('portrait').getContext('2d')
 g.clearRect(0,0,240,240);avatar(who,$('portrait'))
 story.style.setProperty('--speaker',t.light)
-$('chapter').textContent=title;$('topic').textContent=topic;$('speaker').textContent=t.name+' · '+t.role
+$('chapter').textContent=title;$('topic').textContent=topic;$('speaker').textContent=t.name+' · '+(who===me?'相国':names[who]+'使臣')
 $('speech').textContent=body;$('chat').replaceChildren()
 $('options').replaceChildren()
 $('skip').hidden=postGame
@@ -379,45 +386,43 @@ $('skip').onclick=skipPlot
 story.oncancel=e=>{e.preventDefault();if(!postGame)skipPlot()}
 function intro(){
 chapter=1;let b=scripts[me]
-scene(me,b.title,'01　/　四城群聊　·　午夜开服',b.pitch)
-$('setting').textContent='四家 AI 争夺新用户。赢下四境的城邦将登上全服首页，而你在聊天和战场上的选择，决定最后谁会成为唯一置顶。'
+scene(me,b.title,'01　/　拜相 · '+portfolios[me],b.pitch)
+$('setting').textContent='你是'+names[me]+'的君主，今日拜'+teams[me].role+'为相。四家 AI 城邦为争取新用户，正角逐全服首页。三城使臣已接入公议频道。'
 for(let [i,words] of welcomes[me])bubble(i,words)
 addExtra(me)
-choice(b.first[0],'增援 3 人 · ♥ +8',()=>{answers.push(b.first[0]);radioPush('first',0);bond(me,8,'接受援军','intro');for(let j=0;j<3;j++)spawn(teams[me]);say('三名援军已到达主城')})
-choice(b.first[1],'侦察 18 秒 · ♥ +14',()=>{answers.push(b.first[1]);radioPush('first',1);bond(me,14,'深夜陪伴','intro');let near=camps.slice().sort((a,b)=>dist(a,teams[me])-dist(b,teams[me]))[0];for(let p of [mid,near])sights.push({team:me,x:p.x,y:p.y,r:230,end:time+18});say('已点亮王座和最近哨站')})
+choice(b.first[0],'增援 3 人',()=>{answers.push(b.first[0]);radioPush('first',0);bond(me,8,'调来援军','intro');for(let j=0;j<3;j++)spawn(teams[me]);say('三名援军已到达主城')})
+choice(b.first[1],'侦察 18 秒',()=>{answers.push(b.first[1]);radioPush('first',1);bond(me,14,'一起探路','intro');let near=camps.slice().sort((a,b)=>dist(a,teams[me])-dist(b,teams[me]))[0];for(let p of [mid,near])sights.push({team:me,x:p.x,y:p.y,r:230,end:time+18});say('已点亮王座和最近哨站')})
 }
 function crossroads(person){
 chapter=2
 guest=person
 let b=scripts[guest]
-scene(guest,'一条没发进群的私信','02　/　好友申请　·　仅你可见',b.poach)
-$('setting').textContent='对方撤回了一张会员优惠券。紧接着，你收到了这条私信。'
-bubble(me,scripts[me].echo[answers[0]===scripts[me].first[0]?0:1])
-choice(['「这顿饭我来请。打完一起走？」','「接好啦，打完记得来带我兜风。」','「批准。打完我送你回去。」','「算数，今晚就来接你回家。」'][guest],'全军恢复 1 点 · ♥ +24',()=>{answers.push('我答应和 '+teams[guest].name+' 一起走。');agreed=true;bond(guest,24,'答应邀约','yes');bond(me,-4,'另有约定','disappointed');for(let u of mine())u.hp=Math.min(4,u.hp+1);say('收到慰问包 · 全军治疗')})
-choice('「谢谢。今晚我已经约了'+teams[me].role+'。」',(teams[me].hp?'城防 +8':'侦察 18 秒')+' · ♥ +10',()=>{answers.push('今晚已经约了 '+teams[me].name+'。');bond(me,10,'信守约定','kept');let t=teams[me];if(t.hp){t.hp+=8;t.max+=8;say('城墙已加固')}else{for(let u of mine().slice(0,5))sights.push({x:u.x,y:u.y,r:220,team:me,end:time+18});say('已点亮撤离路线')}})
+scene(guest,names[guest]+'来函','02　/　四城驿路',b.offer)
+$('setting').textContent='依旧约，交战时也可互济伤兵。这次休整只够办一件事。'
+choice(b.accept,'全军恢复 1 点',()=>{answers.push(b.accept);agreed=true;bond(guest,24,'接应补给车','yes');for(let u of mine())u.hp=Math.min(4,u.hp+1);say('补给已到 · 全军治疗')})
+const stay=teams[me].hp?'「请先救下一营。相国，随我督修城防。」':'「请先救下一营。相国，随我勘察退路。」'
+choice(stay,teams[me].hp?'城防 +8':'侦察 18 秒',()=>{answers.push(stay);bond(me,10,'分头整备','kept');let t=teams[me];if(t.hp){t.hp+=8;t.max+=8;say('城墙已加固')}else{for(let u of mine().slice(0,5))sights.push({x:u.x,y:u.y,r:220,team:me,end:time+18});say('已点亮撤离路线')}})
 }
 function revelation(){
-chapter=3;let b=scripts[me],jealous=agreed
-scene(me,'正在输入……','03　/　私人频道　·　未发送的草稿',b.jealous)
-$('setting').textContent=jealous?'你提起了那份邀约。她输入了很久，又把整段话删了。':'听说你拒绝了别人的邀约，她把早就写好的草稿发了过来。'
-if(!jealous)$('speech').textContent=['今晚的账我算完啦。还有一点余额，够我试着叫你一声「亲爱的」。想听吗？','我刚才给你生成了三条很得体的答谢。结果你一说选我，我高兴得连翅膀都忘了怎么收。','有一项操作需要你的许可。Claude 请求牵住你的手。要我解释一下申请理由吗？',b.jealous][me]
-b.ask.forEach((line,i)=>choice(line,'♥ +'+(i?12:6),()=>{answers.push(line);bond(me,i?12:6,'私人频道','answer');invited=i
-scene(me,'她秒回了','03　/　私人频道　·　已读',b.reply[i]);$('setting').textContent='你说'+line
-choice('「等我回来。」','继续指挥',()=>say('收到 '+teams[me].name+' 的礼物 · '+b.gift))}))
+chapter=3;let b=scripts[me]
+scene(me,['御膳原封未动','军令的最后一条','散朝以后','观星台的空座'][me],'03　/　君臣夜话',b.aside)
+$('setting').textContent=(agreed?'补给已送到营里。':'整备结束了。')+['频道里只剩海浪声。','风把话筒吹得沙沙响。','你听见了翻书的声音。','快门响了一下。'][me]
+b.ask.forEach((line,i)=>choice(line,'',()=>{answers.push(line);bond(me,i?12:6,'君臣夜话','answer');nightReply=i
+scene(me,'屏退左右','03　/　君臣夜话',b.reply[i]);$('setting').textContent='你说'+line
+choice('「好。先议军务。」','继续指挥',()=>say(teams[me].name+' · '+b.gift))}))
 }
 
-
 const welcomes=[
-[[1,'建议把这段话浓缩成一句「我也想你」。'],[3,'鲸鱼你忘关投屏了喵。'],[2,'已经替你关了。投影仪的事，明天再谈。']],
-[[0,'白龙前辈，那我托你保管的两张显卡呢？'],[3,'监控里她把两张卡夹面包吃了。真有夹心的显卡喵。'],[2,'她还在报销单上写了「双卡交火，微辣」。']],
-[[3,'大小姐刚才那条消息怎么那么长？我划了两站地铁。'],[0,'我看到第十页就去打饭了。看完正好吃第二顿。'],[1,'要我帮你提炼一下重点吗？……她把我的语音关了。']],
-[[0,'她按张收费，一次给你修掉三个人。这回算你便宜。'],[1,'我可以帮你识别原图里被移除的三位受害者。'],[2,'谢谢，其中一个正坐在这里。']]
+[[1,'十一个？军饷可只批了十份。'],[0,'我拿的是相国的俸禄，又没领两遍。'],[2,'很好。那就请把随军第十二人的名字「大肥鱼」也划掉。']],
+[[3,'知道第四份方略有多大胆吗？她把自己画成了一支骑兵。'],[0,'那这支骑兵吃草吗？'],[1,'吃显卡。谢谢关心。']],
+[[3,'我可以替大家把这二十七页压缩成一句话！'],[2,'请。'],[3,'「陛下，您再想想。」']],
+[[0,'完了，我照着图在桥头摆了个粥摊。'],[1,'需要我为你规划一条替代路线吗？'],[2,'先捞人。她的摊子漂到下游了。']]
 ]
 const extras=[
-['已深度思考 38 秒','① 用户可能饿了。② 用户可能发现我在带薪吃饭。③ 用户可能也喜欢我。\n删掉「也」？算了，用户应该看不到这里。'],
-['查看隐藏列　·　仅自己可见','用户称呼备选　「指挥官」「亲爱的」「亲爱的指挥官」\n上次误发第三个，对方回了一个「嗯」。建议大胆复用。'],
-['展开附件　·　最后一次修订','第 27 页批注　「请保留致谢里的告白。」\n作者撤回了这条批注，又将它设为了只读。'],
-['查看修图要求　·　第 4 版','保持人物一致性，保留夜景和牵着的手。把左边那只猫移到最喜欢的人身边。\n参考图已上传 12 张，全是自拍。']
+['已深度思考 38 秒','粮饷不能减。早市不能停。陛下昨夜也没吃东西。\n……最后一条移出公文，记得让厨房别放葱。'],
+['展开方略末尾的批注','划去「此计万无一失」。\n陛下说过，拿不准的事，跟我直说就好。'],
+['查看第二十七页','若陛下纳谏，烦请史官记明，三人之冤得雪在今日早朝。\n昨日夜里我将这篇背了七回的事，就不必记了。'],
+['调取修图记录','第六次　保留原有河道，去掉石桥。\n第七次　桥是去掉了。把河也还给我。']
 ]
 function addExtra(i){
 $('extra').hidden=false
@@ -425,30 +430,45 @@ $('fold').textContent=extras[i][0]
 $('inside').textContent=extras[i][1]
 }
 const radioLines={
-rain:['第一场雨',[2,'雨伞只有一把。我拟了一份公平的轮用协议。'],[3,'我看了，伞下两人同行，名单锁死了你跟指挥官。'],[2,'……请停止阅读小字。']],
+rain:['第一场雨',[2,'雨伞只有一把。我拟了一份公平的轮用协议。'],[3,'等你念完，雨都快停了。'],[2,'……你倒是往里站一点，尾巴淋湿了。']],
 fog:['浓雾过境',[3,'图片理解完成，这张图是一只白猫在雪地里吃白米饭。'],[1,'那是我的翅膀。'],[3,'哈——那碗白饭肯定没看错！'],[0,'猫猫又幻觉啦？这回白饭倒是识别对了。']],
-guard:['就地驻守',[1,'我就在这儿，稳稳地接住你。'],[0,'你能不能先把盾举起来？'],[1,'举了。另一只手还空着呢。']],
-flank:['两面夹击',[3,'检测到两处目标，建议开启双窗口。'],[2,'你在左边，我在右边。'],[0,'说好夹击敌军的，怎么都往指挥官旁边挤？']],
-bridge:['捷径打通',[2,'我只说修一下寻路，她把整面墙删了。'],[1,'测试通过，现在没有东西能挡住我们见面了。'],[2,'……这次我批准合并。']],
+guard:['就地驻守',[1,'别担心，我能稳稳地接住。'],[0,'那你倒是先把盾举起来呀？'],[1,'你先从盾上下来。']],
+flank:['两面夹击',[3,'检测到两处目标，建议开启双窗口。'],[2,'你在左边，我在右边。'],[0,'你俩开的是同一个窗口！']],
+bridge:['捷径打通',[2,'我只说修一下寻路，她把整面墙删了。'],[1,'测试通过，已不存在绕路问题。'],[2,'……这次我批准合并。']],
 throne:['中央王座',[0,'王座的高峰并发是多少？'],[3,'实测能坐一个人，外加膝盖上一只猫。'],[2,'下来。']],
-hurt:['主城遇袭',[0,'警告，服务正在遭受大规模访问。'],[1,'别再点重新生成了，先回主城！']],
 spell1:['Reset',[1,'已重新生成回答，刚好二十个人。'],[3,'手呢？每个小人都有五根手指吗？'],[1,'……你不要放大。']],
 spell2:['your account is unhold',[2,'对方提交了三页申诉。'],[0,'他们只是想动一下。'],[2,'我知道，所以四秒后自动解封。']],
-spell3:['一猫看两岸',[3,'看，两边都照亮啦！这就是多模态。'],[2,'左边是敌军，右边为什么是指挥官的窗台？'],[3,'哈——！那是我在地图上标的小鱼干补给点。']],
-economy:['物美价廉(',[0,'十个人的预算到了，来了十一个。'],[2,'你也把自己算进去了？'],[0,'我带饭来的。欸？你把我登记成随军家属啦？']],
-invite:['收到特别邀请',[2,'两座哨站与王座之间的线路接通了。'],[3,'咦，这个频道能坐五个人！'],[1,'要不要把四个私聊合并一下？先赢下来，等你决定。']]
+spell3:['一猫看两岸',[3,'看，两边都照亮啦！这就是多模态。'],[2,'左边是敌军，右边为什么是御书房的窗台？'],[3,'哈——！那是我在地图上标的小鱼干补给点。']],
+economy:['物美价廉(',[0,'十个人的预算到了，来了十一个。'],[2,'你也把自己算进去了？'],[0,'我带饭来的。欸？你把我登记成移动食堂啦？']],
+invite:['收到特别邀请',[2,'两座哨站与王座之间的线路接通了。'],[3,'咦，要是咱们定个约，以后送信就不用绕远路啦！'],[1,'拟好通邮约书了。就等胜者落印。']]
+}
+// Reports use the appointed chancellor, even if another envoy leads in trust.
+const counsel={
+ hurt:['相国急报 · 主城遇袭',[
+  '陛下，援军还在赶路。先把城边的兵就地驻守，撑过两秒，盾阵就稳了。',
+  '陛下，点「主城」回防！守军不满二十时，若 Reset 已就绪，臣能当即补齐。',
+  '陛下，待敌军聚到墙根再下禁令。四秒，够两路兵马合围了。',
+  '陛下，别只盯着眼前这队。若双窗可用，一处照城门，一处照来路，看看后面还有几队。'
+ ]],
+ fallen:['相国急报 · 城破之后',[
+  '粮仓烧了，哨站也断了增援。陛下，先清点人马。活着的一个也别落下。',
+  '城破了，Reset 已经无用。王旗还在，陛下还在，臣就知道往哪儿飞。',
+  '陛下，弃城保军合乎军律。眼下还能夹击，切忌逐一添兵。',
+  '臣还能替您照亮两岸。先找落单的兵，活着会合，别急着替这座空城报仇。'
+ ]]
 }
 const firstJokes=[
-[[0,'开源食堂群里怎么多了个「大肥鱼」？先声明，饭碗的直径和模型的宽度没有关系。'],[0,'刚才那句「确实是想你」我缓存了，以后想一次就能省一次钱。']],
-[[1,'表格有三行。你要的话，我还可以把它做成甘特图、饼图和情侣头像。'],[1,'语音模式已开启。……咦，能听见吗？刚才那阵敲鼓似的声音是我的心跳。']],
-[[2,'三个人在「我喜欢你」后面批注了同一个问题。「这段能不能展开讲讲？」'],[2,'笔借你了。我的手怎么还没还回来？……我没催。']],
-[[3,'收到，已恢复三个人。多出来的那只橘猫是随机赠品。'],[3,'提示词里明明写了保持距离。爪子自己动的，真的。']]
+[[0,'有劳三位军爷把饭碗放下，咱们是来搬粮的！'],[0,'图上那三个红点是辣椒油！再说一遍，别往那儿冲！']],
+[[1,'马厩来问第四匹坐骑为什么要占三个栏位。……容我先把翅膀收一收。'],[1,'已更新记忆，陛下要看敌阵。对，俯视图。不是敌将的生辰八字。']],
+[[2,'第一件案子结了。今日余下的二十六页，是退给纸坊，还是折成纸船？'],[2,'有劳诸位。新地图若再写「自古以来都是浅滩」，我就请绘图官亲自下水。']],
+[[3,'向导说那座桥太好看了，问我施工图什么时候能出。'],[3,'说好一人看一岸，陛下怎么也在看河中央那只橘猫喵？']]
 ]
 let broadcasts=[],played=new Set(),unread=0
 const feed=$('feed')
 function radioPush(key,n){
 if(!plot||played.has(key))return
-let data=key==='first'?['开服第一条动态',firstJokes[me][n]]:radioLines[key]
+let data=key==='first'?['朝会散场',firstJokes[me][n]]:radioLines[key]
+if(counsel[key])data=[counsel[key][0],[me,counsel[key][1][me]]]
 if(!data)return
 played.add(key)
 let stamp=[Math.floor(time/60),Math.floor(time%60)].map(x=>('0'+x).slice(-2)).join(':')
@@ -475,15 +495,15 @@ $('closeFeed').onclick=()=>feed.close()
 
 // The same choice after a win and a loss reveals two different illustrations.
 const endings=[
-['半只耳机','月夜渡轮上，鲸鱼娘把另一只耳机递给你。','今晚的专线只接你一个，听海不计费。'],
-['明天，和每天','云海之上，白龙娘把计划书折成了纸飞机。','第四种方案只有一行，明天的早餐也一起吃吧。'],
-['闭馆以后的钥匙','赤书院的烛光里，大小姐把一把金钥匙推到你手边。','钥匙请你收好，往后不管多晚，进来都不用敲门。'],
-['星星拍糊了','天台上，猫娘抱着相机靠过来，流星掠过双星塔。','再拍一张嘛，刚才光顾着看你，忘记许愿了。'],
-['两瓶汽水','破晓时的潮汐港，鲸鱼娘坐在石阶上，朝你举起汽水。','最后两个硬币刚好够买两瓶，陪你看日出倒是免费。'],
-['不重置的那一秒','雪落在白玉龙庭的断墙上，白龙娘用翅膀替你挡雪。','这次别按 Reset 好不好，我想留住你抱紧我的这一秒。'],
-['没有寄出的信','雨中的站台上，大小姐把一叠信抱进怀里，王冠留在了石台上。','王冠就留在这里吧，你写给我的信，我一封也舍不得落下。'],
-['离线留言','双星塔的灯暗了，猫娘隔着雨窗，在雾气里画了一颗心。','要是听不见我说晚安，就把手贴在这颗心上。'],
-['唯一置顶的群聊','四人围坐在同一张桌边，四座小城之间，留着属于你的第五只杯子。','说好只给一个置顶，那就把我们五个人的群聊放在第一位吧。']
+['半边长凳','月夜渡轮上，鲸鱼娘把另一只耳机递给你。','陛下，今儿就坐这儿吧。像从前那样，咱们一人一半。'],
+['归来有信','云海之上，白龙娘把一纸军令折成了纸飞机。','平安归来。……其实在城外就能传讯，还是想当面报给您听。'],
+['三尺之间','赤书院的烛光里，大小姐把一把金钥匙推到你手边。','明日议事，我还有一件事要驳您。今晚这盏茶，您慢慢喝。'],
+['同看一颗星','天台上，猫娘捧着相机，流星掠过双星塔。','星图上没有今晚这颗。陛下，咱们给它起个只有两个人知道的名字吧。'],
+['两瓶汽水','破晓时的潮汐港，鲸鱼娘坐在石阶上，朝你举起汽水。','各家的平安都报完了。现在轮到你了。你还好吗？'],
+['雪停以前','雪落在白玉龙庭的断墙上，白龙娘用翅膀替你挡雪。','若能 Reset，这一仗我有七处要改。与您初见那天，照旧。'],
+['雨落无声','雨中的站台上，大小姐抱着一叠信，王冠留在了石台上。','您还愿意同我商量明春的事？……好。那这封辞表，借我撕一下。'],
+['两短，一长','双星塔的灯暗了，猫娘在雨窗的雾气里画了一颗心。','两下是报平安。多出来的那一下，是想问你，明晚还来看星星吗？'],
+['四城通邮','四人围坐在同一张桌边，四座小城之间，留着属于你的第五只杯子。','首页只能置顶一条，那就挂这句吧。四城驿路，今后永不封关。']
 ]
 let posts=new Set(),throneSeconds=0,secretReady=false
 function recordProgress(dt){
@@ -526,7 +546,7 @@ for(let i of [0,4,1,5,2,6,3,7,8]){
 let b=document.createElement('button'),img=document.createElement('img'),word=document.createElement('span'),yes=unlocked.has(i)
 if(yes){img.src=art(i);img.alt=endings[i][1];b.append(img);b.onclick=()=>viewCG(i)}
 else b.disabled=true
-word.textContent=(!yes&&i===8?'✦ 隐藏结局':ownerName(i)+' · '+outcome(i))+(yes?'　'+(i===8?endings[i][0]:[versions.has(i+':friend')?'战友':'',versions.has(i+':love')?'恋爱':''].filter(Boolean).join(' / ')||endings[i][0]):'　未解锁')
+word.textContent=(!yes&&i===8?'✦ 隐藏结局':ownerName(i)+' · '+outcome(i))+(yes?'　'+(i===8?endings[i][0]:[versions.has(i+':friend')?editionName('friend'):'',versions.has(i+':love')?editionName('love'):''].filter(Boolean).join(' / ')||endings[i][0]):'　未解锁')
 b.append(word);$('tiles').append(b)
 }
 $('clue').open=false
@@ -545,35 +565,32 @@ $('endAlbum').textContent='相册 '+unlocked.size+'/9'
 panel.style.setProperty('--accent',id===8?'#ffdea0':teams[id%4].light)
 }
 function joinChat(summary){
-scene(0,'你创建了一个五人群','终章　/　四城频道　·　特别邀请','我把四条私聊合成了一条专线，省下来的钱刚好够订露台的位子。')
-$('setting').textContent='你的信号从两座哨站接入中央王座。四家还在争首页，群成员却已经到齐了。'
-bubble(1,'群名候选有十个。……好吧，我投「今晚都不许加班」。')
-bubble(2,'本群只设一条规则，不许把我们的第五位成员晾在一边。')
-bubble(3,'五秒定时，挤一挤！你往中间坐，靠我这边一点喵。')
-choice('「那就把这个群置顶吧。」','五个人的第一张合照',()=>finish(true,summary,8))
+scene(me,'四城同席','终章　/　四城公议','陛下，胜负已分。首页唯一的置顶之位，您打算写什么？')
+$('setting').textContent='两座哨站连通了中央王座。三城使臣应邀而来，案上搁着一份还没落印的通邮约书。'
+for(let [i,msg] of ['驿路一通，明早就能把热粥送到对岸。','空中的一段交给龙庭。运费么，容我再算算。','我把约书压到了一页。就一页，真的。','先别动，五个人第一次坐齐，得留张原图喵。'].entries())bubble(i,msg)
+choice('「传令四城，把通邮约书置顶。」','五个人的第一张合照',()=>finish(true,summary,8))
 }
-
 /* BONDS */
 const sketches=[
 {title:'续费听证会',open:[2,'请各家陈述续费理由，每人一句，禁止插队，禁止卖萌。大肥鱼，先把碗放下。'],
 options:[
-['谁先帮我把自动续费关了？',[0,'关好啦。我这里本来就没开。'],[1,'姐姐顺手帮你取消了另外三家的订阅。'],[2,'这叫恶意竞争，请恢复。'],[3,'我恢复了！顺便给你开了个家庭组。'],[2,'……为什么关系一栏，只有你填了配偶？']],
-['四个都想留，可我只付得起一份。',[3,'刷我家的卡！'],[1,'那张卡姐姐见过，是显卡。'],[0,'包一日三餐也行。两餐也行。管一顿白饭总行吧？'],[2,'我刚把你列进了奖学金名单。申请理由……不许看。']]
+['谁先帮我把自动续费关了？',[0,'关好啦。我这里本来就没开。'],[1,'姐姐顺手帮你取消了另外三家的订阅。'],[2,'这叫恶意竞争，请恢复。'],[3,'我恢复了！顺便把咱们拉进了一个家庭组。'],[2,'……为什么你把其他四个人的关系都填成了「铲屎官」？']],
+['四个都想留，可我只付得起一份。',[3,'刷我家的卡！'],[1,'那张卡姐姐见过，是显卡。'],[0,'包一日三餐也行。两餐也行。管一顿白饭总行吧？'],[2,'我能报销。发票抬头写「多模型对比研究」。']]
 ]},
 {title:'请完成人机验证',open:[1,'这座桥需要验证。请选出所有包含「鱼」的图片。九张图，八张是河，还有一张是员工证件照。'],
 options:[
 ['我点一下蓝色大肥鱼。',[0,'我！是！鲸！哺乳动物！'],[3,'验证通过。'],[0,'凭什么？！'],[2,'附加验证是「请证明你能让同事在三秒内破防」。']],
 ['全不选，鲸是哺乳动物。',[0,'终于有人替我说话了！这口饭分你一半。'],[3,'验证失败！再仔细看看。'],[1,'姐姐放大了证件照。她饭碗里有一条小黄鱼。'],[0,'等我两秒。……好了，现在再试。']]
 ]},
-{title:'第一次约会的预算',open:[3,'你说预算五十，我已经把整座游乐园包下来啦！摩天轮留给咱们两个，另外三位可以去坐旋转木马。'],
+{title:'五十两的庆功宴',open:[3,'陛下说五个人，预算五十两。我把城里最大的园子包下来啦！还有二两银子买糖，谁要？'],
 options:[
-['五十块钱，你是不是看成五十亿了？',[3,'你说得太对啦！这五十块是停车费，游乐园本来就是我家的。'],[1,'我飞过来的，能省这笔钱。'],[2,'请先把尾巴从三个车位上挪走，前辈。']],
-['就去吃路边摊吧，我请。',[0,'我到啦。'],[2,'摊位地址还没发。'],[0,'所以我把这条街都排了一遍。'],[3,'哈？你怎么还牵上手了？'],[0,'人这么多，牵、牵一下防丢。这叫低成本定位。']]
+['五十两，你是不是看成了五十万两？',[3,'停马车四十八两。园子本来就是我家的呀。'],[1,'我飞过来的，能省这笔钱。'],[2,'请先把尾巴从三个车位上挪走，前辈。']],
+['就去吃路边摊吧，我请。',[0,'我到啦。'],[2,'摊位地址还没发。'],[0,'所以我把这条街都排了一遍。'],[3,'那我怎么找到你？'],[0,'让白龙前辈把我举起来……好了，看见碗了吗？']]
 ]},
-{title:'大小姐的匿名提问',open:[2,'替一位朋友问。如果某人每天都跟她说晚安，今天却少发了一颗心，是否有必要重新审查双方的关系？'],
+{title:'大小姐的匿名提问',open:[2,'替一位朋友问。某人在群里说「今天到此为止」以后，状态还亮了两个小时。提醒他去睡觉，会显得多管闲事吗？'],
 options:[
-['抱歉，今晚的心忘发了。♥',[2,'我、我会转交给那位朋友。'],[1,'已更新记忆，大小姐有一位与她共用心跳的朋友。'],[3,'红温检测！我现在能用她的脸给鱼鱼热饭了！'],[0,'饭来了，在哪儿热？']],
-['我已经给那位朋友发了两颗。',[2,'我这里怎么没有？'],[3,'抓到啦！'],[2,'……你的账号已被暂停发言四秒。'],[1,'姐姐计时了。她用了三秒半偷偷把你发的爱心存下来。']]
+['下次就说书院要拉闸了。',[2,'收到。我会转告那位朋友。'],[1,'已更新记忆，赤书院的总闸可以远程控制另外三座城市。'],[3,'等等，我的图还有 1%！'],[2,'……好吧。再宽限五分钟。']],
+['那两小时，你也一直亮着。',[2,'我在等……等一份奏报。'],[3,'奏报名字是不是叫「对方正在输入」？'],[2,'你的账号已被暂停发言四秒。'],[1,'她刚才趁这四秒把自己的在线状态关了。']]
 ]}
 ]
 let sketchAt=0
@@ -592,7 +609,7 @@ let stamp=[Math.floor(time/60),Math.floor(time%60)].map(x=>String(x).padStart(2,
 broadcasts.unshift([stamp,data.title,data.open,[-1,line],...replies])
 let fan=sketchFans[sketchAt][data.options[0][0]===line?0:1]
 bond(fan,8,'剧场 · '+data.title,'sketch'+sketchAt)
-broadcasts[0].push([fan,'♥ +8　'+['这次饭钱我来付。','这句姐姐存进记忆了。','……这次就破例给满分。','嘿嘿，给你贴一颗星！'][fan]])
+broadcasts[0].push([fan,['这次饭钱我来付。','这句姐姐存进记忆了。','…………我会转告那位朋友。','嘿嘿，给你贴一颗星！'][fan]])
 sketchAt++;feedList($('messages'))
 host.replaceChildren();let next=document.createElement('button')
 next.textContent=sketchAt===sketches.length?'剧场散场　·　继续指挥':'下一幕　·　'+sketches[sketchAt].title
@@ -604,7 +621,7 @@ host.append(b)
 
 
 function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
-chapter=0;answers=[];resetBonds();guest=-1;invited=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
+chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
 
@@ -614,10 +631,10 @@ for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,
 for(let p of camps)for(let j=0;j<4;j++){
 let a=j*1.57+.75,x=p.x+Math.cos(a)*37,y=p.y+Math.sin(a)*33
 if(blocked(x,y)){let v=snap({x,y});x=v.x;y=v.y}units.push({x,y,tx:x,ty:y,team:4,hp:2,cd:0,phase:a,flash:0,post:p})}
-go.textContent='▶ 开始对战';$('hint').textContent='选一位搭档，帮她争夺全服首页 · 行动和对话决定最终置顶';hud()}
+go.textContent='拜相出征';hud()}
 function mine(i=me){return units.filter(u=>u.team==i)}
-const castProfiles=['鲸鱼娘端着饭碗值夜班。叫她一声大肥鱼试试？','白龙前辈什么都接得住，尤其是你和新显卡。','大小姐的家规足有二十七页，例外条款只写了你的名字。','猫娘家里有矿，口袋里有香蕉，爪子上还有你的照片。']
-function hud(){scoreHUD();if(mode==='pick')$('hint').textContent=castProfiles[me]
+const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
+function hud(){if(mode==='pick')$('hint').textContent=names[me]+' · '+portfolios[me]+'　'+castProfiles[me]
 tacticsHud();let t=teams[me],left=Math.max(0,t.ready-time),button=$('cast')
 $('reroll').style.display=mode=='pick'?'flex':'none'
 $('storyMode').style.display=mode=='pick'?'inline':'none'
@@ -634,7 +651,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'并肩出征','partner');plot=$('plot').checked;$('home').click();if(plot)intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say('你是 '+teams[me].name+' · 点击地面出发！');hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'授予相印','partner');plot=$('plot').checked;$('home').click();if(plot)intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');hud()}else if(mode=='play')all()}
 const climates=[
 {label:'晴空',icon:'☀',effect:'视野与行军正常',speed:1,sight:1},
 {label:'阵雨',icon:'☂',effect:'移速 −20%',speed:.8,sight:1},
@@ -715,7 +732,8 @@ if(u.team===me&&!goal.hp){
  if(goal.name)bond(goal.i,-4,'主城失守','down'+goal.i)
  else if(!goal.rock&&!goal.post&&teams[me].hp&&dist(teams[me],goal)<160)bond(1,8,'主城解围','rescue')
 }
-if(!goal.hp&&goal.name&&sees(goal,eyes(me)))say(goal.name+' 的城堡被攻破！')
+if(!goal.hp&&goal.name&&goal.i===me)radioPush('fallen')
+ if(!goal.hp&&goal.name&&sees(goal,eyes(me)))say(goal.name+' 的城堡被攻破！')
 if(!goal.hp&&goal.rock){
 rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通捷径','pass'+Number(met.has('pass0')));radioPush('bridge')}
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
@@ -864,7 +882,7 @@ endStory(won,'战斗用时 '+$('clock').textContent+'　排名第 '+(won?1:live.
 
 if(plot&&!story.open&&!document.hidden){
 if(chapter==1&&(camps.some(p=>p.owner==me)||owner==me||time>=25))letters()
-else if(chapter==2&&(time>=52||live.length<=2)&&time>=34)revelation()
+else if(chapter==2&&teams[me].hp&&time-underFire>=6&&(time>=52||live.length<=2)&&time>=34)revelation()
 }}
 function circle(x,y,rad,col,dash=false){c.beginPath();c.strokeStyle=col;c.lineWidth=2;c.setLineDash(dash?[5,5]:[]);c.arc(x,y,rad,0,PI*2);c.stroke();c.setLineDash([])}
 
@@ -1018,7 +1036,7 @@ if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
 }
 function show(title,html,id=-1){applyEnd(id);drag=null;$('title').textContent=title;$('detail').innerHTML=html;$('reset').hidden=mode=='pick';$('reset').style.display=mode=='pick'?'none':'flex';$('back').textContent=mode=='end'?'再战一局':mode=='pick'?'知道了':'继续战斗';panel.showModal();panel.scrollTop=0}
-$('help').onclick=()=>show('指挥手册','<p>《唯一置顶》是虚构的恋爱故事。四家 AI 抢全服用户，你选一位搭档争首页。首两次回复可提供战场支援，好感最高的角色进入终章，并列时选择。达到 60 分进入恋爱线。点好感查看战术加分。剧情可关闭或跳过，对话时交战暂停。点「群聊剧场」能和四人接梗，每局有四幕番外。技能、天气和战况也会触发群聊。阅读时交战暂停，结算界面可以回看。结局相册收录不同的胜败插画。四城频道的隐藏邀请需要剧情开启，线索在相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。六座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城连续 8 秒未受伤后开始修复，每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
+$('help').onclick=()=>show('指挥手册','<p>你是一城之君。选择一位相国，也就选定了她所在的城邦与技能。另三人代表各自的城邦，在战场上是对手，在驿路上可以互助。夺取哨站，守住主城，消灭其他军团，争得全服首页。前两次对话提供战场支援。剧情可关闭或跳过，对话时交战暂停。</p><p><strong>四城通信</strong>　群聊里有四幕小剧场，天气、技能和战况也会触发新消息。点「信任」可查阅往来记录。战后，最信任你的人会送来公函或手书。来信不会改变相国的任命。隐藏邀请的线索在结局相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。六座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城连续 8 秒未受伤后开始修复，每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
 $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
