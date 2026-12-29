@@ -635,7 +635,7 @@ host.append(b)
 
 
 /* END STORY */
-function init(requested=0){league.reset();
+function init(requested=0){league.reset();riverLife.reset();
 if(typeof modelWars!=='undefined'&&mapSeed)modelWars.setRoute('',!!readMapNumber(requested))
 sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
@@ -1167,8 +1167,11 @@ poly([-8,1,8,1,7,9,0,14,-7,9],'#916339','#ffe499',2);gem(0,6,3,4,white,'#ffcc4f'
 function draw(ms,width=1000,height=480){
 c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
 
-let z=ms/500;c.drawImage(land,0,0,W,H);if(grid){hexes();causeways.overlay(c)}let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
-for(let j=0;j<22;j++){let y=(j*57+z*14)%H;if(bridges.every(b=>Math.abs(y-b)>30))r(river(y)+Math.sin(j*4)*25,y,2,7,'#afffff88')}
+let z=ms/500;c.drawImage(land,0,0,W,H)
+let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
+riverLife.draw(width,height,view,ms)
+if(grid){hexes();causeways.overlay(c)}
+// River details stay beneath the ferry, structures and fog.
 
 if(!academy.active())ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
@@ -1280,6 +1283,7 @@ let consumeSplit=()=>false
 /* APPEAL */
 /* TOWNMAIL */
 /* LEAGUE */
+/* RIVER SCENE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){
