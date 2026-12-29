@@ -1,0 +1,142 @@
+{
+  "zh": [
+    {
+      "brief": "卖饼的梅婶说，头一炉火白借咱们。陛下，趁臣还没算上柴钱，您快挑。",
+      "choices": [
+        {
+          "pledge": "先烤驿卒的早饭。趁热赶路！",
+          "echo": "热饼头一回送到了对岸。梅婶说，往后饼上那层保温的油纸钱，也能省啦。"
+        },
+        {
+          "pledge": "借个火种点烽火，让将士们看远些。",
+          "echo": "桥头的兵隔老远就喊，第三张饼忘撒芝麻啦！梅婶托他再瞧瞧，背面撒了没有。"
+        },
+        {
+          "pledge": "拿余火烘城砖。两炉的活，一份柴。",
+          "echo": "梅婶在补城的砖上也压了朵梅花。陛下，臣算漏一笔。她连招牌钱都省了。"
+        }
+      ]
+    },
+    {
+      "brief": "小驿卒阿九问，天黑了怎么认路。臣拟了十二页答复。陛下，帮臣挑一句？",
+      "choices": [
+        {
+          "pledge": "「跟着驿道走。」好，删到五个字了。",
+          "echo": "阿九在岔路口画了支箭头。陛下，臣头一回收到这么有说服力的「再简短些」。"
+        },
+        {
+          "pledge": "「举起灯来，我们就能看见你。」",
+          "echo": "阿九说，他把灯举高一寸，远处就有十几盏灯也跟着举高一寸。他试了五回。"
+        },
+        {
+          "pledge": "「认准白龙。」臣去城头帮忙补墙。",
+          "echo": "阿九说，白龙扛着砖飞来飞去，倒像支指针。陛下，他还把臣午睡那一刻标成了正午。"
+        }
+      ]
+    },
+    {
+      "brief": "茶摊小姑娘递了状纸，要告一个「等」字。她爹跑驿差，回回都叫她等。",
+      "choices": [
+        {
+          "pledge": "准驿卒快行。咱们先替她省些时辰。",
+          "echo": "这回爹先到了。小姑娘躲在茶摊后头，掐着指头让他也等了十下。两清。"
+        },
+        {
+          "pledge": "请沿路将士看远些，见着她爹就报。",
+          "echo": "隔着河便有人认出了她爹的草帽。小姑娘坚持，帽子先到不算，得见到人才撤诉。"
+        },
+        {
+          "pledge": "催修城门。驿卒们常在门外候着。",
+          "echo": "工匠赶着补墙，她倒来请准让大伙儿歇口气。状纸背面多了三个字，「我等得」。"
+        }
+      ]
+    },
+    {
+      "brief": "街口的小画师想把四城拼成一幅长卷。双窗开好啦，陛下，咱们先画哪儿？",
+      "choices": [
+        {
+          "pledge": "画驿道！人跑得快，臣替她按快门。",
+          "echo": "拍了十张，全是飞起来的鞋底。小画师把它们拓在卷尾，让大家凭鞋印认领喵。"
+        },
+        {
+          "pledge": "先画远景。借将士们的眼睛放大瞧瞧。",
+          "echo": "将士们连远山上的羊都数清了。画里多出两只。陛下，那是臣的耳朵，劳您圈出来。"
+        },
+        {
+          "pledge": "边补墙边画，一块城砖正好一格喵。",
+          "echo": "她把您和臣画在了两块碎砖上。陛下，往这边拼一点。您那把伞就能替臣遮雨了。"
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "brief": "Auntie Mei’s offering us the first fire in her bakery for free. Quick, pick a use before I price the kindling.",
+      "choices": [
+        {
+          "pledge": "Breakfast for the couriers first. Let’s get them moving!",
+          "echo": "The bread reached the far bank piping hot. Mei’s already counting what she’ll save on wrapping paper."
+        },
+        {
+          "pledge": "A spark for the beacon. Let our troops see a little farther.",
+          "echo": "A guard called from the bridge, “No sesame seeds on the third one!” Mei asked if he could check the other side."
+        },
+        {
+          "pledge": "Dry the repair bricks on the embers. Two jobs, one fire.",
+          "echo": "Mei stamped the bricks with her plum blossom, too. I missed a saving, Your Majesty. Free advertising."
+        }
+      ]
+    },
+    {
+      "brief": "Young Ajiu asked how to find his way after dark. I drafted twelve pages. Help me pick one line?",
+      "choices": [
+        {
+          "pledge": "“Follow the post road.” There. Four words.",
+          "echo": "Ajiu drew an arrow at the crossroads. I’ve never seen a more convincing request to “make it shorter.”"
+        },
+        {
+          "pledge": "“Hold your lantern up. We’ll see you.”",
+          "echo": "Ajiu raised his light an inch. A dozen lights in the distance rose an inch to match. He tried it five times."
+        },
+        {
+          "pledge": "“Look for the white dragon.” I’ll help patch the walls.",
+          "echo": "Ajiu says I flew back and forth with bricks like the hand of a clock. He’s marked my nap as high noon."
+        }
+      ]
+    },
+    {
+      "brief": "The tea seller’s girl is suing the word “wait.” Her father rides the post roads. He’s always asking her to wait.",
+      "choices": [
+        {
+          "pledge": "Give couriers right of way. We can save her a little time.",
+          "echo": "Her father got there first. She hid behind the tea stall and counted to ten on her fingers. Now they’re even."
+        },
+        {
+          "pledge": "Have the troops watch the far bank and call out when they spot him.",
+          "echo": "Someone spotted his straw hat across the river. She insists on seeing the man himself before she drops the case."
+        },
+        {
+          "pledge": "Hurry the gate repairs. Couriers often wait outside.",
+          "echo": "The masons worked so fast she petitioned for a tea break on their behalf. On the back she wrote, “I can wait.”"
+        }
+      ]
+    },
+    {
+      "brief": "Our little street artist wants all four cities on one scroll. Split screen’s ready! Where shall we start?",
+      "choices": [
+        {
+          "pledge": "The post road! They’re fast. I’ll handle the camera.",
+          "echo": "Ten shots, all flying heels. She printed them along the bottom of the scroll. Come claim your footprints!"
+        },
+        {
+          "pledge": "The hills first. Let’s zoom in through our scouts’ eyes.",
+          "echo": "Our scouts counted every sheep on the hill. She drew two extra. Could you circle those, Your Majesty? They’re my ears."
+        },
+        {
+          "pledge": "Paint as we patch the wall. One panel per brick!",
+          "echo": "She put us on two pieces of broken brick. Slide yours a little closer, Your Majesty. There, I’m under your umbrella."
+        }
+      ]
+    }
+  ]
+}

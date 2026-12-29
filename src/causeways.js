@@ -27,7 +27,7 @@ const causeways=(()=>{
     return false
   }
   function reset(){buckets.length=0;lanes.length=0}
-  function marchSpeed(u){return u.post?43:watch.sprint(u)?102:on(u)?78.2:68}
+  function marchSpeed(u){return u.post?43:watch.sprint(u)?102:on(u)?decrees.road(u.team):68}
   function add(a,b){
     const path=traceRoad(a,b,{snap,field,blocked,clearLine})
     if(path.length<2)return

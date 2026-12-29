@@ -1,0 +1,30 @@
+{
+  "en": {
+    "title": "Royal edict", "choose": "Edict", "sign": "Seal the edict", "later": "Decide later",
+    "unlock": "Choose after taking an outpost or at 0:45.", "ready": "Choose one policy for the rest of this battle.",
+    "broken": "Your capital has fallen. It cannot be rebuilt.", "signed": "Edict in force",
+    "selected": "Choose a seal to hear your chancellor’s advice.", "debrief":"Postscript from",
+    "advice":"Remembered her advice", "key":"Edict · V",
+    "names":["Swift post","High beacons","Stone & mortar"],
+    "quick":["Road speed +35%","Troop sight +27%","Repair every 1s"],
+    "details":[
+      "The road bonus rises from 15% to 35%. It does not stack with emergency Recall.",
+      "Your soldiers see 180 units ahead instead of 142. Fog still applies. Buildings and skills keep their range.",
+      "After the first repair, your capital heals 1 HP every second instead of every 2s. A hit restarts the 10s wait."
+    ]
+  },
+  "zh": {
+    "title": "御前议策", "choose": "颁诏", "sign": "用印颁行", "later": "容后再议",
+    "unlock": "占领一座哨站，或开战满 45 秒即可颁诏。", "ready": "本局只可颁诏一次，效力持续至终局。",
+    "broken": "主城已失，无法复建。", "signed": "国策已行",
+    "selected": "轻点印记，听相国进言。", "debrief":"驿路拾遗 ·",
+    "advice":"采纳谏言", "key":"御前议策 · V",
+    "names":["巡驿","烽火","守土"],
+    "quick":["驿道加速 35%","士兵视野 +27%","每秒修城"],
+    "details":[
+      "己方驿道行军加成由 15% 提至 35%，与紧急召回的疾行效果不叠加。",
+      "己方士兵视野半径从 142 提升至 180，仍受浓雾影响。建筑和技能视野保持原状。",
+      "首次修复后，主城从每 2 秒恢复 1 点改为每秒 1 点。再次遇袭后仍需等 10 秒。"
+    ]
+  }
+}

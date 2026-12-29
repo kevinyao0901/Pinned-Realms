@@ -44,6 +44,7 @@
         ["GPT", "Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],
         ["Claude", "Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],
         ["Gemini", "Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],
+        ["Royal edict", "Free battle only. Capture an outpost or last 45s, then tap Edict or press V. Sign once for stronger roads, sight or repairs."],
         ["Bridge truce", "With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],
         ["Terms", "At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]
       ]
@@ -106,6 +107,7 @@
         ["GPT", "主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],
         ["Claude", "选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],
         ["Gemini", "连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],
+        ["御前议策", "自由战占领一处哨站或坚持 45 秒后，点「颁诏」或按 V。巡驿、烽火、守土三选一，本局一直有效。"],
         ["桥上停战", "至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],
         ["信守约定", "信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]
       ]
