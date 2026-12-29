@@ -8,6 +8,16 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 1.7 · Bridge truce
+
+A teahouse suspended a user for rejecting all cookies. Claude would like thirty seconds of peace to hear the appeal.
+
+In a free battle with at least three factions, tap an envelope on a rival’s card. Hear the proposals, ask your chancellor for advice and sign **one** truce per battle. You share sight for 30 seconds. Neither army may attack, trap or seize outposts from the other. The throne, neutral posts and the ferry still need a single uncontested faction.
+
+At **30 trust** with the envoy, both standing capitals recover up to 4 HP on signing. Honor the pact for +8 trust. Watch the countdown on the envoy’s card. Four troops near either gate in the final five seconds can trigger a defensive recall, even while the truce holds. When only the signers remain, the truce enters its last five seconds. If a signatory is eliminated the agreement ends immediately. Tap the card again to read the envoy’s reply.
+
+**桥上停战**　自由战中，尚有三方参战时，点对手卡片上的信封即可议和。每局一次，停战 30 秒。双方互通视野、互不进攻、不能互夺哨站。签约时对方信任达到 30，两座尚存的主城各回 4 点城防。守约至期满可获 8 点信任。
+
 ### 1.6 · Field orders
 
 Open **Squads** on the battlefield or press **F** to pause and plan a move. Send a **Line** across a bridge exit, drive a **Wedge** past a gap or send a **Pincer** around an enemy. **Mass** keeps the familiar rally order. Pincer does extra damage only when two soldiers actually flank the same enemy.
