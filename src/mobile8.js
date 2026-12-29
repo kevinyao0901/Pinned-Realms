@@ -101,10 +101,13 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   }
   // The shared map reset calls zoom(fit) with the desktop constant.
   zoom=(k,p)=>{resizeMap();mapZoom(k===fit&&!p?touchMap.fit:k,p)}
-  $('plus').onclick=()=>mapZoom(cam.k*1.42)
-  $('minus').onclick=()=>mapZoom(cam.k/1.42)
-  $('full').onclick=()=>{resizeMap();mapZoom(touchMap.fit)}
+  // A second finger off the battlefield must not move a live selection.
+  const cameraFree=()=>!fingers.size&&!blockInput()
+  $('plus').onclick=()=>{if(cameraFree())mapZoom(cam.k*1.42)}
+  $('minus').onclick=()=>{if(cameraFree())mapZoom(cam.k/1.42)}
+  $('full').onclick=()=>{if(cameraFree()){resizeMap();mapZoom(touchMap.fit)}}
   $('home').onclick=()=>{
+    if(!cameraFree())return
     setPhase();resizeMap(true)
     const t=teams[me]
     cam.k=Math.max(touchMap.fit,Math.min(1.18,touchMap.w/520,touchMap.h/305))
@@ -194,7 +197,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     c.restore()
   }
   miniCamera=function(e){
-    if(mode!=='play')return
+    if(mode!=='play'||!cameraFree())return
     let r=mini.getBoundingClientRect()
     if(r.width>0&&r.height>0)centerView((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)
   }

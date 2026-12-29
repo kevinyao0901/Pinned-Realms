@@ -1002,6 +1002,7 @@ engineers.update(dt)
 watch.scan()
 owner=crownOwner;recordProgress(dt)
 for(let t of teams){
+t.flash=Math.max(0,(t.flash||0)-dt)
 if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+decrees.repair(t)}
 if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
@@ -1011,10 +1012,13 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-honors.sample();citadels.update();lookout.update();election.update(dt)
+honors.sample();citadels.update()
+const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
+const decided=!live.includes(teams[me])||live.length===1
+// Count only one victory, even if the final assault coincides with the ballot.
+if(!decided){election.update(dt);if(election.result()<0)lookout.update()}
 chronicle.capture()
-let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
-if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
+if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
 endStory(won,'战斗用时 '+$('clock').textContent+'　排名第 '+(won?1:live.length+1)+' 名');return}
 
