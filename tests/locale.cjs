@@ -7,6 +7,7 @@ function enter(html,href,storage=new Map(),allow=false) {
  const target=html.match(/id="switchEdition" href="([^"]+)"/)
  const link=target&&{href:new URL(target[1],href).href}
  const env={URL,URLSearchParams,
+   history:{state:null,replaceState:(state,title,url)=>data.history=url},
    location:{href,search:new URL(href).search,replace:url=>data.changed=url},
    confirm:()=>{data.asked++;return allow},
    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
@@ -43,6 +44,19 @@ for(const type of ['Desktop','Mobile']) {
      const query=new URL(loc).searchParams
      assert.equal(query.get('seed'),'82');assert.equal(query.get('hero'),'gemini')
    }
+   const returnToFree=enter(html,url+'&mode=campaign&hero=gpt&seed=147')
+   returnToFree.api.setRoute('',false)
+   returnToFree.api.rememberMap(89,2)
+   if(html===online){
+     const qs=new URL(returnToFree.data.history).searchParams
+     assert(!qs.has('seed'));assert(!qs.has('mode'))
+     assert.equal(qs.get('hero'),'claude')
+     assert(!new URL(returnToFree.link.href).searchParams.has('mode'))
+     returnToFree.api.setRoute('',true)
+     assert.equal(new URL(returnToFree.data.history).searchParams.get('seed'),'89')
+   }else assert.equal(returnToFree.data.history,undefined)
+   returnToFree.api.switchLanguage(false)
+   assert(!new URL(returnToFree.data.changed).searchParams.has('mode'))
    const memory=new Map()
    let session=enter(html,url,memory)
    assert.equal(session.api.language,'en')

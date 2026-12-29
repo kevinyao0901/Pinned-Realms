@@ -561,7 +561,110 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   holder.children[0].children[1].click()
   assert.equal(mode,'play');assert.equal(time,0);assert.equal(mapSeed,n)
   assert.equal(sample(),one)
+  const gates=passes.slice(),post=camps[0],barrier=gates[0]
+  assert(blocked(barrier.x,barrier.y))
+  const rendered=land,oldPaint=paint,firstOpen=cells.find(c=>!c.wall)
+  paint=()=>{throw Error('Do not repaint when replaying the same terrain')}
+  post.owner=3;post.claim=3;post.progress=1.3;post.shield=5
+  gates[1].hp=12;barrier.hp=0;barrier.broken=10
+  rebuild()
+  assert(!blocked(barrier.x,barrier.y));field(firstOpen)
+  init(n)
+  assert.equal(land,rendered)
+  assert.notEqual(camps[0],post);assert.notEqual(passes[0],barrier)
+  assert(camps.every(p=>p.owner===-1&&!p.progress&&!p.shield&&p.claim===undefined))
+  assert(passes.every(p=>p.hp===p.max&&p.broken===undefined))
+  assert(blocked(barrier.x,barrier.y))
+  assert(cells[index(barrier.x,barrier.y)].wall)
+  assert.equal(fields.size,0)
+  assert(units.filter(u=>u.post).every(u=>camps.includes(u.post)))
+  field(firstOpen);assert(fields.size>0)
+  init(n);assert.equal(fields.size,0)
+  paint=oldPaint
+  console.log('Rematch reuses the terrain while restoring gates, routes, outposts and guards')
   console.log('Atlas seed, safe sharing, storage, paused access and rematch passed')
+}
+{
+  me=0;init(147);$('plot').checked=false;go.click()
+  const army=units,sites=camps,oldField=field,oldLine=clearLine,oldPath=pathTo
+  const gate=passes[0]
+  const soldier=(x,y,team=0)=>({x,y,tx:x,ty:y,team,hp:4,cd:0,phase:0,flash:0})
+  try{
+    const a=soldier(gate.x-70,gate.y),b=soldier(gate.x+70,gate.y)
+    units=[a,b]
+    field=()=>{throw Error('a clear approach should not build navigation fields')}
+    order(units,gate)
+    assert(a.breach.x<gate.x&&a.tx>gate.x)
+    assert(b.breach.x>gate.x&&b.tx<gate.x)
+    assert(clearLine(a,a.breach,1)&&clearLine(b,b.breach,1))
+
+    // Model two soldiers separated from the gate by opposite river bends.
+    // Their x coordinates would send both of them to the wrong bridge face.
+    const costs=[new Uint16Array(cells.length),new Uint16Array(cells.length)]
+    costs[0][snap(a).i]=540;costs[1][snap(a).i]=130
+    costs[0][snap(b).i]=120;costs[1][snap(b).i]=490
+    const lookups=[0,0]
+    field=p=>{const bank=Number(p.x>gate.x);lookups[bank]++;return costs[bank]}
+    clearLine=()=>false
+    order(units,gate,'wedge')
+    assert.deepEqual(lookups,[1,1])
+    assert(a.breach.x>gate.x&&a.tx<gate.x&&a.target===gate)
+    assert(b.breach.x<gate.x&&b.tx>gate.x&&b.target===gate)
+    assert(!a.wing&&!b.wing&&!a.fallIn&&!b.fallIn)
+    const entries=[a.breach,b.breach],exits=[a.tx,b.tx],followed=[]
+    field=oldField;clearLine=oldLine
+    pathTo=(u,goal)=>{followed.push(goal);return u}
+    groupUnits();act(a,0);act(b,0)
+    assert.deepEqual(followed,entries)
+    pathTo=oldPath
+    gate.hp=1;strike(a,gate,[])
+    assert.equal(gate.hp,0)
+    assert(units.every(u=>u.target===null&&u.breach===null))
+    assert.deepEqual([a.tx,b.tx],exits)
+    order([a],mid)
+    assert(a.target==null);assert.equal(a.dest,snap(mid))
+    assert.equal(a.tx,snap(mid).x);assert.equal(a.ty,snap(mid).y)
+
+    const post=(p,i=-1)=>({x:p.x,y:p.y,kind:'beacon',owner:i,progress:0,timer:14})
+    const p=post({x:mid.x-300,y:mid.y})
+    camps=[p]
+    units=[soldier(p.x,p.y,1),soldier(p.x+63.99,p.y,1),soldier(p.x+64,p.y,2),
+      soldier(mid.x+54.99,mid.y,3),soldier(mid.x+55,mid.y,1),soldier(mid.x,mid.y,4)]
+    assert.equal(updateSites(.5),3)
+    assert.equal(p.progress,.5);assert.equal(p.claim,1)
+    units[2].x-=.01;units[4].x-=.01
+    assert.equal(updateSites(.5),-1);assert.equal(p.progress,0)
+    units[2].x+=1;units[4].x+=1
+    units[5].post=p // The guard is outside its post but still prevents a capture.
+    assert.equal(updateSites(.5),3);assert.equal(p.progress,0)
+    delete units[5].post;units[5].x=p.x
+    updateSites(.5);assert.equal(p.progress,0)
+    units.pop()
+    updateSites(1.99);assert.equal(p.owner,-1)
+    updateSites(.02);assert.equal(p.owner,1)
+
+    // Coincident test outposts make spawn order observable. The first claim
+    // completes, the second is contested, and the last cannot exceed the cap.
+    camps=[post(mid),post(mid,1),post(mid,1)]
+    for(const p of camps)Object.assign(p,{timer:0,claim:2,progress:1.99})
+    units=Array.from({length:49},()=>soldier(100,100,1))
+    units.push(soldier(mid.x,mid.y,2))
+    const before=teams[1].n
+    assert.equal(updateSites(.02),-1)
+    assert.equal(camps[0].owner,2)
+    assert.equal(camps[1].owner,1);assert.equal(camps[1].progress,0)
+    assert.equal(camps[2].owner,1);assert.equal(camps[2].timer,14)
+    assert.equal(teams[1].n,before+1);assert.equal(mine(1).length,50)
+    const hp=teams[1].hp
+    try{
+      teams[1].hp=0;updateSites(.02);assert.equal(camps[1].owner,1)
+      units=[];assert.equal(updateSites(.02),-1);assert.equal(camps[1].owner,-1)
+    }finally{teams[1].hp=hp}
+    console.log('Breach side, field sharing, site radii, roaming guards, immediate defense and troop cap passed')
+  }finally{
+    field=oldField;clearLine=oldLine;pathTo=oldPath
+    units=army;camps=sites
+  }
 }
 }
 eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
