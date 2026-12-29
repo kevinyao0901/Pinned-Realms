@@ -207,5 +207,20 @@ console.log('Mobile campaign, mission camera and half-army escort passed')
   tap(...mark);assert(!engineers.isOpen());assert.equal(selected.length,0)
   console.log('Mobile Engineers · tap markers, construct, open from squads or pause, preserve selection and resume passed')
 }
+{
+  init(147);me=1;$('plot').checked=false;go.click();go.click()
+  const army=selected.slice();assert.equal(army.length,20)
+  $('pause').click()
+  const notes=$('detail').children.find(b=>b.className==='field-notes')
+  notes.open=true;notes.ontoggle()
+  const [a,b,c,d]=notes.children[1].children
+  for(const option of [a,b,c,d]){
+    option.click();frame(2450)
+    assert(notes.children[2].children[1].textContent)
+    assert.equal(time,0)
+  }
+  $('back').click();assert.deepEqual(army,selected)
+  console.log('Mobile field notes · four cards, pause and selection passed')
+}
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')

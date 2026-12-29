@@ -820,6 +820,115 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   assert(campaign.active());assert(!engineers.active());assert($('worksDrill').hidden)
   console.log('Engineers · 4 factions, 3 fieldworks, siege, truce, cooling, rival construction, letters and mode isolation passed')
 }
+{
+  const war=(i=0)=>{
+    init(147);me=i;$('plot').checked=false;go.click()
+  }
+  const place=(u,p,x=0,y=0)=>Object.assign(u,{x:p.x+x,y:p.y+y,tx:p.x+x,ty:p.y+y})
+  const routed=(u,p)=>u.dest===snap(p)
+  const brief=()=>$('detail').children.find(n=>n.className==='field-notes')
+  war(1)
+  const bin=camps.find(p=>p.kind==='granary'&&(p.x<mid.x)===(teams[0].x<mid.x))
+  time=4;bot(teams[0])
+  const convoy=ferry.next()
+  assert.equal(mine(0).filter(u=>routed(u,bin)).length,11)
+  assert.equal(mine(0).filter(u=>routed(u,convoy)).length,5)
+  convoy.owner=0;sights.push({x:convoy.x,y:convoy.y,team:0,r:148,end:6})
+  time=5;bot(teams[0])
+  assert.equal(mine(0).filter(u=>routed(u,bin)).length,12)
+  watch.claim(bin,0)
+  mine(0).slice(0,8).forEach((u,j)=>place(u,bin,j*2))
+  mine(0).slice(8,13).forEach(u=>place(u,mid))
+  time=41;bot(teams[0])
+  assert(mine(0).filter(u=>u.hold&&dist(u,bin)<62).length>=3)
+  war()
+  let gate=teams[1]
+  const cut=mine(1).slice(13)
+  units=units.filter(u=>!cut.includes(u))
+  time=22;bot(gate);assert.equal(mine(1).length,13)
+  gate.alarmUntil=time+5;bot(gate)
+  assert.equal(mine(1).length,20);assert.equal(gate.ready,97)
+  assert(mine(1).some(u=>u.hold))
+  war()
+  const judge=teams[2]
+  // Nearby neutral guardians must not consume Claude's cooldown.
+  const guards=mine(4).slice(0,4)
+  guards.forEach(u=>place(u,judge))
+  time=8;bot(judge);assert.equal(judge.ready,0)
+  mine(0).slice(0,3).forEach((u,j)=>place(u,judge,j*5))
+  bot(judge);assert.equal(judge.ready,time+22)
+  assert(mine(0).slice(0,3).every(u=>u.lock===time+4))
+  war()
+  mine(0).slice(0,4).forEach(u=>place(u,judge))
+  parley.open(2);$('treatySeal').click();assert(parley.active())
+  bot(judge);assert.equal(judge.ready,0)
+  war()
+  const cat=teams[3]
+  time=62;cat.ready=100
+  mine(3).forEach(u=>place(u,mid))
+  mine(1).slice(0,3).forEach(u=>place(u,mid,75))
+  holdOnArrival=true;orderMarkers=[];bot(cat)
+  const wing=mine(3).filter(u=>u.wing)
+  assert(wing.length>=6);assert(wing.every(u=>!u.fallIn))
+  assert.deepEqual(orderMarkers,[])
+  // The pursuit of a lost squad can use a coordinate snapshot, not
+  // its live movement in unexplored ground.
+  war()
+  time=80
+  for(const t of teams)if(t.i!==1){
+    t.hp=0;sights.push({...t,team:1,r:205,end:81})
+  }
+  mine(1).forEach(u=>place(u,mid))
+  for(const i of [0,2,3])mine(i).forEach(u=>place(u,teams[i]))
+  const scout=mine(0)[0]
+  place(scout,mid,35)
+  // Reveal ruins with no foreign soldiers standing at them.
+  for(const i of [0,2,3])mine(i).slice(i===0?1:0).forEach(u=>place(u,{x:75,y:624}))
+  bot(gate)
+  const old={x:scout.x,y:scout.y}
+  place(scout,{x:10,y:850})
+  time=83;bot(gate)
+  assert(mine(1).some(u=>routed(u,old)))
+  assert(!mine(1).some(u=>routed(u,scout)))
+  time=91;bot(gate)
+  const routes=new Set(mine(1).map(u=>u.dest).filter(Boolean))
+  assert(routes.has(snap(gate)))
+  assert.equal(routes.size,3);assert(!routes.has(snap(old)))
+  time=95;bot(gate)
+  assert(mine(1).every(u=>!u.dest||routes.has(u.dest)))
+  // Hidden gate HP and unknown outpost owners cannot enter decision scoring.
+  war()
+  const hidden=teams.filter(t=>t!==gate&&!sees(t,eyes(1)))
+  assert(hidden.length>0)
+  for(const t of hidden)Object.defineProperty(t,'hp',{configurable:true,get(){throw Error('blind gate read')}})
+  try{
+    time=65;bot(gate);assert(!mine(1).some(u=>u.target?.name))
+  }finally{
+    for(const t of hidden)Object.defineProperty(t,'hp',{configurable:true,writable:true,value:36})
+  }
+  war()
+  time=12;cat.hp=0
+  for(const t of teams)if(t!==cat)t.hp=0
+  bot(cat)
+  assert.equal(sights.filter(s=>s.team===3).length,2)
+  assert.notDeepEqual([sights[0].x,sights[0].y],[sights[1].x,sights[1].y])
+  war()
+  time=32;gate.hp=0;bot(gate)
+  time=52;bot(gate)
+  assert(mine(1).every(u=>routed(u,mid)))
+  $('pause').click();const details=brief()
+  details.open=true;details.ontoggle()
+  for(const b of details.children[1].children)b.click()
+  doctrines.animate(340);assert(panel.open)
+  const relay=()=>$('detail').children.find(n=>n.className==='field-signal')
+  relay().children[2].children[1].click()
+  assert(!panel.open);assert.equal(sights.filter(s=>s.team===me&&s.r===198).length,3)
+  $('pause').click();assert(relay().children[2].children.every(b=>b.disabled))
+  $('back').click()
+  time+=40;$('pause').click();assert(relay().children[2].children.every(b=>!b.disabled))
+  $('back').click()
+  console.log('Field notes · rival styles, truce, memory, hidden gates, search, horn and scout cooldown passed')
+}
 }
 eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
 for(const edition of ['desktop','mobile']){
