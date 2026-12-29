@@ -7,7 +7,7 @@ let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},parentElement:{},setPo
 global.document={body:{dataset:{}},querySelector:()=>Object.values(els).find(e=>e.open),getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 let listeners={}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f;global.addEventListener=(e,f)=>listeners[e]=f
-els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 let w0=362,h0=402
 els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
@@ -153,6 +153,29 @@ console.log('Mobile campaign, mission camera and half-army escort passed')
   $('atlas').oncancel({preventDefault:noop});assert(!charts.isOpen())
   assert.equal(mode,'pick');assert(!selected.length)
   console.log('Mobile atlas, keyboard guard and manual copy fallback passed')
+}
+{
+  init(89);const opening=mapSeed
+  $('dailyBadge').click()
+  $('dailySelect').children[2].click();frame(1230)
+  assert(daily.isOpen());assert.equal($('dailySelect').children.length,4)
+  $('dailyExit').click();assert.equal(mapSeed,opening)
+  $('dailyBadge').click();$('dailySelect').children[3].click()
+  $('dailyRun').click()
+  assert.equal(me,3);assert.equal(mode,'play');assert(!story.open)
+  go.click();const list=selected.slice();assert.equal(list.length,20)
+  $('dailyBadge').click()
+  tap(82,143);frame(1320)
+  assert.deepEqual(selected,list);assert.equal(time,0)
+  assert(!els.dailyLook.hidden);$('dailyLook').click()
+  assert.deepEqual(selected,list);assert(!daily.isOpen());assert.equal(time,0)
+  $('dailyBadge').click()
+  window.onkeydown({code:'Space',preventDefault:noop});assert(!panel.open)
+  $('dailySheet').oncancel({preventDefault:noop})
+  assert(!daily.isOpen());assert.equal(mode,'play')
+  $('pause').click();assert(panel.open);$('reset').click()
+  assert.equal(mode,'pick');assert(!daily.active());assert(!selected.length)
+  console.log('Mobile Gazette · switch chancellor, find objective, pause and preserve the selection passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')

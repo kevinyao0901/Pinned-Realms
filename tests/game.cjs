@@ -12,7 +12,7 @@ const noop=()=>{},els={},el=()=>({children:[],classList:{toggle:noop},style:{set
 let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},setPointerCapture:noop,setAttribute:noop,getBoundingClientRect(){return {left:0,top:0,width:w,height:h}}})
 global.document={getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
-els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
 assert.equal(Object.keys(els).filter(k=>/^(asset|ending)/.test(k)).length,13)
 const en=process.argv[2]==='en'
@@ -665,6 +665,75 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
     field=oldField;clearLine=oldLine;pathTo=oldPath
     units=army;camps=sites
   }
+}
+{
+  const clock=Date.now,start=Date.parse('2026-12-29T16:00:00Z'),day=86400000
+  const dayKey='ModelWars.daybook.v1',tales=JSON.parse(fs.readFileSync('src/daily-story.json','utf8'))[en?'en':'zh']
+  const legacy=saved.get('FourRealms.Pinned.endings.v1')
+  try{
+    for(let task=0;task<3;task++){
+      let d=start+task*day
+      Date.now=()=>d
+      const one=dayBook.issue()
+      assert.equal(one.task,task)
+      init();$('plot').checked=true;assert(!daily.active())
+      $('dailyBadge').click();assert(daily.isOpen());assert.equal(mode,'pick')
+      for(let i=0;i<4;i++){
+        $('dailySelect').children[i].click()
+        assert.equal($('dailyTitle').textContent,tales[i][task].title)
+        assert.equal($('dailyLetter').textContent,tales[i][task].brief)
+      }
+      $('dailySelect').children[task].click()
+      $('dailyRun').click();assert(daily.active());assert.equal(me,task)
+      assert(!story.open&&!plot&&$('plot').checked);assert.equal(mode,'play')
+      assert.equal(mine().length,20);assert.equal(chartRequest,one.seed)
+      assert(Array.from({length:60},(_,j)=>1+(one.seed-1+j*104729)%2147483645).includes(mapSeed))
+      if(task===0)assert.equal(mapSeed,733084342)
+      const seedOnStart=mapSeed
+      if(task===0){
+        clearBanks()
+        const port=ferry.next();time=port.arrival+3
+        for(const u of mine().slice(0,3))Object.assign(u,{x:port.x,y:port.y})
+        ferry.update(3);assert.equal(ferry.received(),1)
+      }else if(task===1){
+        time=55;camps[1].owner=me;camps[5].owner=me
+      }else{
+        time=55.1;owner=me;recordProgress(4);owner=-1;recordProgress(8)
+        owner=me;recordProgress(4);assert.equal(throneSeconds,8)
+      }
+      daily.step();assert(!daily.isOpen())
+      camps[1].owner=-1;camps[5].owner=-1
+      $('dailyBadge').click()
+      assert(daily.isOpen());assert($('dailySelect').hidden)
+      assert.equal($('dailySeals').children.filter(b=>b.className==='stamped').length,task===2?1:2)
+      $('dailyRun').click();assert(!daily.isOpen())
+      // A game started before midnight stays attached to its original issue.
+      d+=day;time=89.99;step(.01)
+      assert.equal(mode,'end');assert(daily.isOpen());assert(!panel.open)
+      assert.equal($('dailyLetter').textContent,tales[me][task].success)
+      assert.equal(dayBook.best(one.day,me),task===2?2:3)
+      assert.equal(dayBook.best(one.day+1,me),0)
+      const best=saved.get(dayKey)
+      $('dailyRun').click()
+      assert.equal(mapSeed,seedOnStart);assert.equal(time,0);assert.equal(mode,'play')
+      assert.equal(ferry.received(),0);assert.equal(throneSeconds,0)
+      teams[me].hp=0;daily.step()
+      assert.equal($('dailyLetter').textContent,tales[me][task].miss)
+      assert.equal(saved.get(dayKey),best)
+      $('dailyExit').click();assert.equal(mode,'pick');assert(!daily.active())
+      init(seedOnStart);$('plot').checked=false;go.click()
+      assert(!daily.active());assert($('dailyBadge').hidden);assert.equal(saved.get(dayKey),best)
+    }
+    assert.equal(saved.get('FourRealms.Pinned.endings.v1'),legacy)
+    init();$('dailyBadge').click()
+    const title=$('dailyTitle').textContent
+    Date.now=()=>start+4*day
+    $('dailyRun').click()
+    assert(daily.isOpen());assert.equal(mode,'pick')
+    assert.notEqual($('dailyTitle').textContent,title)
+    $('dailyExit').click()
+    console.log('Daily Gazette · 12 tales, 3 objectives, 55s bonus, 90s defense, midnight, replay, defeat and free-battle isolation passed')
+  }finally{Date.now=clock}
 }
 }
 eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
