@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.1.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.2.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -942,6 +942,28 @@ body.mobile[data-box=on] #hud #formation{color:#91ffdf}
  #worksMenu .work-actions button{padding:5px 6px}
 }
 
+#detail .field-notes,.field-signal{border:1px solid #e2b96766;background:#0f1a2a;border-radius:11px;margin:8px 0;font-size:14px;line-height:1.5}
+#detail .field-notes summary{padding:10px 12px;min-height:42px;font-weight:750;list-style-position:inside}
+.dispatch-choices{display:flex;gap:5px;padding:0 8px 8px}
+#detail .dispatch-choices button{flex:1 1 auto;margin:0;padding:3px;min-width:0;min-height:40px;font-size:13px;color:var(--realm,#ffe6a8)}
+#detail .dispatch-choices button[aria-pressed=true]{border-color:var(--realm);background:#314258;box-shadow:inset 0 -2px var(--realm)}
+.dispatch-card{padding:0 11px;line-height:1.5}
+.dispatch-card canvas{display:block;image-rendering:auto;width:min(100%,350px);height:auto;margin:0 auto}
+.dispatch-card h3{margin:6px 0 1px;font-size:16px}
+.dispatch-card b{color:#ffdd93;font-weight:600;display:block}
+.dispatch-quote{border-left:2px solid #a9caf5;color:#d2e9ff;padding:1px 0 1px 9px;margin:8px 0}
+#detail .field-notes small{display:block;padding:5px 12px 10px;color:#b8cce0;letter-spacing:0;font-size:12px}
+.field-signal{padding:9px;color:#c8daed}
+.field-signal strong{color:#ffe9b3}.field-signal .dispatch-choices{padding:6px 0 0}
+@media(max-width:430px){
+ #detail .dispatch-choices{gap:3px}#detail .dispatch-choices button{font-size:11px}
+ .dispatch-card{font-size:13px}
+}
+@media(max-height:500px) and (min-width:570px){
+ .dispatch-card canvas{width:45%;float:left;margin:4px 12px 8px 0}
+ .dispatch-card{display:flow-root}
+}
+
 </style></head><body class="mobile">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -1142,7 +1164,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="campaign" hidden></button><button id="grid">Grid</button><button id="reroll">New map</button>
 </nav>
 <section id="bar"><button id="go">Appoint &amp; march</button></section>
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.1.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.2.0">Desktop</a></footer>
 </main>
 <dialog id="skins">
   <h2>Army skins</h2>
@@ -1311,7 +1333,7 @@ body[data-phase] #bar b{white-space:nowrap}
 </button>
 <canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
 <section id="bar"><button id="go">拜相出征</button></section>
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.1.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.2.0">电脑版</a></footer>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -2279,7 +2301,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -2429,6 +2451,7 @@ let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
 if(target?.rock&&group[0].team==me)say('Clearing rocks, then crossing the bridge')
 }
 function bot(t){
+if(!campaign.active()&&!daily.active())return doctrines.think(t)
 if(!t.hp&&!units.some(u=>u.team===t.i&&u.hp>0))return
 let view=eyes(t.i),visible=units.filter(u=>u.team!=t.i&&!parley.friends(t.i,u.team)&&sees(u,view))
 if(t.i==1&&mine(1).length<=9)cast(t,[])
@@ -2803,6 +2826,7 @@ window.onkeydown=e=>{if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||dri
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(panel.open)doctrines.animate(ms)
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -9954,6 +9978,736 @@ const engineers=(()=>{
     draw,radar,mark,tap,hud:()=>{gate.hidden=!free()},open,animate,isOpen:()=>!!menu.open}
 })()
 
+// One instance per patrol per map. Inputs are public coordinates, terrain
+// projection, this patrol's live positions and the simulation clock in seconds.
+function makePatrol(W,H,team,snap,landmarks=[]){
+  const lane=team&7,direction=lane<4?1:-1
+  const padX=Math.min(18,W/4),padY=Math.min(18,H/4)
+  const w=W-2*padX,h=H-2*padY
+  const cols=Math.max(1,Math.ceil(w/176)),rows=Math.max(1,Math.ceil(h/176))
+  const route=[],used=new Set(),sites=new Map()
+  // Keep landmarks in their local sector, without retaining any entity.
+  for(const {x,y} of landmarks){
+    const i=Math.max(0,Math.min(cols,Math.round((x-padX)*cols/w)))
+    const j=Math.max(0,Math.min(rows,Math.round((y-padY)*rows/h)))
+    const key=j*(cols+1)+i
+    if(!sites.has(key))sites.set(key,[])
+    sites.get(key).push({x,y})
+  }
+  function add(x,y){
+    const p=snap({x,y})
+    if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return
+    const id=p.x+','+p.y
+    if(used.has(id))return
+    used.add(id)
+    route.push(Object.freeze({x:p.x,y:p.y}))
+  }
+  // Sweep from the perimeter inward. Teams 0..3 and 4..7 start half a
+  // perimeter apart and go opposite ways. A second pass fills the gaps,
+  // including new approaches to shores where snap merged several targets.
+  function sweep(scale){
+    const nx=cols*scale,ny=rows*scale
+    for(let a=0;a*2<=Math.min(nx,ny);a++){
+      const b=nx-a,c=ny-a,ring=[]
+      for(let x=a;x<=b;x++)ring.push([x,a])
+      for(let y=a+1;y<=c;y++)ring.push([b,y])
+      if(c>a)for(let x=b-1;x>=a;x--)ring.push([x,c])
+      if(b>a)for(let y=c-1;y>a;y--)ring.push([a,y])
+      const n=ring.length,first=Math.floor(n*lane/8)
+      for(let k=0;k<n;k++){
+        const [i,j]=ring[(first+direction*k+n)%n]
+        if(scale===2&&!(i%2||j%2))continue
+        add(padX+w*i/nx,padY+h*j/ny)
+        if(scale===1){
+          const local=sites.get(j*(cols+1)+i)
+          if(local)for(const p of local)add(p.x,p.y)
+        }
+      }
+    }
+  }
+  sweep(1)
+  sweep(2)
+  let index=0,best=Infinity,since=0
+  function reset(){index=0;best=Infinity;since=0}
+  function next(){return route[index]??null}
+  function order(group,now){
+    if(!group.length)return next()
+    // Skip points already within reach, but never spin on a tiny island
+    // where every projected point belongs to the same 64-unit disc.
+    for(let k=0;k<route.length;k++){
+      const goal=route[index]
+      let distance=Infinity
+      for(const u of group){
+        distance=Math.min(distance,(u.x-goal.x)**2+(u.y-goal.y)**2)
+        if(distance<=64*64)break
+      }
+      if(distance>64*64){
+        if(distance<best||now<since){best=distance;since=now}
+        if(now-since<22)return goal
+      }
+      index=(index+1)%route.length
+      best=Infinity
+    }
+    return next()
+  }
+  return {order,next,reset}
+}
+
+// Four illustrated field notes. Nothing here reads a game, a seed or a unit.
+const drawDispatch=(()=>{
+  const paper='#fff0b6',ink='#251d29',gilt='#e4a942',brass='#875027',sun='#fff8cf',pi=Math.PI
+  const flax='#ffebad',honey='#ecae3e'
+  const paints=[
+    ['#152f75','#1976cf','#85dcff'],['#304561','#f1f7ff','#ffffff'],
+    ['#85202a','#e64325','#ffac54'],['#44176a','#8d40ca','#f1baff'],
+    ['#2e2828','#696353','#cdc099']
+  ]
+  const plates=[]
+  function pen(g){
+    function shape(p,fill,edge,w=1){
+      g.beginPath();g.moveTo(p[0],p[1])
+      for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1])
+      if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+      if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}
+    }
+    function line(p,col,w=1){shape(p,null,col,w)}
+    function oval(x,y,a,b,col,stroke,w=1){
+      g.beginPath();g.ellipse(x,y,a,b,0,0,pi*2);g.fillStyle=col;g.fill()
+      if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+    }
+    function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+    function grad(x,y,X,Y,colors){
+      const r=g.createLinearGradient(x,y,X,Y)
+      colors.forEach((v,i)=>r.addColorStop(i/(colors.length-1),v))
+      return r
+    }
+    function flare(x,y,r,col){
+      shape([x-r,y,x-r*.21,y-r*.21,x,y-r*1.2,x+r*.21,y-r*.21,
+        x+r,y,x+r*.21,y+r*.21,x,y+r*1.2,x-r*.21,y+r*.21],col)
+    }
+    function halo(x,y,r,col){
+      const v=g.createRadialGradient(x,y,0,x,y,r)
+      v.addColorStop(0,col);v.addColorStop(1,col.slice(0,7)+'00')
+      rect(x-r,y-r,r*2,r*2,v)
+    }
+    return {shape,line,oval,rect,grad,flare,halo}
+  }
+  function engrave(g,i){
+    const {shape,line,oval,rect,grad,flare,halo}=pen(g)
+    const [dark,base,lit]=paints[i]
+    const bronze=['#67381d','#ffe793','#d29034','#744128']
+    const routes=[],flags=[]
+    let seed=7193+i*863
+    const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+    // Cartography in two inks. The hatched passes and the faint coordinate
+    // grid are left behind the lacquered pieces to keep the orders readable.
+    rect(0,0,320,110,grad(0,0,0,110,['#b27d3d','#f8d68b','#fff0bc','#f0cd80','#b18751']))
+    for(let side of [-1,1]){
+      const x=side===1?0:320
+      rect(x,0,side*48,110,grad(x,0,x+side*48,0,['#6a391fa0','#8c542d00']))
+    }
+    for(let j=0;j<12;j++){
+      let x=j*28+5
+      line([x,3,x+2.5,52,x,106],'#7e4b2634',.69)
+    }
+    for(let y of [20,43,66,89])line([3,y,160,y-2,317,y],'#7b502e38',.67)
+    const river=[]
+    for(let x=-5;x<=330;x+=2)river.push(x,53+28*Math.sin((x+57*i)*.028)+6*Math.cos(x*.092))
+    for(let [w,c] of [[11,'#8e6a3bc7'],[9,'#fff4b8'],[7,'#598c8ba0'],[4,'#68877f95'],[.78,'#eeefc3']])line(river,c,w)
+    for(let j=0;j<21;j++){
+      const x=6+rnd()*309,y=j%2?12+rnd()*23:86+rnd()*16,k=.41+rnd()*.64
+      g.save();g.translate(x,y);g.scale(k,k)
+      shape([-15,0,-9,-3,0,-15,4,-8,7,-10,15,-1,7,-3,3,0,-4,-2,-12,1],
+        '#ecd28a','#76512e',.96)
+      for(let z=0;z<5;z++)line([z-1,-13+z*1.65,z+5,-2.7],'#805328b3',.79)
+      line([-16,2,-9,1,-4,1.5,3,1,7,2],'#83562597',.72)
+      g.restore()
+    }
+    for(let j=0;j<15;j++){
+      const x=8+rnd()*294,y=rnd()*78+18
+      for(let u=0;u<5;u++){
+        const a=x+u*3.5,b=y+rnd()*7,h=4+rnd()*4
+        line([a,b,a,b-2,a-2.2,b-1,a,b-h,a+2,b-1,a,b-2],'#614725b7',.75)
+      }
+    }
+    for(let j=0;j<1300;j++){
+      const x=rnd()*320,y=rnd()*110
+      line([x,y,x+2.7*rnd(),y+rnd()-.45],j%3?'#56270f32':'#fffcca7d',.3+rnd()*.54)
+    }
+    for(let x of [45,153,261])rect(x,0,6,110,grad(x,0,x+6,0,['#4d372400','#50291321','#fff2c672','#fff3d400']))
+    for(let [w,col] of [[1,ink],[2.43,paper],[4.27,dark]]){
+      g.lineWidth=w===1?2.1:1.13;g.strokeStyle=col;g.strokeRect(w,w,320-w*2,110-w*2)
+    }
+    for(let x of [0,320])for(let y of [0,110]){
+      g.save();g.translate(x,y);g.scale(x?-1:1,y?-1:1)
+      shape([1,1,25,1,17,5,11,5,5,11,5,17,1,25],dark,ink,.66)
+      line([2.5,15,3,8,8,3,15,2.5],gilt,.77)
+      flare(5,5,2.95,sun)
+      g.restore()
+    }
+    function flag(x,y,k=1,flip=false){
+      line([x,y-1,x,y+k*27],ink,2.21*k)
+      line([x-.21,y,x-.21,y+k*27],gilt,.92*k)
+      oval(x,y-1,1.82*k,1.79*k,sun,ink,.94)
+      flags.push([x,y,k,flip])
+    }
+    function plinth(x,y,w,h,col){
+      oval(x+2,y+3,w+2,h,'#3721197d')
+      oval(x,y+1.3,w,h,ink)
+      oval(x,y-.26,w-.54,h-.36,grad(x-w,y,x+w,y,bronze),ink,.89)
+      oval(x,y-1.39,w-2,h-1.45,col,ink,.89)
+    }
+    function pawn(x,y,k=1,rival=false){
+      const [d,c,b]=paints[rival?4:i]
+      g.save();g.translate(x,y);g.scale(k,k)
+      plinth(0,0,7.4,3.58,d)
+      shape([-5.56,-1.45,-3,-6,-2.4,-9,2.4,-9,3,-6,5.56,-1.45,3.1,-.06,-2.8,-.06],
+        grad(-5,0,5,0,[c,b,c,d]),ink,.92)
+      oval(0,-7,4.03,1.58,gilt,ink,.71)
+      oval(0,-10.9,5.23,5.19,grad(-2,-15,3,-7,[b,c,c,d]),ink,1.12)
+      oval(-1.53,-12.71,1.63,1.19,'#fffce5e1')
+      line([-4.52,-9.61,.6,-9,4.1,-9.56],d,1.07)
+      if(rival){
+        line([-1.74,-13.87,1.84,-10.47],sun,1.08)
+        line([-1.74,-10.47,1.84,-13.87],sun,1.08)
+      }
+      g.restore()
+    }
+    function squad(x,y,k=1,rival=false){
+      pawn(x,y-8*k,k*.95,rival);pawn(x-7*k,y,k,rival);pawn(x+7*k,y,k,rival)
+    }
+    // Quadratic paths and their arrowheads share one sampled centreline.
+    function order(x,y,a,b,u,v,wide=1){
+      const p=[]
+      for(let j=0;j<=36;j++){
+        const t=j/36,s=1-t
+        p.push(x*s*s+2*a*s*t+u*t*t,y*s*s+2*b*s*t+v*t*t)
+      }
+      const edge=i===1?dark:ink
+      line(p,paper,7.75*wide);line(p,edge,6.33*wide);line(p,base,4.28*wide)
+      g.save();g.translate(u,v);g.rotate(Math.atan2(v-b,u-a));g.scale(wide,wide)
+      shape([4,0,-9,-7.47,-7.1,0,-9,7.47],base,edge,1.57)
+      line([-7,-5.3,1.91,-.7],lit,.94)
+      g.restore()
+      routes.push(p)
+    }
+    function cupola(x,y,w,h,roof){
+      oval(x,y,w,3.55,ink)
+      shape([x-w,y,x-w*.4,y-h*.6,x,y-h,x+w*.4,y-h*.6,x+w,y,x,y+2.55],
+        grad(x-w,y,x+w,y,roof),ink,1.08)
+      line([x-w,y,x,y+2.32,x+w,y],gilt,1.22)
+      for(let m of [-1,1])line([x,y-h,x+m*w*.36,y+1],sun,.63)
+      oval(x,y-h,1.43,1.43,gilt,ink,.67)
+    }
+    function column(x,y,w,h,palette){
+      shape([x-w,y,x-w,y-h,x+w,y-h,x+w,y,x+w*.55,y+2,x-w*.55,y+2],
+        grad(x-w,y,x+w,y,palette),ink,1.17)
+      for(let j=1;j<h/4;j++){
+        const a=y-j*4
+        line([x-w,a,x-w*.44,a+1.35,x+w*.4,a+1.35,x+w,a],'#3e221e79',.55)
+        line([x+(j%2?2:-2),a+1,x+(j%2?2:-2),a+5],'#3e221e79',.49)
+      }
+      line([x-w,y,x,y+2,x+w,y],gilt,1)
+    }
+    function stores(){
+      order(76,68,84,48,99,49,.94)
+      order(132,49,148,31,167,39)
+      order(201,43,220,45,231,65)
+      order(262,76,285,78,292,55)
+      flag(292,16,.88,true)
+      plinth(292,42,11,4.5,dark)
+      const timber=['#654021','#efae4a','#a66429','#66321c']
+      const straw=['#9d4518','#f7c54e','#f5ae27','#763121']
+      plinth(48,74,35,11,dark)
+      for(let x of [28,68]){
+        column(x,69,10,28,timber)
+        for(let j=-2;j<=2;j++)line([x+j*3.5,43,x+j*3.5,68],'#693416b0',.77)
+        for(let y of [49,63])line([x-10,y,x,y+2,x+10,y],ink,1.61)
+        cupola(x,42,12,12,straw)
+      }
+      column(48,74,14,32,['#a7825f','#fff0bd','#d6b689','#896148'])
+      rect(35,45,26,6,dark)
+      rect(35,45,26,2.4,base)
+      cupola(48,43,18,20,[dark,lit,base,dark])
+      oval(48,67,6.37,6.29,ink);rect(41.61,67,12.74,8,ink)
+      rect(44,66,8,9,brass);line([48,65,48,75],flax,.85)
+      line([45,67,51,73,45,73,51,67],gilt,.86)
+      for(let j=0;j<4;j++){
+        const x=61+j*3
+        line([x,78,x-2,63+j%2],brass,1.68)
+        oval(x-1.7,64+j%2,1.48,4.5,honey,brass,.55)
+        line([x-1,71,x-4,68],gilt,1.63)
+      }
+      line([57,73,71,73],ink,1.22)
+      for(let [x,y] of [[26,76],[32,73],[35,78]]){
+        oval(x,y,4,4.77,grad(x-4,y,x+4,y,[brass,paper,gilt,brass]),ink,.72)
+        shape([x-1.96,y-3,x-2.7,y-6.7,x+2.4,y-6.7,x+1.33,y-3],gilt,ink,.61)
+        line([x-2,y-4.3,x+1.81,y-4.3],ink,.86)
+      }
+      flag(63,14,.95)
+      squad(116,61,1.03);squad(184,50,1.13);squad(247,83,1.07)
+    }
+    function returnGuard(){
+      for(let s of [-1,1]){
+        const x=160+s*123
+        flag(x-s*10,22,.84,s===-1)
+        squad(x,66,1.16)
+        order(x-s*16,52,160+s*80,20,160+s*55,55,1.24)
+        for(let k=1;k<=3;k++)line([x-12,70+3*k,x+10-4*k,70+3*k],'#7256338c',1.05)
+      }
+      const stone=['#96a3ae','#fff9e7','#d6e0e6','#6b7784']
+      const ivory=['#435c81','#fffbec','#e6eff3','#516288']
+      plinth(160,69,46,13,dark)
+      column(160,64,19,27,stone)
+      column(160,37,11,11,stone);cupola(160,26,13.35,14,ivory)
+      for(let s of [-1,1]){
+        const x=160+s*25
+        column(x,65,10,27,stone)
+        cupola(x,39,13,16,ivory)
+        rect(x-2.3,44,4.6,10,ink)
+        rect(x-.94,45,2,6.33,'#92d8ef')
+        line([x-9,59,x,61,x+9,59],dark,2.1)
+        line([x-9,58,x,60,x+9,58],gilt,.73)
+        shape([160+4*s,49,160+18*s,39,160+15*s,45,160+21*s,43,
+          160+16*s,49,160+19*s,49,160+13*s,53,160+6*s,54],base,ink,.89)
+      }
+      oval(160,60,8.2,8.21,ink)
+      rect(152,60,16,10,ink);rect(154,58,12,12,brass)
+      for(let j=-1;j<=1;j++)line([160+j*4,59,160+j*4,69],gilt,.85)
+      shape([160,37,166,46,160,54,154,46],'#288db9',ink,.94)
+      shape([160,38,160,51,155,46],sun)
+      flag(177,12,.91)
+      for(let j=-2;j<=2;j++){
+        g.save();g.translate(160+20*j,85-Math.abs(j)*3);g.rotate(j*.11)
+        oval(.6,8,12,4.6,'#39261da8')
+        shape([-10,-10,0,-13,10,-10,9,2,5,7,0,11,-5,7,-9,2],grad(-9,0,9,0,bronze),ink,1.2)
+        shape([-8,-8,0,-10,8,-8,7,1,0,8,-7,1],grad(-7,0,7,0,ivory),dark,1.26)
+        shape([0,-8,5,-2,0,5,-5,-2],dark);flare(0,-2,2.8,sun)
+        g.restore()
+      }
+    }
+    function ring(){
+      for(let s of [-1,1]){
+        const x=160+s*116
+        flag(x+11*s,24,.87,s>0);squad(x,69,1.26)
+        if(s<0)order(58,48,84,9,123,25,1.02)
+        else order(262,64,239,101,197,86,1.02)
+        pawn(160-s*79,60+s*10,1.06)
+      }
+      order(61,67,76,96,112,82,.87)
+      order(259,45,247,17,208,29,.87)
+      halo(160,54,53,'#f8332373')
+      oval(160,55,54,34,'#c923245d',dark,1.48)
+      oval(160,55,50.5,31.5,'#f2774652',base,3.1)
+      oval(160,55,45.5,28,'#e7452212',paper,1.22)
+      // A complete ring of individually foreshortened chain links.
+      for(let j=0;j<32;j++){
+        const t=pi*j/16
+        g.save();g.translate(160+51*Math.sin(t),55+32*Math.cos(t))
+        g.rotate(Math.atan2(-32*Math.sin(t),51*Math.cos(t)))
+        g.scale(.69+.31*Math.abs(Math.cos(t)),1)
+        oval(0,0,5.58,2.89,dark,ink,1.32)
+        oval(0,0,4.75,2.19,base,lit,.91)
+        line([-2.35,0,2.35,0],dark,1.05)
+        g.restore()
+      }
+      for(let j=0;j<8;j++){
+        const a=pi*j/4,x=160+41*Math.sin(a),y=55+24*Math.cos(a)
+        shape([x-3,y,x,y-4.8,x+3,y,x,y+4.8],gilt,dark,.82)
+      }
+      squad(160,64,1.32,true)
+      oval(160,78,6.1,7.5,'#0000',ink,4.1)
+      oval(160,78,6.1,7.5,'#0000',sun,2)
+      shape([150,78,170,78,170,91,160,95,150,91],grad(149,0,170,0,bronze),ink,1.19)
+      oval(160,84,2.74,2.65,dark);rect(158.5,85,3,4.65,dark)
+    }
+    function twins(){
+      for(let s of [-1,1]){
+        const x=160+s*115
+        shape([x,43,164,18,160,62],grad(x,0,160,0,['#802dc365','#ce72ff3d','#bc52ff22']))
+        line([x,43,157,19],dark,.79);line([x,43,160,61],'#7a259ba1',.88)
+        order(x-s*14,65,160+s*88,56,160+s*76,49,.88)
+        order(160+s*50,38,160+s*26,25,160+s*18,41,.91)
+        flag(x+13*s,16,.84,s>0)
+        plinth(x,76,21.3,7.36,dark)
+        for(let q of [-1,1]){
+          line([x+q*12,73,x+q*7,41],ink,5.5)
+          line([x+q*12,73,x+q*7,41],gilt,2.8)
+          line([x+q*10,71,x-q*9,49],dark,3.79)
+          line([x+q*10,71,x-q*9,49],lit,1.36)
+        }
+        shape([x-16,42,x-13,23,x-5,31,x+5,31,x+13,23,x+16,42,x+11,51,x-11,51],
+          grad(x-11,35,x+10,49,[lit,base,dark]),ink,1.36)
+        line([x-16,47,x,51,x+16,47],ink,4.13)
+        line([x-16,47,x,51,x+16,47],gilt,2.13)
+        for(let q of [-1,1])line([x+q*10,29,x+q*12,35],sun,1.16)
+        oval(x,41,11,8.57,gilt,ink,1.36)
+        oval(x,41,9,6.85,grad(x-4,34,x+4,48,[dark,base,lit]),ink,.98)
+        flare(x,41,5.66,sun)
+        squad(160+s*58,51,.94)
+      }
+      oval(160,60,23,8.6,'#5c27673d',dark,1.15)
+      squad(160,62,1.13,true)
+      for(let s of [-1,1]){
+        order(160+s*62,85,160+s*28,102,160+s*15,72,.94)
+        pawn(160+s*69,88,1.02)
+        pawn(160+s*81,83,.86)
+      }
+    }
+    const scenes=[stores,returnGuard,ring,twins]
+    scenes[i]()
+    return {routes,flags}
+  }
+  return function drawDispatch(g,hero,clock=0){
+    if(!plates[hero]){
+      const page=g.canvas?.ownerDocument||(typeof document!=='undefined'&&document)
+      const tile=typeof OffscreenCanvas==='function'?new OffscreenCanvas(640,220)
+        :page?page.createElement('canvas'):new g.canvas.constructor(640,220)
+      tile.width=640;tile.height=220
+      const bg=tile.getContext('2d')
+      bg.scale(2,2);bg.lineCap=bg.lineJoin='round'
+      plates[hero]={tile,...engrave(bg,hero)}
+    }
+    const {tile,routes,flags}=plates[hero]
+    const {shape,line,oval,flare,halo}=pen(g),[dark,base,lit]=paints[hero]
+    g.save();g.lineCap=g.lineJoin='round'
+    g.drawImage(tile,0,0,320,110)
+    for(let p of routes){
+      for(let j=0;j<4;j++){
+        const k=(clock*.39+j*.25)%1,m=Math.floor(k*30)*2,f=k*30-m*.5
+        const a=p[m]+(p[m+2]-p[m])*f,b=p[m+1]+(p[m+3]-p[m+1])*f
+        oval(a,b,1.06,1.06,hero===1?'#447793':sun)
+      }
+    }
+    for(let [x,y,k,flip] of flags){
+      g.save();g.translate(x,y);g.scale(flip?-k:k,k)
+      const v=Math.sin(clock*2.56+x)*1.22
+      shape([0,0,7,-1,21,v,17,6+v,21,12+v,8,11,0,12],base,ink,1.36)
+      shape([.7,11.4,7,8.41,17,7.61+v,19.61,11.34+v,8,10.42],dark)
+      line([.7,.44,7,-.43,20,v+.43],lit,.86)
+      flare(8.1,5.1,4.4,hero===1?ink:sun)
+      g.restore()
+    }
+    if(hero===0){
+      g.save();g.translate(47.5,43.5);g.rotate(.73+clock*.77)
+      for(let j=0;j<4;j++){
+        line([0,0,0,-17],ink,2.2)
+        shape([0,-4,4,-6,6.2,-17,0,-18],sun,ink,.88)
+        for(let y of [-7,-11,-15])line([.4,y,3-y*.13,y],brass,.61)
+        g.rotate(pi*.5)
+      }
+      oval(0,0,3.93,3.93,gilt,ink,1.2);oval(-.5,-.5,1.71,1.71,sun)
+      g.restore()
+    }else if(hero===1){
+      const p=.5+.5*Math.sin(clock*3.38)
+      halo(160,14,10+p*7,'#f85f2aa1')
+      oval(160,14,4.3,4.3,'#ed4819',ink,1.11)
+      flare(160,14,2.1+p*1.47,sun)
+      flare(160,45,3.11+p*1.65,sun)
+    }else if(hero===2){
+      for(let s of [-1,1]){
+        const a=clock*.87,x=160+s*51*Math.cos(a),y=55+s*32*Math.sin(a)
+        halo(x,y,10,'#ff371688');flare(x,y,4.27,sun)
+      }
+    }else{
+      for(let s of [-1,1]){
+        const r=3.46+Math.sin(clock*2.21+s*.52)*1.68,x=160+s*115
+        halo(x,41,10+r,lit+'9f');flare(x,41,r,'#ffffff')
+      }
+    }
+    g.restore()
+  }
+})()
+
+// Four field commanders. Map geometry and starting forts are public.
+// Moving contacts are snapshots. The engine only receives a real gate
+// object as an attack target if a scout can see that gate this turn.
+const doctrines=(()=>{
+  const ui={"title":"Know your rivals · Field guide","rules":"In free battles, rivals explore before attacking. They remember where troops were seen for ten seconds. A broken army that loses contact for 20 seconds sounds its horn and heads for the throne. Look in Pause for scouts.","counter":["Cut off the road between the granary and the front.","Draw out her Reset before sending the main column.","Split your troops and let the first squad draw her spell.","Leave a reserve behind your flank."],"standard":"Last muster","horn":"Horn at the throne · Pause to scout","signal":"Send scouts","scouting":"Light the throne and two sites for 9 seconds. Choose again in 40 seconds.","routes":["West corners","Bridges","East corners"]},notes=[{"title":"Quartermaster of the Tides","style":"She makes for a granary first, leaves three troops on guard and sends reinforcements in batches.","reply":"A separate order for every soldier? Think of the tokens, Your Majesty. I just write “To the whole squad.”","rumor":"The city’s gone, but I’ve still got the cooking pot. Everyone to the throne. I’ll keep supper warm for the stragglers.","scout":"People in a hurry tie lousy knots, Your Majesty. I’ll look for grains of rice leaking from their packs."},{"title":"White Dragon at the Gate","style":"When troops run low and her capital comes under attack, she uses Reset early and puts the new recruits on defense.","reply":"Short on troops, someone battering down the gate? I’ve hit Regenerate before you’ve finished saying “Could you…”","rumor":"The capital has fallen. If you can hear me, report to the throne for roll call. I’ll be the last to say “Here.”","scout":"Show me where we last saw them, Your Majesty. I’ll trace the road to the throne. That should keep my imagination in check."},{"title":"Magistrate of the Field","style":"She holds her ground until the lines clash, then pins a whole cluster of enemies in place.","reply":"I do insist on hearing both sides, Your Majesty. Once everyone’s present, I can put all those accounts on hold at once.","rumor":"The city has fallen. All remaining troops, assemble at the throne. No one still on the road is to be listed as missing.","scout":"I’d like another word with the bridge sentries, Your Majesty. “We didn’t see anyone” hardly closes the case."},{"title":"Claws on Both Flanks","style":"She scouts two spots at once, then closes in on her target from both flanks.","reply":"Got you in both windows, Your Majesty. Now, if I pinch with two fingers, do I zoom out or close the trap?","rumor":"Lost the city. Still got my tail! Everyone to the throne. Look for the tail sticking straight up!","scout":"Keep an eye on the throne, Your Majesty. I’ll check the corners of the map. A cat knows where to hide a whole squad."}]
+  const free=()=>!campaign.active()&&!daily.active()
+  const pos=({x,y})=>({x,y})
+  const road=p=>({...pos(p),team:4})
+  const nearest=(arr,p)=>arr.reduce((best,v)=>!best||dist(p,v)<dist(p,best)?v:best,null)
+  let reports,bridgesOpen,horns,signalAt
+  function reset(){
+    bridgesOpen=bridges.slice(0,3).map(y=>({x:river(y),y}))
+    reports=teams.map(()=>({
+      ruins:new Set(),target:-1,until:0,last:null,partner:-1,patrols:[],
+      lostAt:null,rally:false,rotation:0
+    }))
+    horns=new Set();signalAt=0
+  }
+  function patrol(t,r,n){
+    return r.patrols[n]??=makePatrol(W,H,t.i+n*4,snap,[...camps,...bridgesOpen,...teams])
+  }
+  function report(i,line){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.standard,[i,line]])
+    unread++
+  }
+  function sound(t){
+    if(horns.has(t.i))return
+    horns.add(t.i)
+    report(t.i,notes[t.i].rumor)
+    say(t.name+' · '+ui.horn)
+  }
+  function observe(t,r,view){
+    const enemy=i=>i!==t.i&&i<4&&!parley.friends(t.i,i)
+    for(const v of teams){
+      if(enemy(v.i)&&!r.ruins.has(v.i)&&sees(v,view)&&v.hp<=0)r.ruins.add(v.i)
+    }
+    const visible=units.filter(u=>enemy(u.team)&&u.hp>0&&sees(u,view))
+    if(r.last&&(time>=r.last.expires||!enemy(r.last.team)))r.last=null
+    if(visible.length){
+      const u=nearest(visible,t.hp?t:mid)
+      r.last={...pos(u),team:u.team,expires:time+10}
+    }
+    return visible
+  }
+  function scouts(t,r,view){
+    const crossings=bridgesOpen.filter(b=>!sees(b,view))
+    const corner=()=>[{x:64,y:64},{x:W-64,y:H-64},{x:W-64,y:64},{x:64,y:H-64}][r.rotation++%4]
+    const a=nearest(crossings,t)||corner()
+    const unknown=teams.filter(v=>v!==t&&!parley.friends(t.i,v.i)&&!r.ruins.has(v.i)&&!sees(v,view))
+    let b=r.last&&r.last.expires>time&&!sees(r.last,view)?r.last:nearest(unknown,a)
+    if(!b||dist(a,b)<230)b=corner()
+    if(dist(a,b)<230)b=corner()
+    cast(t,[a,b])
+  }
+  function snare(t,army,visible){
+    if(visible.length<3||!available(t))return
+    let best=null,n=2
+    for(const v of visible){
+      if(!army.some(u=>dist(v,u)<119))continue
+      const score=visible.reduce((s,u)=>s+(dist(u,v)<=76?1:0),0)
+      if(score>n){n=score;best=v}
+    }
+    if(best)cast(t,[pos(best)])
+  }
+  // Reuse the player's pincer geometry, but never the player's hold toggle,
+  // preview markers or selection. Both wings break off into melee on arrival.
+  function pincer(group,p){
+    const goal=snap(p),slots=formationPositions(group,p,goal,'pincer')
+    order(group,road(p))
+    group.forEach((u,j)=>{
+      const slot=slots[j]
+      u.tx=slot.x;u.ty=slot.y;u.breakAt=Math.max(85,dist(slot,goal)+35);u.wing=true
+    })
+  }
+  function send(t,group,p,engage=false){
+    if(!group.length)return
+    if(engage&&t.i===3&&group.length>=6&&group.some(u=>dist(p,u)<360))pincer(group,p)
+    else order(group,road(p))
+  }
+  function detach(group,point,count){
+    const subset=group.slice().sort((a,b)=>dist(a,point)-dist(b,point)).slice(0,count)
+    return [subset,group.filter(u=>!subset.includes(u))]
+  }
+  function stand(group,p){
+    const approach=[]
+    for(const u of group){
+      if(dist(u,p)>62)approach.push(u)
+      else if(!u.hold)hold(u,true)
+    }
+    order(approach,road(p))
+  }
+  function reserves(t,army){
+    if(t.i!==0||time>=150||!t.hp)return army
+    const bin=camps.find(p=>p.kind==='granary'&&p.owner===0&&(p.x<mid.x)===(t.x<mid.x))
+    if(!bin)return army
+    if(army.length>=10){
+      const [guard,rest]=detach(army,bin,3)
+      stand(guard,bin);army=rest
+    }
+    if(time<30)return army
+    // Only soldiers waiting at the depot gather into packets. An army
+    // away from home won't abandon the front to complete a packet.
+    const waiting=army.filter(u=>dist(u,t)<85||dist(u,bin)<76)
+    if(waiting.length<6&&army.length>waiting.length){
+      for(const u of waiting)if(!u.hold)hold(u,true)
+      return army.filter(u=>!waiting.includes(u))
+    }
+    return army
+  }
+  function opening(t,army,view){
+    const posts=camps.filter(p=>!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner))
+    const bank=posts.filter(p=>(p.x<mid.x)===(t.x<mid.x))
+    const pref=['granary','forge','beacon','beacon'][t.i]
+    const prime=bank.find(p=>p.kind===pref),near=nearest(bank,t)
+    const p=prime&&(t.i===0||dist(t,prime)<800)?prime:near
+    if(p&&(time<32||army.length>=14)){
+      const [column,rest]=detach(army,p,Math.min(t.i===0?12:10,army.length))
+      send(t,column,p)
+      army=rest
+    }
+    if(t.i===2&&army.length&&army.some(u=>dist(u,mid)<58))stand(army,mid)
+    else send(t,army,mid)
+  }
+  function sweep(t,r,group){
+    // Membership stays stable between decisions, even if new soldiers join.
+    let a=group.filter(u=>u.sweep!==1),b=group.filter(u=>u.sweep===1)
+    if(group.length<6){a=group;b=[]}
+    else if(!b.length||!a.length){
+      b=group.slice(0,Math.floor(group.length/2));a=group.slice(b.length)
+    }
+    ;[a,b].forEach((party,j)=>{
+      if(!party.length)return
+      for(const u of party)u.sweep=j
+      const p=patrol(t,r,j).order(party,time)
+      if(p)send(t,party,p)
+    })
+  }
+  function advance(t,r,army,view,visible){
+    const leader=standardBearer(army)
+    // A previously scouted ruin stays a ruin. There is no fort repair
+    // after destruction. Unvisited starting positions remain valid routes.
+    const towns=teams.filter(v=>v!==t&&!parley.friends(t.i,v.i)&&!r.ruins.has(v.i))
+    let gate=towns.find(v=>v.i===r.target)
+    if(!gate||time>=r.until){
+      gate=nearest(towns,leader)
+      r.target=gate?.i??-1;r.until=time+16
+    }
+    const contact=nearest(visible,leader)
+    if(!gate){
+      if(contact||r.last)send(t,army,contact||r.last,!!contact)
+      else sweep(t,r,army)
+      return
+    }
+    const known=sees(gate,view)
+    if(contact&&dist(contact,leader)<175&&dist(gate,leader)>190){
+      send(t,army,contact,true)
+      return
+    }
+    if(army.length>=18&&time<155){
+      const posts=camps.filter(p=>dist(p,leader)<425&&(!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner)))
+      const extra=nearest(posts,leader)||((!sees(mid,view)||owner!==t.i)&&dist(leader,mid)<480?mid:null)
+      if(extra){
+        const [column,rest]=detach(army,extra,5)
+        send(t,column,extra);army=rest
+      }
+    }
+    const pass=passes.find(q=>(gate.x-q.x)*(leader.x-q.x)<0&&Math.abs((gate.y+leader.y)/2-q.y)<139&&sees(q,view)&&q.hp)
+    if(pass){order(army,pass);return}
+    if(known&&t.i===3&&army.length>=10&&contact&&dist(contact,gate)<185){
+      const [wing,rest]=detach(army,contact,Math.max(6,Math.floor(army.length/2)))
+      pincer(wing,contact);army=rest
+    }
+    if(known)order(army,gate)
+    else send(t,army,gate)
+  }
+  function think(t){
+    const i=t.i,r=reports[i]
+    let army=mine(i).filter(u=>u.hp>0)
+    if(!army.length&&!t.hp)return
+    const ally=parley.partner(i)
+    if(ally!==r.partner){r.partner=ally;r.target=-1;r.last=null}
+    const alarm=watch.alarm(t)
+    if(i===1&&army.length<=(alarm?14:9)&&cast(t,[]))army=mine(i)
+    if(!army.length)return
+    let view=eyes(i)
+    if(i===3&&time>4&&available(t)){scouts(t,r,view);view=eyes(i)}
+    const visible=observe(t,r,view)
+    if(i===2)snare(t,army,visible)
+    if(!t.hp){
+      if(visible.length){r.lostAt=time;r.rally=false}
+      r.lostAt??=time
+      if(r.rally||time-r.lostAt>=20){
+        r.rally=true;sound(t)
+        send(t,army,mid);return
+      }
+    }
+    if(alarm)watch.recall(t)
+    army=army.filter(u=>!watch.sprint(u))
+    if(!army.length)return
+    const raiders=t.hp?visible.filter(u=>dist(u,t)<170):[]
+    if(raiders.length||alarm){
+      const [defense,rest]=detach(army,t,Math.max(6,raiders.length+4))
+      if(raiders.length)send(t,defense,nearest(raiders,t),true)
+      else stand(defense,t)
+      army=rest
+    }else if(t.hp&&army.length>=12&&time<128){
+      const [defense,rest]=detach(army,t,Math.min(i===1?6:4,Math.floor(army.length/4)))
+      stand(defense,t);army=rest
+    }
+    if(!army.length)return
+    army=ferry.escort(t,army)
+    army=reserves(t,army)
+    if(!army.length)return
+    if(time<55&&t.hp)opening(t,army,view)
+    else advance(t,r,army,view,visible)
+  }
+  function signal(route){
+    if(!horns.size||!free()||mode!=='play'||time<signalAt||!panel.open)return
+    const x=route===0?132:W-132
+    const points=route===1?bridgesOpen:[{x,y:132},{x,y:H-132},mid]
+    for(const p of points)sights.push({...pos(p),r:198,team:me,end:time+9})
+    signalAt=time+40
+    panel.close();zoom(fit)
+    if(!reports[me].sent){report(me,notes[me].scout);reports[me].sent=true}
+    hud();say(ui.signal+' · '+ui.routes[route])
+  }
+  function el(kind,className,label){
+    const a=document.createElement(kind)
+    if(className)a.className=className
+    if(label)a.textContent=label
+    return a
+  }
+  let sheet=null
+  function intel(root,canScout){
+    const wrap=el('details','field-notes'),title=el('summary','',ui.title)
+    const tools=el('div','dispatch-choices'),card=el('div','dispatch-card')
+    const pic=surface(640,220),h=el('h3'),desc=el('div'),hint=el('b'),quote=el('div','dispatch-quote')
+    const tabs=teams.map(t=>{
+      const tab=el('button','',t.name)
+      tab.style.setProperty('--realm',t.light)
+      tab.onclick=()=>pick(t.i)
+      tools.append(tab)
+      return tab
+    })
+    function pick(i){
+      const entry=notes[i]
+      sheet.i=i;sheet.at=-100
+      tabs.forEach((b,j)=>b.setAttribute?.('aria-pressed',i===j?'true':'false'))
+      h.textContent=entry.title;h.style.color=teams[i].light
+      desc.textContent=entry.style;hint.textContent=ui.counter[i]
+      quote.textContent=entry.reply
+      animate(0)
+    }
+    sheet={wrap,pic,i:-1,at:-100}
+    card.append(pic,h,desc,hint,quote)
+    wrap.append(title,tools,card,el('small','',ui.rules))
+    wrap.ontoggle=()=>{if(wrap.open&&sheet?.wrap===wrap)pick(sheet.i)}
+    root.prepend(wrap)
+    pick((me+1)%4)
+    if(!canScout||!horns.size)return
+    const box=el('div','field-signal'),choices=el('div','dispatch-choices')
+    const left=Math.max(0,Math.ceil(signalAt-time))
+    box.append(el('strong','',ui.signal+(left?' · '+left+'s':'')),el('div','',ui.scouting))
+    ui.routes.forEach((name,j)=>{
+      const b=el('button','',name)
+      b.disabled=left>0;b.onclick=()=>signal(j)
+      choices.append(b)
+    })
+    box.append(choices);root.prepend(box)
+  }
+  function animate(ms){
+    if(!panel.open||!sheet?.wrap.open||sheet.wrap.isConnected===false||sheet.i<0||ms-sheet.at<66)return
+    sheet.at=ms
+    const g=sheet.pic.getContext('2d')
+    g.save();g.scale(2,2);drawDispatch(g,sheet.i,ms/1000);g.restore()
+  }
+  const pause=$('pause').onclick,help=$('help').onclick
+  $('pause').onclick=()=>{
+    pause()
+    if(mode==='play'&&free()&&panel.open)intel($('detail'),true)
+  }
+  $('help').onclick=()=>{
+    help()
+    if(panel.open)intel($('detail'),false)
+  }
+  return {reset,think,animate}
+})()
+
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
 // Keep the same world coordinates at every aspect ratio and after rotation.
 if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
@@ -11069,7 +11823,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -11219,6 +11973,7 @@ let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
 if(target?.rock&&group[0].team==me)say('拆除石障 · 破障后自动过桥')
 }
 function bot(t){
+if(!campaign.active()&&!daily.active())return doctrines.think(t)
 if(!t.hp&&!units.some(u=>u.team===t.i&&u.hp>0))return
 let view=eyes(t.i),visible=units.filter(u=>u.team!=t.i&&!parley.friends(t.i,u.team)&&sees(u,view))
 if(t.i==1&&mine(1).length<=9)cast(t,[])
@@ -11593,6 +12348,7 @@ window.onkeydown=e=>{if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||dri
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(panel.open)doctrines.animate(ms)
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -18742,6 +19498,736 @@ const engineers=(()=>{
 
   return {reset,arrive,active:free,update,pace,vision,constructing,epilogue,site,start,get:p=>projects.get(p),
     draw,radar,mark,tap,hud:()=>{gate.hidden=!free()},open,animate,isOpen:()=>!!menu.open}
+})()
+
+// One instance per patrol per map. Inputs are public coordinates, terrain
+// projection, this patrol's live positions and the simulation clock in seconds.
+function makePatrol(W,H,team,snap,landmarks=[]){
+  const lane=team&7,direction=lane<4?1:-1
+  const padX=Math.min(18,W/4),padY=Math.min(18,H/4)
+  const w=W-2*padX,h=H-2*padY
+  const cols=Math.max(1,Math.ceil(w/176)),rows=Math.max(1,Math.ceil(h/176))
+  const route=[],used=new Set(),sites=new Map()
+  // Keep landmarks in their local sector, without retaining any entity.
+  for(const {x,y} of landmarks){
+    const i=Math.max(0,Math.min(cols,Math.round((x-padX)*cols/w)))
+    const j=Math.max(0,Math.min(rows,Math.round((y-padY)*rows/h)))
+    const key=j*(cols+1)+i
+    if(!sites.has(key))sites.set(key,[])
+    sites.get(key).push({x,y})
+  }
+  function add(x,y){
+    const p=snap({x,y})
+    if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return
+    const id=p.x+','+p.y
+    if(used.has(id))return
+    used.add(id)
+    route.push(Object.freeze({x:p.x,y:p.y}))
+  }
+  // Sweep from the perimeter inward. Teams 0..3 and 4..7 start half a
+  // perimeter apart and go opposite ways. A second pass fills the gaps,
+  // including new approaches to shores where snap merged several targets.
+  function sweep(scale){
+    const nx=cols*scale,ny=rows*scale
+    for(let a=0;a*2<=Math.min(nx,ny);a++){
+      const b=nx-a,c=ny-a,ring=[]
+      for(let x=a;x<=b;x++)ring.push([x,a])
+      for(let y=a+1;y<=c;y++)ring.push([b,y])
+      if(c>a)for(let x=b-1;x>=a;x--)ring.push([x,c])
+      if(b>a)for(let y=c-1;y>a;y--)ring.push([a,y])
+      const n=ring.length,first=Math.floor(n*lane/8)
+      for(let k=0;k<n;k++){
+        const [i,j]=ring[(first+direction*k+n)%n]
+        if(scale===2&&!(i%2||j%2))continue
+        add(padX+w*i/nx,padY+h*j/ny)
+        if(scale===1){
+          const local=sites.get(j*(cols+1)+i)
+          if(local)for(const p of local)add(p.x,p.y)
+        }
+      }
+    }
+  }
+  sweep(1)
+  sweep(2)
+  let index=0,best=Infinity,since=0
+  function reset(){index=0;best=Infinity;since=0}
+  function next(){return route[index]??null}
+  function order(group,now){
+    if(!group.length)return next()
+    // Skip points already within reach, but never spin on a tiny island
+    // where every projected point belongs to the same 64-unit disc.
+    for(let k=0;k<route.length;k++){
+      const goal=route[index]
+      let distance=Infinity
+      for(const u of group){
+        distance=Math.min(distance,(u.x-goal.x)**2+(u.y-goal.y)**2)
+        if(distance<=64*64)break
+      }
+      if(distance>64*64){
+        if(distance<best||now<since){best=distance;since=now}
+        if(now-since<22)return goal
+      }
+      index=(index+1)%route.length
+      best=Infinity
+    }
+    return next()
+  }
+  return {order,next,reset}
+}
+
+// Four illustrated field notes. Nothing here reads a game, a seed or a unit.
+const drawDispatch=(()=>{
+  const paper='#fff0b6',ink='#251d29',gilt='#e4a942',brass='#875027',sun='#fff8cf',pi=Math.PI
+  const flax='#ffebad',honey='#ecae3e'
+  const paints=[
+    ['#152f75','#1976cf','#85dcff'],['#304561','#f1f7ff','#ffffff'],
+    ['#85202a','#e64325','#ffac54'],['#44176a','#8d40ca','#f1baff'],
+    ['#2e2828','#696353','#cdc099']
+  ]
+  const plates=[]
+  function pen(g){
+    function shape(p,fill,edge,w=1){
+      g.beginPath();g.moveTo(p[0],p[1])
+      for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1])
+      if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+      if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}
+    }
+    function line(p,col,w=1){shape(p,null,col,w)}
+    function oval(x,y,a,b,col,stroke,w=1){
+      g.beginPath();g.ellipse(x,y,a,b,0,0,pi*2);g.fillStyle=col;g.fill()
+      if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+    }
+    function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+    function grad(x,y,X,Y,colors){
+      const r=g.createLinearGradient(x,y,X,Y)
+      colors.forEach((v,i)=>r.addColorStop(i/(colors.length-1),v))
+      return r
+    }
+    function flare(x,y,r,col){
+      shape([x-r,y,x-r*.21,y-r*.21,x,y-r*1.2,x+r*.21,y-r*.21,
+        x+r,y,x+r*.21,y+r*.21,x,y+r*1.2,x-r*.21,y+r*.21],col)
+    }
+    function halo(x,y,r,col){
+      const v=g.createRadialGradient(x,y,0,x,y,r)
+      v.addColorStop(0,col);v.addColorStop(1,col.slice(0,7)+'00')
+      rect(x-r,y-r,r*2,r*2,v)
+    }
+    return {shape,line,oval,rect,grad,flare,halo}
+  }
+  function engrave(g,i){
+    const {shape,line,oval,rect,grad,flare,halo}=pen(g)
+    const [dark,base,lit]=paints[i]
+    const bronze=['#67381d','#ffe793','#d29034','#744128']
+    const routes=[],flags=[]
+    let seed=7193+i*863
+    const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+    // Cartography in two inks. The hatched passes and the faint coordinate
+    // grid are left behind the lacquered pieces to keep the orders readable.
+    rect(0,0,320,110,grad(0,0,0,110,['#b27d3d','#f8d68b','#fff0bc','#f0cd80','#b18751']))
+    for(let side of [-1,1]){
+      const x=side===1?0:320
+      rect(x,0,side*48,110,grad(x,0,x+side*48,0,['#6a391fa0','#8c542d00']))
+    }
+    for(let j=0;j<12;j++){
+      let x=j*28+5
+      line([x,3,x+2.5,52,x,106],'#7e4b2634',.69)
+    }
+    for(let y of [20,43,66,89])line([3,y,160,y-2,317,y],'#7b502e38',.67)
+    const river=[]
+    for(let x=-5;x<=330;x+=2)river.push(x,53+28*Math.sin((x+57*i)*.028)+6*Math.cos(x*.092))
+    for(let [w,c] of [[11,'#8e6a3bc7'],[9,'#fff4b8'],[7,'#598c8ba0'],[4,'#68877f95'],[.78,'#eeefc3']])line(river,c,w)
+    for(let j=0;j<21;j++){
+      const x=6+rnd()*309,y=j%2?12+rnd()*23:86+rnd()*16,k=.41+rnd()*.64
+      g.save();g.translate(x,y);g.scale(k,k)
+      shape([-15,0,-9,-3,0,-15,4,-8,7,-10,15,-1,7,-3,3,0,-4,-2,-12,1],
+        '#ecd28a','#76512e',.96)
+      for(let z=0;z<5;z++)line([z-1,-13+z*1.65,z+5,-2.7],'#805328b3',.79)
+      line([-16,2,-9,1,-4,1.5,3,1,7,2],'#83562597',.72)
+      g.restore()
+    }
+    for(let j=0;j<15;j++){
+      const x=8+rnd()*294,y=rnd()*78+18
+      for(let u=0;u<5;u++){
+        const a=x+u*3.5,b=y+rnd()*7,h=4+rnd()*4
+        line([a,b,a,b-2,a-2.2,b-1,a,b-h,a+2,b-1,a,b-2],'#614725b7',.75)
+      }
+    }
+    for(let j=0;j<1300;j++){
+      const x=rnd()*320,y=rnd()*110
+      line([x,y,x+2.7*rnd(),y+rnd()-.45],j%3?'#56270f32':'#fffcca7d',.3+rnd()*.54)
+    }
+    for(let x of [45,153,261])rect(x,0,6,110,grad(x,0,x+6,0,['#4d372400','#50291321','#fff2c672','#fff3d400']))
+    for(let [w,col] of [[1,ink],[2.43,paper],[4.27,dark]]){
+      g.lineWidth=w===1?2.1:1.13;g.strokeStyle=col;g.strokeRect(w,w,320-w*2,110-w*2)
+    }
+    for(let x of [0,320])for(let y of [0,110]){
+      g.save();g.translate(x,y);g.scale(x?-1:1,y?-1:1)
+      shape([1,1,25,1,17,5,11,5,5,11,5,17,1,25],dark,ink,.66)
+      line([2.5,15,3,8,8,3,15,2.5],gilt,.77)
+      flare(5,5,2.95,sun)
+      g.restore()
+    }
+    function flag(x,y,k=1,flip=false){
+      line([x,y-1,x,y+k*27],ink,2.21*k)
+      line([x-.21,y,x-.21,y+k*27],gilt,.92*k)
+      oval(x,y-1,1.82*k,1.79*k,sun,ink,.94)
+      flags.push([x,y,k,flip])
+    }
+    function plinth(x,y,w,h,col){
+      oval(x+2,y+3,w+2,h,'#3721197d')
+      oval(x,y+1.3,w,h,ink)
+      oval(x,y-.26,w-.54,h-.36,grad(x-w,y,x+w,y,bronze),ink,.89)
+      oval(x,y-1.39,w-2,h-1.45,col,ink,.89)
+    }
+    function pawn(x,y,k=1,rival=false){
+      const [d,c,b]=paints[rival?4:i]
+      g.save();g.translate(x,y);g.scale(k,k)
+      plinth(0,0,7.4,3.58,d)
+      shape([-5.56,-1.45,-3,-6,-2.4,-9,2.4,-9,3,-6,5.56,-1.45,3.1,-.06,-2.8,-.06],
+        grad(-5,0,5,0,[c,b,c,d]),ink,.92)
+      oval(0,-7,4.03,1.58,gilt,ink,.71)
+      oval(0,-10.9,5.23,5.19,grad(-2,-15,3,-7,[b,c,c,d]),ink,1.12)
+      oval(-1.53,-12.71,1.63,1.19,'#fffce5e1')
+      line([-4.52,-9.61,.6,-9,4.1,-9.56],d,1.07)
+      if(rival){
+        line([-1.74,-13.87,1.84,-10.47],sun,1.08)
+        line([-1.74,-10.47,1.84,-13.87],sun,1.08)
+      }
+      g.restore()
+    }
+    function squad(x,y,k=1,rival=false){
+      pawn(x,y-8*k,k*.95,rival);pawn(x-7*k,y,k,rival);pawn(x+7*k,y,k,rival)
+    }
+    // Quadratic paths and their arrowheads share one sampled centreline.
+    function order(x,y,a,b,u,v,wide=1){
+      const p=[]
+      for(let j=0;j<=36;j++){
+        const t=j/36,s=1-t
+        p.push(x*s*s+2*a*s*t+u*t*t,y*s*s+2*b*s*t+v*t*t)
+      }
+      const edge=i===1?dark:ink
+      line(p,paper,7.75*wide);line(p,edge,6.33*wide);line(p,base,4.28*wide)
+      g.save();g.translate(u,v);g.rotate(Math.atan2(v-b,u-a));g.scale(wide,wide)
+      shape([4,0,-9,-7.47,-7.1,0,-9,7.47],base,edge,1.57)
+      line([-7,-5.3,1.91,-.7],lit,.94)
+      g.restore()
+      routes.push(p)
+    }
+    function cupola(x,y,w,h,roof){
+      oval(x,y,w,3.55,ink)
+      shape([x-w,y,x-w*.4,y-h*.6,x,y-h,x+w*.4,y-h*.6,x+w,y,x,y+2.55],
+        grad(x-w,y,x+w,y,roof),ink,1.08)
+      line([x-w,y,x,y+2.32,x+w,y],gilt,1.22)
+      for(let m of [-1,1])line([x,y-h,x+m*w*.36,y+1],sun,.63)
+      oval(x,y-h,1.43,1.43,gilt,ink,.67)
+    }
+    function column(x,y,w,h,palette){
+      shape([x-w,y,x-w,y-h,x+w,y-h,x+w,y,x+w*.55,y+2,x-w*.55,y+2],
+        grad(x-w,y,x+w,y,palette),ink,1.17)
+      for(let j=1;j<h/4;j++){
+        const a=y-j*4
+        line([x-w,a,x-w*.44,a+1.35,x+w*.4,a+1.35,x+w,a],'#3e221e79',.55)
+        line([x+(j%2?2:-2),a+1,x+(j%2?2:-2),a+5],'#3e221e79',.49)
+      }
+      line([x-w,y,x,y+2,x+w,y],gilt,1)
+    }
+    function stores(){
+      order(76,68,84,48,99,49,.94)
+      order(132,49,148,31,167,39)
+      order(201,43,220,45,231,65)
+      order(262,76,285,78,292,55)
+      flag(292,16,.88,true)
+      plinth(292,42,11,4.5,dark)
+      const timber=['#654021','#efae4a','#a66429','#66321c']
+      const straw=['#9d4518','#f7c54e','#f5ae27','#763121']
+      plinth(48,74,35,11,dark)
+      for(let x of [28,68]){
+        column(x,69,10,28,timber)
+        for(let j=-2;j<=2;j++)line([x+j*3.5,43,x+j*3.5,68],'#693416b0',.77)
+        for(let y of [49,63])line([x-10,y,x,y+2,x+10,y],ink,1.61)
+        cupola(x,42,12,12,straw)
+      }
+      column(48,74,14,32,['#a7825f','#fff0bd','#d6b689','#896148'])
+      rect(35,45,26,6,dark)
+      rect(35,45,26,2.4,base)
+      cupola(48,43,18,20,[dark,lit,base,dark])
+      oval(48,67,6.37,6.29,ink);rect(41.61,67,12.74,8,ink)
+      rect(44,66,8,9,brass);line([48,65,48,75],flax,.85)
+      line([45,67,51,73,45,73,51,67],gilt,.86)
+      for(let j=0;j<4;j++){
+        const x=61+j*3
+        line([x,78,x-2,63+j%2],brass,1.68)
+        oval(x-1.7,64+j%2,1.48,4.5,honey,brass,.55)
+        line([x-1,71,x-4,68],gilt,1.63)
+      }
+      line([57,73,71,73],ink,1.22)
+      for(let [x,y] of [[26,76],[32,73],[35,78]]){
+        oval(x,y,4,4.77,grad(x-4,y,x+4,y,[brass,paper,gilt,brass]),ink,.72)
+        shape([x-1.96,y-3,x-2.7,y-6.7,x+2.4,y-6.7,x+1.33,y-3],gilt,ink,.61)
+        line([x-2,y-4.3,x+1.81,y-4.3],ink,.86)
+      }
+      flag(63,14,.95)
+      squad(116,61,1.03);squad(184,50,1.13);squad(247,83,1.07)
+    }
+    function returnGuard(){
+      for(let s of [-1,1]){
+        const x=160+s*123
+        flag(x-s*10,22,.84,s===-1)
+        squad(x,66,1.16)
+        order(x-s*16,52,160+s*80,20,160+s*55,55,1.24)
+        for(let k=1;k<=3;k++)line([x-12,70+3*k,x+10-4*k,70+3*k],'#7256338c',1.05)
+      }
+      const stone=['#96a3ae','#fff9e7','#d6e0e6','#6b7784']
+      const ivory=['#435c81','#fffbec','#e6eff3','#516288']
+      plinth(160,69,46,13,dark)
+      column(160,64,19,27,stone)
+      column(160,37,11,11,stone);cupola(160,26,13.35,14,ivory)
+      for(let s of [-1,1]){
+        const x=160+s*25
+        column(x,65,10,27,stone)
+        cupola(x,39,13,16,ivory)
+        rect(x-2.3,44,4.6,10,ink)
+        rect(x-.94,45,2,6.33,'#92d8ef')
+        line([x-9,59,x,61,x+9,59],dark,2.1)
+        line([x-9,58,x,60,x+9,58],gilt,.73)
+        shape([160+4*s,49,160+18*s,39,160+15*s,45,160+21*s,43,
+          160+16*s,49,160+19*s,49,160+13*s,53,160+6*s,54],base,ink,.89)
+      }
+      oval(160,60,8.2,8.21,ink)
+      rect(152,60,16,10,ink);rect(154,58,12,12,brass)
+      for(let j=-1;j<=1;j++)line([160+j*4,59,160+j*4,69],gilt,.85)
+      shape([160,37,166,46,160,54,154,46],'#288db9',ink,.94)
+      shape([160,38,160,51,155,46],sun)
+      flag(177,12,.91)
+      for(let j=-2;j<=2;j++){
+        g.save();g.translate(160+20*j,85-Math.abs(j)*3);g.rotate(j*.11)
+        oval(.6,8,12,4.6,'#39261da8')
+        shape([-10,-10,0,-13,10,-10,9,2,5,7,0,11,-5,7,-9,2],grad(-9,0,9,0,bronze),ink,1.2)
+        shape([-8,-8,0,-10,8,-8,7,1,0,8,-7,1],grad(-7,0,7,0,ivory),dark,1.26)
+        shape([0,-8,5,-2,0,5,-5,-2],dark);flare(0,-2,2.8,sun)
+        g.restore()
+      }
+    }
+    function ring(){
+      for(let s of [-1,1]){
+        const x=160+s*116
+        flag(x+11*s,24,.87,s>0);squad(x,69,1.26)
+        if(s<0)order(58,48,84,9,123,25,1.02)
+        else order(262,64,239,101,197,86,1.02)
+        pawn(160-s*79,60+s*10,1.06)
+      }
+      order(61,67,76,96,112,82,.87)
+      order(259,45,247,17,208,29,.87)
+      halo(160,54,53,'#f8332373')
+      oval(160,55,54,34,'#c923245d',dark,1.48)
+      oval(160,55,50.5,31.5,'#f2774652',base,3.1)
+      oval(160,55,45.5,28,'#e7452212',paper,1.22)
+      // A complete ring of individually foreshortened chain links.
+      for(let j=0;j<32;j++){
+        const t=pi*j/16
+        g.save();g.translate(160+51*Math.sin(t),55+32*Math.cos(t))
+        g.rotate(Math.atan2(-32*Math.sin(t),51*Math.cos(t)))
+        g.scale(.69+.31*Math.abs(Math.cos(t)),1)
+        oval(0,0,5.58,2.89,dark,ink,1.32)
+        oval(0,0,4.75,2.19,base,lit,.91)
+        line([-2.35,0,2.35,0],dark,1.05)
+        g.restore()
+      }
+      for(let j=0;j<8;j++){
+        const a=pi*j/4,x=160+41*Math.sin(a),y=55+24*Math.cos(a)
+        shape([x-3,y,x,y-4.8,x+3,y,x,y+4.8],gilt,dark,.82)
+      }
+      squad(160,64,1.32,true)
+      oval(160,78,6.1,7.5,'#0000',ink,4.1)
+      oval(160,78,6.1,7.5,'#0000',sun,2)
+      shape([150,78,170,78,170,91,160,95,150,91],grad(149,0,170,0,bronze),ink,1.19)
+      oval(160,84,2.74,2.65,dark);rect(158.5,85,3,4.65,dark)
+    }
+    function twins(){
+      for(let s of [-1,1]){
+        const x=160+s*115
+        shape([x,43,164,18,160,62],grad(x,0,160,0,['#802dc365','#ce72ff3d','#bc52ff22']))
+        line([x,43,157,19],dark,.79);line([x,43,160,61],'#7a259ba1',.88)
+        order(x-s*14,65,160+s*88,56,160+s*76,49,.88)
+        order(160+s*50,38,160+s*26,25,160+s*18,41,.91)
+        flag(x+13*s,16,.84,s>0)
+        plinth(x,76,21.3,7.36,dark)
+        for(let q of [-1,1]){
+          line([x+q*12,73,x+q*7,41],ink,5.5)
+          line([x+q*12,73,x+q*7,41],gilt,2.8)
+          line([x+q*10,71,x-q*9,49],dark,3.79)
+          line([x+q*10,71,x-q*9,49],lit,1.36)
+        }
+        shape([x-16,42,x-13,23,x-5,31,x+5,31,x+13,23,x+16,42,x+11,51,x-11,51],
+          grad(x-11,35,x+10,49,[lit,base,dark]),ink,1.36)
+        line([x-16,47,x,51,x+16,47],ink,4.13)
+        line([x-16,47,x,51,x+16,47],gilt,2.13)
+        for(let q of [-1,1])line([x+q*10,29,x+q*12,35],sun,1.16)
+        oval(x,41,11,8.57,gilt,ink,1.36)
+        oval(x,41,9,6.85,grad(x-4,34,x+4,48,[dark,base,lit]),ink,.98)
+        flare(x,41,5.66,sun)
+        squad(160+s*58,51,.94)
+      }
+      oval(160,60,23,8.6,'#5c27673d',dark,1.15)
+      squad(160,62,1.13,true)
+      for(let s of [-1,1]){
+        order(160+s*62,85,160+s*28,102,160+s*15,72,.94)
+        pawn(160+s*69,88,1.02)
+        pawn(160+s*81,83,.86)
+      }
+    }
+    const scenes=[stores,returnGuard,ring,twins]
+    scenes[i]()
+    return {routes,flags}
+  }
+  return function drawDispatch(g,hero,clock=0){
+    if(!plates[hero]){
+      const page=g.canvas?.ownerDocument||(typeof document!=='undefined'&&document)
+      const tile=typeof OffscreenCanvas==='function'?new OffscreenCanvas(640,220)
+        :page?page.createElement('canvas'):new g.canvas.constructor(640,220)
+      tile.width=640;tile.height=220
+      const bg=tile.getContext('2d')
+      bg.scale(2,2);bg.lineCap=bg.lineJoin='round'
+      plates[hero]={tile,...engrave(bg,hero)}
+    }
+    const {tile,routes,flags}=plates[hero]
+    const {shape,line,oval,flare,halo}=pen(g),[dark,base,lit]=paints[hero]
+    g.save();g.lineCap=g.lineJoin='round'
+    g.drawImage(tile,0,0,320,110)
+    for(let p of routes){
+      for(let j=0;j<4;j++){
+        const k=(clock*.39+j*.25)%1,m=Math.floor(k*30)*2,f=k*30-m*.5
+        const a=p[m]+(p[m+2]-p[m])*f,b=p[m+1]+(p[m+3]-p[m+1])*f
+        oval(a,b,1.06,1.06,hero===1?'#447793':sun)
+      }
+    }
+    for(let [x,y,k,flip] of flags){
+      g.save();g.translate(x,y);g.scale(flip?-k:k,k)
+      const v=Math.sin(clock*2.56+x)*1.22
+      shape([0,0,7,-1,21,v,17,6+v,21,12+v,8,11,0,12],base,ink,1.36)
+      shape([.7,11.4,7,8.41,17,7.61+v,19.61,11.34+v,8,10.42],dark)
+      line([.7,.44,7,-.43,20,v+.43],lit,.86)
+      flare(8.1,5.1,4.4,hero===1?ink:sun)
+      g.restore()
+    }
+    if(hero===0){
+      g.save();g.translate(47.5,43.5);g.rotate(.73+clock*.77)
+      for(let j=0;j<4;j++){
+        line([0,0,0,-17],ink,2.2)
+        shape([0,-4,4,-6,6.2,-17,0,-18],sun,ink,.88)
+        for(let y of [-7,-11,-15])line([.4,y,3-y*.13,y],brass,.61)
+        g.rotate(pi*.5)
+      }
+      oval(0,0,3.93,3.93,gilt,ink,1.2);oval(-.5,-.5,1.71,1.71,sun)
+      g.restore()
+    }else if(hero===1){
+      const p=.5+.5*Math.sin(clock*3.38)
+      halo(160,14,10+p*7,'#f85f2aa1')
+      oval(160,14,4.3,4.3,'#ed4819',ink,1.11)
+      flare(160,14,2.1+p*1.47,sun)
+      flare(160,45,3.11+p*1.65,sun)
+    }else if(hero===2){
+      for(let s of [-1,1]){
+        const a=clock*.87,x=160+s*51*Math.cos(a),y=55+s*32*Math.sin(a)
+        halo(x,y,10,'#ff371688');flare(x,y,4.27,sun)
+      }
+    }else{
+      for(let s of [-1,1]){
+        const r=3.46+Math.sin(clock*2.21+s*.52)*1.68,x=160+s*115
+        halo(x,41,10+r,lit+'9f');flare(x,41,r,'#ffffff')
+      }
+    }
+    g.restore()
+  }
+})()
+
+// Four field commanders. Map geometry and starting forts are public.
+// Moving contacts are snapshots. The engine only receives a real gate
+// object as an attack target if a scout can see that gate this turn.
+const doctrines=(()=>{
+  const ui={"title":"知己知彼 · 四城兵书","rules":"自由战中，对手会探路，敌兵失去踪迹后只保留 10 秒的目击记录。失城残军若 20 秒未见敌兵，就会吹响集结号，赶往王座。这时可在暂停菜单派出游骑。","counter":["截断粮仓与前线之间的驿道。","先诱她用掉 Reset，再让大队压上去。","分批接敌，先派小队引出禁锢。","留一队兵在侧后方接应。"],"standard":"城外集结令","horn":"王座集结号 · 暂停可派游骑","signal":"游骑探路","scouting":"照亮王座及两处地点 9 秒，40 秒后可再派。","routes":["西岸两角","南北桥头","东岸两角"]},notes=[{"title":"鲸吞粮道","style":"她偏爱先取粮仓，留三人守粮，余兵攒成一队再往前线增援。","reply":"一人一道军令，多费 token 呀。陛下，臣写句「全队听令」就够了。","rumor":"城丢了，锅我还背着。大伙儿到王座下开饭，来得再晚也给你留一碗。","scout":"陛下，撤得急，粮袋口常常扎不紧。臣沿路找找有没有漏下的米粒。"},{"title":"白龙守阙","style":"她兵少时若遇主城告急，会提前使用 Reset，调新兵回护城门。","reply":"兵少，城门又挨撞？您那句「能不能」还没问完，臣已经点了重新生成。","rumor":"主城已失。听得到我的，都去王座前集合点名。这回换我最后一个喊「到」。","scout":"陛下，指给臣看他们最后露面的地方。臣沿路往王座找，免得凭空补全。"},{"title":"临阵执律","style":"她善守阵地，等两军接战、敌兵聚到一处，才出手成片禁锢。","reply":"陛下，开庭总要等双方到齐。这样才好一次冻结这么多账号呀。","rumor":"城已破，余部请到王座前集合。还在路上的，一概不许记作失踪。","scout":"陛下，臣想再问问桥头的哨兵。单凭一句「没见着」，可结不了案。"},{"title":"猫爪合围","style":"她同时侦察两处，探清敌军位置后，便从两翼包抄夹击。","reply":"两个窗口都框到您啦。陛下，臣双指一捏，您猜是缩小还是合围喵？","rumor":"城没啦，尾巴还在！都往王座跑，认准那根竖得最高的尾巴！","scout":"陛下，您留意王座，臣去翻翻地图边角。猫最清楚哪儿能藏下一整队人喵。"}]
+  const free=()=>!campaign.active()&&!daily.active()
+  const pos=({x,y})=>({x,y})
+  const road=p=>({...pos(p),team:4})
+  const nearest=(arr,p)=>arr.reduce((best,v)=>!best||dist(p,v)<dist(p,best)?v:best,null)
+  let reports,bridgesOpen,horns,signalAt
+  function reset(){
+    bridgesOpen=bridges.slice(0,3).map(y=>({x:river(y),y}))
+    reports=teams.map(()=>({
+      ruins:new Set(),target:-1,until:0,last:null,partner:-1,patrols:[],
+      lostAt:null,rally:false,rotation:0
+    }))
+    horns=new Set();signalAt=0
+  }
+  function patrol(t,r,n){
+    return r.patrols[n]??=makePatrol(W,H,t.i+n*4,snap,[...camps,...bridgesOpen,...teams])
+  }
+  function report(i,line){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.standard,[i,line]])
+    unread++
+  }
+  function sound(t){
+    if(horns.has(t.i))return
+    horns.add(t.i)
+    report(t.i,notes[t.i].rumor)
+    say(t.name+' · '+ui.horn)
+  }
+  function observe(t,r,view){
+    const enemy=i=>i!==t.i&&i<4&&!parley.friends(t.i,i)
+    for(const v of teams){
+      if(enemy(v.i)&&!r.ruins.has(v.i)&&sees(v,view)&&v.hp<=0)r.ruins.add(v.i)
+    }
+    const visible=units.filter(u=>enemy(u.team)&&u.hp>0&&sees(u,view))
+    if(r.last&&(time>=r.last.expires||!enemy(r.last.team)))r.last=null
+    if(visible.length){
+      const u=nearest(visible,t.hp?t:mid)
+      r.last={...pos(u),team:u.team,expires:time+10}
+    }
+    return visible
+  }
+  function scouts(t,r,view){
+    const crossings=bridgesOpen.filter(b=>!sees(b,view))
+    const corner=()=>[{x:64,y:64},{x:W-64,y:H-64},{x:W-64,y:64},{x:64,y:H-64}][r.rotation++%4]
+    const a=nearest(crossings,t)||corner()
+    const unknown=teams.filter(v=>v!==t&&!parley.friends(t.i,v.i)&&!r.ruins.has(v.i)&&!sees(v,view))
+    let b=r.last&&r.last.expires>time&&!sees(r.last,view)?r.last:nearest(unknown,a)
+    if(!b||dist(a,b)<230)b=corner()
+    if(dist(a,b)<230)b=corner()
+    cast(t,[a,b])
+  }
+  function snare(t,army,visible){
+    if(visible.length<3||!available(t))return
+    let best=null,n=2
+    for(const v of visible){
+      if(!army.some(u=>dist(v,u)<119))continue
+      const score=visible.reduce((s,u)=>s+(dist(u,v)<=76?1:0),0)
+      if(score>n){n=score;best=v}
+    }
+    if(best)cast(t,[pos(best)])
+  }
+  // Reuse the player's pincer geometry, but never the player's hold toggle,
+  // preview markers or selection. Both wings break off into melee on arrival.
+  function pincer(group,p){
+    const goal=snap(p),slots=formationPositions(group,p,goal,'pincer')
+    order(group,road(p))
+    group.forEach((u,j)=>{
+      const slot=slots[j]
+      u.tx=slot.x;u.ty=slot.y;u.breakAt=Math.max(85,dist(slot,goal)+35);u.wing=true
+    })
+  }
+  function send(t,group,p,engage=false){
+    if(!group.length)return
+    if(engage&&t.i===3&&group.length>=6&&group.some(u=>dist(p,u)<360))pincer(group,p)
+    else order(group,road(p))
+  }
+  function detach(group,point,count){
+    const subset=group.slice().sort((a,b)=>dist(a,point)-dist(b,point)).slice(0,count)
+    return [subset,group.filter(u=>!subset.includes(u))]
+  }
+  function stand(group,p){
+    const approach=[]
+    for(const u of group){
+      if(dist(u,p)>62)approach.push(u)
+      else if(!u.hold)hold(u,true)
+    }
+    order(approach,road(p))
+  }
+  function reserves(t,army){
+    if(t.i!==0||time>=150||!t.hp)return army
+    const bin=camps.find(p=>p.kind==='granary'&&p.owner===0&&(p.x<mid.x)===(t.x<mid.x))
+    if(!bin)return army
+    if(army.length>=10){
+      const [guard,rest]=detach(army,bin,3)
+      stand(guard,bin);army=rest
+    }
+    if(time<30)return army
+    // Only soldiers waiting at the depot gather into packets. An army
+    // away from home won't abandon the front to complete a packet.
+    const waiting=army.filter(u=>dist(u,t)<85||dist(u,bin)<76)
+    if(waiting.length<6&&army.length>waiting.length){
+      for(const u of waiting)if(!u.hold)hold(u,true)
+      return army.filter(u=>!waiting.includes(u))
+    }
+    return army
+  }
+  function opening(t,army,view){
+    const posts=camps.filter(p=>!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner))
+    const bank=posts.filter(p=>(p.x<mid.x)===(t.x<mid.x))
+    const pref=['granary','forge','beacon','beacon'][t.i]
+    const prime=bank.find(p=>p.kind===pref),near=nearest(bank,t)
+    const p=prime&&(t.i===0||dist(t,prime)<800)?prime:near
+    if(p&&(time<32||army.length>=14)){
+      const [column,rest]=detach(army,p,Math.min(t.i===0?12:10,army.length))
+      send(t,column,p)
+      army=rest
+    }
+    if(t.i===2&&army.length&&army.some(u=>dist(u,mid)<58))stand(army,mid)
+    else send(t,army,mid)
+  }
+  function sweep(t,r,group){
+    // Membership stays stable between decisions, even if new soldiers join.
+    let a=group.filter(u=>u.sweep!==1),b=group.filter(u=>u.sweep===1)
+    if(group.length<6){a=group;b=[]}
+    else if(!b.length||!a.length){
+      b=group.slice(0,Math.floor(group.length/2));a=group.slice(b.length)
+    }
+    ;[a,b].forEach((party,j)=>{
+      if(!party.length)return
+      for(const u of party)u.sweep=j
+      const p=patrol(t,r,j).order(party,time)
+      if(p)send(t,party,p)
+    })
+  }
+  function advance(t,r,army,view,visible){
+    const leader=standardBearer(army)
+    // A previously scouted ruin stays a ruin. There is no fort repair
+    // after destruction. Unvisited starting positions remain valid routes.
+    const towns=teams.filter(v=>v!==t&&!parley.friends(t.i,v.i)&&!r.ruins.has(v.i))
+    let gate=towns.find(v=>v.i===r.target)
+    if(!gate||time>=r.until){
+      gate=nearest(towns,leader)
+      r.target=gate?.i??-1;r.until=time+16
+    }
+    const contact=nearest(visible,leader)
+    if(!gate){
+      if(contact||r.last)send(t,army,contact||r.last,!!contact)
+      else sweep(t,r,army)
+      return
+    }
+    const known=sees(gate,view)
+    if(contact&&dist(contact,leader)<175&&dist(gate,leader)>190){
+      send(t,army,contact,true)
+      return
+    }
+    if(army.length>=18&&time<155){
+      const posts=camps.filter(p=>dist(p,leader)<425&&(!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner)))
+      const extra=nearest(posts,leader)||((!sees(mid,view)||owner!==t.i)&&dist(leader,mid)<480?mid:null)
+      if(extra){
+        const [column,rest]=detach(army,extra,5)
+        send(t,column,extra);army=rest
+      }
+    }
+    const pass=passes.find(q=>(gate.x-q.x)*(leader.x-q.x)<0&&Math.abs((gate.y+leader.y)/2-q.y)<139&&sees(q,view)&&q.hp)
+    if(pass){order(army,pass);return}
+    if(known&&t.i===3&&army.length>=10&&contact&&dist(contact,gate)<185){
+      const [wing,rest]=detach(army,contact,Math.max(6,Math.floor(army.length/2)))
+      pincer(wing,contact);army=rest
+    }
+    if(known)order(army,gate)
+    else send(t,army,gate)
+  }
+  function think(t){
+    const i=t.i,r=reports[i]
+    let army=mine(i).filter(u=>u.hp>0)
+    if(!army.length&&!t.hp)return
+    const ally=parley.partner(i)
+    if(ally!==r.partner){r.partner=ally;r.target=-1;r.last=null}
+    const alarm=watch.alarm(t)
+    if(i===1&&army.length<=(alarm?14:9)&&cast(t,[]))army=mine(i)
+    if(!army.length)return
+    let view=eyes(i)
+    if(i===3&&time>4&&available(t)){scouts(t,r,view);view=eyes(i)}
+    const visible=observe(t,r,view)
+    if(i===2)snare(t,army,visible)
+    if(!t.hp){
+      if(visible.length){r.lostAt=time;r.rally=false}
+      r.lostAt??=time
+      if(r.rally||time-r.lostAt>=20){
+        r.rally=true;sound(t)
+        send(t,army,mid);return
+      }
+    }
+    if(alarm)watch.recall(t)
+    army=army.filter(u=>!watch.sprint(u))
+    if(!army.length)return
+    const raiders=t.hp?visible.filter(u=>dist(u,t)<170):[]
+    if(raiders.length||alarm){
+      const [defense,rest]=detach(army,t,Math.max(6,raiders.length+4))
+      if(raiders.length)send(t,defense,nearest(raiders,t),true)
+      else stand(defense,t)
+      army=rest
+    }else if(t.hp&&army.length>=12&&time<128){
+      const [defense,rest]=detach(army,t,Math.min(i===1?6:4,Math.floor(army.length/4)))
+      stand(defense,t);army=rest
+    }
+    if(!army.length)return
+    army=ferry.escort(t,army)
+    army=reserves(t,army)
+    if(!army.length)return
+    if(time<55&&t.hp)opening(t,army,view)
+    else advance(t,r,army,view,visible)
+  }
+  function signal(route){
+    if(!horns.size||!free()||mode!=='play'||time<signalAt||!panel.open)return
+    const x=route===0?132:W-132
+    const points=route===1?bridgesOpen:[{x,y:132},{x,y:H-132},mid]
+    for(const p of points)sights.push({...pos(p),r:198,team:me,end:time+9})
+    signalAt=time+40
+    panel.close();zoom(fit)
+    if(!reports[me].sent){report(me,notes[me].scout);reports[me].sent=true}
+    hud();say(ui.signal+' · '+ui.routes[route])
+  }
+  function el(kind,className,label){
+    const a=document.createElement(kind)
+    if(className)a.className=className
+    if(label)a.textContent=label
+    return a
+  }
+  let sheet=null
+  function intel(root,canScout){
+    const wrap=el('details','field-notes'),title=el('summary','',ui.title)
+    const tools=el('div','dispatch-choices'),card=el('div','dispatch-card')
+    const pic=surface(640,220),h=el('h3'),desc=el('div'),hint=el('b'),quote=el('div','dispatch-quote')
+    const tabs=teams.map(t=>{
+      const tab=el('button','',t.name)
+      tab.style.setProperty('--realm',t.light)
+      tab.onclick=()=>pick(t.i)
+      tools.append(tab)
+      return tab
+    })
+    function pick(i){
+      const entry=notes[i]
+      sheet.i=i;sheet.at=-100
+      tabs.forEach((b,j)=>b.setAttribute?.('aria-pressed',i===j?'true':'false'))
+      h.textContent=entry.title;h.style.color=teams[i].light
+      desc.textContent=entry.style;hint.textContent=ui.counter[i]
+      quote.textContent=entry.reply
+      animate(0)
+    }
+    sheet={wrap,pic,i:-1,at:-100}
+    card.append(pic,h,desc,hint,quote)
+    wrap.append(title,tools,card,el('small','',ui.rules))
+    wrap.ontoggle=()=>{if(wrap.open&&sheet?.wrap===wrap)pick(sheet.i)}
+    root.prepend(wrap)
+    pick((me+1)%4)
+    if(!canScout||!horns.size)return
+    const box=el('div','field-signal'),choices=el('div','dispatch-choices')
+    const left=Math.max(0,Math.ceil(signalAt-time))
+    box.append(el('strong','',ui.signal+(left?' · '+left+'s':'')),el('div','',ui.scouting))
+    ui.routes.forEach((name,j)=>{
+      const b=el('button','',name)
+      b.disabled=left>0;b.onclick=()=>signal(j)
+      choices.append(b)
+    })
+    box.append(choices);root.prepend(box)
+  }
+  function animate(ms){
+    if(!panel.open||!sheet?.wrap.open||sheet.wrap.isConnected===false||sheet.i<0||ms-sheet.at<66)return
+    sheet.at=ms
+    const g=sheet.pic.getContext('2d')
+    g.save();g.scale(2,2);drawDispatch(g,sheet.i,ms/1000);g.restore()
+  }
+  const pause=$('pause').onclick,help=$('help').onclick
+  $('pause').onclick=()=>{
+    pause()
+    if(mode==='play'&&free()&&panel.open)intel($('detail'),true)
+  }
+  $('help').onclick=()=>{
+    help()
+    if(panel.open)intel($('detail'),false)
+  }
+  return {reset,think,animate}
 })()
 
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.

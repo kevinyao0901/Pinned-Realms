@@ -8,6 +8,18 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.2 · Know your rivals
+
+Open **Help** or **Pause → Know your rivals** for four illustrated field notes. In free battles, DeepSeek guards the granary, GPT saves Reset for a threatened gate, Claude waits for a cluster in reach and Gemini uses two scouting windows to set up a pincer.
+
+For the first 55 seconds the courts focus on public landmarks and home defense. Starting fort locations are public. After losing sight of a moving target a rival remembers its last position for ten seconds. Scout parties sweep separate routes, including the corners.
+
+Once a court loses its capital and goes 20 seconds without seeing an enemy soldier, listen for the horn. Its survivors head for the throne. Open **Pause → Send scouts** to check the bridges or two corners and the throne for nine seconds. The next patrol can leave in 40 seconds. You still need to defeat the remaining troops.
+
+**四城兵书**　从玩法或暂停界面展开四张战术图。自由战开局 55 秒内，对手主要争夺公共据点、守家。DeepSeek 护粮道，GPT 遇袭会提前补兵，Claude 等敌人聚拢才禁锢，Gemini 侦察后从两翼包抄。城址公开，敌兵离开视野后只记住最后目击位置 10 秒。
+
+失城残军连续 20 秒未见敌兵，会吹号赶往王座。点「暂停 → 游骑探路」可照亮王座和南北桥头或一岸两角，持续 9 秒，冷却 40 秒。各方仍要消灭残兵才算获胜。战役和邸报沿用各自的战斗节奏。
+
 ### 2.1 · Engineers
 
 In a free battle, hold an outpost and tap its hammer with no units selected. You can also press **E**, open **Squads → Engineers** or use the pause menu. Each army has two crews. A crew spends six seconds building and stays with its project. Local recruitment pauses during construction. No troops are consumed.
