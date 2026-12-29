@@ -11,14 +11,14 @@
 </head><body>
 <h1>四境城邦 · 唯一置顶</h1>
 <p>正在进入战场…</p>
-<a href="mobile.html">触屏版</a><a href="desktop.html">电脑版</a>
+<a id="mobile" href="mobile.html?v=1.1.0">触屏版</a><a id="desktop" href="desktop.html?v=1.1.0">电脑版</a>
 <script>
 const requested=new URLSearchParams(location.search).get('device')
 const touch=navigator.maxTouchPoints>0
 const handheld=navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
  (touch && (/Macintosh/.test(navigator.userAgent)||matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<=700))
 const mobile=requested==='mobile'||requested!=='desktop'&&handheld
-location.replace(mobile?'mobile.html':'desktop.html')
+location.replace(document.getElementById(mobile?'mobile':'desktop').href)
 </script>
 </body></html>
 
