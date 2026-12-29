@@ -23,6 +23,7 @@ function resetBonds(){
 function bond(i,by,why,key){
  if(mode!=='play'||met.has(key))return
  met.add(key)
+ if(key==='edict')chronicle.event('road',me)
  let was=affinity[i];affinity[i]=Math.max(0,Math.min(100,was+by));let delta=affinity[i]-was
  if(!delta)return
  let message=teams[i].name+' '+(delta>0?'+':'')+delta+' · '+why
@@ -110,7 +111,7 @@ function finish(won,summary,i){
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),true)
+ charts.link($('detail'),true);chronicle.link()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}

@@ -81,7 +81,7 @@ const parley=(()=>{
   }
   function sign(){
     if(!box.open||!eligible(viewing)){close();say(ui.failed);return false}
-    guest=viewing;phase='active';until=time+30;gift=affinity[guest]>=30
+    guest=viewing;phase='active';chronicle.event('pact',me,teams[guest].name);until=time+30;gift=affinity[guest]>=30
     for(const p of camps)if(friends(p.claim,p.owner)){p.progress=0;p.claim=-1}
     for(const u of units){
       const ally=partner(u.team)

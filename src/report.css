@@ -1,0 +1,82 @@
+#panel .show-history{
+  display:flex;align-items:center;justify-content:center;gap:8px;clear:both;min-height:38px;
+  border:1px solid #639e93;background:linear-gradient(125deg,#1b3e48,#234455);color:#b5fcf1;
+  margin:8px 0 5px;box-shadow:none;font-size:14px
+}
+#panel .show-history:before{content:'▶';color:#ffe69b}
+#report{width:min(97vw,990px);max-width:none;max-height:94dvh;overflow:auto;padding:15px 18px;border-radius:14px;
+  font:14px/1.35 system-ui, sans-serif;background:linear-gradient(130deg,#182b3c,#101d2f);
+  border:1px solid #a08863;box-shadow:0 12px 52px #020915a8;color:#f5f7f9}
+#report::backdrop{background:#030c19c9}
+#report.live-report{width:min(95vw,830px)}
+#report .history-head,#report .history-head>div,#report .report-header,.history-actions{display:flex;align-items:center;gap:10px}
+#report .history-head{justify-content:space-between;margin-bottom:10px}
+#report .history-head>div{flex-wrap:wrap}
+#reportName{font:700 22px Georgia,serif;letter-spacing:.03em;color:#ffe1a4}
+#reportKind{font:600 13px/1.35 system-ui;color:#b7e2ed}
+#report button{margin:0;border:1px solid #57718c;border-radius:6px;box-shadow:none;padding:5px 9px;min-height:35px;width:auto;
+  background:#243b51;font:600 13px/1.3 system-ui;color:#e8f4ff;text-align:center}
+#report #playHistory{background:#edc37d;border-color:#ffe5a1;color:#311b0c;min-width:63px}
+#report #returnReport{flex-shrink:0}
+#report button:disabled{opacity:.45}
+#report .history-stage{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(210px,1fr);gap:12px}
+#report #replayField,#report #historyChart{width:100%;height:auto;image-rendering:auto;border-radius:7px;border:1px solid #668b96}
+#report #historyChart{cursor:ew-resize;border-color:#395069}
+#report #replayField{touch-action:pan-y}
+#replayChips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
+#report.live-report #replayChips{display:block}
+.history-chip{background:#0c1828;border-radius:6px;position:relative;border-left:3px solid var(--realm);padding:5px 8px}
+.history-chip strong{color:var(--realm);font-size:13px;display:block}
+.history-chip span{color:#ccdcf2;font-size:12px;font-variant-numeric:tabular-nums}
+.history-actions{margin:9px 0 0}
+#reportPosition{accent-color:#fad286;flex:1;min-width:0;cursor:pointer;height:28px;margin:0}
+#reportClock{font:600 13px monospace;color:#fff3c5;white-space:nowrap}
+#reportItems{background:#0d1929;display:flex;flex-direction:column;min-height:130px;min-width:0;border-radius:8px;padding:7px;box-shadow:inset 0 0 0 1px #3c566b}
+#report .report-header{margin-bottom:4px;gap:5px}
+#report .report-header button{font:700 20px/1 Georgia;min-width:33px;min-height:33px}
+#reportKey{color:#ffe3a9;flex:1;font-size:14px}
+#reportLog{position:relative;flex:1 1 0;height:0;overflow:auto;scrollbar-color:#587282 #152337;overscroll-behavior:contain}
+#report #reportLog .history-event{display:flex;align-items:center;gap:6px;justify-content:start;text-align:left;
+  padding:6px 5px;color:var(--realm,#f7e6bc);background:none;border:1px solid transparent;min-height:35px;width:100%;font-size:12px}
+#report #reportLog .history-event[aria-current=true]{border-color:#9d896b;background:#403732}
+#reportLog time{font:600 12px monospace;color:#c7daed}
+#reportHelp{color:#b3c6d9;font-size:12px;margin-top:10px}
+@media(max-width:700px){
+ #report,#report.live-report{padding:10px}
+ #report .history-stage{grid-template-columns:minmax(0,1fr);gap:7px}
+ #report .history-head>div{gap:3px 8px}
+ #reportName{font-size:18px}
+ #reportKind{font-size:12px}
+ #report #reportItems{height:clamp(128px,23svh,240px)}
+ #report .history-actions{gap:5px}
+ #report #playHistory{min-width:50px}
+ #report button{font-size:12px;padding:4px 7px;min-height:36px}
+ #reportClock{font-size:11px}
+ #replayChips{gap:4px}
+ .history-chip{padding:4px 5px}
+ .history-chip strong{font-size:12px}
+ .history-chip span{font-size:11px;line-height:1.25;display:block}
+ #reportHelp{margin-top:6px}
+}
+@media(min-width:515px) and (orientation:landscape) and (max-height:480px){
+ #report,#report.live-report{width:98vw;padding:7px;max-height:97dvh}
+ #report .history-stage{grid-template-columns:minmax(0,1.72fr) minmax(185px,1fr);gap:7px}
+ #report .history-head{margin-bottom:5px}
+ #reportName{font-size:17px}
+ #report button{min-height:29px;font-size:12px}
+ #reportItems{height:auto!important}
+ #report #replayField{max-height:41svh;object-fit:contain;background:#0a1520}
+ #report #historyChart{height:11svh;object-fit:fill}
+ #report .history-actions{margin:4px 0 0;gap:4px}
+ #report #playHistory{min-width:50px}
+ #reportClock{font-size:11px}
+ .history-chip{padding:2px 4px}
+ .history-chip strong,.history-chip span{font-size:10px;line-height:1.26;display:block}
+ #report #replayChips{margin:3px 0;gap:3px}
+ #report #reportLog .history-event{font-size:11px}
+ #reportHelp{font-size:11px;line-height:1.2;margin:4px 0 0}
+}
+@media(max-height:335px) and (orientation:landscape){
+ #report #replayField{max-height:34svh}
+ #reportHelp,#reportKind{display:none}
+}

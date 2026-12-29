@@ -1,0 +1,22 @@
+{
+  "en":{
+    "name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield",
+    "own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts",
+    "top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.",
+    "start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls",
+    "site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction",
+    "pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed",
+    "next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.",
+    "menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"
+  },
+  "zh":{
+    "name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照",
+    "own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站",
+    "top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。",
+    "start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守",
+    "site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工",
+    "pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度",
+    "next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。",
+    "menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"
+  }
+}

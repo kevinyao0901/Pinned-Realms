@@ -294,7 +294,7 @@ for(let u of trapped)u.lock=time+4
 zones.push({...p,team:i,r:76,end:time+4})}
 if(i==3){if(points.length!=2)return false
 for(let p of points)sights.push({x:p.x,y:p.y,team:i,r:157,end:time+12})}
-t.ready=time+cd[i]
+t.ready=time+cd[i];chronicle.event('cast',i,skills[i])
 if(i==me){radioPush('spell'+i);aim=false;targets=[];say(skills[i]+' 已释放');hud()}
 return true}
 function cancel(){aim=false;targets=[];drag=null;hud()}
@@ -638,7 +638,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -676,7 +676,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();chronicle.begin();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'晴空',icon:'☀',effect:'视野与行军正常',speed:1,sight:1},
 {label:'阵雨',icon:'☂',effect:'移速 −20%',speed:.8,sight:1},
@@ -750,7 +750,7 @@ if(watch.defend(goal,u.team)){hit(goal);return}
 }else if(!goal.rock){
 if(flank(u,goal,nearby)){
 amount=1.5;goal.cross=time+.65
-if(u.team==me&&time-flankAt>3){flankAt=time;bond(2,12,'成功夹击','flank');radioPush('flank');fx.push({x:goal.x,y:goal.y,life:.85,tag:'夹击 +50%'})}
+if(u.team==me&&time-flankAt>3){flankAt=time;chronicle.event('flank',me,'',8);bond(2,12,'成功夹击','flank');radioPush('flank');fx.push({x:goal.x,y:goal.y,life:.85,tag:'夹击 +50%'})}
 }else if(dug(goal))amount=2/3
 }
 goal.hp=Math.max(0,goal.hp-amount)
@@ -763,7 +763,7 @@ if(u.team===me&&!goal.hp){
 if(!goal.hp&&goal.name&&goal.i===me)radioPush('fallen')
  if(!goal.hp&&goal.name&&sees(goal,eyes(me)))say(goal.name+' 的城堡被攻破！')
 if(!goal.hp&&goal.rock){
-rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通捷径','pass'+Number(met.has('pass0')));radioPush('bridge')}
+rebuild();goal.broken=time;chronicle.event('breach',u.team);if(u.team===me){bond(3,met.has('pass0')?6:12,'打通捷径','pass'+Number(met.has('pass0')));radioPush('bridge')}
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
 for(let v of units)if(v.target===goal){v.breach=v.target=v.dest=null}
 }}
@@ -787,6 +787,7 @@ let goal=snap(target||p)
 const entry=target?.rock?breachOrder(target):null
 const approach=trail?.length?trail[trail.length-1]:null
 let positions=plan&&!target&&(plan!=='mass'||holdOnArrival||trail!==null)?formationPositions(group,p,goal,plan,approach):null
+if(trail)chronicle.event('march',me,String(trail.length+1))
 if(plan){
   orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
 }
@@ -1010,8 +1011,9 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
+chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
-if(!live.includes(teams[me])||live.length==1){mode='end';hud()
+if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
 endStory(won,'战斗用时 '+$('clock').textContent+'　排名第 '+(won?1:live.length+1)+' 名');return}
 
@@ -1197,11 +1199,12 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
+if(chronicle.isOpen()){chronicle.animate(ms);requestAnimationFrame(frame);return}
 if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
@@ -1246,6 +1249,7 @@ let consumeSplit=()=>false
 /* COURT */
 /* EDICTS */
 /* MARCH */
+/* CHRONICLE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){

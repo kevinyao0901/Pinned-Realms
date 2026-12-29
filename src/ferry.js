@@ -58,7 +58,7 @@ const ferry=(()=>{
     $('detail').prepend(p)
   }
   function deliver(s,i){
-    s.owner=i;counts[i]++
+    s.owner=i;counts[i]++;chronicle.event('aid',i)
     if(counts[i]===1){
       if(i===me){
         bond(i,4,ui.vow,'ferry');say(ui.ready)

@@ -27,6 +27,7 @@ const watch=(()=>{
     broadcasts.unshift([$('clock').textContent,ui.archive+' · '+title,[me,ui.reports[name][me]]]);unread++
   }
   function claim(p,i){
+    chronicle.event('site',i,ui.kinds[p.kind])
     p.progress=0;p.owner=i;p.timer=interval(p);p.shield=p.kind==='forge'?6:0
     const opportunity=engineers.arrive(p,i)
     if(i===me){
@@ -50,7 +51,7 @@ const watch=(()=>{
     // order always clears rushUntil so the boost can't be used on offense.
     order(squad,{x:t.x+Math.cos(a)*23,y:t.y+Math.sin(a)*23})
     for(let u of squad)u.rushUntil=time+8
-    t.recallAt=time+24
+    t.recallAt=time+24;chronicle.event('summon',t.i,String(squad.length))
     if(t.i===me){
       selected=selected.filter(u=>!squad.includes(u))
       relief={squad,end:time+9}

@@ -1,0 +1,23 @@
+<dialog id="report" aria-labelledby="reportName">
+  <div class="history-head">
+    <div><h2 id="reportName"></h2><span id="reportKind"></span></div>
+    <button id="returnReport"></button>
+  </div>
+  <div class="history-stage">
+    <div id="chronicle">
+      <canvas id="replayField" width="1300" height="624"></canvas>
+      <div id="replayChips"></div>
+      <canvas id="historyChart" width="1120" height="180"></canvas>
+      <div class="history-actions">
+        <button id="playHistory"></button>
+        <input id="reportPosition" type="range" min="0" max="1" value="0">
+        <time id="reportClock"></time><button id="replaySpeed"></button>
+      </div>
+    </div>
+    <div id="reportItems">
+      <div class="report-header"><b id="reportKey"></b><button id="previousEvent">‹</button><button id="nextEvent">›</button></div>
+      <div id="reportLog"></div>
+    </div>
+  </div>
+  <div id="reportHelp"></div>
+</dialog>

@@ -53,6 +53,7 @@ const engineers=(()=>{
     unread++
   }
   function completed(w){
+    chronicle.event('works',w.team,ui.kinds[kinds.indexOf(w.kind)])
     if(w.team!==me)return
     const k=kinds.indexOf(w.kind)
     say(ui.kinds[k]+' · '+ui.complete)
