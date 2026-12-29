@@ -8,6 +8,18 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.1 · Front Page Vote
+
+[Try Rush](https://kevinyao0901.github.io/Pinned-Realms/?rule=rush) · [公投快局](https://kevinyao0901.github.io/Pinned-Realms/?rule=rush&lang=zh) · [Conquest only](https://kevinyao0901.github.io/Pinned-Realms/?rule=conquest)
+
+Choose **Battle rules** at court. Standard voting opens at 04:00. Rush opens at 00:30. Conquest keeps the original elimination rules. Destroying all other capitals and their remaining troops still wins under every ruleset. Only free battles are affected.
+
+- Own three posts and hold the throne circle with at least six troops and no rivals. Reach 45 seconds of support to become the default AI on the front page.
+- If another army enters or you have fewer than six soldiers in the circle, counting pauses. Lose your last occupant or drop below three posts and support slips by one second every four seconds.
+- Check the public tally, center the view, or send up to nine nearby mobile troops. Fog still hides rival troop positions. The AI can split columns to interrupt a vote, and late-game armies can screen off a skirmish without halting an entire siege.
+
+**首页公投**　拜相台可选标准、快局和征服规则。公投开放后，占有三座哨站并让六人独占王座圈，累计 45 秒支持即可当选。敌军进圈可暂停计票，失去关键哨站或撤空王座则支持回落。点公投可定位王座、派一支机动队驰援，战后回放可跳转到首票与当选时刻。开启剧情还有四位相国各自的胜负后日谈。
+
 ### 3.0.1 · The Last Backup
 
 [Play the escort](https://kevinyao0901.github.io/Pinned-Realms/?mode=backup) · [停服前夜](https://kevinyao0901.github.io/Pinned-Realms/?mode=backup&lang=zh)

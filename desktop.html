@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.0.1">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.1.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1518,6 +1518,84 @@ body[data-court] #courtModes{grid-template-columns:repeat(6,minmax(0,1fr))}
  #bkCommand{font-size:11px}
 }
 
+#ballotBadge[hidden],#ballotRules[hidden]{display:none!important}
+body[data-court] #ballotRules{
+ min-width:0;padding:5px 9px;font:600 12px/1.2 system-ui;color:#ffe6b5;
+ border:1px solid #957f56;border-radius:6px;background:#382d21;min-height:35px;white-space:nowrap
+}
+body[data-court] nav:has(#ballotRules){grid-column:1/-1;justify-self:start;gap:12px}
+body[data-court] nav:has(#ballotRules) #grid{display:none!important}
+#ballotBadge{
+ position:absolute;right:8px;top:8px;z-index:2;
+ border:1px solid var(--realm);border-radius:7px;min-height:40px;max-width:51%;
+ font:700 13px/1.2 system-ui;letter-spacing:0;gap:4px;padding:6px 9px;
+ color:var(--realm);box-shadow:0 3px 7px #01102070;
+ background:linear-gradient(to right,var(--realm) var(--fill),transparent var(--fill)) 0 100%/100% 3px no-repeat,#0e1e33f5
+}
+#ballotBadge.vote-threat{background-color:#5c2631}
+#ballotBadge:before{content:'✉';color:#ffe4a9;font-size:17px}
+article:has(#ballotBadge:not([hidden])) #edictOpen{top:55px}
+article:has(#msg:not(:empty)) #ballotBadge{display:none}
+#panel:has(.vote-board){
+ width:min(95vw,540px);max-height:96dvh;overflow:auto;
+ background:radial-gradient(ellipse at 14% 0%,#284962,#122032 72%);padding:17px;border:1px solid #c4a76b
+}
+#panel:has(.vote-board) #title{font:700 23px/1.3 Georgia,"Songti SC",serif;color:#ffe0a1}
+#panel:has(.vote-board) #reset{display:none!important}
+#panel:has(.vote-board) #actions{display:block;margin:0}
+#panel:has(.vote-board) #back{width:100%;justify-content:center;margin-top:10px;padding:8px 5px;font-size:14px;min-height:39px;box-shadow:none}
+#panel .vote-board{font:500 14px/1.45 system-ui;color:#d4e5fa;letter-spacing:0}
+#panel .vote-top,#panel .vote-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+#panel .vote-top canvas{width:23%;height:auto;image-rendering:auto;flex:none}
+#panel .vote-top strong{display:block;color:#ffe1aa;font-size:16px;margin-bottom:4px}
+#panel .vote-options,#panel .vote-actions{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+#panel .vote-board button,#panel .vote-pause{
+ background:#253c52;color:#e6f0ff;box-shadow:none;min-height:49px;
+ border:1px solid #5c7991;border-radius:8px;flex-direction:column;gap:5px;
+ padding:8px 4px;margin:0;line-height:1.2;min-width:0;font-size:15px;white-space:normal;letter-spacing:0
+}
+#panel .vote-board button span{font:500 12px/1.3 system-ui}
+#panel .vote-board button[aria-pressed=true],#panel .vote-actions button:last-child{
+ background:#574321;color:#fff0ce;border-color:#ffd784;box-shadow:inset 0 0 0 2px #dda850
+}
+#panel .vote-board button:disabled{opacity:.6}
+#panel .vote-actions{grid-template-columns:1fr 1.5fr}
+#panel .vote-guide{padding:9px 12px;background:#0b1624a6;font-size:13px;border-left:2px solid #d4a95d;color:#bfcfe1}
+#panel .vote-meters{display:grid;gap:7px;background:#0d1828;border-radius:8px;padding:9px 13px;margin-bottom:6px}
+#panel .vote-score{display:grid;grid-template-columns:95px 1fr 68px;align-items:center;gap:6px;font:600 13px/1.35 system-ui;color:var(--realm)}
+#panel .vote-score>div{height:9px;border-radius:8px;background:linear-gradient(to right,var(--realm) var(--fill),#314053 var(--fill))}
+#panel .vote-score span{text-align:right;white-space:nowrap}
+#panel .vote-facts{display:block;text-align:center}
+#panel .vote-pause{margin-top:7px;min-height:37px;font-size:14px;font-weight:650;color:#ffdf97}
+#panel .vote-result{margin:8px 0;padding:2px 10px;border:1px solid #a9895d;border-radius:7px;background:#101e2d;font-size:14px;line-height:1.48;text-align:left}
+#panel .vote-row canvas{width:47px;height:auto;image-rendering:auto;flex:none}
+@media(max-width:590px){
+ #panel:has(.vote-board){padding:12px}
+ #panel .vote-score{grid-template-columns:82px 1fr 58px;font-size:12px}
+ #panel .vote-board button{font-size:13px;padding-inline:3px}
+ #panel .vote-board button span{font-size:11px}
+ #panel .vote-board{font-size:13px}
+ #ballotBadge{right:5px;top:5px;font-size:12px;padding-inline:6px}
+ body[data-court] nav:has(#ballotRules){gap:6px}
+ body[data-court] #ballotRules{padding-inline:6px}
+}
+@media(orientation:landscape) and (max-height:440px){
+ body[data-court] #ballotRules{min-height:26px;padding-block:2px}
+ #ballotBadge{min-height:31px;padding-block:3px}
+ #panel:has(.vote-board){padding:10px;max-height:96dvh;width:min(92vw,780px)}
+ #panel .vote-board{font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+ #panel .vote-top{grid-column:1;grid-row:1;gap:8px;margin:3px 0}
+ #panel .vote-top strong{font-size:14px}
+ #panel .vote-meters{grid-column:2;grid-row:1;margin:0}
+ #panel .vote-score{grid-template-columns:78px 1fr 56px;font-size:11.5px}
+ #panel .vote-facts{grid-column:2;align-self:center}
+ #panel .vote-actions{grid-column:2;grid-row:3;margin:0}
+ #panel .vote-guide{grid-column:1;grid-row:2/4;padding:6px;font-size:12px}
+ #panel .vote-options{grid-column:2;grid-row:1/4;align-self:center;margin:0}
+ #panel .vote-board button{font-size:13px}
+ #panel:has(.vote-board) #back{min-height:30px;padding:4px;margin-top:5px}
+}
+
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -1686,7 +1764,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>Model Wars</h1><small></small></div>
   <div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="zh-CN" title="Switch to Chinese">中文</button><button id="bonds">Trust</button><button id="album">Gallery</button><button id="skin">Skins</button><button id="help">Help</button><button id="pause">Pause</button></div>
 </header>
-<article><button id="edictOpen" hidden aria-haspopup="dialog" aria-controls="panel"></button><button id="dailyBadge" hidden aria-haspopup="dialog" aria-controls="dailySheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#e8b55c" stroke="#fff1b9" d="M4 3h26v27q0 3-4 3H7q-3 0-3-3z"/><path fill="#ffe7ac" d="M7 6h20v23H7z"/><path fill="#8c4f27" d="M9 9h16v4H9zm0 7h7v8H9zm9 0h7v2h-7zm0 4h7v2h-7z"/><circle fill="#c7472f" stroke="#ffd58c" cx="26" cy="26" r="8"/><path fill="#ffedab" d="m26 20 1.5 4 4.5.3-3.5 2.9 1.2 4.1-3.7-2.4-3.7 2.4 1.2-4.1-3.5-2.9 4.5-.3z"/></svg><span><b id="dailyLabel"></b><small id="dailyMeter"></small></span></button><div id="missionStack" hidden><button id="mission"><b id="missionTitle"></b><small id="missionText"></small><i id="missionMeter"></i></button><button id="escort" hidden></button></div><button id="ferry" type="button" hidden>
+<article><button id="ballotBadge" hidden aria-haspopup="dialog"></button><button id="edictOpen" hidden aria-haspopup="dialog" aria-controls="panel"></button><button id="dailyBadge" hidden aria-haspopup="dialog" aria-controls="dailySheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#e8b55c" stroke="#fff1b9" d="M4 3h26v27q0 3-4 3H7q-3 0-3-3z"/><path fill="#ffe7ac" d="M7 6h20v23H7z"/><path fill="#8c4f27" d="M9 9h16v4H9zm0 7h7v8H9zm9 0h7v2h-7zm0 4h7v2h-7z"/><circle fill="#c7472f" stroke="#ffd58c" cx="26" cy="26" r="8"/><path fill="#ffedab" d="m26 20 1.5 4 4.5.3-3.5 2.9 1.2 4.1-3.7-2.4-3.7 2.4 1.2-4.1-3.5-2.9 4.5-.3z"/></svg><span><b id="dailyLabel"></b><small id="dailyMeter"></small></span></button><div id="missionStack" hidden><button id="mission"><b id="missionTitle"></b><small id="missionText"></small><i id="missionMeter"></i></button><button id="escort" hidden></button></div><button id="ferry" type="button" hidden>
  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
   <path d="M4 20q12 4 24 0l-4 6H8z" fill="#ba6334" stroke="#fcca7b" stroke-linejoin="round"/>
   <path d="M9 20V9m14 11V9M5 10l11-6 11 6zm11-1v12" stroke="#eed29d" stroke-width="1.6" stroke-linejoin="round"/>
@@ -1716,7 +1794,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="cast"></button><span id="spell"></span><span id="life"></span>
   <label id="storyMode"><input type="checkbox" id="plot" checked> Story</label>
   <button id="campaign" hidden></button><button id="grid">Grid</button><button id="reroll">New map</button>
-</nav>
+<button id="ballotRules" hidden aria-haspopup="dialog"></button></nav>
 <section id="bar"><button id="go">Appoint &amp; march</button><button id="lessonStart" hidden></button></section><aside id="classroom" hidden>
   <div id="lessonCoach"><canvas id="lessonFace" width="160" height="160" aria-hidden="true"></canvas>
     <div><strong id="lessonName"></strong><div id="lessonMessage" role="status"></div></div>
@@ -1732,7 +1810,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=3.0.1">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=3.1.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2034,7 +2112,7 @@ body[data-phase] #bar b{white-space:nowrap}
 </template>
 <template id="layout-zh">
 <main><noscript>请先下载本文件，再用 Edge 或 Chrome 打开，并允许 JavaScript 运行。</noscript><header><div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>模型争霸</h1></div><div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="en" title="切换到英文">EN</button><button id="bonds">信任</button><button id="album">结局相册</button><button id="skin">换小人</button><button id="help">？ 玩法</button><button id="pause">Ⅱ 暂停</button></div></header>
-<article><button id="edictOpen" hidden aria-haspopup="dialog" aria-controls="panel"></button><button id="dailyBadge" hidden aria-haspopup="dialog" aria-controls="dailySheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#e8b55c" stroke="#fff1b9" d="M4 3h26v27q0 3-4 3H7q-3 0-3-3z"/><path fill="#ffe7ac" d="M7 6h20v23H7z"/><path fill="#8c4f27" d="M9 9h16v4H9zm0 7h7v8H9zm9 0h7v2h-7zm0 4h7v2h-7z"/><circle fill="#c7472f" stroke="#ffd58c" cx="26" cy="26" r="8"/><path fill="#ffedab" d="m26 20 1.5 4 4.5.3-3.5 2.9 1.2 4.1-3.7-2.4-3.7 2.4 1.2-4.1-3.5-2.9 4.5-.3z"/></svg><span><b id="dailyLabel"></b><small id="dailyMeter"></small></span></button><div id="missionStack" hidden><button id="mission"><b id="missionTitle"></b><small id="missionText"></small><i id="missionMeter"></i></button><button id="escort" hidden></button></div><button id="ferry" type="button" hidden>
+<article><button id="ballotBadge" hidden aria-haspopup="dialog"></button><button id="edictOpen" hidden aria-haspopup="dialog" aria-controls="panel"></button><button id="dailyBadge" hidden aria-haspopup="dialog" aria-controls="dailySheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#e8b55c" stroke="#fff1b9" d="M4 3h26v27q0 3-4 3H7q-3 0-3-3z"/><path fill="#ffe7ac" d="M7 6h20v23H7z"/><path fill="#8c4f27" d="M9 9h16v4H9zm0 7h7v8H9zm9 0h7v2h-7zm0 4h7v2h-7z"/><circle fill="#c7472f" stroke="#ffd58c" cx="26" cy="26" r="8"/><path fill="#ffedab" d="m26 20 1.5 4 4.5.3-3.5 2.9 1.2 4.1-3.7-2.4-3.7 2.4 1.2-4.1-3.5-2.9 4.5-.3z"/></svg><span><b id="dailyLabel"></b><small id="dailyMeter"></small></span></button><div id="missionStack" hidden><button id="mission"><b id="missionTitle"></b><small id="missionText"></small><i id="missionMeter"></i></button><button id="escort" hidden></button></div><button id="ferry" type="button" hidden>
  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
   <path d="M4 20q12 4 24 0l-4 6H8z" fill="#ba6334" stroke="#fcca7b" stroke-linejoin="round"/>
   <path d="M9 20V9m14 11V9M5 10l11-6 11 6zm11-1v12" stroke="#eed29d" stroke-width="1.6" stroke-linejoin="round"/>
@@ -2053,7 +2131,7 @@ body[data-phase] #bar b{white-space:nowrap}
  </svg>
  <span><small id="musterTitle"></small><b id="musterText"></b></span>
 </button>
-<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="courtRoll"></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
+<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="courtRoll"></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button><button id="ballotRules" hidden aria-haspopup="dialog"></button></nav>
 <section id="bar"><button id="go">拜相出征</button><button id="lessonStart" hidden></button></section><aside id="classroom" hidden>
   <div id="lessonCoach"><canvas id="lessonFace" width="160" height="160" aria-hidden="true"></canvas>
     <div><strong id="lessonName"></strong><div id="lessonMessage" role="status"></div></div>
@@ -2069,7 +2147,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=3.0.1">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=3.1.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2369,6 +2447,11 @@ const modelWars = (() => {
   const practice=params.get('mode')==='practice'
   const backup=params.get('mode')==='backup'
   const market=params.get('mode')==='market'
+  let rule=['rush','conquest'].includes(params.get('rule'))?params.get('rule'):'standard'
+  function setRule(value){
+    rule=['rush','conquest'].includes(value)?value:'standard'
+    updateLinks()
+  }
   const mapCode=params.get('seed')
   const seed=/^[0-9]{1,10}$/.test(mapCode)&&+mapCode>0&&+mapCode<=2147483645?+mapCode:0
   const roster=['deepseek','gpt','claude','gemini']
@@ -2386,6 +2469,8 @@ const modelWars = (() => {
   let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':''
   let pinned=!!seed
   function preserveMap(url){
+    if(rule==='standard')url.searchParams.delete('rule')
+    else url.searchParams.set('rule',rule)
     if(currentMode)url.searchParams.set('mode',currentMode)
     else url.searchParams.delete('mode')
     if(currentSeed)url.searchParams.set('seed',String(currentSeed))
@@ -2432,7 +2517,7 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, daily, practice, market, backup, hero, seed, rememberMap, setRoute }
+  return { language, switchLanguage, campaign, daily, practice, market, backup, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
 })()
 
 </script>
@@ -3134,7 +3219,7 @@ function finish(won,summary,i){
  let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),true);chronicle.link()
+ charts.link($('detail'),true);chronicle.link();election.epilogue()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='City Chat · '+broadcasts.length+' '+(broadcasts.length===1?'thread':'threads');content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -3197,7 +3282,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -3210,7 +3295,7 @@ function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['“Cut costs, not rations, Your Majesty.”','“I’ll draft the orders. You decide.”','“If you’re wrong, I’ll tell you.”','“I watch both banks for you.”']
 function hud(){
 council.sync()
-academy.sync();decrees.sync()
+academy.sync();decrees.sync();election.sync()
 if(academy.active()){
   $('hud').hidden=false
   $('hold').textContent='H · Hold'
@@ -3570,12 +3655,18 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
+election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
 endStory(won,'Time '+$('clock').textContent+' · Rank '+(won?1:live.length+1)+'/4');return}
 
+if(election.result()>=0){
+  const dispatch=election.finish()
+  chronicle.finish();mode='end';hud()
+  endStory(election.result()===me,dispatch);return
+}
 if(plot&&!story.open&&!document.hidden){
 if(chapter==1&&(camps.some(p=>p.owner==me)||owner==me||time>=25))letters()
 else if(chapter==2&&teams[me].hp&&time-underFire>=6&&(time>=52||live.length<=2)&&time>=34)revelation()
@@ -3720,7 +3811,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw()
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -3768,7 +3859,7 @@ if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
-if(panel.open){doctrines.animate(ms);decrees.animate(ms)}
+if(panel.open){doctrines.animate(ms);decrees.animate(ms);election.animate(ms)}
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -9083,6 +9174,7 @@ function shareMapLink(seed,hero,lang){
   url.searchParams.set('seed',String(readMapNumber(seed)))
   url.searchParams.set('hero',teams[hero].name.toLowerCase())
   url.searchParams.set('lang',lang==='zh'?'zh':'en')
+  if(typeof modelWars!=='undefined'&&['rush','conquest'].includes(modelWars.rule))url.searchParams.set('rule',modelWars.rule)
   return url.href
 }
 const charts=(()=>{
@@ -11514,6 +11606,37 @@ const doctrines=(()=>{
       if(p)send(t,party,p)
     })
   }
+  // The vote is public. Dispatch a column to the throne or split off
+  // candidates for outposts. Never use a rival's private army or flag counts.
+  function campaignForVotes(t,army,view){
+    const s=election.state(),i=t.i
+    if(time<s.start-10||!army.length)return army
+    const ours=camps.filter(p=>p.owner===i).length
+    const threat=s.leader>=0&&s.leader!==i&&s.support[s.leader]>=8
+    const needed=ours>=s.needed
+    if(needed||threat){
+      const urgent=threat&&s.support[s.leader]>s.goal/2
+      const goal=urgent?23:needed?18:10
+      const [party,rest]=detach(army,mid,Math.min(goal,army.length))
+      const nearby=party.filter(u=>dist(u,mid)<45)
+      if(nearby.length>=s.quorum&&needed){
+        for(const u of nearby)if(!u.hold)hold(u,true)
+        send(t,party.filter(u=>!nearby.includes(u)),mid)
+      }else send(t,party,mid)
+      army=rest
+    }
+    if(!army.length||ours>s.needed&&!threat)return army
+    const options=camps.filter(p=>p.owner!==i&&(!sees(p,view)||!parley.friends(i,p.owner)))
+    const size=army.length
+    for(let j=0;j<(size>=24&&ours+1<s.needed?2:1)&&army.length;j++){
+      const p=nearest(options,standardBearer(army))
+      if(!p)break
+      options.splice(options.indexOf(p),1)
+      const [group,rest]=detach(army,p,Math.min(11,army.length))
+      send(t,group,p);army=rest
+    }
+    return army
+  }
   function advance(t,r,army,view,visible){
     const leader=standardBearer(army)
     // A previously scouted ruin stays a ruin. There is no fort repair
@@ -11522,7 +11645,7 @@ const doctrines=(()=>{
     let gate=towns.find(v=>v.i===r.target)
     if(!gate||time>=r.until){
       gate=nearest(towns,leader)
-      r.target=gate?.i??-1;r.until=time+16
+      r.target=gate?.i??-1;r.until=time+(time<150?16:25)
     }
     const contact=nearest(visible,leader)
     if(!gate){
@@ -11532,8 +11655,9 @@ const doctrines=(()=>{
     }
     const known=sees(gate,view)
     if(contact&&dist(contact,leader)<175&&dist(gate,leader)>190){
-      send(t,army,contact,true)
-      return
+      if(time<150||army.length<18){send(t,army,contact,true);return}
+      const [vanguard,rest]=detach(army,contact,8)
+      send(t,vanguard,contact,true);army=rest
     }
     if(army.length>=18&&time<155){
       const posts=camps.filter(p=>dist(p,leader)<425&&(!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner)))
@@ -11566,9 +11690,10 @@ const doctrines=(()=>{
     const visible=observe(t,r,view)
     if(i===2)snare(t,army,visible)
     if(!t.hp){
-      if(visible.length){r.lostAt=time;r.rally=false}
+      r.fallenAt??=time
+      if(visible.some(v=>army.some(u=>dist(u,v)<180))){r.lostAt=time;r.rally=false}
       r.lostAt??=time
-      if(r.rally||time-r.lostAt>=20){
+      if(r.rally||time-r.lostAt>=20||time-r.fallenAt>=45){
         r.rally=true;sound(t)
         send(t,army,mid);return
       }
@@ -11589,6 +11714,8 @@ const doctrines=(()=>{
     if(!army.length)return
     army=ferry.escort(t,army)
     army=reserves(t,army)
+    if(!army.length)return
+    army=campaignForVotes(t,army,view)
     if(!army.length)return
     if(time<55&&t.hp)opening(t,army,view)
     else advance(t,r,army,view,visible)
@@ -14467,7 +14594,7 @@ const nightMarket=(()=>{
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Destroy all three rival capitals and defeat their remaining troops. Neutral guards don’t count."],["Chronicle","Open Pause to see your troop count over time. After a free battle, use Replay to reveal all armies and jump to key events."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["March orders","Open Squads → Route or press M. Place up to 4 flags and check bridge times. The gold flag is your destination."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Royal edict","Free battle only. Capture an outpost or last 45s, then tap Edict or press V. Sign once for stronger roads, sight or repairs."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."],["The Last Backup","Choose Backup. Move guards between posts on each road. Save the core and deliver at least two out of three carts."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
+  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Defeat all rival capitals and soldiers, or win the public vote. The court’s Battle rules let you change when voting starts or turn it off."],["Front Page Vote","Hold at least three posts with six troops alone inside the throne circle for 45s of support. Open the vote tally to send a squad or find the throne."],["Chronicle","Open Pause to see your troop count over time. After a free battle, use Replay to reveal all armies and jump to key events."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["March orders","Open Squads → Route or press M. Place up to 4 flags and check bridge times. The gold flag is your destination."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Royal edict","Free battle only. Capture an outpost or last 45s, then tap Edict or press V. Sign once for stronger roads, sight or repairs."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."],["The Last Backup","Choose Backup. Move guards between posts on each road. Save the core and deliver at least two out of three carts."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -14896,7 +15023,7 @@ const drawModeArt=(()=>{
 // Six doors into the same game. Keep the original action handlers as
 // the source of truth for quick starts, practice exits and rematches.
 const council=(()=>{
-  const ui={"choose":"Choose a chancellor","select":"Choose a mode","shuffle":"New map","modes":[["Battle","Last army standing"],["Campaign","Letter Zero"],["Daily","90s challenge"],["Market","Story defense"],["Train","Field school"],["Backup","Three-lane escort"]]}
+  const ui={"choose":"Choose a chancellor","select":"Choose a mode","shuffle":"New map","modes":[["Battle","Win by force or vote"],["Campaign","Letter Zero"],["Daily","90s challenge"],["Market","Story defense"],["Train","Field school"],["Backup","Three-lane escort"]]}
   const stage=$('courtModes'),portrait=$('courtPortrait'),profile=$('courtProfile')
   if(!document.body?.dataset||!stage?.setAttribute||!portrait?.getContext||!profile?.querySelector)
     return {sync(){},animate(){}}
@@ -16017,7 +16144,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
+  const ui={"ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -18670,6 +18797,494 @@ const lastBackup=(()=>{
   return {open,shortcut,pause,animate,isOpen:()=>!!box.open}
 })()
 
+// Public support is independent of hidden army counts. Read current flags
+// and living occupants after combat, once. Only the single eligible party
+// may gain support. Losing the last soldier or a required flag slowly leaks it.
+function makeBallot(rule){
+  const start=rule==='rush'?30:rule==='conquest'?Infinity:240
+  const goal=45,quorum=6,needed=3
+  const factions=[0,1,2,3],support=factions.map(()=>0)
+  const posts=factions.map(()=>0),troops=factions.map(()=>0)
+  const s={start,rule,goal,quorum,needed,support,posts,troops,
+    open:false,active:-1,winner:-1,leader:-1,contested:false}
+  function update(now,dt,flags,units,center){
+    if(s.winner>=0||!Number.isFinite(now)||now<start)return
+    dt=Math.max(0,Math.min(Number.isFinite(dt)?dt:0,now-start))
+    s.open=true
+    posts.fill(0);troops.fill(0)
+    for(const p of flags)if(p.owner>=0&&p.owner<4)posts[p.owner]++
+    let n=0,solo=-1
+    for(const u of units){
+      if(u.hp<=0||u.team<0||u.team>=4)continue
+      const dx=center.x-u.x,dy=center.y-u.y
+      if(dx*dx+dy*dy>=55*55)continue
+      if(!troops[u.team]++){n++;solo=u.team}
+    }
+    s.contested=n>1
+    s.active=n===1&&troops[solo]>=quorum&&posts[solo]>=needed?solo:-1
+    let best=0,leader=-1
+    for(const i of factions){
+      if(s.active===i){
+        support[i]+=dt
+        if(support[i]>=goal-1e-7){support[i]=goal;s.winner=i}
+      }else if(!troops[i]||posts[i]<needed)support[i]=Math.max(0,support[i]-dt*.25)
+      if(support[i]>best||support[i]===best&&best>0&&i===s.active){
+        best=support[i];leader=i
+      }
+    }
+    s.leader=leader
+  }
+  return {s,update}
+}
+
+// Royal ballot coffer. The origin is the middle of its bottom edge.
+function drawBallot(g, x, y, width, clock, teamColor, progress, contested) {
+  if (!(width > 0)) return;
+  const small = width < 45;
+  const t = clock || 0, p = Math.max(0, Math.min(1, progress || 0));
+  const tint = teamColor || '#73c5e7', sin = Math.sin;
+  const ink = '#15152a', brass = '#834225', amber = '#e18c34';
+  const gold = '#ffd065', light = '#fff0ae', paper = '#fff8dc';
+  const night = '#143354';
+
+  function paint(fill, stroke, w) {
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = w || 1; g.stroke(); }
+  }
+  function shape(a, fill, stroke, w) {
+    g.beginPath();
+    g.moveTo(a[0], a[1]);
+    for (let j = 2; j < a.length;) {
+      const z = a[j++];
+      if (typeof z === 'number') g.lineTo(z, a[j++]);
+      else if (z.length === 4) g.quadraticCurveTo(...z);
+      else g.bezierCurveTo(...z);
+    }
+    if (fill) g.closePath();
+    paint(fill, stroke, w);
+  }
+  function line(a, col, w) { shape(a, null, col, w); }
+  function oval(a,b,u,v,fill,edge,w) {
+    g.beginPath(); g.ellipse(a,b,u,v,0,0,2*Math.PI); paint(fill,edge,w);
+  }
+  function box(a,b,u,v,fill) {
+    g.fillStyle=fill; g.fillRect(a,b,u,v);
+  }
+  function grad(a,b,u,v,...colors) {
+    const f=g.createLinearGradient(a,b,u,v);
+    colors.forEach((col,j)=>f.addColorStop(j/(colors.length-1),col));
+    return f;
+  }
+  function trim(a,b) { return grad(a,0,b,0,'#b9662c',gold,light,'#f4ae42','#985125'); }
+  function sparkle(a,b,r) {
+    shape([a,b-r,a+.2*r,b-.2*r,a+.8*r,b,a+.2*r,b+.2*r,a,b+r,
+           a-.2*r,b+.2*r,a-.8*r,b,a-.2*r,b-.2*r],paper);
+  }
+  function gem(a,b,r,col) {
+    shape([a-r,b,a,b-r*1.3,a+r,b,a,b+r*1.3],col,ink,1.45);
+    shape([a-r*.78,b,a,b-r,a,b+.75],'#ffffff99');
+    shape([a,b+.75,a+r*.74,b,a,b+r],'#1c143052');
+  }
+
+  function standard(s) {
+    const d=sin(t*(contested?5.3:2.6)+s);
+    const flag=contested ? (s<0?'#ff542f':'#ee2b46') : tint;
+    g.save(); g.scale(s,1);
+    if (small) {
+      shape([21,-60,25,contested?-84:-76,47,(contested?-85:-74)+3*d,
+             43,-59,47,contested?-39:-45,25,-49],
+            flag,ink,4.2);
+      if (contested) {
+        line([31,-81,41,-72],paper,3.6);
+        line([41,-81,31,-72],paper,3.6);
+      } else line([27,-72,43,-70+3*d],light,3.6);
+    } else {
+      line([24,-54,26,-81],ink,4.5); line([24,-54,26,-81],gold,1.9);
+      oval(26,-81,2.4,2.4,light,ink,1.35);
+      const tip=contested?-38+3*d:-45+2*d, peak=(contested?-86:-76)+3*d;
+      const cloth=[26,-78,[36,peak-7,41,peak+1,48,peak],
+                   46,-62+2*d,48,tip,39,tip-6,35,tip-2,26,-52];
+      shape(cloth,flag,ink,2.4);
+      shape(cloth,grad(27,0,47,0,'#0b123465','#fffddb3d','#2f0a2d4d'));
+      line([28,-76,[37,peak-4,40,peak+4,45,peak+3],43,-60+d,45,tip-6],light,1.55);
+      if (contested) {
+        line([32,-81,41,-73],ink,4.8); line([41,-81,32,-73],ink,4.8);
+        line([32,-81,41,-73],paper,2.8); line([41,-81,32,-73],paper,2.8);
+        shape([40,-48,46,tip-1,40,tip-5],gold,brass,.7);
+      } else {
+        gem(35,-64,4.6,night); sparkle(35,-64,3.6);
+      }
+    }
+    g.restore();
+  }
+
+  function crown() {
+    // The crown sits on the far rim of the lid behind the voting slot.
+    if (small) {
+      shape([-22,-71,-27,-87,-11,-79,-2,-94,7,-79,23,-87,18,-71],
+            gold,ink,4.4);
+      shape([-7,-79,-2,-86,3,-79,-2,-73],tint,ink,2.8);
+      return;
+    }
+    g.save(); g.translate(-1,0);
+    shape([-20,-70,-24,-85,-12,-79,-8,-83,0,-92,8,-83,12,-79,
+           24,-85,20,-70],trim(-22,22),ink,2.4);
+    shape([-15,-73,-20,-81,-11,-77,-6,-82,0,-88,8,-80,
+           12,-77,20,-81,15,-73],tint,brass,1.1);
+    line([-21,-71,[0,-75,21,-71]],brass,5);
+    line([-20,-72,[0,-76,20,-72]],gold,3);
+    for(const s of [-1,1]) {
+      oval(s*24,-85,2.6,2.6,gold,ink,1.4);
+      oval(s*24-.5,-86,.95,.95,paper);
+      line([s*17,-74,s*11,-78,s*6,-75],light,1.4);
+    }
+    gem(0,-80,5.3,contested?'#ff4356':'#1cd7eb');
+    sparkle(-1,-82,2.4+sin(t*3)*.9);
+    g.restore();
+  }
+
+  function mini() {
+    shape([-39,-56,-30,-69,36,-69,41,-57,39,-15,32,-4,-34,-4,-39,-13],
+          gold,ink,5);
+    shape([-35,-53,30,-53,30,-11,-35,-11],tint,ink,3.8);
+    box(32,-52,5,38,brass);
+    shape([-26,-46,21,-46,21,-16,-26,-16],night,ink,3);
+    if (p>0) {
+      const base=-17, rise=28*p;
+      box(-24,base-rise,43,rise,light);
+      for(let i=8;i<rise;i+=8) line([-24,base-i,19,base-i],amber,2);
+    }
+    line([-20,-62,19,-62],ink,6.5);
+    line([-32,-51,27,-51],light,2.7);
+    line([-32,-9,28,-9],amber,3.5);
+    shape([-10,-12,-3,-19,4,-12,-3,-5],tint,ink,2.8);
+  }
+
+  function votes() {
+    // The pane clips a rising stack, so the fill height is truly continuous.
+    const windowEdge=[-25,-47,18,-47,18,-19,14,-15,-22,-15,-25,-19];
+    shape(windowEdge,grad(-22,-47,14,-14,'#081e3cea','#174666ca','#2f7991bd'),ink,3.5);
+    g.save(); g.clip();
+    if(p>0) {
+      const top=-15-32*p;
+      box(-26,top+1,45,32,'#af6f38');
+      for(let j=0;j<5;j++) {
+        const b=top+j*7;
+        if(b>-13) break;
+        const offset=j%2?-6:1;
+        for(let k=-1;k<4;k++) {
+          const a=-25+offset+14*k;
+          shape([a,b+1,a+13,b,a+14,b+7,a+1,b+8],
+                j%2?'#f5c87a':paper,'#895235',.95);
+          line([a+.2,b+1,a+7,b+5,a+13,b+.2],'#b2673e',.86);
+          oval(a+7,b+4.3,1.25,1.25,(j+k)%2?'#cf4033':'#287c94');
+        }
+      }
+    }
+    shape([-25,-44,-15,-47,-7,-47,-26,-20],'#cefaff30');
+    shape([9,-49,14,-49,-9,-14,-15,-14],'#d7fafd26');
+    line([-24,-19,-24,-46,16,-46],'#a5eeff91',1.5);
+    g.restore();
+    shape(windowEdge,null,'#fdca5a',1.35);
+  }
+
+  function coffer() {
+    // Narrow side, inlaid front, two stepped feet.
+    shape([26,-55,39,-64,39,-15,28,-7],grad(30,-54,41,-11,'#733829','#c07628','#6b3323'),ink,2.3);
+    shape([30,-51,36,-56,36,-22,30,-18],tint,ink,1.4);
+    shape([30,-51,36,-56,36,-22,30,-18],'#29133370');
+    line([34,-49,34,-26],gold,1.25);
+    shape([-36,-56,29,-56,29,-8,-36,-8],trim(-36,29),ink,2.3);
+    shape([-32,-52,25,-52,25,-12,-32,-12],tint,brass,1.4);
+    shape([-32,-52,25,-52,25,-12,-32,-12],
+          grad(0,-52,0,-12,'#16183975','#ffffff16','#16092975'));
+    votes();
+    for(const s of [-1,1]) {
+      g.save(); g.translate(-3.5,0); g.scale(s,1);
+      line([29,-15,31,-51],brass,2);
+      line([29,-14,30,-49],light,1.2);
+      gem(25.5,-32,2.95,tint);
+      for(const b of [-42,-22]) {
+        shape([23,b,[22,b-5,27,b-7],[29,b-3,23,b]],gold,brass,.95);
+        line([25,b+2,26,b-4],light,1.1);
+      }
+      g.restore();
+    }
+    shape([-40,-11,-35,-15,28,-15,38,-22,42,-17,42,-11,29,-3,-39,-3],
+          trim(-40,40),ink,2.6);
+    shape([29,-3,29,-11,42,-17,42,-11],'#7e3827',ink,1.35);
+    line([-38,-11,29,-11,41,-18],light,1.8);
+    line([-36,-6,26,-6],brass,1.9);
+    for(const a of [-33,-21,15,25]) oval(a,-9,1.4,1.4,light,brass,.9);
+    // Enamel wings and a faceted seal on the front rail.
+    for(const s of [-1,1]) {
+      g.save(); g.translate(-4,0); g.scale(s,1);
+      shape([4,-8,5,-16,[13,-13,20,-19],16,-13,20,-14,[13,-7,4,-8]],gold,ink,1.35);
+      line([7,-11,13,-12,16,-14],brass,1); g.restore();
+    }
+    oval(-4,-13,8.2,8.2,trim(-12,4),ink,1.5);
+    gem(-4,-13,5.2,tint); sparkle(-5,-15,2.5);
+    // Bevelled lid and the slit where the envelope is swallowed.
+    shape([-41,-59,-32,-72,37,-72,42,-66,42,-60,30,-52,-40,-52],
+          trim(-42,42),ink,2.6);
+    shape([-41,-59,-31,-71,36,-71,40,-66,30,-58],
+          grad(-18,-72,-18,-58,'#be772c','#fff1a1','#db8a33'),brass,1.4);
+    shape([30,-58,41,-66,41,-60,30,-53],'#99502a',brass,1);
+    line([-36,-58,30,-58,40,-65],paper,1.65);
+    shape([-24,-62,-20,-67,21,-67,17,-62],ink,brass,1.45);
+    line([-24,-61,17,-61,21,-66],light,1.15);
+    for(const a of [-33,-27,20,26]) oval(a,-55,1.1,1.1,brass);
+    sparkle(-33,-58,3.8+sin(2*t)*1.4);
+  }
+
+  function dove() {
+    // The courier holds the envelope until it crosses the centre of the slot.
+    const u=(t*.28+.2)%1;
+    const pos=q=>30-63*q*q;
+    const lift=q=>-96-2*sin(q*6.2831853);
+    const drop=.51, landing=.67, flutter=sin(12*t);
+    g.save();
+    g.globalAlpha*=Math.max(0,Math.min(1,u*13,(1-u)*13));
+    if(u<landing) {
+      const a=Math.min(drop,u), f=Math.max(0,(u-drop)/(landing-drop));
+      g.save();
+      g.beginPath(); g.rect(-50,-114,100,50); g.clip();
+      g.translate(pos(a)-14+f,lift(a)+7+32*f*f);
+      g.rotate((1-f)*(.12+sin(t*4)*.12));
+      shape([-8,-5,8,-5,8,5,-8,5],paper,ink,small?2.8:1.4);
+      line([-7,-4,0,1,7,-4],brass,small?1.9:1.1);
+      oval(0,1,1.75,1.75,'#c42330'); g.restore();
+    }
+    g.translate(pos(u),lift(u));
+    if(small) {
+      shape([-14,0,-10,-6,-4,-5,2,-12+5*flutter,5,-2,15,-4,
+             10,4,2,4,4,10,-6,5],paper,ink,3.1);
+      oval(-8,-2,1.5,1.5,ink);
+    } else {
+      const tip=-8+5*flutter;
+      shape([-5,-1,[-9,-9,-3,tip-1],2,tip+6,4,2],'#a4c9df',ink,1.3);
+      shape([-12,0,[-12,-6,-6,-8,-3,-3],[3,-3,8,0,16,-5],
+             13,0,17,2,10,3,[3,8,-6,6,-9,2]],paper,ink,1.7);
+      shape([-5,1,[1,5,6,2,12,1],[8,7,-2,7,-5,1]],'#9cbbd5');
+      shape([-10,-2,-16,1,-10,2],gold,brass,1);
+      oval(-8,-2,1.27,1.27,ink);
+      shape([-3,-1,[1,tip,8,tip-1,14,tip-1],10,tip+3,14,tip+3,
+             10,tip+6,12,tip+6,[4,3,-3,-1]],
+            grad(3,tip,3,2,paper,'#d1e7ea'),ink,1.4);
+      line([2,0,9,tip+2],'#81aabc',1);
+    }
+    g.restore();
+  }
+
+  g.save(); g.translate(x,y); g.scale(width/100,width/100);
+  g.lineJoin=g.lineCap='round';
+  oval(1,-5,41,5,'#070c208c');
+  standard(-1); standard(1);
+  crown();
+  if(small) mini(); else coffer();
+  dove();
+  g.restore();
+}
+
+// An alternate route to victory for free battles. The public tally never
+// reveals enemy headcounts, locations or which outposts they control.
+const election=(()=>{
+  const ui={"entry":"Battle rules","badge":"Vote","name":"Front Page Vote","names":["Standard","Rush","Conquest"],"times":["Vote opens at 04:00","Vote opens at 00:30","No vote"],"sub":"Free battle only. You can always win by defeating all three rival cities and their remaining troops.","goal":"Own 3 posts. Keep at least 6 troops alone in the throne circle. Reach 45 seconds of support to win the front page.","rule":"Contested or below six? Support pauses. Lose the last guard or drop below three posts and you lose one second of support every four seconds.","note":"Everyone can see the tally. Enemy positions stay hidden.","throne":"At the throne","sites":"Your posts","wait":"Opens in","open":"Polls open","leader":"Leading","busy":"Contested","building":"Counting","standby":"Waiting","stop":"On hold","fading":"Slipping","time":"s","now":"Spotlight","order":"Send to throne","find":"Find throne","units":"nearest mobile troops","cancel":"Done","warning":"Support is past halfway!","top":"Wins the front page","mine":"Ours","prompt":"Let the people choose the default AI.","letter":"On the morning after","vote":"Vote","secured":"The people chose us","count":"Support","after":"Election result","minute":"Time","behind":"Runner-up","conquest":"Win by destroying all three rival capitals and defeating the remaining soldiers.","hq":"Court","ballot":"Voting opens","first":"First vote","half":"Half the vote","win":"Wins the vote","end":"Elected","conquestHint":"Orders for Battle","seat":"Court dispatch","label":"Select rules for free battle","lock":"Applies to your next free battle, including a rematch."},quotes=[{"open":"Vote in 10s. Hold 3 posts and keep 6 troops alone on the throne for 45s total.","lead":"We’ve got votes! Mrs. Lin saves a bridge toll by asking me for onion prices.","warn":"They’re past halfway! Get someone into the throne circle. Stop that clock!","won":"My first day as the front page default. Mrs. Lin asked for onion prices. I listed four markets. You circled the cheapest. Back came her reply. “Could you pick up two bunches?”","lost":"The vote went to our rival. Mrs. Lin tapped the new default, checked the prices and spent her last copper crossing the bridge anyway. “What, I can’t come see you two?”"},{"open":"Polls open in 10s. Hold 3 posts. Six troops alone on the throne, 45s in all.","lead":"A vote from Qi the carpenter! Ten drafts of his cover letter paid off.","warn":"They’re past halfway! Skipping my first three tips. Contest the throne now!","won":"My first prompt on the front page was “How do I tell the person who helped me write my letter I got the job?” I drafted seven replies. You typed “Congratulations, Qi!”","lost":"Someone else got the front page. Qi tucked his job offer under a wood plane. “Wouldn’t want to hit Regenerate on this.” You said “Memory updated.” Your Majesty, that’s my line."},{"open":"Vote in 10s. The terms are 3 posts and 6 troops alone on the throne for 45s.","lead":"Our first vote! From the printer who objected to my ruling yesterday!","warn":"Our rival is past halfway. Send troops into the circle to suspend the count.","won":"The printer wanted a bigger “Disagree” button on my new front page. I said it would crowd out my name. You handed him the type. “She can spare a few letters.”","lost":"We lost the vote. The printer brought me a sign that read “Objections.” It came with a note from the winner. “Would you run this desk?” May I take a second post, Your Majesty?"},{"open":"Vote in 10s! Three posts, six of us alone on the throne, 45s in all. Meow!","lead":"We’re on the board! Even the photographer voted for me. I can see his hat!","warn":"They’re past halfway! Send a squad into the throne circle. Photobomb time!","won":"The photographer sent a group shot for my new front page. “Remove pigeons as usual.” I zoomed in. One had your ballot in its beak. Your Majesty, can I keep the original?","lost":"The photographer asked the new default to edit a smile onto my face. You sprinkled millet on your crown. By the third pigeon, I was begging him to take the picture again."}],rules=['standard','rush','conquest']
+  const entry=$('ballotRules'),badge=$('ballotBadge'),detail=$('detail')
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
+  let rule=typeof modelWars!=='undefined'&&rules.includes(modelWars.rule)?modelWars.rule:rules[0]
+  let poll=makeBallot(rule),started=false,forewarned=false,first=[],half=[],illustration=null,last=-100
+  const state=()=>poll.s
+  const format=n=>[Math.floor(n/60),Math.floor(n%60)].map(x=>String(x).padStart(2,'0')).join(':')
+  const secs=n=>Math.floor(n+.000001)+ui.time
+  const current=()=>poll.s.leader>=0?poll.s.leader:me
+  const result=()=>poll.s.winner
+  function node(tag,cls,txt){
+    const el=document.createElement(tag);el.className=cls
+    if(txt)el.textContent=txt
+    return el
+  }
+  function reset(){
+    poll=makeBallot(rule);started=forewarned=false;first=[];half=[]
+    badge.hidden=true;illustration=null;last=-100
+  }
+  function report(text){
+    if(!plot)return
+    broadcasts.unshift([format(time),ui.name,[me,text]]);unread++
+  }
+  function update(dt){
+    const s=poll.s
+    if(time<s.start-10)return
+    if(!forewarned){
+      forewarned=true
+      report(quotes[me].open);say(plot?quotes[me].open:ui.name+' · '+ui.wait+' 10'+ui.time)
+    }
+    if(time<s.start)return
+    if(!started){
+      started=true
+      chronicle.event('ballot',-1);say(ui.name+' · '+ui.open)
+    }
+    poll.update(time,dt,camps,units,mid)
+    const i=s.active
+    if(i<0)return
+    if(!first[i]){
+      first[i]=true
+      chronicle.event('firstVote',i)
+      if(i===me){
+        report(quotes[me].lead)
+        say(plot?quotes[me].lead:teams[i].name+' · '+ui.first)
+      }
+    }
+    if(!half[i]&&s.support[i]>=s.goal/2){
+      half[i]=true
+      chronicle.event('halfVote',i)
+      if(i!==me)report(quotes[me].warn)
+      say(i!==me&&plot?quotes[me].warn:teams[i].name+' · '+ui.half)
+    }
+  }
+  function finish(){
+    const i=result()
+    chronicle.event('elected',i)
+    if(i===me)bond(me,5,ui.secured,'election')
+    return ui.after+' · '+teams[i].name+' · '+ui.end+' · '+format(time)
+  }
+  function epilogue(){
+    const i=result()
+    if(i<0)return
+    const block=node('div','vote-result'),banner=node('div','vote-row')
+    const tile=surface(148,168)
+    drawBallot(tile.getContext('2d'),74,154,126,0,teams[i].light,1,false)
+    banner.append(tile,node('strong','',ui.name+' · '+teams[i].name+' · '+ui.end))
+    block.append(banner)
+    if(plot){
+      const line=node('div','vote-row')
+      line.append(avatar(me),node('span','',quotes[me][i===me?'won':'lost']))
+      block.append(line)
+    }
+    detail.prepend(block)
+  }
+  function updateLabel(){
+    entry.textContent=ui.entry+' · '+ui.names[rules.indexOf(rule)]
+    entry.title=ui.label
+  }
+  function info(){
+    const s=poll.s
+    if(time<s.start)return ui.wait+' '+secs(Math.ceil(s.start-time))
+    if(s.active>=0)return teams[s.active].name+' · '+ui.building
+    if(s.contested)return ui.busy
+    if(s.leader<0)return ui.standby
+    return teams[s.leader].name+' · '+(s.posts[s.leader]<s.needed||!s.troops[s.leader]?ui.fading:ui.stop)
+  }
+  function sync(){
+    const s=poll.s
+    entry.hidden=mode!=='pick'
+    const visible=free()&&!aim&&time>=s.start-10
+    badge.hidden=!visible
+    if(!visible)return
+    const i=s.leader
+    const label=ui.vote+' · '+(i<0?time<s.start?secs(Math.ceil(s.start-time)):ui.standby:
+      teams[i].name+' '+Math.floor(s.support[i])+'/45')
+    if(badge.textContent!==label){
+      badge.textContent=label
+      badge.style.setProperty('--realm',teams[i]?.light||'#ffdc95')
+      badge.style.setProperty('--fill',(i<0?0:100*s.support[i]/s.goal)+'%')
+      badge.classList.toggle('vote-threat',i>=0&&i!==me&&s.support[i]>=s.goal/2)
+    }
+  }
+  function draw(){
+    const s=poll.s
+    if(!free()||!s.open)return
+    const i=s.leader
+    const w=cam.k<.85?42:62
+    drawBallot(c,mid.x+61,mid.y-28,w,reduced?.matches?0:time,teams[i]?.light||'#ffdc95',
+      i<0?0:s.support[i]/s.goal,s.contested)
+  }
+  function animate(ms,force=false){
+    if(!illustration||!panel.open||!detail.contains?.(illustration))return
+    if(!force&&(reduced?.matches||ms-last<92))return
+    const s=poll.s,g=illustration.getContext('2d'),i=current()
+    last=ms;g.clearRect(0,0,228,242)
+    drawBallot(g,114,224,186,ms*.001,teams[i].light,mode==='pick'?.72:s.support[i]/s.goal,s.contested)
+  }
+  function board(){
+    const b=node('div','vote-board'),row=node('div','vote-top'),brief=node('div','vote-brief')
+    illustration=surface(228,242);illustration.setAttribute?.('aria-hidden','true')
+    brief.append(node('strong','',mode==='pick'?ui.prompt:info()),node('div','',ui.goal))
+    row.append(illustration,brief);b.append(row);detail.append(b);animate(0,true)
+    return b
+  }
+  function options(){
+    if(mode!=='pick'||go.disabled)return
+    clearFieldInput();show(ui.entry,'')
+    const b=board(),group=node('div','vote-options')
+    const buttons=rules.map((key,i)=>{
+      const btn=node('button','')
+      btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
+      btn.setAttribute('aria-pressed',String(rule===key))
+      btn.onclick=()=>{
+        rule=key;reset();updateLabel()
+        if(typeof modelWars!=='undefined')modelWars.setRule(rule)
+        buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
+      }
+      group.append(btn);return btn
+    })
+    b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    $('back').textContent=ui.cancel
+    buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
+  }
+  function mobileGroup(){
+    return mine().filter(u=>!u.hold&&u.hp>0&&!(u.lock>time)&&!watch.sprint(u)&&u.mail==null)
+      .sort((a,b)=>dist(a,mid)-dist(b,mid)).slice(0,9)
+  }
+  function inspect(){
+    const s=poll.s
+    if(!free()||rule==='conquest')return
+    if(panel.open)panel.close()
+    clearFieldInput(true);show(ui.name,'')
+    const b=board()
+    if(s.open){
+      const meter=node('div','vote-meters')
+      for(const t of teams){
+        const i=t.i,row=node('div','vote-score'),bar=node('div','')
+        row.style.setProperty('--realm',t.light)
+        bar.style.setProperty('--fill',(100*s.support[i]/s.goal)+'%')
+        row.append(node('b','',t.name+(i===s.active?' ↑':'')),bar,node('span','',secs(s.support[i])+' / 45'))
+        meter.append(row)
+      }
+      b.append(meter,node('strong','vote-facts',ui.sites+' '+s.posts[me]+'/'+s.needed+'   ·   '+ui.throne+' '+s.troops[me]+'/'+s.quorum))
+    }
+    const actions=node('div','vote-actions')
+    const see=node('button','',ui.find)
+    see.onclick=()=>{panel.close();focusField(mid);hud()}
+    const group=mobileGroup(),send=node('button','')
+    send.disabled=!group.length
+    send.append(node('b','',ui.order),node('span','',group.length+' '+ui.units))
+    send.onclick=()=>{
+      if(!free()||!panel.open||!group.length)return
+      panel.close()
+      order(group,{x:mid.x,y:mid.y,team:4})
+      selected=selected.filter(u=>!group.includes(u))
+      focusField(mid);fx.push({...mid,life:.55,ring:true})
+      say(ui.order+' · '+group.length)
+      chronicle.event('delegate',me,String(group.length),4)
+      hud()
+    }
+    actions.append(see,send)
+    b.append(actions,node('div','vote-guide',ui.rule+' '+ui.note))
+    see.focus?.({preventScroll:true})
+  }
+  const prior=$('pause').onclick
+  $('pause').onclick=()=>{
+    prior()
+    if(!free()||!panel.open||rule==='conquest')return
+    const b=node('button','vote-pause',ui.name+' · '+info())
+    b.onclick=inspect;detail.prepend(b)
+  }
+  entry.onclick=options;badge.onclick=inspect;updateLabel()
+  return {reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -19396,7 +20011,7 @@ function finish(won,summary,i){
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),true);chronicle.link()
+ charts.link($('detail'),true);chronicle.link();election.epilogue()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -19459,7 +20074,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -19472,7 +20087,7 @@ function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
 function hud(){
 council.sync()
-academy.sync();decrees.sync()
+academy.sync();decrees.sync();election.sync()
 if(academy.active()){
   $('hud').hidden=false
   $('hold').textContent='H · 就地驻守'
@@ -19832,12 +20447,18 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
+election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
 endStory(won,'战斗用时 '+$('clock').textContent+'　排名第 '+(won?1:live.length+1)+' 名');return}
 
+if(election.result()>=0){
+  const dispatch=election.finish()
+  chronicle.finish();mode='end';hud()
+  endStory(election.result()===me,dispatch);return
+}
 if(plot&&!story.open&&!document.hidden){
 if(chapter==1&&(camps.some(p=>p.owner==me)||owner==me||time>=25))letters()
 else if(chapter==2&&teams[me].hp&&time-underFire>=6&&(time>=52||live.length<=2)&&time>=34)revelation()
@@ -19982,7 +20603,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw()
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -20030,7 +20651,7 @@ if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
-if(panel.open){doctrines.animate(ms);decrees.animate(ms)}
+if(panel.open){doctrines.animate(ms);decrees.animate(ms);election.animate(ms)}
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -25345,6 +25966,7 @@ function shareMapLink(seed,hero,lang){
   url.searchParams.set('seed',String(readMapNumber(seed)))
   url.searchParams.set('hero',teams[hero].name.toLowerCase())
   url.searchParams.set('lang',lang==='zh'?'zh':'en')
+  if(typeof modelWars!=='undefined'&&['rush','conquest'].includes(modelWars.rule))url.searchParams.set('rule',modelWars.rule)
   return url.href
 }
 const charts=(()=>{
@@ -27776,6 +28398,37 @@ const doctrines=(()=>{
       if(p)send(t,party,p)
     })
   }
+  // The vote is public. Dispatch a column to the throne or split off
+  // candidates for outposts. Never use a rival's private army or flag counts.
+  function campaignForVotes(t,army,view){
+    const s=election.state(),i=t.i
+    if(time<s.start-10||!army.length)return army
+    const ours=camps.filter(p=>p.owner===i).length
+    const threat=s.leader>=0&&s.leader!==i&&s.support[s.leader]>=8
+    const needed=ours>=s.needed
+    if(needed||threat){
+      const urgent=threat&&s.support[s.leader]>s.goal/2
+      const goal=urgent?23:needed?18:10
+      const [party,rest]=detach(army,mid,Math.min(goal,army.length))
+      const nearby=party.filter(u=>dist(u,mid)<45)
+      if(nearby.length>=s.quorum&&needed){
+        for(const u of nearby)if(!u.hold)hold(u,true)
+        send(t,party.filter(u=>!nearby.includes(u)),mid)
+      }else send(t,party,mid)
+      army=rest
+    }
+    if(!army.length||ours>s.needed&&!threat)return army
+    const options=camps.filter(p=>p.owner!==i&&(!sees(p,view)||!parley.friends(i,p.owner)))
+    const size=army.length
+    for(let j=0;j<(size>=24&&ours+1<s.needed?2:1)&&army.length;j++){
+      const p=nearest(options,standardBearer(army))
+      if(!p)break
+      options.splice(options.indexOf(p),1)
+      const [group,rest]=detach(army,p,Math.min(11,army.length))
+      send(t,group,p);army=rest
+    }
+    return army
+  }
   function advance(t,r,army,view,visible){
     const leader=standardBearer(army)
     // A previously scouted ruin stays a ruin. There is no fort repair
@@ -27784,7 +28437,7 @@ const doctrines=(()=>{
     let gate=towns.find(v=>v.i===r.target)
     if(!gate||time>=r.until){
       gate=nearest(towns,leader)
-      r.target=gate?.i??-1;r.until=time+16
+      r.target=gate?.i??-1;r.until=time+(time<150?16:25)
     }
     const contact=nearest(visible,leader)
     if(!gate){
@@ -27794,8 +28447,9 @@ const doctrines=(()=>{
     }
     const known=sees(gate,view)
     if(contact&&dist(contact,leader)<175&&dist(gate,leader)>190){
-      send(t,army,contact,true)
-      return
+      if(time<150||army.length<18){send(t,army,contact,true);return}
+      const [vanguard,rest]=detach(army,contact,8)
+      send(t,vanguard,contact,true);army=rest
     }
     if(army.length>=18&&time<155){
       const posts=camps.filter(p=>dist(p,leader)<425&&(!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner)))
@@ -27828,9 +28482,10 @@ const doctrines=(()=>{
     const visible=observe(t,r,view)
     if(i===2)snare(t,army,visible)
     if(!t.hp){
-      if(visible.length){r.lostAt=time;r.rally=false}
+      r.fallenAt??=time
+      if(visible.some(v=>army.some(u=>dist(u,v)<180))){r.lostAt=time;r.rally=false}
       r.lostAt??=time
-      if(r.rally||time-r.lostAt>=20){
+      if(r.rally||time-r.lostAt>=20||time-r.fallenAt>=45){
         r.rally=true;sound(t)
         send(t,army,mid);return
       }
@@ -27851,6 +28506,8 @@ const doctrines=(()=>{
     if(!army.length)return
     army=ferry.escort(t,army)
     army=reserves(t,army)
+    if(!army.length)return
+    army=campaignForVotes(t,army,view)
     if(!army.length)return
     if(time<55&&t.hp)opening(t,army,view)
     else advance(t,r,army,view,visible)
@@ -30729,7 +31386,7 @@ const nightMarket=(()=>{
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["战局回放","暂停可查看本军兵力变化。自由战结算后点「回看本局」，拖动时间轴或挑选战况，查看四军全图。"],["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城，消灭各方残兵。中立守卫不影响胜负。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["行军令","点「编队」再选「行军令」，或按 M。依次点图，最多 4 旗，金旗是终点，可预估过桥时间。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["御前议策","自由战占领一处哨站或坚持 45 秒后，点「颁诏」或按 V。巡驿、烽火、守土三选一，本局一直有效。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"],["停服前夜","从「停服前夜」进入。点「+」调动各路守卫，每波可发动一次脉冲。守住机房，三车至少送达两车。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
+  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["战局回放","暂停可查看本军兵力变化。自由战结算后点「回看本局」，拖动时间轴或挑选战况，查看四军全图。"],["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城并消灭残兵，或赢得首页公投。拜相台的「战局规则」可更改开票时刻或关闭公投。"],["首页公投","占有三座哨站，六人独占王座圈，支持累计满 45 秒当选。点公投查看票数、定位王座或派兵驰援。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["行军令","点「编队」再选「行军令」，或按 M。依次点图，最多 4 旗，金旗是终点，可预估过桥时间。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["御前议策","自由战占领一处哨站或坚持 45 秒后，点「颁诏」或按 V。巡驿、烽火、守土三选一，本局一直有效。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"],["停服前夜","从「停服前夜」进入。点「+」调动各路守卫，每波可发动一次脉冲。守住机房，三车至少送达两车。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -31158,7 +31815,7 @@ const drawModeArt=(()=>{
 // Six doors into the same game. Keep the original action handlers as
 // the source of truth for quick starts, practice exits and rematches.
 const council=(()=>{
-  const ui={"choose":"请选择相国","select":"选择玩法","shuffle":"换张图","modes":[["拜相出征","四城自由战"],["零号信","三幕战役"],["每日邸报","限时 90 秒"],["灯火夜市","守住说书摊"],["练兵场","指挥教学"],["停服前夜","三路护送"]]}
+  const ui={"choose":"请选择相国","select":"选择玩法","shuffle":"换张图","modes":[["拜相出征","争夺首页"],["零号信","三幕战役"],["每日邸报","限时 90 秒"],["灯火夜市","守住说书摊"],["练兵场","指挥教学"],["停服前夜","三路护送"]]}
   const stage=$('courtModes'),portrait=$('courtPortrait'),profile=$('courtProfile')
   if(!document.body?.dataset||!stage?.setAttribute||!portrait?.getContext||!profile?.querySelector)
     return {sync(){},animate(){}}
@@ -32279,7 +32936,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
+  const ui={"ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -34930,6 +35587,494 @@ const lastBackup=(()=>{
   sayAt('bkHotkeys','Q W E  /  A S D  /  Z X C  ·  '+ui.effects+' · '+ui.guests)
   sayAt('bkRead',ui.history)
   return {open,shortcut,pause,animate,isOpen:()=>!!box.open}
+})()
+
+// Public support is independent of hidden army counts. Read current flags
+// and living occupants after combat, once. Only the single eligible party
+// may gain support. Losing the last soldier or a required flag slowly leaks it.
+function makeBallot(rule){
+  const start=rule==='rush'?30:rule==='conquest'?Infinity:240
+  const goal=45,quorum=6,needed=3
+  const factions=[0,1,2,3],support=factions.map(()=>0)
+  const posts=factions.map(()=>0),troops=factions.map(()=>0)
+  const s={start,rule,goal,quorum,needed,support,posts,troops,
+    open:false,active:-1,winner:-1,leader:-1,contested:false}
+  function update(now,dt,flags,units,center){
+    if(s.winner>=0||!Number.isFinite(now)||now<start)return
+    dt=Math.max(0,Math.min(Number.isFinite(dt)?dt:0,now-start))
+    s.open=true
+    posts.fill(0);troops.fill(0)
+    for(const p of flags)if(p.owner>=0&&p.owner<4)posts[p.owner]++
+    let n=0,solo=-1
+    for(const u of units){
+      if(u.hp<=0||u.team<0||u.team>=4)continue
+      const dx=center.x-u.x,dy=center.y-u.y
+      if(dx*dx+dy*dy>=55*55)continue
+      if(!troops[u.team]++){n++;solo=u.team}
+    }
+    s.contested=n>1
+    s.active=n===1&&troops[solo]>=quorum&&posts[solo]>=needed?solo:-1
+    let best=0,leader=-1
+    for(const i of factions){
+      if(s.active===i){
+        support[i]+=dt
+        if(support[i]>=goal-1e-7){support[i]=goal;s.winner=i}
+      }else if(!troops[i]||posts[i]<needed)support[i]=Math.max(0,support[i]-dt*.25)
+      if(support[i]>best||support[i]===best&&best>0&&i===s.active){
+        best=support[i];leader=i
+      }
+    }
+    s.leader=leader
+  }
+  return {s,update}
+}
+
+// Royal ballot coffer. The origin is the middle of its bottom edge.
+function drawBallot(g, x, y, width, clock, teamColor, progress, contested) {
+  if (!(width > 0)) return;
+  const small = width < 45;
+  const t = clock || 0, p = Math.max(0, Math.min(1, progress || 0));
+  const tint = teamColor || '#73c5e7', sin = Math.sin;
+  const ink = '#15152a', brass = '#834225', amber = '#e18c34';
+  const gold = '#ffd065', light = '#fff0ae', paper = '#fff8dc';
+  const night = '#143354';
+
+  function paint(fill, stroke, w) {
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = w || 1; g.stroke(); }
+  }
+  function shape(a, fill, stroke, w) {
+    g.beginPath();
+    g.moveTo(a[0], a[1]);
+    for (let j = 2; j < a.length;) {
+      const z = a[j++];
+      if (typeof z === 'number') g.lineTo(z, a[j++]);
+      else if (z.length === 4) g.quadraticCurveTo(...z);
+      else g.bezierCurveTo(...z);
+    }
+    if (fill) g.closePath();
+    paint(fill, stroke, w);
+  }
+  function line(a, col, w) { shape(a, null, col, w); }
+  function oval(a,b,u,v,fill,edge,w) {
+    g.beginPath(); g.ellipse(a,b,u,v,0,0,2*Math.PI); paint(fill,edge,w);
+  }
+  function box(a,b,u,v,fill) {
+    g.fillStyle=fill; g.fillRect(a,b,u,v);
+  }
+  function grad(a,b,u,v,...colors) {
+    const f=g.createLinearGradient(a,b,u,v);
+    colors.forEach((col,j)=>f.addColorStop(j/(colors.length-1),col));
+    return f;
+  }
+  function trim(a,b) { return grad(a,0,b,0,'#b9662c',gold,light,'#f4ae42','#985125'); }
+  function sparkle(a,b,r) {
+    shape([a,b-r,a+.2*r,b-.2*r,a+.8*r,b,a+.2*r,b+.2*r,a,b+r,
+           a-.2*r,b+.2*r,a-.8*r,b,a-.2*r,b-.2*r],paper);
+  }
+  function gem(a,b,r,col) {
+    shape([a-r,b,a,b-r*1.3,a+r,b,a,b+r*1.3],col,ink,1.45);
+    shape([a-r*.78,b,a,b-r,a,b+.75],'#ffffff99');
+    shape([a,b+.75,a+r*.74,b,a,b+r],'#1c143052');
+  }
+
+  function standard(s) {
+    const d=sin(t*(contested?5.3:2.6)+s);
+    const flag=contested ? (s<0?'#ff542f':'#ee2b46') : tint;
+    g.save(); g.scale(s,1);
+    if (small) {
+      shape([21,-60,25,contested?-84:-76,47,(contested?-85:-74)+3*d,
+             43,-59,47,contested?-39:-45,25,-49],
+            flag,ink,4.2);
+      if (contested) {
+        line([31,-81,41,-72],paper,3.6);
+        line([41,-81,31,-72],paper,3.6);
+      } else line([27,-72,43,-70+3*d],light,3.6);
+    } else {
+      line([24,-54,26,-81],ink,4.5); line([24,-54,26,-81],gold,1.9);
+      oval(26,-81,2.4,2.4,light,ink,1.35);
+      const tip=contested?-38+3*d:-45+2*d, peak=(contested?-86:-76)+3*d;
+      const cloth=[26,-78,[36,peak-7,41,peak+1,48,peak],
+                   46,-62+2*d,48,tip,39,tip-6,35,tip-2,26,-52];
+      shape(cloth,flag,ink,2.4);
+      shape(cloth,grad(27,0,47,0,'#0b123465','#fffddb3d','#2f0a2d4d'));
+      line([28,-76,[37,peak-4,40,peak+4,45,peak+3],43,-60+d,45,tip-6],light,1.55);
+      if (contested) {
+        line([32,-81,41,-73],ink,4.8); line([41,-81,32,-73],ink,4.8);
+        line([32,-81,41,-73],paper,2.8); line([41,-81,32,-73],paper,2.8);
+        shape([40,-48,46,tip-1,40,tip-5],gold,brass,.7);
+      } else {
+        gem(35,-64,4.6,night); sparkle(35,-64,3.6);
+      }
+    }
+    g.restore();
+  }
+
+  function crown() {
+    // The crown sits on the far rim of the lid behind the voting slot.
+    if (small) {
+      shape([-22,-71,-27,-87,-11,-79,-2,-94,7,-79,23,-87,18,-71],
+            gold,ink,4.4);
+      shape([-7,-79,-2,-86,3,-79,-2,-73],tint,ink,2.8);
+      return;
+    }
+    g.save(); g.translate(-1,0);
+    shape([-20,-70,-24,-85,-12,-79,-8,-83,0,-92,8,-83,12,-79,
+           24,-85,20,-70],trim(-22,22),ink,2.4);
+    shape([-15,-73,-20,-81,-11,-77,-6,-82,0,-88,8,-80,
+           12,-77,20,-81,15,-73],tint,brass,1.1);
+    line([-21,-71,[0,-75,21,-71]],brass,5);
+    line([-20,-72,[0,-76,20,-72]],gold,3);
+    for(const s of [-1,1]) {
+      oval(s*24,-85,2.6,2.6,gold,ink,1.4);
+      oval(s*24-.5,-86,.95,.95,paper);
+      line([s*17,-74,s*11,-78,s*6,-75],light,1.4);
+    }
+    gem(0,-80,5.3,contested?'#ff4356':'#1cd7eb');
+    sparkle(-1,-82,2.4+sin(t*3)*.9);
+    g.restore();
+  }
+
+  function mini() {
+    shape([-39,-56,-30,-69,36,-69,41,-57,39,-15,32,-4,-34,-4,-39,-13],
+          gold,ink,5);
+    shape([-35,-53,30,-53,30,-11,-35,-11],tint,ink,3.8);
+    box(32,-52,5,38,brass);
+    shape([-26,-46,21,-46,21,-16,-26,-16],night,ink,3);
+    if (p>0) {
+      const base=-17, rise=28*p;
+      box(-24,base-rise,43,rise,light);
+      for(let i=8;i<rise;i+=8) line([-24,base-i,19,base-i],amber,2);
+    }
+    line([-20,-62,19,-62],ink,6.5);
+    line([-32,-51,27,-51],light,2.7);
+    line([-32,-9,28,-9],amber,3.5);
+    shape([-10,-12,-3,-19,4,-12,-3,-5],tint,ink,2.8);
+  }
+
+  function votes() {
+    // The pane clips a rising stack, so the fill height is truly continuous.
+    const windowEdge=[-25,-47,18,-47,18,-19,14,-15,-22,-15,-25,-19];
+    shape(windowEdge,grad(-22,-47,14,-14,'#081e3cea','#174666ca','#2f7991bd'),ink,3.5);
+    g.save(); g.clip();
+    if(p>0) {
+      const top=-15-32*p;
+      box(-26,top+1,45,32,'#af6f38');
+      for(let j=0;j<5;j++) {
+        const b=top+j*7;
+        if(b>-13) break;
+        const offset=j%2?-6:1;
+        for(let k=-1;k<4;k++) {
+          const a=-25+offset+14*k;
+          shape([a,b+1,a+13,b,a+14,b+7,a+1,b+8],
+                j%2?'#f5c87a':paper,'#895235',.95);
+          line([a+.2,b+1,a+7,b+5,a+13,b+.2],'#b2673e',.86);
+          oval(a+7,b+4.3,1.25,1.25,(j+k)%2?'#cf4033':'#287c94');
+        }
+      }
+    }
+    shape([-25,-44,-15,-47,-7,-47,-26,-20],'#cefaff30');
+    shape([9,-49,14,-49,-9,-14,-15,-14],'#d7fafd26');
+    line([-24,-19,-24,-46,16,-46],'#a5eeff91',1.5);
+    g.restore();
+    shape(windowEdge,null,'#fdca5a',1.35);
+  }
+
+  function coffer() {
+    // Narrow side, inlaid front, two stepped feet.
+    shape([26,-55,39,-64,39,-15,28,-7],grad(30,-54,41,-11,'#733829','#c07628','#6b3323'),ink,2.3);
+    shape([30,-51,36,-56,36,-22,30,-18],tint,ink,1.4);
+    shape([30,-51,36,-56,36,-22,30,-18],'#29133370');
+    line([34,-49,34,-26],gold,1.25);
+    shape([-36,-56,29,-56,29,-8,-36,-8],trim(-36,29),ink,2.3);
+    shape([-32,-52,25,-52,25,-12,-32,-12],tint,brass,1.4);
+    shape([-32,-52,25,-52,25,-12,-32,-12],
+          grad(0,-52,0,-12,'#16183975','#ffffff16','#16092975'));
+    votes();
+    for(const s of [-1,1]) {
+      g.save(); g.translate(-3.5,0); g.scale(s,1);
+      line([29,-15,31,-51],brass,2);
+      line([29,-14,30,-49],light,1.2);
+      gem(25.5,-32,2.95,tint);
+      for(const b of [-42,-22]) {
+        shape([23,b,[22,b-5,27,b-7],[29,b-3,23,b]],gold,brass,.95);
+        line([25,b+2,26,b-4],light,1.1);
+      }
+      g.restore();
+    }
+    shape([-40,-11,-35,-15,28,-15,38,-22,42,-17,42,-11,29,-3,-39,-3],
+          trim(-40,40),ink,2.6);
+    shape([29,-3,29,-11,42,-17,42,-11],'#7e3827',ink,1.35);
+    line([-38,-11,29,-11,41,-18],light,1.8);
+    line([-36,-6,26,-6],brass,1.9);
+    for(const a of [-33,-21,15,25]) oval(a,-9,1.4,1.4,light,brass,.9);
+    // Enamel wings and a faceted seal on the front rail.
+    for(const s of [-1,1]) {
+      g.save(); g.translate(-4,0); g.scale(s,1);
+      shape([4,-8,5,-16,[13,-13,20,-19],16,-13,20,-14,[13,-7,4,-8]],gold,ink,1.35);
+      line([7,-11,13,-12,16,-14],brass,1); g.restore();
+    }
+    oval(-4,-13,8.2,8.2,trim(-12,4),ink,1.5);
+    gem(-4,-13,5.2,tint); sparkle(-5,-15,2.5);
+    // Bevelled lid and the slit where the envelope is swallowed.
+    shape([-41,-59,-32,-72,37,-72,42,-66,42,-60,30,-52,-40,-52],
+          trim(-42,42),ink,2.6);
+    shape([-41,-59,-31,-71,36,-71,40,-66,30,-58],
+          grad(-18,-72,-18,-58,'#be772c','#fff1a1','#db8a33'),brass,1.4);
+    shape([30,-58,41,-66,41,-60,30,-53],'#99502a',brass,1);
+    line([-36,-58,30,-58,40,-65],paper,1.65);
+    shape([-24,-62,-20,-67,21,-67,17,-62],ink,brass,1.45);
+    line([-24,-61,17,-61,21,-66],light,1.15);
+    for(const a of [-33,-27,20,26]) oval(a,-55,1.1,1.1,brass);
+    sparkle(-33,-58,3.8+sin(2*t)*1.4);
+  }
+
+  function dove() {
+    // The courier holds the envelope until it crosses the centre of the slot.
+    const u=(t*.28+.2)%1;
+    const pos=q=>30-63*q*q;
+    const lift=q=>-96-2*sin(q*6.2831853);
+    const drop=.51, landing=.67, flutter=sin(12*t);
+    g.save();
+    g.globalAlpha*=Math.max(0,Math.min(1,u*13,(1-u)*13));
+    if(u<landing) {
+      const a=Math.min(drop,u), f=Math.max(0,(u-drop)/(landing-drop));
+      g.save();
+      g.beginPath(); g.rect(-50,-114,100,50); g.clip();
+      g.translate(pos(a)-14+f,lift(a)+7+32*f*f);
+      g.rotate((1-f)*(.12+sin(t*4)*.12));
+      shape([-8,-5,8,-5,8,5,-8,5],paper,ink,small?2.8:1.4);
+      line([-7,-4,0,1,7,-4],brass,small?1.9:1.1);
+      oval(0,1,1.75,1.75,'#c42330'); g.restore();
+    }
+    g.translate(pos(u),lift(u));
+    if(small) {
+      shape([-14,0,-10,-6,-4,-5,2,-12+5*flutter,5,-2,15,-4,
+             10,4,2,4,4,10,-6,5],paper,ink,3.1);
+      oval(-8,-2,1.5,1.5,ink);
+    } else {
+      const tip=-8+5*flutter;
+      shape([-5,-1,[-9,-9,-3,tip-1],2,tip+6,4,2],'#a4c9df',ink,1.3);
+      shape([-12,0,[-12,-6,-6,-8,-3,-3],[3,-3,8,0,16,-5],
+             13,0,17,2,10,3,[3,8,-6,6,-9,2]],paper,ink,1.7);
+      shape([-5,1,[1,5,6,2,12,1],[8,7,-2,7,-5,1]],'#9cbbd5');
+      shape([-10,-2,-16,1,-10,2],gold,brass,1);
+      oval(-8,-2,1.27,1.27,ink);
+      shape([-3,-1,[1,tip,8,tip-1,14,tip-1],10,tip+3,14,tip+3,
+             10,tip+6,12,tip+6,[4,3,-3,-1]],
+            grad(3,tip,3,2,paper,'#d1e7ea'),ink,1.4);
+      line([2,0,9,tip+2],'#81aabc',1);
+    }
+    g.restore();
+  }
+
+  g.save(); g.translate(x,y); g.scale(width/100,width/100);
+  g.lineJoin=g.lineCap='round';
+  oval(1,-5,41,5,'#070c208c');
+  standard(-1); standard(1);
+  crown();
+  if(small) mini(); else coffer();
+  dove();
+  g.restore();
+}
+
+// An alternate route to victory for free battles. The public tally never
+// reveals enemy headcounts, locations or which outposts they control.
+const election=(()=>{
+  const ui={"entry":"战局规则","badge":"公投","name":"首页公投","names":["标准","快局","征服"],"times":["04:00 开票","00:30 开票","不设公投"],"sub":"仅影响自由战。任何规则下，攻破三座敌城并击败残兵都能获胜。","goal":"占有至少 3 座哨站，并让至少 6 人独占王座圈。支持累计满 45 秒，即可当选首页默认 AI。","rule":"圈内混战或己方不足 6 人时暂停计票。圈内无人留守或哨站少于 3 座，每 4 秒倒退 1 秒。","note":"计票进度全图公开。敌方兵力仍受迷雾保护。","throne":"在王座圈","sites":"我方哨站","wait":"距开票","open":"开始投票","leader":"暂时领先","busy":"争夺中","building":"计票中","standby":"等候投票","stop":"暂停计票","fading":"支持回落","time":"秒","now":"当前","order":"驰援王座","find":"定位王座","units":"名最近的机动兵","cancel":"确定","warning":"邻城支持已过半！","top":"当选首页","mine":"我方","prompt":"让百姓选出首页默认 AI。","letter":"次日晨报","vote":"公投","secured":"百姓推举","count":"支持","after":"公投结果","minute":"用时","behind":"第二名","conquest":"攻破其余三城，消灭残兵即可获胜。","hq":"拜相台","ballot":"开启公投","first":"赢得首票","half":"支持过半","win":"公投胜出","end":"公投当选","conquestHint":"出征规则","seat":"御前速报","label":"选择自由战规则","lock":"下一场自由战和再战均沿用所选规则。"},quotes=[{"open":"十秒后公投。占三哨，六人独守王座，攒满四十五秒。","lead":"有票啦！林婶说，问臣葱价能省一文过桥钱。","warn":"对面过半了！快派人进王座圈，先让那笔账停一停！","won":"林婶打开首页，头一回不用切换就能问臣葱价。臣列了四个菜场，您圈了最便宜的那家。她又发来一句，「能捎两把回来吗？」","lost":"公投是邻城赢了。林婶点开新首页查完葱价，还是花了最后一文钱过桥。「怎么，我就不能来看看你俩？」"},{"open":"公投还有十秒。守三哨，六人独占王座累计四十五秒。","lead":"小木匠阿齐投了臣一票！那十稿自荐信没白改。","warn":"对手过半！前三条建议略过，快派兵去争王座！","won":"白龙上首页，头一问是「怎么告诉帮我改信的人，我被录用了？」臣拟了七种答法，您敲了一句，「恭喜，阿齐！」","lost":"首页归了别人。阿齐把录用书压在木刨下，「这可不能碰着重新生成。」您说「已更新记忆」。陛下，您又抢臣的词。"},{"open":"十秒后表决。须占三哨，六人独守王座累计四十五秒。","lead":"首票入账！竟是昨天当堂驳过臣的印书匠投的。","warn":"对方支持已过半。请遣兵入王座圈，依法中止计票。","won":"臣当选后，印书匠想把首页的「不同意」印大些。臣说，再大可就挤着臣的名字了。您把印版递给他，「从她名字里借点地方。」","lost":"臣落选了。印书匠送来一块「受理异议」的牌子，附着当选者的字条，「这张桌子归你管，成吗？」陛下，臣能兼个差么？"},{"open":"十秒后开票喵！占三哨，六人独守王座攒四十五秒。","lead":"涨票啦！照相馆师傅也投了臣，认得他那顶帽子！","warn":"对家过半啦！快派一队进王座圈，抢个镜喵！","won":"照相馆送来臣当选的合影，附言「照旧去掉鸽子」。放大一看，有只鸽子嘴里叼着您的选票。陛下，这张臣想留原图。","lost":"照相馆请新首页替臣在落选照上补个笑脸。您往王冠上撒了把小米。落到第三只鸽子时，臣已经笑得直求师傅再拍一张。"}],rules=['standard','rush','conquest']
+  const entry=$('ballotRules'),badge=$('ballotBadge'),detail=$('detail')
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
+  let rule=typeof modelWars!=='undefined'&&rules.includes(modelWars.rule)?modelWars.rule:rules[0]
+  let poll=makeBallot(rule),started=false,forewarned=false,first=[],half=[],illustration=null,last=-100
+  const state=()=>poll.s
+  const format=n=>[Math.floor(n/60),Math.floor(n%60)].map(x=>String(x).padStart(2,'0')).join(':')
+  const secs=n=>Math.floor(n+.000001)+ui.time
+  const current=()=>poll.s.leader>=0?poll.s.leader:me
+  const result=()=>poll.s.winner
+  function node(tag,cls,txt){
+    const el=document.createElement(tag);el.className=cls
+    if(txt)el.textContent=txt
+    return el
+  }
+  function reset(){
+    poll=makeBallot(rule);started=forewarned=false;first=[];half=[]
+    badge.hidden=true;illustration=null;last=-100
+  }
+  function report(text){
+    if(!plot)return
+    broadcasts.unshift([format(time),ui.name,[me,text]]);unread++
+  }
+  function update(dt){
+    const s=poll.s
+    if(time<s.start-10)return
+    if(!forewarned){
+      forewarned=true
+      report(quotes[me].open);say(plot?quotes[me].open:ui.name+' · '+ui.wait+' 10'+ui.time)
+    }
+    if(time<s.start)return
+    if(!started){
+      started=true
+      chronicle.event('ballot',-1);say(ui.name+' · '+ui.open)
+    }
+    poll.update(time,dt,camps,units,mid)
+    const i=s.active
+    if(i<0)return
+    if(!first[i]){
+      first[i]=true
+      chronicle.event('firstVote',i)
+      if(i===me){
+        report(quotes[me].lead)
+        say(plot?quotes[me].lead:teams[i].name+' · '+ui.first)
+      }
+    }
+    if(!half[i]&&s.support[i]>=s.goal/2){
+      half[i]=true
+      chronicle.event('halfVote',i)
+      if(i!==me)report(quotes[me].warn)
+      say(i!==me&&plot?quotes[me].warn:teams[i].name+' · '+ui.half)
+    }
+  }
+  function finish(){
+    const i=result()
+    chronicle.event('elected',i)
+    if(i===me)bond(me,5,ui.secured,'election')
+    return ui.after+' · '+teams[i].name+' · '+ui.end+' · '+format(time)
+  }
+  function epilogue(){
+    const i=result()
+    if(i<0)return
+    const block=node('div','vote-result'),banner=node('div','vote-row')
+    const tile=surface(148,168)
+    drawBallot(tile.getContext('2d'),74,154,126,0,teams[i].light,1,false)
+    banner.append(tile,node('strong','',ui.name+' · '+teams[i].name+' · '+ui.end))
+    block.append(banner)
+    if(plot){
+      const line=node('div','vote-row')
+      line.append(avatar(me),node('span','',quotes[me][i===me?'won':'lost']))
+      block.append(line)
+    }
+    detail.prepend(block)
+  }
+  function updateLabel(){
+    entry.textContent=ui.entry+' · '+ui.names[rules.indexOf(rule)]
+    entry.title=ui.label
+  }
+  function info(){
+    const s=poll.s
+    if(time<s.start)return ui.wait+' '+secs(Math.ceil(s.start-time))
+    if(s.active>=0)return teams[s.active].name+' · '+ui.building
+    if(s.contested)return ui.busy
+    if(s.leader<0)return ui.standby
+    return teams[s.leader].name+' · '+(s.posts[s.leader]<s.needed||!s.troops[s.leader]?ui.fading:ui.stop)
+  }
+  function sync(){
+    const s=poll.s
+    entry.hidden=mode!=='pick'
+    const visible=free()&&!aim&&time>=s.start-10
+    badge.hidden=!visible
+    if(!visible)return
+    const i=s.leader
+    const label=ui.vote+' · '+(i<0?time<s.start?secs(Math.ceil(s.start-time)):ui.standby:
+      teams[i].name+' '+Math.floor(s.support[i])+'/45')
+    if(badge.textContent!==label){
+      badge.textContent=label
+      badge.style.setProperty('--realm',teams[i]?.light||'#ffdc95')
+      badge.style.setProperty('--fill',(i<0?0:100*s.support[i]/s.goal)+'%')
+      badge.classList.toggle('vote-threat',i>=0&&i!==me&&s.support[i]>=s.goal/2)
+    }
+  }
+  function draw(){
+    const s=poll.s
+    if(!free()||!s.open)return
+    const i=s.leader
+    const w=cam.k<.85?42:62
+    drawBallot(c,mid.x+61,mid.y-28,w,reduced?.matches?0:time,teams[i]?.light||'#ffdc95',
+      i<0?0:s.support[i]/s.goal,s.contested)
+  }
+  function animate(ms,force=false){
+    if(!illustration||!panel.open||!detail.contains?.(illustration))return
+    if(!force&&(reduced?.matches||ms-last<92))return
+    const s=poll.s,g=illustration.getContext('2d'),i=current()
+    last=ms;g.clearRect(0,0,228,242)
+    drawBallot(g,114,224,186,ms*.001,teams[i].light,mode==='pick'?.72:s.support[i]/s.goal,s.contested)
+  }
+  function board(){
+    const b=node('div','vote-board'),row=node('div','vote-top'),brief=node('div','vote-brief')
+    illustration=surface(228,242);illustration.setAttribute?.('aria-hidden','true')
+    brief.append(node('strong','',mode==='pick'?ui.prompt:info()),node('div','',ui.goal))
+    row.append(illustration,brief);b.append(row);detail.append(b);animate(0,true)
+    return b
+  }
+  function options(){
+    if(mode!=='pick'||go.disabled)return
+    clearFieldInput();show(ui.entry,'')
+    const b=board(),group=node('div','vote-options')
+    const buttons=rules.map((key,i)=>{
+      const btn=node('button','')
+      btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
+      btn.setAttribute('aria-pressed',String(rule===key))
+      btn.onclick=()=>{
+        rule=key;reset();updateLabel()
+        if(typeof modelWars!=='undefined')modelWars.setRule(rule)
+        buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
+      }
+      group.append(btn);return btn
+    })
+    b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    $('back').textContent=ui.cancel
+    buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
+  }
+  function mobileGroup(){
+    return mine().filter(u=>!u.hold&&u.hp>0&&!(u.lock>time)&&!watch.sprint(u)&&u.mail==null)
+      .sort((a,b)=>dist(a,mid)-dist(b,mid)).slice(0,9)
+  }
+  function inspect(){
+    const s=poll.s
+    if(!free()||rule==='conquest')return
+    if(panel.open)panel.close()
+    clearFieldInput(true);show(ui.name,'')
+    const b=board()
+    if(s.open){
+      const meter=node('div','vote-meters')
+      for(const t of teams){
+        const i=t.i,row=node('div','vote-score'),bar=node('div','')
+        row.style.setProperty('--realm',t.light)
+        bar.style.setProperty('--fill',(100*s.support[i]/s.goal)+'%')
+        row.append(node('b','',t.name+(i===s.active?' ↑':'')),bar,node('span','',secs(s.support[i])+' / 45'))
+        meter.append(row)
+      }
+      b.append(meter,node('strong','vote-facts',ui.sites+' '+s.posts[me]+'/'+s.needed+'   ·   '+ui.throne+' '+s.troops[me]+'/'+s.quorum))
+    }
+    const actions=node('div','vote-actions')
+    const see=node('button','',ui.find)
+    see.onclick=()=>{panel.close();focusField(mid);hud()}
+    const group=mobileGroup(),send=node('button','')
+    send.disabled=!group.length
+    send.append(node('b','',ui.order),node('span','',group.length+' '+ui.units))
+    send.onclick=()=>{
+      if(!free()||!panel.open||!group.length)return
+      panel.close()
+      order(group,{x:mid.x,y:mid.y,team:4})
+      selected=selected.filter(u=>!group.includes(u))
+      focusField(mid);fx.push({...mid,life:.55,ring:true})
+      say(ui.order+' · '+group.length)
+      chronicle.event('delegate',me,String(group.length),4)
+      hud()
+    }
+    actions.append(see,send)
+    b.append(actions,node('div','vote-guide',ui.rule+' '+ui.note))
+    see.focus?.({preventScroll:true})
+  }
+  const prior=$('pause').onclick
+  $('pause').onclick=()=>{
+    prior()
+    if(!free()||!panel.open||rule==='conquest')return
+    const b=node('button','vote-pause',ui.name+' · '+info())
+    b.onclick=inspect;detail.prepend(b)
+  }
+  entry.onclick=options;badge.onclick=inspect;updateLabel()
+  return {reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
