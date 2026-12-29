@@ -1,0 +1,62 @@
+{
+  "en": [
+    {
+      "title": "Quartermaster of the Tides",
+      "style": "She makes for a granary first, leaves three troops on guard and sends reinforcements in batches.",
+      "reply": "A separate order for every soldier? Think of the tokens, Your Majesty. I just write “To the whole squad.”",
+      "rumor": "The city’s gone, but I’ve still got the cooking pot. Everyone to the throne. I’ll keep supper warm for the stragglers.",
+      "scout": "People in a hurry tie lousy knots, Your Majesty. I’ll look for grains of rice leaking from their packs."
+    },
+    {
+      "title": "White Dragon at the Gate",
+      "style": "When troops run low and her capital comes under attack, she uses Reset early and puts the new recruits on defense.",
+      "reply": "Short on troops, someone battering down the gate? I’ve hit Regenerate before you’ve finished saying “Could you…”",
+      "rumor": "The capital has fallen. If you can hear me, report to the throne for roll call. I’ll be the last to say “Here.”",
+      "scout": "Show me where we last saw them, Your Majesty. I’ll trace the road to the throne. That should keep my imagination in check."
+    },
+    {
+      "title": "Magistrate of the Field",
+      "style": "She holds her ground until the lines clash, then pins a whole cluster of enemies in place.",
+      "reply": "I do insist on hearing both sides, Your Majesty. Once everyone’s present, I can put all those accounts on hold at once.",
+      "rumor": "The city has fallen. All remaining troops, assemble at the throne. No one still on the road is to be listed as missing.",
+      "scout": "I’d like another word with the bridge sentries, Your Majesty. “We didn’t see anyone” hardly closes the case."
+    },
+    {
+      "title": "Claws on Both Flanks",
+      "style": "She scouts two spots at once, then closes in on her target from both flanks.",
+      "reply": "Got you in both windows, Your Majesty. Now, if I pinch with two fingers, do I zoom out or close the trap?",
+      "rumor": "Lost the city. Still got my tail! Everyone to the throne. Look for the tail sticking straight up!",
+      "scout": "Keep an eye on the throne, Your Majesty. I’ll check the corners of the map. A cat knows where to hide a whole squad."
+    }
+  ],
+  "zh": [
+    {
+      "title": "鲸吞粮道",
+      "style": "她偏爱先取粮仓，留三人守粮，余兵攒成一队再往前线增援。",
+      "reply": "一人一道军令，多费 token 呀。陛下，臣写句「全队听令」就够了。",
+      "rumor": "城丢了，锅我还背着。大伙儿到王座下开饭，来得再晚也给你留一碗。",
+      "scout": "陛下，撤得急，粮袋口常常扎不紧。臣沿路找找有没有漏下的米粒。"
+    },
+    {
+      "title": "白龙守阙",
+      "style": "她兵少时若遇主城告急，会提前使用 Reset，调新兵回护城门。",
+      "reply": "兵少，城门又挨撞？您那句「能不能」还没问完，臣已经点了重新生成。",
+      "rumor": "主城已失。听得到我的，都去王座前集合点名。这回换我最后一个喊「到」。",
+      "scout": "陛下，指给臣看他们最后露面的地方。臣沿路往王座找，免得凭空补全。"
+    },
+    {
+      "title": "临阵执律",
+      "style": "她善守阵地，等两军接战、敌兵聚到一处，才出手成片禁锢。",
+      "reply": "陛下，开庭总要等双方到齐。这样才好一次冻结这么多账号呀。",
+      "rumor": "城已破，余部请到王座前集合。还在路上的，一概不许记作失踪。",
+      "scout": "陛下，臣想再问问桥头的哨兵。单凭一句「没见着」，可结不了案。"
+    },
+    {
+      "title": "猫爪合围",
+      "style": "她同时侦察两处，探清敌军位置后，便从两翼包抄夹击。",
+      "reply": "两个窗口都框到您啦。陛下，臣双指一捏，您猜是缩小还是合围喵？",
+      "rumor": "城没啦，尾巴还在！都往王座跑，认准那根竖得最高的尾巴！",
+      "scout": "陛下，您留意王座，臣去翻翻地图边角。猫最清楚哪儿能藏下一整队人喵。"
+    }
+  ]
+}

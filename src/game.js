@@ -636,7 +636,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -786,6 +786,7 @@ let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
 if(target?.rock&&group[0].team==me)say('拆除石障 · 破障后自动过桥')
 }
 function bot(t){
+if(!campaign.active()&&!daily.active())return doctrines.think(t)
 if(!t.hp&&!units.some(u=>u.team===t.i&&u.hp>0))return
 let view=eyes(t.i),visible=units.filter(u=>u.team!=t.i&&!parley.friends(t.i,u.team)&&sees(u,view))
 if(t.i==1&&mine(1).length<=9)cast(t,[])
@@ -1160,6 +1161,7 @@ window.onkeydown=e=>{if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||dri
 document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(panel.open)doctrines.animate(ms)
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
@@ -1181,6 +1183,7 @@ let consumeSplit=()=>false
 /* CHARTS */
 /* DAILY */
 /* ENGINEERS */
+/* DOCTRINES */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){

@@ -1,0 +1,40 @@
+{
+  "en": {
+    "title": "Know your rivals · Field guide",
+    "rules": "In free battles, rivals explore before attacking. They remember where troops were seen for ten seconds. A broken army that loses contact for 20 seconds sounds its horn and heads for the throne. Look in Pause for scouts.",
+    "counter": [
+      "Cut off the road between the granary and the front.",
+      "Draw out her Reset before sending the main column.",
+      "Split your troops and let the first squad draw her spell.",
+      "Leave a reserve behind your flank."
+    ],
+    "standard": "Last muster",
+    "horn": "Horn at the throne · Pause to scout",
+    "signal": "Send scouts",
+    "scouting": "Light the throne and two sites for 9 seconds. Choose again in 40 seconds.",
+    "routes": [
+      "West corners",
+      "Bridges",
+      "East corners"
+    ]
+  },
+  "zh": {
+    "title": "知己知彼 · 四城兵书",
+    "rules": "自由战中，对手会探路，敌兵失去踪迹后只保留 10 秒的目击记录。失城残军若 20 秒未见敌兵，就会吹响集结号，赶往王座。这时可在暂停菜单派出游骑。",
+    "counter": [
+      "截断粮仓与前线之间的驿道。",
+      "先诱她用掉 Reset，再让大队压上去。",
+      "分批接敌，先派小队引出禁锢。",
+      "留一队兵在侧后方接应。"
+    ],
+    "standard": "城外集结令",
+    "horn": "王座集结号 · 暂停可派游骑",
+    "signal": "游骑探路",
+    "scouting": "照亮王座及两处地点 9 秒，40 秒后可再派。",
+    "routes": [
+      "西岸两角",
+      "南北桥头",
+      "东岸两角"
+    ]
+  }
+}
