@@ -7,7 +7,7 @@ let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},parentElement:{},setPo
 global.document={body:{dataset:{}},querySelector:()=>Object.values(els).find(e=>e.open),getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 let listeners={}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f;global.addEventListener=(e,f)=>listeners[e]=f
-els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 let w0=362,h0=402
 els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
@@ -110,6 +110,34 @@ console.log('Mobile campaign, mission camera and half-army escort passed')
   draw(330)
   assert(!consumeSplit())
   console.log('Mobile squads, interrupted gestures, tap orders and half strength passed')
+}
+{
+  init();me=1;$('plot').checked=false;go.click()
+  selected=mine().slice(0,5);hud()
+  const army=selected.slice()
+  $('half').click()
+  down(40,30);teams[0].el.click()
+  assert(parley.isOpen());assert(!consumeSplit())
+  up(40,30);tap(55,25)
+  assert.deepEqual(selected,army)
+  const offer=$('treatyWords').children[0].children[2].textContent
+  $('envoys').children[2].click()
+  assert.notEqual($('treatyWords').children[0].children[2].textContent,offer)
+  $('treatySeal').click()
+  assert.equal(parley.partner(me),3)
+  assert.equal(parley.remaining(),30)
+  frame(920);assert.equal(time,0)
+  $('treatyBack').click();assert.deepEqual(selected,army)
+  assert(!parley.isOpen());assert(!teams[3].el.disabled)
+  $('full').click();$('half').click()
+  tap(...toScreen(teams[3]))
+  assert.deepEqual(army,selected)
+  assert(consumeSplit(),'A blocked assault must not discard Half')
+  teams[3].el.click()
+  assert(parley.isOpen()&&$('treatySeal').hidden)
+  $('treatyBack').click()
+  assert.deepEqual(army,selected)
+  console.log('Mobile truce, rival switching, paused clock and selection retention passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')

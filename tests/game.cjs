@@ -12,7 +12,7 @@ const noop=()=>{},els={},el=()=>({children:[],classList:{toggle:noop},style:{set
 let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},setPointerCapture:noop,setAttribute:noop,getBoundingClientRect(){return {left:0,top:0,width:w,height:h}}})
 global.document={getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
-els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
 assert.equal(Object.keys(els).filter(k=>/^(asset|ending)/.test(k)).length,13)
 const en=process.argv[2]==='en'
@@ -360,6 +360,128 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
  init()
  assert($('squadBar').hidden&&drillKind==='mass'&&!holdOnArrival)
  console.log('Squad shortcuts, order isolation, 150 deployment shapes, terrain, arrival and entrenchment passed')
+}
+{
+  const openPact=(i)=>{
+    teams[i].el.click()
+    assert(parley.isOpen())
+    $('treatySeal').click()
+    assert(parley.active())
+    assert(parley.isOpen())
+    $('treatyBack').click()
+  }
+  // All 12 rival dialogues, including DeepSeek as index 0. No campaign or
+  // story flag should be necessary to negotiate a free-battle treaty.
+  for(me=0;me<4;me++)for(let other=0;other<4;other++){
+    if(me===other)continue
+    init();$('plot').checked=false;go.click()
+    const before=time
+    teams[other].el.click();assert(parley.isOpen())
+    frame(100);frame(200)
+    assert.equal(before,time)
+    assert.equal($('envoys').children.length,3)
+    assert.equal($('treatyWords').children.length,3)
+    $('treatyWords').children[2].click()
+    assert.equal($('treatyWords').children.length,4)
+    $('treatyBack').click();assert(!parley.isOpen())
+    assert(parley.eligible(other))
+    const home=teams[me],guestCity=teams[other]
+    const a=mine()[0],b=mine(other)[0]
+    order([a],guestCity);order([b],home)
+    assert(a.target===guestCity&&b.target===home)
+    const gift=other%2===0
+    home.hp-=6;guestCity.hp-=3
+    affinity[other]=gift?30:29
+    const viewA=ownEyes(me),viewB=ownEyes(other)
+    const third=teams.find(t=>t.i!==me&&t.i!==other)
+    watch.defend(home,third.i);watch.defend(guestCity,me)
+    openPact(other)
+    assert(watch.alarm(home));assert(!watch.alarm(guestCity))
+    assert.equal(parley.partner(me),other)
+    assert.equal(parley.partner(other),me)
+    assert.equal(eyes(me).length,viewA.length+viewB.length)
+    assert.equal(eyes(other).length,eyes(me).length)
+    assert(!a.target&&!b.target&&!b.dest&&!a.dest)
+    assert.equal(a.tx,a.x);assert.equal(a.ty,a.y)
+    assert.equal(b.tx,b.x);assert.equal(b.ty,b.y)
+    assert.equal(home.hp,home.max-(gift?2:6))
+    assert.equal(guestCity.hp,guestCity.max-(gift?0:3))
+    assert.equal(order([a],guestCity),false)
+    assert.equal(order([b],home),false)
+    assert.notEqual(order([b],{x:home.x,y:home.y,team:third.i}),false)
+    assert(!b.target)
+    const hp=b.hp,gate=home.hp;strike(a,b,[]);strike(b,home,[])
+    assert.equal(b.hp,hp);assert.equal(a.cd,0);assert.equal(home.hp,gate);assert.equal(b.cd,0)
+    assert.equal(home.blows.length,0)
+    for(const i of [0,1,2,3])assert(!parley.eligible(i))
+    draw(810)
+    time+=29.99;parley.update();assert(parley.active());assert.equal(parley.remaining(),1)
+    time+=.01;parley.update()
+    assert(!parley.active());assert.equal(parley.partner(me),-1)
+    assert.equal(affinity[other],gift?38:37)
+    assert.equal(eyes(me).length,ownEyes(me).length)
+    parley.update();assert.equal(affinity[other],gift?38:37)
+    teams[other].el.click();assert(parley.isOpen());assert($('treatySeal').hidden)
+    $('treatyBack').click()
+    strike(a,b,[]);assert(b.hp<hp)
+  }
+  me=2;init();$('plot').checked=false;go.click()
+  let u=mine(0)[0],foe=mine(1)[0]
+  const forge=camps.find(p=>p.kind==='forge')
+  watch.claim(forge,0);forge.claim=me;forge.progress=1.95
+  const home=teams[me]
+  const teleport=(a,p,dx=0,dy=0)=>Object.assign(a,{x:p.x+dx,y:p.y+dy,tx:p.x+dx,ty:p.y+dy})
+  u.lock=4
+  openPact(0)
+  assert.equal(u.lock,0);assert.equal(forge.progress,0)
+  for(const t of teams){t.timer=100;t.think=100}
+  for(const a of mine(0).slice(0,5))teleport(a,home)
+  watch.scan();assert(!watch.alarm(home))
+  assert(!cast(home,[home]));assert.equal(home.ready,0)
+  teleport(foe,home)
+  assert(cast(home,[home]));assert(foe.lock>time);assert(!u.lock)
+  assert.equal(forge.shield,6);strike(mine()[0],teams[0],[]);assert.equal(forge.shield,6)
+  // Separate allies cannot combine their forces to capture a site.
+  const a=mine()[0]
+  units=[a,u,foe]
+  teleport(a,forge);teleport(foe,teams[1]);teleport(u,teams[0])
+  for(let i=0;i<85;i++)step(.025)
+  assert.equal(forge.owner,0);assert.equal(forge.progress,0)
+  teleport(a,mid);teleport(u,mid)
+  step(.025);assert.equal(owner,-1)
+  teleport(a,ferry.next());teleport(u,ferry.next())
+  time=ferry.next().arrival+.1;ferry.update(3)
+  assert.equal(ferry.next().owner,-1);assert(ferry.next().contested)
+  assert(!parley.friends(me,4))
+  // Loss of the other two factions advances the deadline only once.
+  teams[3].hp=teams[1].hp=0;units=[a,u]
+  parley.update();assert.equal(parley.remaining(),5)
+  for(let i=0;i<4;i++){
+    spawn(teams[0]);teleport(units.at(-1),home)
+    spawn(home);teleport(units.at(-1),teams[0])
+  }
+  spawn(teams[0]);teleport(units.at(-1),mid)
+  time+=2;parley.update();assert.equal(parley.remaining(),3)
+  assert(watch.alarm(home)&&watch.alarm(teams[0]))
+  assert(mine(0).some(u=>watch.sprint(u)))
+  const gateHp=home.hp;strike(mine(0)[1],home,[])
+  assert.equal(home.hp,gateHp)
+  time+=3;parley.update();assert(!parley.active())
+  assert(!parley.eligible(0))
+  init();go.click();openPact(1)
+  teams[1].hp=0;units=units.filter(u=>u.team!==1)
+  const trust=affinity[1]
+  parley.afterCombat();assert(!parley.active())
+  assert.equal(affinity[1],trust);assert(!parley.eligible(0))
+  init();go.click();openPact(3)
+  time=6;bot(teams[3])
+  assert(sights.some(s=>s.team===3&&teams.some(t=>t.i!==3&&t.i!==me&&t.x===s.x&&t.y===s.y)))
+  teams[3].hp=0;units=units.filter(u=>u.team!==3);sights=[];teams[3].ready=0
+  bot(teams[3]);assert.equal(sights.length,0)
+  init();$('campaign').click();$('campaignActions').children[0].click()
+  assert(campaign.active());assert(!parley.eligible(0))
+  teams[0].el.click();assert(!parley.isOpen())
+  console.log('Bridge truce · 12 delegations, fog, siege cancellation, immunity, contested sites, timers and trust passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+'paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
