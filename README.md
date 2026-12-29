@@ -8,7 +8,25 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
-### 1.4 · Beacons and reserves
+### 1.5 · Letter Zero
+
+[Open the campaign](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=en) · [中文战役](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=zh)
+
+Four AI cities want the front page. Each has sent the server’s very first letter back to its sender.
+
+Choose your chancellor and press **Campaign** to uncover the story. Use the regular start button for a free battle. Campaign objectives replace the ferry and the usual conquest victory. Tap the task at the top left to find the objective. Keep your capital standing and beat the clock.
+
+| Act | Objective | Limit |
+| --- | --- | --- |
+| Four Stamps, No Address | Take either granary. Keep 3 troops there uncontested for 12 consecutive seconds. | 125s |
+| The Night Ledger | Clear the marked rocks. Keep 3 or more soldiers close to the mail cart across the river. More enemies than escorts will stop the cart. | 155s |
+| One Night Off | Repair the board by holding the throne with at least 3 soldiers for 30 seconds in total. | 195s |
+
+**Escort** sends your selection, or up to eight free soldiers. They will break the barricade and follow the cart. Half on mobile and Shift on desktop work for this order too. A new order releases the escort.
+
+Your first two decisions change the next battle. Your last picks one of two illustrated epilogues. You can replay unlocked acts and reread both endings. Each chancellor has separate progress in the same browser, shared across both languages. Campaign saves cover completed acts and pending decisions. An unfinished battle starts over.
+
+### Beacons and reserves
 
 Pause to open the **War table**. Select a site to jump there. The banks each have a granary (recruit every 10 seconds), a beacon (extended sight at the tower and capital) and a forge (a six-hit gate shield that refills after 20 seconds without a hit). Standard recruitment at a beacon or forge takes 14 seconds. Losing a forge immediately removes its remaining shield.
 
@@ -59,7 +77,25 @@ Run `node build.mjs` with Node.js 20 or later to build both web pages and both o
 
 从 [Releases](https://github.com/kevinyao0901/Pinned-Realms/releases) 选择 v1.2.0 或更新的 Mobile 或 Desktop，下载单个 HTML 文件后用浏览器打开。手机系统若只显示文件预览，请使用上方在线入口。默认资源内嵌，只有主动选择联网加载社区图集时才需要外部连接。
 
-## 1.4 烽火守城
+## 1.5 第零号来信
+
+[DeepSeek 篇](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=zh&hero=deepseek) · [GPT 篇](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=zh&hero=gpt) · [Claude 篇](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=zh&hero=claude) · [Gemini 篇](https://kevinyao0901.github.io/Pinned-Realms/?mode=campaign&lang=zh&hero=gemini)
+
+四家 AI 抢着上全服首页，开服以来最早的一封信，却被四家挨个退了回来。
+
+选好相国，点**战役**进入三幕故事。直接出征仍是普通对局。战役期间用任务取代驿船和常规胜负判定，点左上角任务可定位目标。每幕都要在时限内完成目标，并守住主城。
+
+| 幕 | 目标 | 时限 |
+| --- | --- | --- |
+| 四枚退件戳 | 夺取一座粮仓，至少 3 人连续独守 12 秒 | 125 秒 |
+| 夜班簿 | 拆除标记石障，至少 3 人随车过桥，敌众我寡时车会停下 | 155 秒 |
+| 只请一夜假 | 至少 3 人独占中央王座，累计修复公告板 30 秒 | 195 秒 |
+
+点**护送**派出已选部队，没选时自动派最近的至多 8 名机动兵。护卫会先破障再跟车。手机可点半数，电脑可按住 Shift。下达新命令即可把护卫调走。
+
+前两幕的军令决定下一幕的支援。终幕有两种回信，各有一幅动态插画。每位相国分别保存已完成的幕数、尚待选择的军令和终章回信，中英文共用。同一浏览器可重玩解锁的章节、重读已收集的结局。进行中的战斗不会保存。
+
+## 烽火守城
 
 暂停可查阅**军情舆图**，点地标就能跳转。两岸各有一座风车粮仓、烽火台和铁工坊。粮仓每 10 秒增援一人，另两种每 14 秒增援一人。烽火台扩大驻地和主城的视野。每座铁工坊能替主城挡住 6 击，脱战 20 秒后充能，工坊失守时剩余护盾随之消失。
 
