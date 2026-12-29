@@ -8,6 +8,19 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.4 · The Chancellor’s Midnight Climb
+
+[**Visit the night market**](https://kevinyao0901.github.io/Pinned-Realms/?mode=market&lang=en) · [**去夜市听书**](https://kevinyao0901.github.io/Pinned-Realms/?mode=market&lang=zh)
+
+A girl is trying to tell a story about your chancellor climbing the palace wall. Three rival models keep trying to finish it for her. Give each of the three acts ten seconds of quiet before the 75-second drum.
+
+- Open **Campaign → Night Market** and choose a chancellor. Each has her own story.
+- Tap a flashing road or press **1**, **2** or **3** to send a patrol. Each pair takes one heckler away, then returns. Picking a specific patrol first gives you control over which pair moves.
+- Gate orders follow the ring. Dragging a patrol takes a shortcut. Even your own soldiers interrupt the storyteller if they cross the gold circle. Interruptions pause the story and keep progress earned.
+- Pause to read the latest lines. Revisit the illustrations and dialogue in the market scrapbook. Each story has three endings, including one for a perfectly quiet performance. Records are kept on this device, separate from Letter Zero.
+
+**夜市番外 · 相国夜翻宫墙**　说书姑娘醒木一拍，三家 AI 抢着替她续写。点「战役 → 夜市番外」，任选一位相国。两队巡兵要在三路拦人，75 秒内让每一折累计清静 10 秒。点亮起的路口，或按 **1、2、3**，派一队沿圈布防。也能直接拖动巡兵抄近路，自己人踏入黄圈也会打断说书。被打断只暂停进度。暂停可回看台词，夜市手札为每位相国各收录三种结局。全程无人插话会解锁散场后的悄悄话。
+
 **2.3.1** · The opening map now shows every city name clearly. Practice hides unrelated tools. 选将时先看清四座城，出征后再显示列阵的军队。练兵界面已移除舆图和邸报。
 
 ### 2.3 · Field school
