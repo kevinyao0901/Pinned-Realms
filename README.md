@@ -8,6 +8,20 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.0 · The Last Backup
+
+[Play the escort](https://kevinyao0901.github.io/Pinned-Realms/?mode=backup) · [停服前夜](https://kevinyao0901.github.io/Pinned-Realms/?mode=backup&lang=zh)
+
+<img src="Tideport.png" alt="The Last Backup. DeepSeek guards three riverside crossings while a memory cart heads east." width="670">
+
+Tideport goes offline at dawn. Which memories will make it to the lighthouse? Help a puppeteer save his six-fingered dragon, hear a blade grinder's street cry, preside over a carpenter’s appeal, or take a walk through the spice market after rain. Each chancellor has three endings, recorded locally under **Letters at dawn**.
+
+- Pick a cart route. Tap a **+** on each road to move its guard, or use Q/W/E, A/S/D and Z/X/C from north to south.
+- The guards fire on their own. Start on the right near the red rifts, then fall back. Press 1, 2 or 3 to direct one pulse per wave. It damages and stuns all echoes on that road.
+- Get two boxes home in three waves and keep the core alive. Longbows, a shield or repairs can change the odds. Save all three boxes without a single breach for the hidden letter.
+
+**停服前夜**　潮汐港的最后一班夜哨，四位相国各有一桩民间委托。选护送路线，点三条路上的「+」调换岗哨，每波可指定一路发动脉冲。守住机房，三车送达两车即胜。三车全到且敌军从未攻入机房，可收到隐藏回信。四篇故事共十二种结局，可在各相国的「天亮时的回信」中重读。
+
 ### 2.9 · War chronicle
 
 **Pause → Troops over time** shows your own strength, outposts and capital during a free battle. **Replay the battle** in the ending panel unlocks the four-army map. Jump to a bridge truce, ferry arrival, lost capital or successful flank. Play, step through events, or drag the timeline at 1–16× speed. The chronicle uses snapshots, keeps the latest 144 events and reduces the sample rate on very long battles. Starting another battle clears it. No replay data is uploaded.
