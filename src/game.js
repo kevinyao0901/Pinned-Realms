@@ -636,7 +636,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -647,7 +647,14 @@ if(blocked(x,y)){let v=snap({x,y});x=v.x;y=v.y}units.push({x,y,tx:x,ty:y,team:4,
 go.textContent='拜相出征';hud()}
 function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
-function hud(){if(mode==='pick')$('hint').textContent=names[me]+' · '+portfolios[me]+'　'+castProfiles[me]
+function hud(){
+academy.sync()
+if(academy.active()){
+  $('hud').hidden=false
+  $('hold').textContent='H · 就地驻守'
+  mini.hidden=true;return
+}
+if(mode==='pick')$('hint').textContent=names[me]+' · '+portfolios[me]+'　'+castProfiles[me]
 tacticsHud();let t=teams[me],left=Math.max(0,t.ready-time),button=$('cast')
 $('reroll').style.display=mode=='pick'?'flex':'none'
 $('storyMode').style.display=mode=='pick'?'inline':'none'
@@ -703,6 +710,7 @@ function hold(u,flag){
 u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.breach=u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
+if(academy.active())return academy.guard()
 if(mode!='play'||story.open||panel.open||skinPanel.open)return
 cancel()
 let group=selected.length?selected:mine()
@@ -848,7 +856,7 @@ function act(u,dt){
 if(u.hp<=0)return
 u.flash-=dt;u.cd-=dt
 if(u.rushUntil&&!watch.sprint(u))u.rushUntil=0
-if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2)bond(1,10,'驻守成形','guard')}
+if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2&&!academy.active())bond(1,10,'驻守成形','guard')}
 if(u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
   u.dest=null;u.breakAt=0;u.wing=false
   if(u.fallIn)hold(u,true)
@@ -906,6 +914,7 @@ if(me==3&&!targets.length){targets.push(p);hud();return}
 if(!cast(teams[me],targets.concat(p)))say('请瞄准视野内的敌军')
 return}
 
+if(academy.active()&&dist(a,p)<=10)return academy.march(p)
 if(!e.shiftKey&&dist(a,p)<=10&&engineers.tap(p))return
 if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?'选中 '+selected.length+' 名 · 点击目的地':'已取消选择')}
 else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return false}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));if(order(g,p,drillKind)===false)return false;fx.push({...p,life:.55,ring:true});selected=[]}
@@ -968,6 +977,7 @@ const updateSites=(()=>{
   }
 })()
 function step(dt){
+if(academy.active())return academy.step(dt)
 time+=dt;parley.update();weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
 
 const crownOwner=updateSites(dt)
@@ -1117,14 +1127,14 @@ c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
 let z=ms/500;c.drawImage(land,0,0,W,H);if(grid){hexes();causeways.overlay(c)}let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
 for(let j=0;j<22;j++){let y=(j*57+z*14)%H;if(bridges.every(b=>Math.abs(y-b)>30))r(river(y)+Math.sin(j*4)*25,y,2,7,'#afffff88')}
 
-ferry.draw(seen)
+if(!academy.active())ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen)
 if(mode=='play')mist(view)
-ferry.mark(seen);campaign.draw();parley.draw()
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw()}
 for(let p of zones.concat(sights))if(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p)){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -1146,7 +1156,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads();engineers.mark()
+drawSquads();engineers.mark();academy.draw()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
@@ -1157,10 +1167,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(!academy.active()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
 if(panel.open)doctrines.animate(ms)
 if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
@@ -1184,6 +1195,7 @@ let consumeSplit=()=>false
 /* DAILY */
 /* ENGINEERS */
 /* DOCTRINES */
+/* ACADEMY */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
@@ -1194,6 +1206,7 @@ if(modelWars.hero>=0)me=modelWars.hero
 init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
 if(modelWars.daily)daily.open()
+if(modelWars.practice)academy.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')
