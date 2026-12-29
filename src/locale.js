@@ -5,7 +5,10 @@ const modelWars = (() => {
   const params = new URLSearchParams(location.search)
   const override = params.get('lang')
   const campaign = params.get('mode') === 'campaign'
-  const hero = ['deepseek','gpt','claude','gemini'].indexOf((params.get('hero')||'').toLowerCase())
+  const mapCode=params.get('seed')
+  const seed=/^[0-9]{1,10}$/.test(mapCode)&&+mapCode>0&&+mapCode<=2147483645?+mapCode:0
+  const roster=['deepseek','gpt','claude','gemini']
+  const hero = roster.indexOf((params.get('hero')||'').toLowerCase())
   let preference
   try { preference = localStorage.getItem(key) } catch {}
   const language = valid(override) ? override : valid(preference) ? preference : 'en'
@@ -16,11 +19,24 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
+  let currentSeed=seed,currentHero=hero
+  function preserveMap(url){
+    if(currentSeed)url.searchParams.set('seed',String(currentSeed))
+    if(currentHero>=0)url.searchParams.set('hero',roster[currentHero])
+  }
+  function rememberMap(n,i){
+    if(currentSeed===n&&currentHero===i)return
+    currentSeed=n;currentHero=i
+    if(editionLink){
+      const url=new URL(editionLink.href)
+      preserveMap(url);editionLink.href=url.href
+    }
+  }
   if (editionLink) {
     const url = new URL(editionLink.href)
     url.searchParams.set('lang', language)
     if (campaign) url.searchParams.set('mode','campaign')
-    if (hero>=0) url.searchParams.set('hero',params.get('hero'))
+    preserveMap(url)
     editionLink.href = url.href
   }
   function switchLanguage(inBattle) {
@@ -31,7 +47,8 @@ const modelWars = (() => {
     try { localStorage.setItem(key, next) } catch {}
     const url = new URL(location.href)
     url.searchParams.set('lang', next)
+    preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, hero }
+  return { language, switchLanguage, campaign, hero, seed, rememberMap }
 })()

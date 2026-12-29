@@ -119,10 +119,11 @@ for(let p of list)for(let q of p.links)if(!seen.has(q)){seen.add(q);list.push(q)
 for(let p of cells)if(!seen.has(p))p.wall=true
 return !blocked(mid.x,mid.y)&&teams.concat(camps).every(t=>!blocked(t.x,t.y)&&seen.has(cells[index(t.x,t.y)]))&&passes.every(q=>[-1,1].every(k=>!cells[index(q.x+37*k,q.y)].wall))
 }
-function generate(){
+function generate(requested=0){
 causeways.reset()
 for(let attempt=0;attempt<60;attempt++){
-mapSeed=seed=1+Math.floor(Math.random()*2147483645)
+// Retry impassable layouts deterministically. Only the accepted map number is shared.
+mapSeed=seed=requested?1+(requested-1+attempt*104729)%2147483645:1+Math.floor(Math.random()*2147483645)
 let amp=46+rand()*42,sign=rand()<.5?1:-1,rate=105+rand()*30
 river=y=>1300+sign*amp*Math.sin((y-624)/rate)+11*Math.sin((y-624)/47)
 widthAt=y=>31+6*Math.sin(phase+y/50)+2*Math.sin(y/9)
@@ -601,10 +602,11 @@ host.append(b)
 }}
 
 
-function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
-chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
+/* END STORY */
+function init(requested=0){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
+chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
-generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
+generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
 ferry.reset();watch.reset();campaign.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
@@ -626,7 +628,7 @@ button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'取消瞄准':(me?'Q · ':'被动 · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'点击视野内的敌群，右键取消':'点击第 '+(targets.length+1)+' 个侦察点，右键取消'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · 主城已失守':mine(1).length>=20?' · 兵力充足':''):'')
-watch.hud();campaign.hud()
+watch.hud();campaign.hud();charts.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'？'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -1070,10 +1072,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
 if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
 if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
@@ -1089,6 +1092,7 @@ let consumeSplit=()=>false
 /* ATLAS */
 /* DRILL */
 /* PARLEY */
+/* CHARTS */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
@@ -1096,7 +1100,7 @@ try{prepare()}catch(error){console.warn(error);for(let t of teams){
 for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
 t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
 if(modelWars.hero>=0)me=modelWars.hero
-init();go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+init(modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
 }
 function backup(i){if(i==3){portraits=null;return}

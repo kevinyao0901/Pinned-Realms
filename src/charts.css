@@ -1,0 +1,76 @@
+#tools #atlasOpen{
+  align-items:center;gap:4px;justify-content:center;padding:1px 8px;border-color:#b9985e;
+  background:linear-gradient(130deg,#253a4b,#1d2736);color:#ffe1a5;letter-spacing:0
+}
+#tools #atlasOpen:not([hidden]){display:flex}
+#tools #atlasOpen[hidden]{display:none!important}
+#tools #atlasIcon{width:28px;height:28px;display:block;flex:none}
+#tools #atlasLabel{font-size:13px}
+.mobile #tools #atlasOpen{flex:1.4;padding:1px 2px;min-width:60px;gap:2px}
+.mobile #tools #atlasIcon{width:22px;height:22px}
+.mobile #tools #atlasLabel{font-size:12px}
+#atlas{
+  width:min(94vw,604px);max-height:94vh;max-height:94dvh;overflow:auto;
+  border:1px solid #b09564;border-radius:15px;color:#edf5fe;background:linear-gradient(157deg,#243b51,#152439 56%,#101b2a);box-shadow:0 18px 65px #070f19a6;
+  text-align:left;letter-spacing:0;padding:17px;font:14px/1.5 system-ui,sans-serif
+}
+#atlas::backdrop{background:#060c17bf}
+#atlas .atlas-head,#atlas .atlas-row,.atlas-access{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#atlas .atlas-row[hidden],#atlas #savedMapBox[hidden]{display:none}
+#atlas .atlas-row{margin-bottom:7px}
+#atlasTitle{font:700 21px/1.3 Georgia,serif;color:#ffe5a7}
+#atlas button,#panel .atlas-access button{
+  display:flex;align-items:center;justify-content:center;width:auto;margin:0;border-radius:8px;
+  min-width:0;min-height:39px;padding:6px 13px;border:1px solid #546c83;box-shadow:inset 0 1px #ffffff18;
+  background:#283d51;color:#e6f1fb;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:0
+}
+#atlas :is(#loadMap,#copyMap){width:110px;flex:none}
+#atlas #copyMap{color:#232b32;background:#ffda8a;border-color:#ffe5a9}
+#atlas #keepMap{width:100%;color:#ffdf96;border-color:#9c8558;background:#443a2e88}
+#atlas figure{margin:10px 0;position:relative}
+#atlasMap{display:block;width:100%;height:auto;aspect-ratio:560/198}
+#atlasName{text-align:center;color:#f1dbb3;font-weight:600;margin-block:4px}
+#atlas input{
+  flex:1;min-width:0;width:100%;border:1px solid #526582;padding:8px 10px;
+  background:#101c2d;border-radius:7px;min-height:40px;color:#edf4fa;
+  font:500 16px/1.2 system-ui,sans-serif;letter-spacing:0
+}
+#atlas #atlasLink{color:#a5ccdf;font-size:13px}
+#atlas #atlasStatus{font:500 12px/1.4 system-ui,sans-serif;letter-spacing:0;display:block;color:#ffdf97}
+#atlas #atlasStatus:not(:empty){margin-top:6px}
+#savedMapBox{border-top:1px solid #45607a66;padding-top:8px;margin-top:10px;color:#cbdeed}
+#savedMapTitle{font-size:13px}
+#savedMaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#savedMaps:not(:empty){margin-top:5px}
+#atlas #savedMaps button{font:600 13px/1.2 ui-monospace,monospace;min-height:36px;padding:5px 1px}
+#atlas #atlasAbout{font-size:12px;line-height:1.45;color:#b4c6da;margin:9px 0 0}
+#panel .atlas-access{margin-top:10px}
+#panel .atlas-access button{font-size:13px;flex:1;color:#ffdb8c}
+@media(max-width:500px){
+ #atlas{padding:11px}
+ #atlasTitle{font-size:18px}
+ #atlas #atlasLink{font-size:16px}
+ #atlas :is(#loadMap,#copyMap){width:89px;padding-inline:3px;font-size:13px}
+ #savedMaps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #atlas #savedMaps button{min-height:33px}
+}
+@media(max-width:335px){
+ .mobile #tools #atlasLabel{font-size:11px}
+ .mobile #tools #atlasIcon{width:18px;height:18px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:525px){
+ #atlas[open]{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;align-items:start;width:min(95vw,910px);padding:12px}
+ #atlas .atlas-head{grid-column:1;grid-row:1}
+ #atlas figure{grid-column:1;grid-row:2;margin:0}
+ #atlas .atlas-form{grid-column:2;grid-row:1/4}
+ #atlas #savedMaps button{font-size:12px}
+ #atlasTitle{font-size:17px}
+ #atlas :is(#loadMap,#copyMap){width:85px;padding-inline:3px;font-size:13px}
+ #atlas input,#atlas button:not(#stillButton){min-height:34px;padding-block:5px}
+ #atlas #atlasAbout{font-size:11px}
+}
+@media(orientation:landscape) and (max-width:680px) and (max-height:500px){
+ #savedMaps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #atlas #savedMaps button{min-height:30px}
+ #atlas[open]{column-gap:8px}
+}

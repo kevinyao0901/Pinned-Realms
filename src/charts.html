@@ -1,0 +1,18 @@
+<dialog id="atlas" aria-labelledby="atlasTitle">
+  <div class="atlas-head"><b id="atlasTitle"></b><button id="atlasClose"></button></div>
+  <figure>
+    <canvas id="atlasMap" width="1120" height="396"></canvas>
+    <figcaption id="atlasName"></figcaption>
+  </figure>
+  <div class="atlas-form">
+    <div id="atlasInput" class="atlas-row">
+      <input id="mapNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="10" spellcheck="false">
+      <button id="loadMap"></button>
+    </div>
+    <div class="atlas-row"><input id="atlasLink" readonly type="text"><button id="copyMap"></button></div>
+    <button id="keepMap"></button>
+    <small id="atlasStatus" role="status"></small>
+    <div id="savedMapBox"><b id="savedMapTitle"></b><div id="savedMaps"></div></div>
+    <p id="atlasAbout"></p>
+  </div>
+</dialog>
