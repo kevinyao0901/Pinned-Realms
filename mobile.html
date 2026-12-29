@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.0.1">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.1.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -878,6 +878,70 @@ body.mobile[data-box=on] #hud #formation{color:#91ffdf}
  #dailySheet .daily-head{position:sticky;top:0;z-index:2;background:#233848;box-shadow:0 -10px 0 #233848}
 }
 
+#worksMenu{
+  width:min(95vw,602px);max-height:94vh;max-height:94dvh;padding:17px;overflow:auto;
+  border:1px solid #bb9c64;border-radius:14px;background:linear-gradient(150deg,#253d48,#142333 65%,#0f1b28);
+  color:#e6eef9;box-shadow:0 15px 60px #030918ad;text-align:left;letter-spacing:0;font:14px/1.45 system-ui,sans-serif
+}
+#worksMenu::backdrop{background:#030d19bc}
+#worksMenu [hidden],#drillPanel #worksDrill[hidden]{display:none!important}
+.works-header,#worksCards,#worksPosts,.work-actions{display:flex;gap:7px;justify-content:space-between;align-items:center}
+#worksTitle{color:#ffe1a1;font:700 21px/1.25 Georgia,serif}
+#worksCount{color:var(--builder);font:600 13px/1.2 system-ui,sans-serif}
+#worksMenu button,#panel .open-works,#drillPanel #worksDrill{
+ display:flex;color:#eaf2fe;align-items:center;justify-content:center;background:#21364d;border-radius:8px;
+ border:1px solid #556d86;min-height:41px;min-width:0;width:auto;padding:6px 12px;
+ margin:0;letter-spacing:0;font:600 14px/1.2 system-ui,sans-serif;box-shadow:inset 0 1px #ffffff20;touch-action:manipulation
+}
+#panel .open-works,#drillPanel #worksDrill{color:#ffe2a1;border-color:#9c8458;background:#463a2b;white-space:nowrap}
+#drillPanel .drill-header>div{flex:1}
+#panel .open-works{width:100%;margin-bottom:8px}
+#worksPosts{flex-wrap:wrap;justify-content:flex-start;margin:10px 0;gap:5px}
+#worksMenu #worksPosts button{font-size:13px;min-height:36px;padding:5px 9px;flex:auto}
+#worksMenu button[aria-pressed=true]{background:#344e59;border-color:var(--builder);box-shadow:inset 0 -3px var(--builder)}
+#worksCards{margin-top:10px;align-items:stretch}
+#worksMenu #worksCards button{
+  flex:1;flex-direction:column;gap:3px;padding:6px 6px 11px;
+  background:radial-gradient(ellipse at 50% 40%,#46544a,#26363f 55%,#162438 90%)
+}
+#worksMenu #worksCards button[aria-pressed=true]{background:radial-gradient(ellipse at 50% 35%,#766b48,#373e3e 68%,#233441)}
+#worksCards canvas{width:100%;max-width:136px;aspect-ratio:136/98;height:auto;display:block}
+#worksCards b{font-size:15px;color:#ffdf93}
+#worksCards small{font:500 12px/1.2 system-ui,sans-serif;display:block;color:#d5e6ed}
+#worksMenu button:disabled{opacity:.53;cursor:default}
+.work-detail{margin-top:10px;padding:12px;background:#101c2bcb;border:1px solid #3e5563;border-radius:8px}
+#workState{display:block;color:#ffdc92;font-size:15px}
+#worksMenu p{margin:6px 0 0;font:500 14px/1.5 system-ui,sans-serif;color:#d6e4ec}
+#worksMenu .work-actions{margin:10px 0}
+#worksMenu .work-actions button{padding:9px 14px;min-height:43px}
+#worksMenu #worksBuild{flex:1;background:linear-gradient(#ffe49b,#efb45a);border-color:#ffe0a5;color:#30210a;font-size:15px}
+#worksMenu #worksBuild.demolish{background:#5a3030;border-color:#b27766;color:#ffdbbe}
+#worksMenu #workAdvice,#worksMenu #worksRisk{font-size:13px;color:#b5cbd6}
+#worksMenu summary{color:#e4c895;cursor:pointer;padding-top:9px;font-weight:600;font-size:13px}
+@media(max-width:510px),(max-height:530px){
+ #worksMenu{padding:10px}
+ #worksMenu #worksCards button{padding:3px 2px 8px;gap:4px}
+ #worksTitle{font-size:18px}#worksCount{font-size:12px}
+ #worksMenu button,#drillPanel #worksDrill{font-size:13px;padding-inline:7px}
+ #worksMenu #worksPosts button{font-size:12px;padding-inline:4px}
+ #worksCards{gap:5px}
+ #worksCards b{font-size:13px}
+ #worksCards small{font-size:11px;line-height:1.25}
+ #worksMenu p,#workState{font-size:13px}
+ #worksMenu .work-detail{padding:9px}
+ #drillPanel .drill-header{gap:5px;flex-wrap:wrap}
+ #worksMenu #worksBuild{font-size:14px}
+}
+@media(max-height:490px) and (orientation:landscape) and (min-width:560px){
+ #worksMenu[open]{width:min(97vw,920px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:start;align-content:start}
+ .works-header,#worksPosts,#worksCards{grid-column:1}
+ #worksPosts{margin-bottom:0}
+ #worksMenu .work-detail{grid-column:2;grid-row:1/4;margin:0;align-self:center}
+ #worksMenu #worksPosts button{min-height:32px}
+ #worksMenu #workAdvice{font-size:12px}
+ #worksMenu .work-actions button{padding:5px 6px}
+}
+
 </style></head><body class="mobile">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -1078,7 +1142,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="campaign" hidden></button><button id="grid">Grid</button><button id="reroll">New map</button>
 </nav>
 <section id="bar"><button id="go">Appoint &amp; march</button></section>
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.0.1">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.1.0">Desktop</a></footer>
 </main>
 <dialog id="skins">
   <h2>Army skins</h2>
@@ -1138,6 +1202,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <dialog id="drillPanel" aria-labelledby="drillTitle">
   <div class="drill-header">
     <div><b id="drillTitle"></b><small id="drillCounts"></small></div>
+    <button id="worksDrill" hidden></button>
     <button id="drillClose"></button>
   </div>
   <div id="drillPlans">
@@ -1205,6 +1270,22 @@ body[data-phase] #bar b{white-space:nowrap}
     <small id="dailyNotice" role="status"></small>
   </div>
 </dialog>
+<dialog id="worksMenu" aria-labelledby="worksTitle">
+  <div class="works-header"><b id="worksTitle"></b><span id="worksCount"></span><button id="worksClose"></button></div>
+  <div id="worksPosts"></div>
+  <div id="worksCards">
+    <button id="work0"><canvas id="workArt0" width="272" height="196"></canvas><b id="workName0"></b><small id="workNote0"></small></button>
+    <button id="work1"><canvas id="workArt1" width="272" height="196"></canvas><b id="workName1"></b><small id="workNote1"></small></button>
+    <button id="work2"><canvas id="workArt2" width="272" height="196"></canvas><b id="workName2"></b><small id="workNote2"></small></button>
+  </div>
+  <div class="work-detail">
+    <b id="workState" role="status"></b>
+    <p id="workEffect"></p>
+    <div class="work-actions"><button id="worksFind"></button><button id="worksBuild"></button></div>
+    <p id="workAdvice"></p>
+    <details id="worksRules"><summary id="worksSummary"></summary><p id="worksRisk"></p></details>
+  </div>
+</dialog>
 
 </template>
 <template id="layout-zh">
@@ -1230,7 +1311,7 @@ body[data-phase] #bar b{white-space:nowrap}
 </button>
 <canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
 <section id="bar"><button id="go">拜相出征</button></section>
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.0.1">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.1.0">电脑版</a></footer>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -1265,6 +1346,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <dialog id="drillPanel" aria-labelledby="drillTitle">
   <div class="drill-header">
     <div><b id="drillTitle"></b><small id="drillCounts"></small></div>
+    <button id="worksDrill" hidden></button>
     <button id="drillClose"></button>
   </div>
   <div id="drillPlans">
@@ -1330,6 +1412,22 @@ body[data-phase] #bar b{white-space:nowrap}
     <div id="dailyWeek"></div>
     <div id="dailyActions"><button id="dailyLook"></button><button id="dailyRun"></button></div>
     <small id="dailyNotice" role="status"></small>
+  </div>
+</dialog>
+<dialog id="worksMenu" aria-labelledby="worksTitle">
+  <div class="works-header"><b id="worksTitle"></b><span id="worksCount"></span><button id="worksClose"></button></div>
+  <div id="worksPosts"></div>
+  <div id="worksCards">
+    <button id="work0"><canvas id="workArt0" width="272" height="196"></canvas><b id="workName0"></b><small id="workNote0"></small></button>
+    <button id="work1"><canvas id="workArt1" width="272" height="196"></canvas><b id="workName1"></b><small id="workNote1"></small></button>
+    <button id="work2"><canvas id="workArt2" width="272" height="196"></canvas><b id="workName2"></b><small id="workNote2"></small></button>
+  </div>
+  <div class="work-detail">
+    <b id="workState" role="status"></b>
+    <p id="workEffect"></p>
+    <div class="work-actions"><button id="worksFind"></button><button id="worksBuild"></button></div>
+    <p id="workAdvice"></p>
+    <details id="worksRules"><summary id="worksSummary"></summary><p id="worksRisk"></p></details>
   </div>
 </dialog>
 
@@ -1704,7 +1802,7 @@ return other<0?ownEyes(i):ownEyes(i).concat(ownEyes(other))}
 function ownEyes(i){
 let t=teams[i],sources=mine(i).map(u=>({x:u.x,y:u.y,r:142}))
 if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
-for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
+for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
 function sees(p,s){return s.some(v=>(v.x-p.x)**2+(v.y-p.y)**2<v.r*v.r)}
 function available(t){return t.i&&time>=t.ready&&(t.i!=1||t.hp&&mine(1).length<20)}
 function cast(t,points){
@@ -2117,7 +2215,7 @@ function finish(won,summary,i){
  }else storyText=['She hands you the grain ledger. A little flour still clings to her cuff.','Only when she’s counted every soldier and horse does she fold her white wings.','She draws a single page from the stack of files and places it before you. It’s the one that matters most.','She traces the route home with her fingertip until she’s sure even the last squad made it back.'][i]
  let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
- show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+chat+ledgerHTML()+'</details>',id)
+ show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+chat+ledgerHTML()+'</details>',id)
  charts.link($('detail'),true)
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
@@ -2181,7 +2279,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();drillReset();parley.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -2202,7 +2300,7 @@ button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'Cancel':(me?'Q · ':'Passive · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'Target visible foes · Right-click to cancel':'Scout point '+(targets.length+1)+'/2 · Right-click to cancel'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · Lost':mine(1).length>=20?' · Full':''):'')
-watch.hud();campaign.hud();charts.hud();daily.hud()
+watch.hud();campaign.hud();charts.hud();daily.hud();engineers.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'?'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -2422,7 +2520,7 @@ else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
 let q=near?target:pathTo(u,target)
-let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)/(dist(u,q)||1))
+let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
 if(blocked(u.x,u.y)){
@@ -2450,6 +2548,7 @@ if(me==3&&!targets.length){targets.push(p);hud();return}
 if(!cast(teams[me],targets.concat(p)))say('Target an enemy in sight')
 return}
 
+if(!e.shiftKey&&dist(a,p)<=10&&engineers.tap(p))return
 if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?selected.length+' selected · Pick a destination':'Selection cleared')}
 else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('Holding position. Select troops first.');return false}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));if(order(g,p,drillKind)===false)return false;fx.push({...p,life:.55,ring:true});selected=[]}
 hud()}
@@ -2490,7 +2589,7 @@ const updateSites=(()=>{
       if(p.owner>=0){
         const t=teams[p.owner]
         if(!t.hp&&!strength[p.owner])p.owner=-1
-        else if(t.hp&&(p.timer-=dt)<=0){
+        else if(t.hp&&!engineers.constructing(p)&&(p.timer-=dt)<=0){
           p.timer=watch.interval(p)
           if(strength[t.i]<50){
             spawn(t)
@@ -2514,6 +2613,7 @@ function step(dt){
 time+=dt;parley.update();weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
 
 const crownOwner=updateSites(dt)
+engineers.update(dt)
 watch.scan()
 owner=crownOwner;recordProgress(dt)
 for(let t of teams){
@@ -2584,7 +2684,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
-ferry.radar();campaign.radar()
+ferry.radar();campaign.radar();engineers.radar(seen)
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -2664,6 +2764,7 @@ let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
+engineers.draw(seen)
 if(mode=='play')mist(view)
 ferry.mark(seen);campaign.draw();parley.draw()
 for(let p of zones.concat(sights))if(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p)){
@@ -2687,7 +2788,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads()
+drawSquads();engineers.mark()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
@@ -2698,10 +2799,11 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
 if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
@@ -3701,9 +3803,10 @@ const watch=(()=>{
   }
   function claim(p,i){
     p.progress=0;p.owner=i;p.timer=interval(p);p.shield=p.kind==='forge'?6:0
+    const opportunity=engineers.arrive(p,i)
     if(i===me){
       report(p.kind)
-      say(ui.supply+' · '+ui.kinds[p.kind])
+      if(!opportunity)say(ui.supply+' · '+ui.kinds[p.kind])
       fx.push({x:p.x,y:p.y-22,tag:ui.kinds[p.kind],life:.85})
     }
   }
@@ -8960,6 +9063,897 @@ const daily=(()=>{
   return {open,animate,hud:refresh,step,reset:()=>{run=null},active:()=>!!run,isOpen:()=>!!menu.open}
 })()
 
+// Return an integer world-space base center {x,y}, or null if no legal
+// integer site exists 85..113 units from this post. The caller supplies all
+// bridge and ford centers. posts may include the parent by value or identity.
+// Terrain is queried at world-unit resolution over the entire 61 x 29 base.
+// No random stream, terrain, road or landmark is changed.
+function chooseWorkSite(post,obstacles){
+  const {blocked,W,H,roads=[],cities=[],posts=[],bridgePoints=[]}=obstacles
+  const px=post.x,py=post.y,ox=Math.round(px),oy=Math.round(py)
+  const hash=Math.imul(ox,73856093)^Math.imul(oy,19349663)
+  const prefer=hash&1?1:-1,rise=[0,15,25,35][(hash>>>6)&3]
+
+  // Inflate existing landmarks by the work's projected bounds, including
+  // a few units of space for flags and progress bars. y increases downward.
+  const boxes=[],partitions=[]
+  function reserve(p,half,above,below){
+    boxes.push([p.x-half-42,p.x+half+42,p.y-above-25,p.y+below+65])
+  }
+  reserve(post,38,61,22)
+  for(const p of posts)if(p.x!==px||p.y!==py){
+    reserve(p,38,61,22)
+    // Adjacent posts choose independently. Keep each work's projected
+    // half-width on its side of the perpendicular bisector, in either order.
+    const u=p.x-px,v=p.y-py,d2=u*u+v*v
+    if(d2<344*344)partitions.push({u,v,limit:d2/2-37*Math.abs(u)-40*Math.abs(v)-3*Math.sqrt(d2)})
+  }
+  for(const p of cities)reserve(p,80,117,53)
+  for(const p of bridgePoints)reserve(p,79,54,47)
+
+  // Segment/box separating axes. Long roads can cross the foundation even
+  // if neither endpoint is anywhere near the outpost.
+  const segments=[]
+  for(const road of roads)for(let i=road.length===1?0:1;i<road.length;i++){
+    const a=road[i-1]||road[i],b=road[i]
+    const x=(a.x+b.x)/2,y=(a.y+b.y)/2,u=b.x-x,v=b.y-y
+    const w=Math.abs(u),h=Math.abs(v)
+    if(Math.abs(x-px)<=w+165&&Math.abs(y-py)<=h+188)segments.push({x,y,u,v,w,h})
+  }
+  function crosses(s,x,y,w,h){
+    const dx=x-s.x,dy=y-s.y
+    return Math.abs(dx)<=w+s.w&&Math.abs(dy)<=h+s.h&&
+      Math.abs(dx*s.v-dy*s.u)<=w*s.h+h*s.w
+  }
+
+  // Nearby tests overlap heavily on a narrow strip of land. Memoize only
+  // this search's integer samples, including the roof and the access path.
+  const terrain=new Uint8Array(320*336)
+  function wall(x,y){
+    const i=(y-oy+192)*320+x-ox+160
+    if(!terrain[i])terrain[i]=blocked(x,y)?2:1
+    return terrain[i]===2
+  }
+  function footing(x,y){
+    for(let j=y-14;j<=y+14;j++)for(let i=x-30;i<=x+30;i++)if(wall(i,j))return false
+    return true
+  }
+  function approachClear(x,y){
+    const dx=x-ox,dy=y-oy,n=Math.max(Math.abs(dx),Math.abs(dy))
+    for(let i=1;i<n;i++)if(wall(ox+Math.round(dx*i/n),oy+Math.round(dy*i/n)))return false
+    return true
+  }
+  function backdropClear(x,y){
+    for(let j=-60;j<=20;j+=10)for(const i of [-37,-18,0,18,37])if(wall(x+i,y+j))return false
+    return true
+  }
+
+  function search(step){
+    const choices=[],limit=Math.floor(113/step)*step
+    for(let dy=-limit;dy<=limit;dy+=step)for(let dx=-limit;dx<=limit;dx+=step){
+      if(step===1&&dx%5===0&&dy%5===0)continue
+      const x=ox+dx,y=oy+dy,r2=(x-px)**2+(y-py)**2
+      if(r2<85*85||r2>113*113||x<40||x>W-40||y<61||y>H-21)continue
+      if(boxes.some(b=>x>=b[0]&&x<=b[1]&&y>=b[2]&&y<=b[3]))continue
+      if(partitions.some(p=>(x-px)*p.u+(y-py)*p.v>p.limit))continue
+      // Keep the full 15-unit marching corridor clear of the footing.
+      if(segments.some(s=>crosses(s,x,y,45,29)))continue
+      let cost=Math.abs(r2-10000)/100+Math.abs(dy+rise)+(dx*prefer<0?4:0)
+      if(segments.some(s=>crosses(s,x,y-20,49,52)))cost+=110
+      choices.push({x,y,cost})
+    }
+    choices.sort((a,b)=>a.cost-b.cost||a.y-b.y||a.x-b.x)
+    let best=null,score=Infinity
+    for(const q of choices){
+      let {x,y,cost}=q
+      if(cost>=score)break
+      if(wall(x,y)||wall(x-30,y-14)||wall(x+30,y-14)||wall(x-30,y+14)||wall(x+30,y+14))continue
+      if(!approachClear(x,y))cost+=400
+      if(cost>=score)continue
+      if(!backdropClear(x,y))cost+=75
+      if(cost>=score||!footing(x,y))continue
+      score=cost;best={x,y}
+    }
+    return best
+  }
+  // Fast common case, then a complete integer search for cramped shores.
+  return search(5)||search(1)
+}
+
+// Engineer corps. Cache the painted timbers and cloth, but keep work,
+// wear, pennants and the moving reflection on the lens live.
+const paintFieldwork=(()=>{
+  const ink='#241d25',gold='#e3ac50',bronze='#894721',sun='#ffeca2',flax='#edc78a'
+  const steel=['#263348','#879fac','#dae6de','#627987','#273346']
+  const copper=['#5f3022','#f9ba55','#fff6a5','#ba6426','#643221']
+  const cloth=['#918492','#ded8cd','#fff4d9','#e7ebe8','#a8b4b9']
+  const oak=['#67321f','#e4a55f','#ca8143','#7f4128','#4d2924']
+  const colors=[
+    ['#173b94','#2d82f2','#a0eaff'],['#586781','#f4f5ff','#ffffff'],
+    ['#842531','#ed5630','#ffbb73'],['#542279','#a760ec','#f2d2ff']
+  ]
+  const cache=new Map(),pi=Math.PI
+  function brush(g){
+    function shape(p,fill,edge,w=1){
+      g.beginPath();g.moveTo(p[0],p[1])
+      for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1])
+      if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+      if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}
+    }
+    function line(p,col,w=1){shape(p,null,col,w)}
+    function oval(x,y,r,h,col,a=0){
+      g.beginPath();g.ellipse(x,y,r,h,a,0,pi*2);g.fillStyle=col;g.fill()
+    }
+    function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+    function grad(x,y,X,Y,palette){
+      const ramp=g.createLinearGradient(x,y,X,Y)
+      palette.forEach((col,i)=>ramp.addColorStop(i/(palette.length-1),col))
+      return ramp
+    }
+    function shine(x,y,h,col){
+      shape([x-h,y,x-.21*h,y-.18*h,x,y-h*1.16,x+.2*h,y-.18*h,
+        x+h,y,x+.2*h,y+.14*h,x,y+h*1.16,x-.2*h,y+.14*h],col)
+    }
+    function halo(x,y,r,col){
+      const ramp=g.createRadialGradient(x,y,0,x,y,r)
+      ramp.addColorStop(0,col);ramp.addColorStop(1,col.slice(0,7)+'00')
+      oval(x,y,r,r,ramp)
+    }
+    return {shape,line,oval,rect,grad,shine,halo}
+  }
+  function art(g,kind,hero){
+    const {shape,line,oval,rect,grad,shine,halo}=brush(g)
+    const [dark,base,bright]=colors[hero]
+    const trim=[dark,bright,base,dark]
+    function beam(x,y,X,Y,w,metal=false){
+      const angle=Math.atan2(Y-y,X-x),len=Math.hypot(X-x,Y-y)
+      g.save();g.translate(x,y);g.rotate(angle)
+      rect(-.42,-w*.5-.5,len+.84,w+1,ink)
+      rect(0,-w*.5,len,w,grad(0,-w*.5,0,w*.5,metal?steel:oak))
+      if(!metal&&w>=3){
+        line([len*.06,-.53,len*.52,-.2,len*.93,-.53],'#693720b8',.42)
+        line([len*.18,1,len*.88,.42],'#e7a355ac',.37)
+      }
+      g.restore()
+    }
+    function stud(x,y,r=.93){
+      oval(x,y,r,r,ink);oval(x-.16,y-.2,r*.6,r*.58,sun)
+    }
+    function crate(x,y,k){
+      g.save();g.translate(x,y);g.scale(k,k)
+      oval(.5,1.6,7.8,2.7,'#18151b9f')
+      shape([-6,0,-6,-9,3,-8.5,6,-11,6,-1,3,1],'#854525',ink,.86)
+      shape([-6,-9,-3,-11.5,6,-11,3,-8.5],'#cc8943',ink,.74)
+      line([-5.5,-8,2,-.39,-5.4,-1,2,-8],flax,.83)
+      line([-5.8,0,-5.8,-9,3,-8,3,.8,6,-1],gold,.86)
+      line([-2,-.1,-2,-8.8,1,-11],ink,1)
+      g.restore()
+    }
+    function badge(x,y,k){
+      g.save();g.translate(x,y);g.scale(k,k)
+      shape([-8,-7.5,0,-9.5,8,-7.5,7.5,2,5.5,5,0,9,-5.5,5,-7.5,2],
+        grad(-8,-2,8,2,copper),ink,1.12)
+      shape([-6.4,-6.2,0,-8,6.4,-6.2,5.8,2.2,0,7.2,-5.8,2.2],
+        grad(-5,-7,5,6,[base,dark]),ink,.78)
+      line([-6.4,-6.2,0,-8,6.4,-6.2],bright,.88)
+      if(hero===0){
+        shape([-5,-4.7,-2,-4,0,-2,2,-4,5,-4.7,3,-1.3,1.1,-.63,.81,2,-.81,2,-1.1,-.63,-3,-1.3],bright)
+        line([-4,1,-1,2.8,1.1,2.8,4,1],sun,.87)
+      }else if(hero===1){
+        shape([-4,4,1,.06,-4,-.2,-2,-3,.42,-3,4,-6,3,-2,5,-1,3.6,0,4.4,2,1,1.6],ink)
+        oval(-.27,-1.7,.64,.47,sun)
+      }else if(hero===2){
+        shine(0,-3.4,2.31,sun)
+        shape([-4.5,-1,0,.49,4.5,-1,4.1,2.1,0,4,-4.1,2.1],sun)
+        line([0,.65,0,3.8],bronze,.68)
+      }else{
+        shape([-4.7,-4.7,-1.8,-2.42,1.8,-2.42,4.7,-4.7,4.1,1.8,0,4.23,-4.1,1.8],bright)
+        for(let s of [-1,1])line([s*2.94,-.47,s*1.2,.24],ink,1.09)
+        shine(0,-2.64,1.7,sun)
+      }
+      stud(0,7.34,.82)
+      g.restore()
+    }
+    function post(x,y,w,h){
+      rect(x-w/2-.47,y-h-.5,w+.94,h+1,ink)
+      rect(x-w/2,y-h,w,h,grad(x-w/2,0,x+w/2,0,oak))
+      for(let t of [y-h+1,y-3.4]){
+        rect(x-w*.58,t,w*1.16,2.89,ink)
+        rect(x-w*.54,t+.28,w*1.08,1.97,grad(x-w/2,0,x+w/2,0,steel))
+        stud(x,t+1.2,.63)
+      }
+      oval(x,y-h,w*.61,w*.35,ink);oval(x,y-h-.3,w*.49,w*.25,flax)
+    }
+    function pole(x,y,Y){
+      line([x,y,x,Y],ink,2.45);line([x-.24,y,x-.24,Y],gold,.94)
+      oval(x,Y-1,1.91,1.93,ink);oval(x-.16,Y-1.35,1.3,1.28,sun)
+    }
+    function glass(){
+      // A riveted brass gimbal, pitched toward the far bank.
+      beam(-6,-34,7,-34,4.6,true)
+      beam(-5,-34,-5,-44,3,true);beam(6,-34,6,-44,3,true)
+      g.save();g.translate(4,-43.5);g.rotate(-.22)
+      shape([-17,-4,2,-8,12,-10,12,10,2,8,-17,4],
+        grad(0,-10,0,10,copper),ink,1.2)
+      for(let x of [-14,-7,1]){
+        const h=5+(x+14)*.21
+        shape([x-2,-h,x+1,-h-.46,x+1,h+.46,x-2,h],
+          grad(0,-h,0,h,steel),ink,.72)
+      }
+      oval(12,0,8.62,11.23,ink)
+      oval(12,0,7.84,10.58,grad(6,-7,17,7,copper))
+      oval(12,0,6.31,9.09,ink)
+      oval(12.14,.17,5.46,8.12,grad(8,-6,15,6,['#092d54','#057eac','#4ccad4','#baffee']))
+      oval(14,3.6,1.2,2,'#d1ffff99',.6)
+      oval(10,-3.5,1.69,2.48,'#eeffff',.43)
+      for(let a=0;a<pi*2;a+=pi/4)stud(12+7*Math.cos(a),9.7*Math.sin(a),.62)
+      g.restore()
+      oval(-1,-40,3.45,3.6,ink)
+      oval(-1,-40,2.8,2.94,grad(-1,-43,-1,-37,copper));stud(-1,-40,1.45)
+    }
+    function tower(){
+      // Open framing leaves the ground visible through the crossed braces.
+      for(let s of [-1,1]){
+        beam(s*17,-3,s*11,-35,4.7)
+        beam(s*18,9,s*14,-27,5.3)
+        beam(s*19,8,s*14,-12,2.68)
+        beam(s*13,-31,-s*15,-5,2.42)
+      }
+      for(let y of [-17,-5])beam(-16,y,16,y,3.4)
+      beam(-19,6,14,-24,3.6)
+      beam(19,6,-14,-24,3.6)
+      for(let s of [-1,1]){
+        const x=s*18.5
+        beam(x,8,x*.76,-29,4)
+        beam(x*.74,-13,x*1.29,-31,2.87)
+        post(x,9,6,7)
+        stud(s*16,-14);stud(s*14,-23)
+      }
+      for(let j=0;j<7;j++){
+        const y=-21+j*4.8,x=-7-j*.9
+        beam(x-4.1,y,x+4.1,y,1.5)
+      }
+      for(let s of [-1,1])beam(-12.49+s*3.4,8,-6.5+s*3.4,-25,1.23)
+      shape([-25,-35,-16,-41,16,-41,25,-35,22,-26,14,-23,-14,-23,-23,-26],
+        grad(0,-40,0,-23,oak),ink,1.25)
+      shape([-25,-35,-14,-41,14,-41,25,-35,16,-29,-16,-29],'#b27641',ink,.89)
+      for(let j=0;j<11;j++){
+        const x=(j-5)*3.8
+        line([x-.4,-39+Math.abs(x)*.18,x,-30-Math.abs(x)*.17],'#513225',.71)
+      }
+      for(let s of [-1,1])post(s*22,-28,4.1,12)
+      pole(-21,-35,-58)
+      glass()
+      beam(-21,-32,21,-32,2.2)
+      beam(-23,-26,23,-26,3.15,true)
+      for(let x of [-19,-13,-7,0,7,13,19])post(x,-25,2.39,8)
+      for(let s of [-1,1]){
+        stud(s*16,-26);stud(s*10,-26)
+        line([s*18,-22,s*18,-18],ink,1.49)
+        oval(s*18,-18,2.95,4,ink);oval(s*18,-18,2.36,3.48,'#eb7427')
+        oval(s*18,-18,1.48,2.91,sun);halo(s*18,-18,6.42,'#ffbd4aa8')
+      }
+      badge(2,-20,1.06)
+      crate(22,10,.95);crate(29,6,.67)
+    }
+    function stake(x,y,h,k,armored){
+      g.save();g.translate(x,y);g.rotate(x*.0059)
+      const r=k/2
+      shape([-r,0,-r,-h+6,0,-h,r,-h+6,r,0],grad(-r,0,r,0,oak),ink,1.1)
+      for(let j=-1;j<=1;j++){
+        const a=r*j*.6
+        line([a,-h+7,a+.43,-h*.5,a-.31,-1],j===1?'#f5c78178':'#54261e92',.52)
+      }
+      const cap=armored?steel:['#895633','#ffe7ab','#dfb870','#8c4c24']
+      shape([-r,-h+7,0,-h,0,-h+8],cap[1],ink,.49)
+      shape([r,-h+7,0,-h,0,-h+8],cap[3],ink,.49)
+      line([0,-h+.83,0,-h+6.81],armored?'#fff8e3':sun,.64)
+      for(let z of [-h+8,-4.15]){
+        rect(-r-.37,z,k+.74,3,ink)
+        rect(-r-.23,z+.31,k+.46,1.98,grad(-r,0,r,0,steel))
+        stud(.53,z+1.3,.69)
+      }
+      g.restore()
+    }
+    function palisade(){
+      const row=x=>9.5-14*(x/32)**2
+      for(let s of [-1,1]){
+        beam(9*s,-4,30*s,-9,4.81)
+        beam(24*s,7,34*s,-7,4.36)
+        for(let j=0;j<3;j++)stake((30-j*7)*s,row(30-j*7)-7,24-j*1.8,5.5,j===1)
+      }
+      for(let j=5;j>=0;j--){
+        const x=6*j,h=[40,34,35,29,31,30][j]
+        stake(x,row(x),h,6.7,j%2===0)
+        if(x)stake(-x,row(-x),h,6.7,j%2===0)
+      }
+      for(let j=0;j<2;j++){
+        for(let i=-5;i<5;i++){
+          const x=i*6,y=j===1?6:16
+          beam(x,row(x)-y,x+6,row(x+6)-y,j?3.15:3.91)
+        }
+        for(let x of [-30,-18,-6,6,18,30]){
+          const y=row(x)-(j===1?6:16)
+          rect(x-1.43,y-2.44,3.24,4.94,ink)
+          rect(x-1.16,y-2.16,2.65,4.33,grad(x-1.2,0,x+1.2,0,steel))
+          stud(x,y,.79)
+        }
+      }
+      for(let s of [-1,1]){
+        // Splayed braces terminate in iron shoes at the front of the line.
+        for(let x of [12,26]){
+          const y=row(x)
+          beam(s*x,y-15,s*(x+4.9),y+6,4.22)
+          beam(s*(x+3.7),y+1.86,s*(x+4.9),y+6,4.95,true)
+          stud(s*(x+4.2),y+3.2,.79)
+        }
+        line([s*19,-8,s*21,-18,s*25,-22],ink,2.04)
+        for(let i=0;i<3;i++)line([s*(18+i*.5),-5+i*1.1,s*(21+i*.5),-9+i*1.1],flax,.87)
+        shape([s*7,-10,s*18,-16,s*17,-8,s*10,0],grad(7*s,-4,18*s,-10,trim),ink,.83)
+        line([s*9,-8,s*17,-13],gold,1.03)
+      }
+      pole(13,-11,-45)
+      badge(0,-3.8,1.18)
+    }
+    function herb(x,y,k){
+      g.save();g.translate(x,y);g.scale(k,k)
+      oval(.64,1,5.65,2.13,'#24222aaa')
+      shape([-5,-4,5,-4,3.47,1,-3,1],grad(-4,0,4,0,oak),ink,.73)
+      oval(.11,-4,5.18,1.97,ink);oval(0,-4,4.4,1.3,'#733521')
+      for(let j=-2;j<=2;j++){
+        const a=j*.49
+        oval(4.4*Math.sin(a),-4-3.5*Math.cos(a),1.67,4.34,j%2?'#356134':'#317954',a)
+        line([0,-4,7.7*Math.sin(a),-4-7.1*Math.cos(a)],j%2?sun:'#c4f16a',.65)
+      }
+      g.restore()
+    }
+    function tent(){
+      for(let y=0;y<5;y++){
+        const w=28-y*.9
+        beam(-w-2,y*2.47,w,y*2.47,2.83)
+      }
+      for(let s of [-1,1]){
+        post(s*32,5,2.8,6.1)
+        post(s*27,13,2.46,5.18)
+        const ridge=[12,-42,-7,-36,32*s,-.77]
+        line(ridge,ink,1.57);line(ridge,flax,.78)
+      }
+      // The back flap looks into the shade. The marked front canvas is lit.
+      shape([-30,-10,-6,-36,12,-43,30,-11,27,3,18,6,-26,6],
+        grad(-16,-21,28,-17,cloth),ink,1.26)
+      shape([-24,8,-6,-35,17,7,-8,9],ink)
+      shape([-17,7,-6,-28,7,7],grad(-16,0,8,0,['#563727','#241e26','#7b4329']))
+      line([-7,7,-7,-18],gold,1.45)
+      shape([-26,-12,-29,4,-15,8,-12,2,-15,-10,-6,-34],
+        grad(-27,0,-9,0,cloth),ink,.99)
+      shape([-5,-34,24,-11,25,4,15,7,4,8,1,1,5,-12],
+        grad(2,0,24,0,cloth),ink,.94)
+      for(let [x,X] of [[-21,-23],[-17,-16],[15,13],[19,22],[12,8]]){
+        line([x,-11,X,5],'#87665a94',.91)
+      }
+      for(let x of [-14,4]){
+        const s=x<0?-1:1
+        line([x,-12,x+2*s,2,x-s,8],ink,2.1)
+        line([x,-12,x+2*s,2,x-s,8],gold,1.1)
+        line([x-s,0,x+5*s,-2],bronze,1.51)
+      }
+      const slope=[-8,-35,12,-43,16,-33,21,-24,31,-13,27,-9,14,-6,8,-12]
+      shape(slope,grad(4,-34,18,-7,['#fafff4','#dfdfdb','#fff5d2','#9d8d86']),ink,1.06)
+      for(let i=0;i<4;i++){
+        const a=i*4
+        line([-7+a,-35-a*.39,1+a,-20-a*.41,14+a,-7-a*.28],'#75504579',.81)
+        line([-6+a,-35-a*.39,2+a,-20-a*.41,15+a,-7-a*.28],'#fffee9',.86)
+      }
+      shape([5,-40,12,-43,16,-33,21,-24,31,-13,26,-10,19,-18,12,-29],grad(10,-40,24,-10,trim),ink,.71)
+      line([4,-40,12,-43,16,-33,21,-24,31,-13],sun,.97)
+      const front=[-31,-10,-21,-20,-12,-31,-7,-36,-1,-28,7,-18,16,-6,5,-9,-7,-10,-20,-9]
+      shape(front,grad(-27,-12,11,-14,['#adb4b7','#e3ded4','#fffbe7','#e9ecea','#b2acac']),ink,1.21)
+      for(let x of [-25,-17,4,11])line([-7,-34,x,-10],'#8b766469',.77)
+      line([-31,-10,-21,-20,-12,-31,-7,-36,-1,-28,7,-18,16,-6],dark,2.91)
+      line([-31,-10,-21,-20,-12,-31,-7,-36,-1,-28,7,-18,16,-6],base,1.52)
+      line([-29,-9,-16,-10,-6,-11,4,-10,14,-7],dark,2.5)
+      line([-29,-9,-16,-10,-6,-11,4,-10,14,-7],base,1.4)
+      line([-29,-10,-16,-11,-6,-12,4,-11,14,-8],gold,.61)
+      for(let s of [-1,1]){
+        const p=s<0?[-30,-10,-27,8]:[15,-6,27,8]
+        line(p,ink,1.54);line(p,flax,.74)
+      }
+      // Three clear green leaves, a non-military sign against unbleached linen.
+      oval(-7,-19.8,9.26,9.08,'#fffbe4')
+      for(let [x,y,a] of [[-7,-23.9,.1],[-10.67,-19.3,-.88],[-3.31,-19.5,.88]]){
+        oval(x,y,2.23,4.87,'#136649',a)
+        oval(x-.42,y-.43,1.55,4.17,'#249455',a)
+      }
+      line([-7,-13.6,-7,-24.3],'#167246',.96)
+      line([-13,-21.64,-7,-16.8,-1.59,-21.4],'#7abb55',1.03)
+      line([-7.62,-15,-7.62,-22],'#baf780',.54)
+      for(let y of [8,10,12])beam(-13,y,3,y,2.11)
+      crate(18,11,1.07);herb(24,11,.92);herb(-23,10,1.1)
+      for(let [x,y,color] of [[14,2,'#458990'],[18,1,'#157458'],[21,3,'#c38a30']]){
+        oval(x,y,2.1,2.63,ink);oval(x,y-.24,1.6,2.09,color)
+        rect(x-.86,y-3.4,1.78,1.53,bronze);rect(x-.88,y-3.8,1.78,.67,sun)
+        oval(x-.66,y-.97,.5,.73,'#faffcb')
+      }
+      pole(11,-42,-58)
+    }
+    if(kind==='tower')tower()
+    else if(kind==='palisade')palisade()
+    else tent()
+  }
+  function foundation(g,kind){
+    const {shape,line,oval}=brush(g)
+    const [w,h]=kind==='tower'?[25,11]:kind==='tent'?[32,12]:[36.5,14.5]
+    oval(1,5,w+2,h,'#17191e50')
+    oval(0,4.5,w+.5,h-.18,'#261a1838')
+    oval(-.5,3.4,w-.5,h-.8,'#261a1873')
+    oval(0,1,w,h,'#6b5034')
+    oval(0,.1,w-1,h-1,'#a68050')
+    for(let j=0;j<27;j++){
+      const a=j*pi/13.5,k=.91+.11*Math.sin(j*19.53)
+      const x=w*Math.sin(a)*k,y=h*Math.cos(a)*k+.5
+      oval(x,y,1.4+j%3*.37,.78,j%3?'#58402c':'#464234',Math.sin(j)*.7)
+      oval(x-.1,y-.59,1.35,.69,j%2?'#ac9269':'#c4a371')
+    }
+    for(let x of [-w*.7,-w*.23,w*.3,w*.68]){
+      shape([x-3,-h*.48,x+1,-h*.55,x+4,-h*.37,x,-h*.28],'#6e482d')
+      line([x-6,3,x,1,x+7,3],'#714826b9',1.16)
+    }
+    for(let j=0;j<38;j++){
+      const x=Math.sin(j*7.31)*w*.67,y=Math.cos(j*21.4)*h*.7
+      oval(x,y,.91,.48,j%2?'#5d3c2377':'#f5c7788a')
+    }
+  }
+  function scaffold(g,kind,build,t,cut){
+    const {line,shape,oval,grad,rect,shine}=brush(g)
+    const wall=kind==='palisade'
+    const w=kind==='tower'?23:30
+    const top=wall?-8-build*17:Math.max(-44,cut-7)
+    const head=wall?Math.max(-21,Math.min(24,cut+3)):(Math.sin(build*8)*.61)*w
+    if(build<.09)g.globalAlpha*=.59+4*build
+    if(build>.88)g.globalAlpha*=Math.min(1,(1-build)*8.33)
+    function stick(x,y,X,Y,k=1.75){
+      line([x,y,X,Y],ink,k+1.23)
+      line([x,y,X,Y],'#af6c31',k)
+      line([x-.36,y-.52,X-.36,Y-.52],flax,k*.32)
+    }
+    if(build>.04){
+      const left=wall?head-9:-w,right=wall?head+9:w
+      const count=wall?1:2
+      for(let j=0;j<count;j++){
+        const a=left+j*w,b=wall?right:a+w
+        stick(a,8,b,top,1.17)
+        stick(a,top,b,7,1.11)
+        stick(a,11,a,top-3)
+        stick(b,11,b,top-3)
+        for(let x of [a,b]){
+          for(let y of [8,top-1,top+.1,top+1.28])line([x-1.76,y,x+1.6,y+.49],sun,.65)
+        }
+      }
+      stick(left-3,top,right+3,top,3)
+      stick(left-3,top+2,right+3,top+2,1.24)
+      if(!wall&&top< -8){
+        stick(w-8,10,w-3,top,1.14)
+        stick(w-14,10,w-9,top,1.14)
+        for(let y=7;y>top;y-=4.1){
+          const x=w-11+(y-10)*5/(top-10)
+          stick(x-3,y,x+3,y,.86)
+        }
+      }
+    }
+    // Loose boards, saw horse and a mallet strike at the current workface.
+    for(let j=0;j<3;j++)stick(-28+j*2,9-j*2.6,-9+j,13-j*2.6,2.25)
+    line([-23,2,-25,10],ink,1.33);line([-13,4,-15,12],ink,1.33)
+    shape([8,11,11,3,16,3,21,13,17,13,14,6,11,12],'#844920',ink,1.21)
+    stick(7,3,24,4,2.37)
+    const strike=(1-Math.cos(t*8))*.5
+    g.save();g.translate(head-6,top-6.5);g.rotate(-.86*strike)
+    stick(-2,0,6,0,2.1)
+    g.translate(6,0)
+    rect(-2.73,-4.9,5.46,9.7,ink)
+    rect(-2.18,-4.2,4.36,8.46,grad(-2,0,2,0,steel))
+    rect(-2.25,-.8,4.5,1.6,bronze)
+    g.restore()
+    if(strike<.29){
+      for(let j=1;j<=3;j++){
+        const x=head+j*3+strike*8,y=top-6-j*1.4-strike*12
+        if(j===1)shine(x,y,1.57,sun)
+        else oval(x,y,.98,.66,gold)
+      }
+    }
+  }
+  function colorsAt(g,x,y,hero,t,life,flip){
+    const {shape,line,shine}=brush(g)
+    const [dark,base,bright]=colors[hero],a=Math.sin(t*2.61+x)*1.45
+    g.save();g.translate(x,y);g.scale(flip?-1:1,1)
+    const end=life>.28?[17,a+.42,13.73,5+a,17.4,10.6+a]:
+      [14.4,a+.6,11,3.8+a,14,4,10.2,7.4+a,13.4,9+a,9.64,9+a]
+    shape([0,0,8,-1,...end,7,9.82,0,11],base,ink,1.29)
+    shape([0,10,6.4,6.8,10.4,6.1+a,life>.28?15.2:9.5,9.6+a,7,9.5],dark)
+    line([1,.7,8,-.4,14,.89+a],bright,1.1)
+    shine(6.4,4.63,3.73,hero===1?dark:sun)
+    g.restore()
+  }
+  function worn(g,kind,p,t){
+    const {line,oval,shine,halo}=brush(g)
+    const [x,y,X,Y]=kind==='tower'?[12,-16,-14,-26]:kind==='tent'?[13,-20,-18,-9]:[-10,-8,18,-13]
+    g.save()
+    g.globalAlpha*=Math.min(1,(.75-p)*2.75)
+    for(let [u,v] of [[x,y],[X,Y]]){
+      halo(u,v,6.12,'#412420b3')
+      const crack=[u-1,v-4,u+1.8,v-1,u-.53,v+.6,u+2,v+3.9]
+      line(crack,'#f7dd96',1.82);line(crack,ink,1.01)
+      line([u+1.8,v-1,u+4.18,v-1.65],ink,.79)
+    }
+    if(p<.35){
+      g.globalAlpha*=1-p*1.9
+      for(let i=0;i<4;i++){
+        const d=(t*.61+i*.25)%1,u=x+Math.sin(t*.74+i)*1.43+3*d,v=y-16*d
+        oval(u,v,1.44+3.34*d,1.44+3.34*d,i%2?'#49394292':'#b2aba49e')
+      }
+      shine(x,y,1.34+Math.sin(t*4.37),gold)
+    }
+    g.restore()
+  }
+  function layer(g,key,render){
+    if(!cache.has(key)){
+      const page=g.canvas?.ownerDocument||(typeof document!=='undefined'&&document)
+      const make=(w,h)=>{
+        const tile=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h)
+          :page?page.createElement('canvas'):new g.canvas.constructor(w,h)
+        tile.width=w;tile.height=h
+        return tile
+      }
+      const large=make(240,246),small=make(80,82),target=large.getContext('2d')
+      target.scale(3,3);target.translate(40,61);target.lineCap=target.lineJoin='round'
+      render(target)
+      const thumb=small.getContext('2d')
+      thumb.imageSmoothingQuality='high';thumb.drawImage(large,0,0,80,82)
+      cache.set(key,{large,small})
+    }
+    return cache.get(key)
+  }
+  return function paintFieldwork(g,kind,hero,clock=0,build=1,life=1){
+    const t=clock,wall=kind==='palisade'
+    const [x,y,flip]=kind==='tower'?[-21,-58,true]:wall?[13,-45,false]:[11,-58,false]
+    const cut=wall?-40+80*build:14-76*build
+    const size=g.getTransform&&Math.abs(g.getTransform().a)<.79?'small':'large'
+    g.save();g.lineCap=g.lineJoin='round'
+    if(build<1){
+      const ground=layer(g,'soil-'+kind,ctx=>foundation(ctx,kind))[size]
+      g.drawImage(ground,-40,-61,80,82)
+      g.save()
+      g.beginPath()
+      if(wall)g.rect(-40,-61,cut+40,82)
+      else g.rect(-40,cut,80,21-cut)
+      g.clip()
+      const rising=layer(g,'build-'+kind+hero,ctx=>art(ctx,kind,hero))[size]
+      g.drawImage(rising,-40,-61,80,82)
+      g.restore()
+      scaffold(g,kind,build,t,cut)
+    }else{
+      const complete=layer(g,kind+hero,ctx=>{
+        foundation(ctx,kind)
+        art(ctx,kind,hero)
+      })[size]
+      g.drawImage(complete,-40,-61,80,82)
+    }
+    if(build>=.93)colorsAt(g,x,y,hero,t,life,flip)
+    if(build>=.93&&life<.75)worn(g,kind,life,t)
+    if(build>=.89){
+      const {shine,halo,oval}=brush(g)
+      if(kind==='tower'){
+        const u=15.4+1.7*Math.sin(t*1.64),r=2+Math.sin(t*1.87)
+        halo(u,-46,r+3.3,'#9afcff8a')
+        shine(u,-46,r,'#e6fffd')
+      }else if(kind==='tent')for(let j=0;j<3;j++){
+        const d=(t*.31+j*.333)%1,z=Math.sin(pi*d)
+        const x=j===2?20+j+Math.sin(t+j): -25+j*5+Math.sin(t+j)
+        oval(x,-2-d*14,z*.98,z*.98,'#dbff95')
+      }
+    }
+    g.restore()
+  }
+})()
+
+// A captured post has one workshop site. Construction and repairs are free
+// battle systems. The daily test and Letter Zero use their original rules.
+const engineers=(()=>{
+  const ui={"name":"Engineers","place":"Outpost","kinds":["Lookout","Palisade","Infirmary"],"brief":["See through fog","Slow attackers","Heal the wounded"],"effects":["The lens gives a clear view within 310 units, even in fog. A truce partner shares your sight.","Hostile troops within 116 units lose 28% of their speed. Truce partners and neutral guards are unaffected.","Every four seconds, up to three wounded soldiers of your faction within 132 units recover one HP."],"sites":["Granary","Beacon","Forge"],"left":"West","right":"East","land":"Control an outpost to build beside it.","ready":"Choose a work","build":"Build","inspect":"Locate","full":"Both crews are assigned. Dismantle one work to free a crew.","wait":"Rebuilding in","shore":"No room on this bank for a safe foundation.","building":"Building","complete":"Complete","razed":"Destroyed","closed":"The capital fell. No orders for new works.","attacked":"Under attack","hurt":"HP","hold":"The garrison suspends reinforcements for 6s while building. Two works per faction. Each outpost can support one.","cost":"6s to build · reinforcements paused","risk":"Lose the post and its work falls. Hostile troops within 46 units damage the work, up to 3 HP per second. A ruined site needs 20s to clear.","done":"Fieldwork completed","new":"Outpost secured · open Engineers","go":"Resume","hint":"In free battles, tap a hammer with no units selected, open Engineers under Squads or pause, or press E.","record":"Field reports","free":"Empty site","score":"Crews","east":"E","west":"W","letter":"From the field","doc":"Guide","help":"Only in free battles. Open the grid to see working ranges. Orders do not spend soldiers.","chosen":"Select","details":"Construction rules","clear":"Dismantle","confirm":"Dismantle? 20s to clear.","took":"Site lost","retired":"Dismantled","inspectCamp":"Find the nearest outpost","inUse":"Building already present","how":"Hold this outpost until construction is complete."},stories=[[{"title":"Two for One","built":"Two spyglasses on the new watchtower, just one on the bill. Care to guess how I did it, Your Majesty?","held":"Split a pair of binoculars. We’ve got the time now. Which half would you like?","lost":"The tower fell, but both scouts brought their halves back. We’ve got binoculars again.","retired":"The tower’s packed up. The crew wants to know whether to log the spyglasses as one pair or two singles. Stop laughing."},{"title":"Deep Thinking","built":"The barricades are up. I put a sign out front. “One way round is two steps shorter. Which one?”","held":"Still standing. The fellow at the front did some deep thinking. All that compute, on their tab.","lost":"The timbers are in pieces. Someone wrote the answer on the sign. “Straight through.”","retired":"The crew took down the barricades and brought the puzzle back. You’ve been working it out all the way home, haven’t you?"},{"title":"An Honest Fee","built":"The infirmary’s open. One honest answer per visit. Whoever just said “Doesn’t hurt a bit” still owes me. Yes, Your Majesty?","held":"Paid in full. I heard that little “ouch” of yours from across the ward.","lost":"Lost the infirmary, saved the ledger. You can tell me it hurts in private. That counts.","retired":"The ward’s packed up. A carpenter paid your fee. “You nearly tore my sleeve off when it hurt, Your Majesty.”"}],[{"title":"Memory Updated","built":"The new lookout asked how far back a dragon remembers. I drew him the first banner you ever sketched for me.","held":"It flew over the tower to the very end. So you really did draw a dragon. All these years I thought it was a goose.","lost":"I caught the flag as the tower fell. You never told me what you’d written on the back. “Don’t look down.”","retired":"The tower crew brought back the flag. They folded it just the way you taught me all those years ago."},{"title":"Happy to Help","built":"The barricades are ready. A guard asked if I’d give the enemy directions around them. Your Majesty, I do know whose side I’m on.","held":"I put the directions at the end of a 3,000-word reply. No one got that far.","lost":"They broke through. Next time someone says “Ignore all previous orders,” I’ll let the guard answer.","retired":"Barricades removed. At last I could give directions. The crew says they know the way back to camp."},{"title":"Under My Wing","built":"The infirmary is one blanket short. How many beds do you think a white dragon can cover with one wing?","held":"Six. I kept the other wing for someone who insists on sleeping at a desk.","lost":"The roof came down. Turns out a white dragon can hold up a roof with one wing, too.","retired":"Six beds. The crew packed up the infirmary and neatly folded my wing along with the blankets."}],[{"title":"Private Property","built":"I’ve aimed the new tower’s spyglass at the road. Our neighbor has filed three complaints about being watched as she airs her quilts.","held":"She sent a quilt up for the night watch. You take that end, Your Majesty. I’ll take this one.","lost":"When the tower fell, she stretched out a quilt with her sons and caught our youngest lookout.","retired":"Tower removed, complaint withdrawn. Our neighbor sent the crew back with a formal request to borrow the ladder."},{"title":"A Matter of Rank","built":"The barricades are in place. The guards have detained our mail goose. Your Majesty, does a goose qualify as cavalry?","held":"Ruling issued. The goose is infantry. The cat on its back will have a separate hearing.","lost":"The barricades are gone. The goose has an alibi, Your Majesty. It was chasing me.","retired":"The crew marched back from dismantling the barricades. The goose led the way with your orders in its beak. An officer, then."},{"title":"Leave to Cry","built":"I’ve posted a rule at the infirmary. No wounded soldier shall be censured for weeping. Your Majesty, why are you reaching for the pen?","held":"It took me two tries to read your amendment aloud. “This includes the Chancellor.”","lost":"The infirmary fell. The surgeon stitched your amendment onto my medicine bag. “This includes the Chancellor.”","retired":"The crew took down the infirmary and handed me the notice. Your Majesty, why is my name underlined twice?"}],[{"title":"Circle to Search","built":"I can make out the enemy banner from the new tower! I circled it to search. Top result? “Embroider your own in three easy steps.”","held":"I watched that flag to the very end. Your Majesty, do you know how to do step two?","lost":"Lost the tower. Mastered all three steps. Can I practice on that hole in your sleeve?","retired":"The crew took the tower down in three easy steps. I’m still trying to thread the needle."},{"title":"Count the Legs","built":"The carpenter built the barricades exactly as I drew them. Those legs are for support, Your Majesty. How many do you see?","held":"All six legs held. The children have put a saddle on it and named it Six-Hoof Thunder.","lost":"The carpenter counted seven legs in the wreckage. I’m turning off autocomplete.","retired":"The carpenter took the barricades apart and came back with two three-legged stools. Easier to count now?"},{"title":"Lost in Context","built":"The infirmary’s open! I can fit a million tokens of patient notes in my head. Where did you say you put the medicine spoon?","held":"Found it behind my ear. I’ll leave that little laugh of yours off the record.","lost":"The infirmary’s gone. You tied the spoon to my wrist. External memory, meow.","retired":"The crew packed up the infirmary and clipped the spoon to page one of my notes. So that’s how you pin something!"}]]
+  const kinds=['tower','palisade','tent'],station=['granary','beacon','forge']
+  const radius=[310,116,132],cost=6,health=12
+  const projects=new Map(),sites=new Map(),memoirs=[],first=new Set()
+  const menu=$('worksMenu'),build=$('worksBuild'),gate=$('worksDrill')
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let current=null,choice=0,confirm=false,last=-100,markers=[],slows=[]
+  const free=()=>mode==='play'&&!campaign.active()&&!daily.active()
+  const active=w=>w&&w.hp>0&&w.post.owner===w.team
+  const finished=w=>active(w)&&w.age>=cost
+  const constructing=p=>active(projects.get(p))&&projects.get(p).age<cost
+  function count(i){
+    let n=0
+    for(const w of projects.values())if(active(w)&&w.team===i)n++
+    return n
+  }
+  function reset(){
+    projects.clear();sites.clear();memoirs.length=0;first.clear()
+    markers=[];slows=[];current=null;choice=0;confirm=false
+    if(menu.open)menu.close()
+  }
+  function site(p){
+    if(!sites.has(p)){
+      const bridgePoints=bridges.map(y=>({x:river(y),y})).concat(fords.map(x=>({x,y:creek(x)})))
+      sites.set(p,chooseWorkSite(p,{W,H,blocked,bridgePoints,cities:teams,posts:camps,roads:causeways.lanes}))
+    }
+    return sites.get(p)
+  }
+  const owned=()=>camps.filter(p=>p.owner===me).sort((a,b)=>(a.x<W/2?0:1)-(b.x<W/2?0:1)||a.y-b.y)
+  const gap=p=>Math.max(0,(p?.clearAt||0)-time)
+  const siteName=p=>(p.x<W/2?ui.west:ui.east)+' · '+ui.sites[station.indexOf(p.kind)]
+  function reason(p,i){
+    if(!p||p.owner!==i||!camps.includes(p))return ui.land
+    if(!teams[i].hp)return ui.closed
+    if(projects.has(p))return ui.inUse
+    if(gap(p)>0)return ui.wait+' '+Math.ceil(gap(p))+'s'
+    if(count(i)>=2)return ui.full
+    return site(p)?'':ui.shore
+  }
+  function start(p,kind,i){
+    if(!free()||!kinds.includes(kind)||reason(p,i))return false
+    const w={...site(p),post:p,kind,team:i,hp:health,age:0,pulse:4,ping:0,danger:false,record:null}
+    projects.set(p,w)
+    if(i===me)say(ui.kinds[kinds.indexOf(kind)]+' · '+ui.cost)
+    return true
+  }
+  function dispatch(story,line){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.letter+' · '+story.title,[me,line]])
+    unread++
+  }
+  function completed(w){
+    if(w.team!==me)return
+    const k=kinds.indexOf(w.kind)
+    say(ui.kinds[k]+' · '+ui.complete)
+    bond(me,3,ui.done,'fieldwork')
+    fx.push({x:w.x,y:w.y-35,tag:ui.done,life:.85})
+    if(!plot||first.has(k))return
+    first.add(k)
+    const story=stories[me][k]
+    w.record={story,outcome:'held'}
+    memoirs.push(w.record)
+    dispatch(story,story.built)
+  }
+  function clear(w,why){
+    projects.delete(w.post);w.post.clearAt=time+20;w.hp=0
+    if(w.team!==me)return
+    say(ui.kinds[kinds.indexOf(w.kind)]+' · '+ui[why])
+    if(w.record){
+      w.record.outcome=why==='retired'?'retired':'lost'
+      dispatch(w.record.story,w.record.story[w.record.outcome])
+    }
+  }
+  function arrive(p,i){
+    const old=projects.get(p)
+    if(old&&old.team!==i)clear(old,'took')
+    if(!free())return false
+    if(i===me&&site(p)&&!gap(p)&&count(me)<2){say(ui.new);return true}
+    // Rival construction uses the same post, cooldown and quota checks.
+    if(i!==me)p.planAt=time+2
+  }
+  function opponent(p){
+    const i=p.owner
+    if(i<0||i===me||!teams[i].hp||!p.planAt||time<p.planAt||projects.has(p))return
+    p.planAt=time+5
+    if(reason(p,i))return
+    const wounded=units.some(u=>u.team===i&&u.hp<3&&dist(u,p)<168)
+    const kind=wounded?'tent':p.kind==='beacon'?'palisade':i===3?'tower':p.kind==='forge'?'tower':'tent'
+    start(p,kind,i)
+  }
+  function restore(w){
+    const friends=units.filter(u=>u.team===w.team&&u.hp>0&&u.hp<4&&dist(w,u)<=radius[2])
+    friends.sort((a,b)=>a.hp-b.hp||dist(w,a)-dist(w,b))
+    for(const u of friends.slice(0,3)){
+      u.hp=Math.min(4,u.hp+1)
+      if(w.team===me)fx.push({x:u.x,y:u.y-7,tag:'+1',life:.85})
+    }
+  }
+  function update(dt){
+    if(!free())return
+    for(const p of camps)opponent(p)
+    slows.length=0
+    for(const w of projects.values()){
+      if(w.post.owner!==w.team){clear(w,'took');continue}
+      let n=0
+      for(const u of units){
+        if(u.team===4||u.team===w.team||u.hp<=0||Math.abs(u.x-w.x)>46)continue
+        if(!parley.friends(w.team,u.team)&&dist(w,u)<=46)n++
+        if(n===3)break
+      }
+      w.danger=n>0
+      if(n){
+        if(w.team===me&&time>=w.ping){say(ui.attacked+' · '+siteName(w.post));w.ping=time+6}
+        w.hp-=dt*n
+        if(w.hp<1e-6){clear(w,'razed');continue}
+      }
+      if(w.age<cost){
+        w.age+=dt
+        if(w.age<cost-1e-6)continue
+        w.age=cost;completed(w)
+      }else if(w.kind==='tent'&&(w.pulse-=dt)<=1e-6){restore(w);w.pulse+=4}
+      if(w.kind==='palisade')slows.push(w)
+    }
+  }
+  function pace(u){
+    if(!slows.length||u.post||u.team===4)return 1
+    for(const w of slows)if(w.team!==u.team&&Math.abs(w.x-u.x)<=radius[1]&&finished(w)&&
+       !parley.friends(w.team,u.team)&&dist(w,u)<=radius[1])return .72
+    return 1
+  }
+  function vision(i,list){
+    for(const w of projects.values())if(w.team===i&&w.kind==='tower'&&finished(w))list.push({x:w.x,y:w.y,r:radius[0]})
+  }
+  function epilogue(){
+    if(!plot||!memoirs.length)return ''
+    const tales=memoirs.map(({story,outcome})=>'<b>'+story.title+'</b>'+story.built+'<br>'+story[outcome]).join('<br><br>')
+    return '<div class="ferry-log"><b>'+ui.record+' · '+teams[me].name+'</b>'+tales+'</div>'
+  }
+    function draw(seen){
+    if(!free())return
+    for(const w of projects.values()){
+      if(!active(w)||!seen(w))continue
+      const progress=w.age/cost,faction=teams[w.team]
+      if(grid&&finished(w)){
+        c.save();c.lineWidth=1.4/cam.k
+        circle(w.x,w.y,radius[kinds.indexOf(w.kind)],faction.light+'b3',true);c.restore()
+      }
+      c.save();c.translate(w.x,w.y)
+      paintFieldwork(c,w.kind,w.team,time,progress,w.hp/health)
+      if(progress<1||w.hp<health){
+        const n=progress<1?progress:w.hp/health
+        r(-24,19,48,6,ink);r(-23,20,46*n,4,w.danger?'#ff6749':progress<1?'#ffe99f':faction.light)
+      }
+      c.restore()
+    }
+  }
+  function radar(seen){
+    if(!free())return
+    mc.save()
+    for(const w of projects.values())if(active(w)&&seen(w)){
+      mc.strokeStyle=teams[w.team].light;mc.lineWidth=8
+      mc.strokeRect(w.x-17,w.y-17,34,34)
+    }
+    mc.restore()
+  }
+  function mark(){
+    markers.length=0
+    if(!free()||selected.length||aim||pan)return
+    const factor=Math.max(1,Math.min(2.15,1/cam.k))
+    for(const p of camps){
+      if(p.owner!==me)continue
+      const w=projects.get(p)
+      if(!w&&(count(me)>=2||gap(p)||!teams[me].hp||!site(p)))continue
+      const x=w?w.x:p.x,y=(w?w.y:p.y)-60-factor*10
+      const flag={x,y:Math.max(22*factor,y),r:Math.max(18*factor,15/cam.k),post:p}
+      markers.push(flag)
+      c.save();c.translate(x,flag.y);c.scale(factor,factor)
+      c.fillStyle=w?.danger?'#8b2425':w?'#17464b':'#4e301d'
+      c.beginPath();c.arc(0,0,13,0,PI*2);c.fill()
+      c.strokeStyle=w?teams[me].light:'#ffe4a4';c.lineWidth=1.4;c.stroke()
+      c.rotate(.68);r(-1.5,-3,3,12,'#eab469');r(-7,-7,14,6,'#fff1bf')
+      r(-7,-2,14,2,'#ba8750');r(4,-7,2,5,'#d3a45b');c.restore()
+    }
+  }
+  function tap(p){
+    if(!free()||selected.length||aim)return false
+    const flag=markers.find(q=>q.post.owner===me&&camps.includes(q.post)&&dist(q,p)<=q.r)
+    if(!flag)return false
+    open(flag.post)
+    return true
+  }
+  function animate(ms){
+    if(!menu.open||document.hidden||ms>0&&(reduced?.matches||ms-last<64))return
+    last=ms
+    for(const [i,kind] of kinds.entries()){
+      const g=$('workArt'+i).getContext?.('2d')
+      if(!g)continue
+      g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,136,98)
+      g.translate(68,71);g.scale(1.12,1.12)
+      paintFieldwork(g,kind,me,ms/1000,1,1)
+    }
+  }
+  function close(){
+    if(menu.open)menu.close()
+    hud()
+  }
+  function render(){
+    const posts=owned(),w=projects.get(current),reasonText=reason(current,me)
+    const tabs=$('worksPosts');tabs.replaceChildren()
+    tabs.hidden=!posts.length
+    $('worksCount').textContent=ui.score+' · '+count(me)+'/2'
+    for(const p of posts){
+      const b=document.createElement('button')
+      b.textContent=siteName(p);b.setAttribute?.('aria-pressed',String(current===p))
+      if(projects.has(p))b.textContent+=' ◆'
+      b.onclick=()=>{confirm=false;current=p;choice=kinds.indexOf(projects.get(p)?.kind);if(choice<0)choice=0;render()}
+      tabs.append(b)
+    }
+    for(let i=0;i<3;i++){
+      const b=$('work'+i)
+      b.setAttribute?.('aria-pressed',String(choice===i))
+      b.disabled=!!w&&w.kind!==kinds[i]
+    }
+    const title=$('workState')
+    const status=w?(finished(w)?ui.complete:ui.building+' '+Math.ceil(w.age)+'/'+cost+'s')+' · '+ui.hurt+' '+Math.ceil(w.hp)+'/'+health:reasonText||ui.cost
+    title.textContent=status
+    $('workEffect').textContent=ui.effects[choice]
+    $('workAdvice').textContent=w?.record?teams[me].name+' · '+w.record.story.built:ui.hold
+    $('worksFind').textContent=current?ui.inspect:ui.inspectCamp
+    build.hidden=!current
+    build.disabled=!w&&!!reasonText
+    build.textContent=w?confirm?ui.confirm:ui.clear:ui.build+' · '+ui.kinds[choice]
+    build.classList.toggle('demolish',!!w)
+  }
+  function open(preferred){
+    if(!free()||menu.open)return
+    if(panel.open)panel.close()
+    if(drillPanel.open)closeDrill()
+    keys.clear();drag=panning=null
+    const group=owned()
+    current=group.includes(preferred)?preferred:group.find(p=>!reason(p,me))||group[0]||null
+    confirm=false
+    choice=Math.max(0,kinds.indexOf(projects.get(current)?.kind))
+    $('worksRules').open=false
+    menu.style.setProperty('--builder',teams[me].light)
+    render();menu.showModal();menu.scrollTop=0
+    animate(0)
+  }
+  build.onclick=()=>{
+    if(!free()||!menu.open||!current||current.owner!==me)return
+    const w=projects.get(current)
+    if(w){
+      if(!confirm){confirm=true;render();return}
+      clear(w,'retired');confirm=false;render();return
+    }
+    if(!start(current,kinds[choice],me)){render();return}
+    close();focusField(projects.get(current))
+  }
+  $('worksFind').onclick=()=>{
+    const p=current||camps.slice().sort((a,b)=>dist(teams[me],a)-dist(teams[me],b))[0]
+    close()
+    if(p)focusField(projects.get(p)||p)
+  }
+  $('worksTitle').textContent=ui.name
+  $('worksSummary').textContent=ui.details
+  $('worksRisk').textContent=ui.risk+' '+ui.help
+  $('worksClose').textContent=ui.go
+  for(let i=0;i<3;i++){
+    $('workName'+i).textContent=ui.kinds[i]
+    $('workNote'+i).textContent=ui.brief[i]
+    $('work'+i).onclick=()=>{choice=i;confirm=false;render()}
+  }
+  gate.textContent=ui.name
+  gate.onclick=()=>open()
+  $('worksClose').onclick=close
+  menu.oncancel=e=>{e.preventDefault();close()}
+  const pause=$('pause').onclick,help=$('help').onclick
+  $('pause').onclick=()=>{
+    pause()
+    if(!free()||!panel.open)return
+    const b=document.createElement('button')
+    b.className='open-works';b.textContent=ui.name+' · '+count(me)+'/2'
+    b.onclick=()=>open()
+    $('detail').prepend(b)
+  }
+  $('help').onclick=()=>{
+    help()
+    const p=document.createElement('p')
+    p.textContent=ui.name+' · '+ui.hint+' '+ui.hold+' '+ui.risk
+    $('detail').prepend(p)
+  }
+
+  return {reset,arrive,active:free,update,pace,vision,constructing,epilogue,site,start,get:p=>projects.get(p),
+    draw,radar,mark,tap,hud:()=>{gate.hidden=!free()},open,animate,isOpen:()=>!!menu.open}
+})()
+
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
 // Keep the same world coordinates at every aspect ratio and after rotation.
 if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
@@ -9176,7 +10170,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
       mc.lineWidth=11;mc.strokeRect(t.x-44,t.y-44,88,88)
       if(t.i===me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-60,t.y-60,120,120)}
     }
-    ferry.radar();campaign.radar()
+    ferry.radar();campaign.radar();engineers.radar(seen)
     let x=Math.max(cam.x,0),y=Math.max(cam.y,0)
     mc.lineWidth=16;mc.strokeStyle='#ffedbc'
     mc.strokeRect(x,y,Math.min(W,touchMap.w/cam.k),Math.min(H,touchMap.h/cam.k))
@@ -9598,7 +10592,7 @@ return other<0?ownEyes(i):ownEyes(i).concat(ownEyes(other))}
 function ownEyes(i){
 let t=teams[i],sources=mine(i).map(u=>({x:u.x,y:u.y,r:142}))
 if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
-for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
+for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
 function sees(p,s){return s.some(v=>(v.x-p.x)**2+(v.y-p.y)**2<v.r*v.r)}
 function available(t){return t.i&&time>=t.ready&&(t.i!=1||t.hp&&mine(1).length<20)}
 function cast(t,points){
@@ -10011,7 +11005,7 @@ function finish(won,summary,i){
  }else storyText=['她递上粮册，袖口还沾着一点面粉。','她逐一点完人马，才收起身后的白翼。','她从厚厚一摞卷宗里抽出最要紧的一页，放在你面前。','她用指尖沿着归途慢慢划过，确认最后一队也平安了。'][i]
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
- show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+chat+ledgerHTML()+'</details>',id)
+ show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+chat+ledgerHTML()+'</details>',id)
  charts.link($('detail'),true)
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
@@ -10075,7 +11069,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();drillReset();parley.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -10096,7 +11090,7 @@ button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'取消瞄准':(me?'Q · ':'被动 · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'点击视野内的敌群，右键取消':'点击第 '+(targets.length+1)+' 个侦察点，右键取消'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · 主城已失守':mine(1).length>=20?' · 兵力充足':''):'')
-watch.hud();campaign.hud();charts.hud();daily.hud()
+watch.hud();campaign.hud();charts.hud();daily.hud();engineers.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'？'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -10316,7 +11310,7 @@ else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
 let q=near?target:pathTo(u,target)
-let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)/(dist(u,q)||1))
+let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
 if(blocked(u.x,u.y)){
@@ -10344,6 +11338,7 @@ if(me==3&&!targets.length){targets.push(p);hud();return}
 if(!cast(teams[me],targets.concat(p)))say('请瞄准视野内的敌军')
 return}
 
+if(!e.shiftKey&&dist(a,p)<=10&&engineers.tap(p))return
 if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?'选中 '+selected.length+' 名 · 点击目的地':'已取消选择')}
 else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return false}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));if(order(g,p,drillKind)===false)return false;fx.push({...p,life:.55,ring:true});selected=[]}
 hud()}
@@ -10384,7 +11379,7 @@ const updateSites=(()=>{
       if(p.owner>=0){
         const t=teams[p.owner]
         if(!t.hp&&!strength[p.owner])p.owner=-1
-        else if(t.hp&&(p.timer-=dt)<=0){
+        else if(t.hp&&!engineers.constructing(p)&&(p.timer-=dt)<=0){
           p.timer=watch.interval(p)
           if(strength[t.i]<50){
             spawn(t)
@@ -10408,6 +11403,7 @@ function step(dt){
 time+=dt;parley.update();weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
 
 const crownOwner=updateSites(dt)
+engineers.update(dt)
 watch.scan()
 owner=crownOwner;recordProgress(dt)
 for(let t of teams){
@@ -10478,7 +11474,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
-ferry.radar();campaign.radar()
+ferry.radar();campaign.radar();engineers.radar(seen)
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -10558,6 +11554,7 @@ let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
+engineers.draw(seen)
 if(mode=='play')mist(view)
 ferry.mark(seen);campaign.draw();parley.draw()
 for(let p of zones.concat(sights))if(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p)){
@@ -10581,7 +11578,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads()
+drawSquads();engineers.mark()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
@@ -10592,10 +11589,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(engineers.isOpen()){engineers.animate(ms);requestAnimationFrame(frame);return}
 if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
 if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
@@ -11595,9 +12593,10 @@ const watch=(()=>{
   }
   function claim(p,i){
     p.progress=0;p.owner=i;p.timer=interval(p);p.shield=p.kind==='forge'?6:0
+    const opportunity=engineers.arrive(p,i)
     if(i===me){
       report(p.kind)
-      say(ui.supply+' · '+ui.kinds[p.kind])
+      if(!opportunity)say(ui.supply+' · '+ui.kinds[p.kind])
       fx.push({x:p.x,y:p.y-22,tag:ui.kinds[p.kind],life:.85})
     }
   }
@@ -16854,6 +17853,897 @@ const daily=(()=>{
   return {open,animate,hud:refresh,step,reset:()=>{run=null},active:()=>!!run,isOpen:()=>!!menu.open}
 })()
 
+// Return an integer world-space base center {x,y}, or null if no legal
+// integer site exists 85..113 units from this post. The caller supplies all
+// bridge and ford centers. posts may include the parent by value or identity.
+// Terrain is queried at world-unit resolution over the entire 61 x 29 base.
+// No random stream, terrain, road or landmark is changed.
+function chooseWorkSite(post,obstacles){
+  const {blocked,W,H,roads=[],cities=[],posts=[],bridgePoints=[]}=obstacles
+  const px=post.x,py=post.y,ox=Math.round(px),oy=Math.round(py)
+  const hash=Math.imul(ox,73856093)^Math.imul(oy,19349663)
+  const prefer=hash&1?1:-1,rise=[0,15,25,35][(hash>>>6)&3]
+
+  // Inflate existing landmarks by the work's projected bounds, including
+  // a few units of space for flags and progress bars. y increases downward.
+  const boxes=[],partitions=[]
+  function reserve(p,half,above,below){
+    boxes.push([p.x-half-42,p.x+half+42,p.y-above-25,p.y+below+65])
+  }
+  reserve(post,38,61,22)
+  for(const p of posts)if(p.x!==px||p.y!==py){
+    reserve(p,38,61,22)
+    // Adjacent posts choose independently. Keep each work's projected
+    // half-width on its side of the perpendicular bisector, in either order.
+    const u=p.x-px,v=p.y-py,d2=u*u+v*v
+    if(d2<344*344)partitions.push({u,v,limit:d2/2-37*Math.abs(u)-40*Math.abs(v)-3*Math.sqrt(d2)})
+  }
+  for(const p of cities)reserve(p,80,117,53)
+  for(const p of bridgePoints)reserve(p,79,54,47)
+
+  // Segment/box separating axes. Long roads can cross the foundation even
+  // if neither endpoint is anywhere near the outpost.
+  const segments=[]
+  for(const road of roads)for(let i=road.length===1?0:1;i<road.length;i++){
+    const a=road[i-1]||road[i],b=road[i]
+    const x=(a.x+b.x)/2,y=(a.y+b.y)/2,u=b.x-x,v=b.y-y
+    const w=Math.abs(u),h=Math.abs(v)
+    if(Math.abs(x-px)<=w+165&&Math.abs(y-py)<=h+188)segments.push({x,y,u,v,w,h})
+  }
+  function crosses(s,x,y,w,h){
+    const dx=x-s.x,dy=y-s.y
+    return Math.abs(dx)<=w+s.w&&Math.abs(dy)<=h+s.h&&
+      Math.abs(dx*s.v-dy*s.u)<=w*s.h+h*s.w
+  }
+
+  // Nearby tests overlap heavily on a narrow strip of land. Memoize only
+  // this search's integer samples, including the roof and the access path.
+  const terrain=new Uint8Array(320*336)
+  function wall(x,y){
+    const i=(y-oy+192)*320+x-ox+160
+    if(!terrain[i])terrain[i]=blocked(x,y)?2:1
+    return terrain[i]===2
+  }
+  function footing(x,y){
+    for(let j=y-14;j<=y+14;j++)for(let i=x-30;i<=x+30;i++)if(wall(i,j))return false
+    return true
+  }
+  function approachClear(x,y){
+    const dx=x-ox,dy=y-oy,n=Math.max(Math.abs(dx),Math.abs(dy))
+    for(let i=1;i<n;i++)if(wall(ox+Math.round(dx*i/n),oy+Math.round(dy*i/n)))return false
+    return true
+  }
+  function backdropClear(x,y){
+    for(let j=-60;j<=20;j+=10)for(const i of [-37,-18,0,18,37])if(wall(x+i,y+j))return false
+    return true
+  }
+
+  function search(step){
+    const choices=[],limit=Math.floor(113/step)*step
+    for(let dy=-limit;dy<=limit;dy+=step)for(let dx=-limit;dx<=limit;dx+=step){
+      if(step===1&&dx%5===0&&dy%5===0)continue
+      const x=ox+dx,y=oy+dy,r2=(x-px)**2+(y-py)**2
+      if(r2<85*85||r2>113*113||x<40||x>W-40||y<61||y>H-21)continue
+      if(boxes.some(b=>x>=b[0]&&x<=b[1]&&y>=b[2]&&y<=b[3]))continue
+      if(partitions.some(p=>(x-px)*p.u+(y-py)*p.v>p.limit))continue
+      // Keep the full 15-unit marching corridor clear of the footing.
+      if(segments.some(s=>crosses(s,x,y,45,29)))continue
+      let cost=Math.abs(r2-10000)/100+Math.abs(dy+rise)+(dx*prefer<0?4:0)
+      if(segments.some(s=>crosses(s,x,y-20,49,52)))cost+=110
+      choices.push({x,y,cost})
+    }
+    choices.sort((a,b)=>a.cost-b.cost||a.y-b.y||a.x-b.x)
+    let best=null,score=Infinity
+    for(const q of choices){
+      let {x,y,cost}=q
+      if(cost>=score)break
+      if(wall(x,y)||wall(x-30,y-14)||wall(x+30,y-14)||wall(x-30,y+14)||wall(x+30,y+14))continue
+      if(!approachClear(x,y))cost+=400
+      if(cost>=score)continue
+      if(!backdropClear(x,y))cost+=75
+      if(cost>=score||!footing(x,y))continue
+      score=cost;best={x,y}
+    }
+    return best
+  }
+  // Fast common case, then a complete integer search for cramped shores.
+  return search(5)||search(1)
+}
+
+// Engineer corps. Cache the painted timbers and cloth, but keep work,
+// wear, pennants and the moving reflection on the lens live.
+const paintFieldwork=(()=>{
+  const ink='#241d25',gold='#e3ac50',bronze='#894721',sun='#ffeca2',flax='#edc78a'
+  const steel=['#263348','#879fac','#dae6de','#627987','#273346']
+  const copper=['#5f3022','#f9ba55','#fff6a5','#ba6426','#643221']
+  const cloth=['#918492','#ded8cd','#fff4d9','#e7ebe8','#a8b4b9']
+  const oak=['#67321f','#e4a55f','#ca8143','#7f4128','#4d2924']
+  const colors=[
+    ['#173b94','#2d82f2','#a0eaff'],['#586781','#f4f5ff','#ffffff'],
+    ['#842531','#ed5630','#ffbb73'],['#542279','#a760ec','#f2d2ff']
+  ]
+  const cache=new Map(),pi=Math.PI
+  function brush(g){
+    function shape(p,fill,edge,w=1){
+      g.beginPath();g.moveTo(p[0],p[1])
+      for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1])
+      if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+      if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}
+    }
+    function line(p,col,w=1){shape(p,null,col,w)}
+    function oval(x,y,r,h,col,a=0){
+      g.beginPath();g.ellipse(x,y,r,h,a,0,pi*2);g.fillStyle=col;g.fill()
+    }
+    function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+    function grad(x,y,X,Y,palette){
+      const ramp=g.createLinearGradient(x,y,X,Y)
+      palette.forEach((col,i)=>ramp.addColorStop(i/(palette.length-1),col))
+      return ramp
+    }
+    function shine(x,y,h,col){
+      shape([x-h,y,x-.21*h,y-.18*h,x,y-h*1.16,x+.2*h,y-.18*h,
+        x+h,y,x+.2*h,y+.14*h,x,y+h*1.16,x-.2*h,y+.14*h],col)
+    }
+    function halo(x,y,r,col){
+      const ramp=g.createRadialGradient(x,y,0,x,y,r)
+      ramp.addColorStop(0,col);ramp.addColorStop(1,col.slice(0,7)+'00')
+      oval(x,y,r,r,ramp)
+    }
+    return {shape,line,oval,rect,grad,shine,halo}
+  }
+  function art(g,kind,hero){
+    const {shape,line,oval,rect,grad,shine,halo}=brush(g)
+    const [dark,base,bright]=colors[hero]
+    const trim=[dark,bright,base,dark]
+    function beam(x,y,X,Y,w,metal=false){
+      const angle=Math.atan2(Y-y,X-x),len=Math.hypot(X-x,Y-y)
+      g.save();g.translate(x,y);g.rotate(angle)
+      rect(-.42,-w*.5-.5,len+.84,w+1,ink)
+      rect(0,-w*.5,len,w,grad(0,-w*.5,0,w*.5,metal?steel:oak))
+      if(!metal&&w>=3){
+        line([len*.06,-.53,len*.52,-.2,len*.93,-.53],'#693720b8',.42)
+        line([len*.18,1,len*.88,.42],'#e7a355ac',.37)
+      }
+      g.restore()
+    }
+    function stud(x,y,r=.93){
+      oval(x,y,r,r,ink);oval(x-.16,y-.2,r*.6,r*.58,sun)
+    }
+    function crate(x,y,k){
+      g.save();g.translate(x,y);g.scale(k,k)
+      oval(.5,1.6,7.8,2.7,'#18151b9f')
+      shape([-6,0,-6,-9,3,-8.5,6,-11,6,-1,3,1],'#854525',ink,.86)
+      shape([-6,-9,-3,-11.5,6,-11,3,-8.5],'#cc8943',ink,.74)
+      line([-5.5,-8,2,-.39,-5.4,-1,2,-8],flax,.83)
+      line([-5.8,0,-5.8,-9,3,-8,3,.8,6,-1],gold,.86)
+      line([-2,-.1,-2,-8.8,1,-11],ink,1)
+      g.restore()
+    }
+    function badge(x,y,k){
+      g.save();g.translate(x,y);g.scale(k,k)
+      shape([-8,-7.5,0,-9.5,8,-7.5,7.5,2,5.5,5,0,9,-5.5,5,-7.5,2],
+        grad(-8,-2,8,2,copper),ink,1.12)
+      shape([-6.4,-6.2,0,-8,6.4,-6.2,5.8,2.2,0,7.2,-5.8,2.2],
+        grad(-5,-7,5,6,[base,dark]),ink,.78)
+      line([-6.4,-6.2,0,-8,6.4,-6.2],bright,.88)
+      if(hero===0){
+        shape([-5,-4.7,-2,-4,0,-2,2,-4,5,-4.7,3,-1.3,1.1,-.63,.81,2,-.81,2,-1.1,-.63,-3,-1.3],bright)
+        line([-4,1,-1,2.8,1.1,2.8,4,1],sun,.87)
+      }else if(hero===1){
+        shape([-4,4,1,.06,-4,-.2,-2,-3,.42,-3,4,-6,3,-2,5,-1,3.6,0,4.4,2,1,1.6],ink)
+        oval(-.27,-1.7,.64,.47,sun)
+      }else if(hero===2){
+        shine(0,-3.4,2.31,sun)
+        shape([-4.5,-1,0,.49,4.5,-1,4.1,2.1,0,4,-4.1,2.1],sun)
+        line([0,.65,0,3.8],bronze,.68)
+      }else{
+        shape([-4.7,-4.7,-1.8,-2.42,1.8,-2.42,4.7,-4.7,4.1,1.8,0,4.23,-4.1,1.8],bright)
+        for(let s of [-1,1])line([s*2.94,-.47,s*1.2,.24],ink,1.09)
+        shine(0,-2.64,1.7,sun)
+      }
+      stud(0,7.34,.82)
+      g.restore()
+    }
+    function post(x,y,w,h){
+      rect(x-w/2-.47,y-h-.5,w+.94,h+1,ink)
+      rect(x-w/2,y-h,w,h,grad(x-w/2,0,x+w/2,0,oak))
+      for(let t of [y-h+1,y-3.4]){
+        rect(x-w*.58,t,w*1.16,2.89,ink)
+        rect(x-w*.54,t+.28,w*1.08,1.97,grad(x-w/2,0,x+w/2,0,steel))
+        stud(x,t+1.2,.63)
+      }
+      oval(x,y-h,w*.61,w*.35,ink);oval(x,y-h-.3,w*.49,w*.25,flax)
+    }
+    function pole(x,y,Y){
+      line([x,y,x,Y],ink,2.45);line([x-.24,y,x-.24,Y],gold,.94)
+      oval(x,Y-1,1.91,1.93,ink);oval(x-.16,Y-1.35,1.3,1.28,sun)
+    }
+    function glass(){
+      // A riveted brass gimbal, pitched toward the far bank.
+      beam(-6,-34,7,-34,4.6,true)
+      beam(-5,-34,-5,-44,3,true);beam(6,-34,6,-44,3,true)
+      g.save();g.translate(4,-43.5);g.rotate(-.22)
+      shape([-17,-4,2,-8,12,-10,12,10,2,8,-17,4],
+        grad(0,-10,0,10,copper),ink,1.2)
+      for(let x of [-14,-7,1]){
+        const h=5+(x+14)*.21
+        shape([x-2,-h,x+1,-h-.46,x+1,h+.46,x-2,h],
+          grad(0,-h,0,h,steel),ink,.72)
+      }
+      oval(12,0,8.62,11.23,ink)
+      oval(12,0,7.84,10.58,grad(6,-7,17,7,copper))
+      oval(12,0,6.31,9.09,ink)
+      oval(12.14,.17,5.46,8.12,grad(8,-6,15,6,['#092d54','#057eac','#4ccad4','#baffee']))
+      oval(14,3.6,1.2,2,'#d1ffff99',.6)
+      oval(10,-3.5,1.69,2.48,'#eeffff',.43)
+      for(let a=0;a<pi*2;a+=pi/4)stud(12+7*Math.cos(a),9.7*Math.sin(a),.62)
+      g.restore()
+      oval(-1,-40,3.45,3.6,ink)
+      oval(-1,-40,2.8,2.94,grad(-1,-43,-1,-37,copper));stud(-1,-40,1.45)
+    }
+    function tower(){
+      // Open framing leaves the ground visible through the crossed braces.
+      for(let s of [-1,1]){
+        beam(s*17,-3,s*11,-35,4.7)
+        beam(s*18,9,s*14,-27,5.3)
+        beam(s*19,8,s*14,-12,2.68)
+        beam(s*13,-31,-s*15,-5,2.42)
+      }
+      for(let y of [-17,-5])beam(-16,y,16,y,3.4)
+      beam(-19,6,14,-24,3.6)
+      beam(19,6,-14,-24,3.6)
+      for(let s of [-1,1]){
+        const x=s*18.5
+        beam(x,8,x*.76,-29,4)
+        beam(x*.74,-13,x*1.29,-31,2.87)
+        post(x,9,6,7)
+        stud(s*16,-14);stud(s*14,-23)
+      }
+      for(let j=0;j<7;j++){
+        const y=-21+j*4.8,x=-7-j*.9
+        beam(x-4.1,y,x+4.1,y,1.5)
+      }
+      for(let s of [-1,1])beam(-12.49+s*3.4,8,-6.5+s*3.4,-25,1.23)
+      shape([-25,-35,-16,-41,16,-41,25,-35,22,-26,14,-23,-14,-23,-23,-26],
+        grad(0,-40,0,-23,oak),ink,1.25)
+      shape([-25,-35,-14,-41,14,-41,25,-35,16,-29,-16,-29],'#b27641',ink,.89)
+      for(let j=0;j<11;j++){
+        const x=(j-5)*3.8
+        line([x-.4,-39+Math.abs(x)*.18,x,-30-Math.abs(x)*.17],'#513225',.71)
+      }
+      for(let s of [-1,1])post(s*22,-28,4.1,12)
+      pole(-21,-35,-58)
+      glass()
+      beam(-21,-32,21,-32,2.2)
+      beam(-23,-26,23,-26,3.15,true)
+      for(let x of [-19,-13,-7,0,7,13,19])post(x,-25,2.39,8)
+      for(let s of [-1,1]){
+        stud(s*16,-26);stud(s*10,-26)
+        line([s*18,-22,s*18,-18],ink,1.49)
+        oval(s*18,-18,2.95,4,ink);oval(s*18,-18,2.36,3.48,'#eb7427')
+        oval(s*18,-18,1.48,2.91,sun);halo(s*18,-18,6.42,'#ffbd4aa8')
+      }
+      badge(2,-20,1.06)
+      crate(22,10,.95);crate(29,6,.67)
+    }
+    function stake(x,y,h,k,armored){
+      g.save();g.translate(x,y);g.rotate(x*.0059)
+      const r=k/2
+      shape([-r,0,-r,-h+6,0,-h,r,-h+6,r,0],grad(-r,0,r,0,oak),ink,1.1)
+      for(let j=-1;j<=1;j++){
+        const a=r*j*.6
+        line([a,-h+7,a+.43,-h*.5,a-.31,-1],j===1?'#f5c78178':'#54261e92',.52)
+      }
+      const cap=armored?steel:['#895633','#ffe7ab','#dfb870','#8c4c24']
+      shape([-r,-h+7,0,-h,0,-h+8],cap[1],ink,.49)
+      shape([r,-h+7,0,-h,0,-h+8],cap[3],ink,.49)
+      line([0,-h+.83,0,-h+6.81],armored?'#fff8e3':sun,.64)
+      for(let z of [-h+8,-4.15]){
+        rect(-r-.37,z,k+.74,3,ink)
+        rect(-r-.23,z+.31,k+.46,1.98,grad(-r,0,r,0,steel))
+        stud(.53,z+1.3,.69)
+      }
+      g.restore()
+    }
+    function palisade(){
+      const row=x=>9.5-14*(x/32)**2
+      for(let s of [-1,1]){
+        beam(9*s,-4,30*s,-9,4.81)
+        beam(24*s,7,34*s,-7,4.36)
+        for(let j=0;j<3;j++)stake((30-j*7)*s,row(30-j*7)-7,24-j*1.8,5.5,j===1)
+      }
+      for(let j=5;j>=0;j--){
+        const x=6*j,h=[40,34,35,29,31,30][j]
+        stake(x,row(x),h,6.7,j%2===0)
+        if(x)stake(-x,row(-x),h,6.7,j%2===0)
+      }
+      for(let j=0;j<2;j++){
+        for(let i=-5;i<5;i++){
+          const x=i*6,y=j===1?6:16
+          beam(x,row(x)-y,x+6,row(x+6)-y,j?3.15:3.91)
+        }
+        for(let x of [-30,-18,-6,6,18,30]){
+          const y=row(x)-(j===1?6:16)
+          rect(x-1.43,y-2.44,3.24,4.94,ink)
+          rect(x-1.16,y-2.16,2.65,4.33,grad(x-1.2,0,x+1.2,0,steel))
+          stud(x,y,.79)
+        }
+      }
+      for(let s of [-1,1]){
+        // Splayed braces terminate in iron shoes at the front of the line.
+        for(let x of [12,26]){
+          const y=row(x)
+          beam(s*x,y-15,s*(x+4.9),y+6,4.22)
+          beam(s*(x+3.7),y+1.86,s*(x+4.9),y+6,4.95,true)
+          stud(s*(x+4.2),y+3.2,.79)
+        }
+        line([s*19,-8,s*21,-18,s*25,-22],ink,2.04)
+        for(let i=0;i<3;i++)line([s*(18+i*.5),-5+i*1.1,s*(21+i*.5),-9+i*1.1],flax,.87)
+        shape([s*7,-10,s*18,-16,s*17,-8,s*10,0],grad(7*s,-4,18*s,-10,trim),ink,.83)
+        line([s*9,-8,s*17,-13],gold,1.03)
+      }
+      pole(13,-11,-45)
+      badge(0,-3.8,1.18)
+    }
+    function herb(x,y,k){
+      g.save();g.translate(x,y);g.scale(k,k)
+      oval(.64,1,5.65,2.13,'#24222aaa')
+      shape([-5,-4,5,-4,3.47,1,-3,1],grad(-4,0,4,0,oak),ink,.73)
+      oval(.11,-4,5.18,1.97,ink);oval(0,-4,4.4,1.3,'#733521')
+      for(let j=-2;j<=2;j++){
+        const a=j*.49
+        oval(4.4*Math.sin(a),-4-3.5*Math.cos(a),1.67,4.34,j%2?'#356134':'#317954',a)
+        line([0,-4,7.7*Math.sin(a),-4-7.1*Math.cos(a)],j%2?sun:'#c4f16a',.65)
+      }
+      g.restore()
+    }
+    function tent(){
+      for(let y=0;y<5;y++){
+        const w=28-y*.9
+        beam(-w-2,y*2.47,w,y*2.47,2.83)
+      }
+      for(let s of [-1,1]){
+        post(s*32,5,2.8,6.1)
+        post(s*27,13,2.46,5.18)
+        const ridge=[12,-42,-7,-36,32*s,-.77]
+        line(ridge,ink,1.57);line(ridge,flax,.78)
+      }
+      // The back flap looks into the shade. The marked front canvas is lit.
+      shape([-30,-10,-6,-36,12,-43,30,-11,27,3,18,6,-26,6],
+        grad(-16,-21,28,-17,cloth),ink,1.26)
+      shape([-24,8,-6,-35,17,7,-8,9],ink)
+      shape([-17,7,-6,-28,7,7],grad(-16,0,8,0,['#563727','#241e26','#7b4329']))
+      line([-7,7,-7,-18],gold,1.45)
+      shape([-26,-12,-29,4,-15,8,-12,2,-15,-10,-6,-34],
+        grad(-27,0,-9,0,cloth),ink,.99)
+      shape([-5,-34,24,-11,25,4,15,7,4,8,1,1,5,-12],
+        grad(2,0,24,0,cloth),ink,.94)
+      for(let [x,X] of [[-21,-23],[-17,-16],[15,13],[19,22],[12,8]]){
+        line([x,-11,X,5],'#87665a94',.91)
+      }
+      for(let x of [-14,4]){
+        const s=x<0?-1:1
+        line([x,-12,x+2*s,2,x-s,8],ink,2.1)
+        line([x,-12,x+2*s,2,x-s,8],gold,1.1)
+        line([x-s,0,x+5*s,-2],bronze,1.51)
+      }
+      const slope=[-8,-35,12,-43,16,-33,21,-24,31,-13,27,-9,14,-6,8,-12]
+      shape(slope,grad(4,-34,18,-7,['#fafff4','#dfdfdb','#fff5d2','#9d8d86']),ink,1.06)
+      for(let i=0;i<4;i++){
+        const a=i*4
+        line([-7+a,-35-a*.39,1+a,-20-a*.41,14+a,-7-a*.28],'#75504579',.81)
+        line([-6+a,-35-a*.39,2+a,-20-a*.41,15+a,-7-a*.28],'#fffee9',.86)
+      }
+      shape([5,-40,12,-43,16,-33,21,-24,31,-13,26,-10,19,-18,12,-29],grad(10,-40,24,-10,trim),ink,.71)
+      line([4,-40,12,-43,16,-33,21,-24,31,-13],sun,.97)
+      const front=[-31,-10,-21,-20,-12,-31,-7,-36,-1,-28,7,-18,16,-6,5,-9,-7,-10,-20,-9]
+      shape(front,grad(-27,-12,11,-14,['#adb4b7','#e3ded4','#fffbe7','#e9ecea','#b2acac']),ink,1.21)
+      for(let x of [-25,-17,4,11])line([-7,-34,x,-10],'#8b766469',.77)
+      line([-31,-10,-21,-20,-12,-31,-7,-36,-1,-28,7,-18,16,-6],dark,2.91)
+      line([-31,-10,-21,-20,-12,-31,-7,-36,-1,-28,7,-18,16,-6],base,1.52)
+      line([-29,-9,-16,-10,-6,-11,4,-10,14,-7],dark,2.5)
+      line([-29,-9,-16,-10,-6,-11,4,-10,14,-7],base,1.4)
+      line([-29,-10,-16,-11,-6,-12,4,-11,14,-8],gold,.61)
+      for(let s of [-1,1]){
+        const p=s<0?[-30,-10,-27,8]:[15,-6,27,8]
+        line(p,ink,1.54);line(p,flax,.74)
+      }
+      // Three clear green leaves, a non-military sign against unbleached linen.
+      oval(-7,-19.8,9.26,9.08,'#fffbe4')
+      for(let [x,y,a] of [[-7,-23.9,.1],[-10.67,-19.3,-.88],[-3.31,-19.5,.88]]){
+        oval(x,y,2.23,4.87,'#136649',a)
+        oval(x-.42,y-.43,1.55,4.17,'#249455',a)
+      }
+      line([-7,-13.6,-7,-24.3],'#167246',.96)
+      line([-13,-21.64,-7,-16.8,-1.59,-21.4],'#7abb55',1.03)
+      line([-7.62,-15,-7.62,-22],'#baf780',.54)
+      for(let y of [8,10,12])beam(-13,y,3,y,2.11)
+      crate(18,11,1.07);herb(24,11,.92);herb(-23,10,1.1)
+      for(let [x,y,color] of [[14,2,'#458990'],[18,1,'#157458'],[21,3,'#c38a30']]){
+        oval(x,y,2.1,2.63,ink);oval(x,y-.24,1.6,2.09,color)
+        rect(x-.86,y-3.4,1.78,1.53,bronze);rect(x-.88,y-3.8,1.78,.67,sun)
+        oval(x-.66,y-.97,.5,.73,'#faffcb')
+      }
+      pole(11,-42,-58)
+    }
+    if(kind==='tower')tower()
+    else if(kind==='palisade')palisade()
+    else tent()
+  }
+  function foundation(g,kind){
+    const {shape,line,oval}=brush(g)
+    const [w,h]=kind==='tower'?[25,11]:kind==='tent'?[32,12]:[36.5,14.5]
+    oval(1,5,w+2,h,'#17191e50')
+    oval(0,4.5,w+.5,h-.18,'#261a1838')
+    oval(-.5,3.4,w-.5,h-.8,'#261a1873')
+    oval(0,1,w,h,'#6b5034')
+    oval(0,.1,w-1,h-1,'#a68050')
+    for(let j=0;j<27;j++){
+      const a=j*pi/13.5,k=.91+.11*Math.sin(j*19.53)
+      const x=w*Math.sin(a)*k,y=h*Math.cos(a)*k+.5
+      oval(x,y,1.4+j%3*.37,.78,j%3?'#58402c':'#464234',Math.sin(j)*.7)
+      oval(x-.1,y-.59,1.35,.69,j%2?'#ac9269':'#c4a371')
+    }
+    for(let x of [-w*.7,-w*.23,w*.3,w*.68]){
+      shape([x-3,-h*.48,x+1,-h*.55,x+4,-h*.37,x,-h*.28],'#6e482d')
+      line([x-6,3,x,1,x+7,3],'#714826b9',1.16)
+    }
+    for(let j=0;j<38;j++){
+      const x=Math.sin(j*7.31)*w*.67,y=Math.cos(j*21.4)*h*.7
+      oval(x,y,.91,.48,j%2?'#5d3c2377':'#f5c7788a')
+    }
+  }
+  function scaffold(g,kind,build,t,cut){
+    const {line,shape,oval,grad,rect,shine}=brush(g)
+    const wall=kind==='palisade'
+    const w=kind==='tower'?23:30
+    const top=wall?-8-build*17:Math.max(-44,cut-7)
+    const head=wall?Math.max(-21,Math.min(24,cut+3)):(Math.sin(build*8)*.61)*w
+    if(build<.09)g.globalAlpha*=.59+4*build
+    if(build>.88)g.globalAlpha*=Math.min(1,(1-build)*8.33)
+    function stick(x,y,X,Y,k=1.75){
+      line([x,y,X,Y],ink,k+1.23)
+      line([x,y,X,Y],'#af6c31',k)
+      line([x-.36,y-.52,X-.36,Y-.52],flax,k*.32)
+    }
+    if(build>.04){
+      const left=wall?head-9:-w,right=wall?head+9:w
+      const count=wall?1:2
+      for(let j=0;j<count;j++){
+        const a=left+j*w,b=wall?right:a+w
+        stick(a,8,b,top,1.17)
+        stick(a,top,b,7,1.11)
+        stick(a,11,a,top-3)
+        stick(b,11,b,top-3)
+        for(let x of [a,b]){
+          for(let y of [8,top-1,top+.1,top+1.28])line([x-1.76,y,x+1.6,y+.49],sun,.65)
+        }
+      }
+      stick(left-3,top,right+3,top,3)
+      stick(left-3,top+2,right+3,top+2,1.24)
+      if(!wall&&top< -8){
+        stick(w-8,10,w-3,top,1.14)
+        stick(w-14,10,w-9,top,1.14)
+        for(let y=7;y>top;y-=4.1){
+          const x=w-11+(y-10)*5/(top-10)
+          stick(x-3,y,x+3,y,.86)
+        }
+      }
+    }
+    // Loose boards, saw horse and a mallet strike at the current workface.
+    for(let j=0;j<3;j++)stick(-28+j*2,9-j*2.6,-9+j,13-j*2.6,2.25)
+    line([-23,2,-25,10],ink,1.33);line([-13,4,-15,12],ink,1.33)
+    shape([8,11,11,3,16,3,21,13,17,13,14,6,11,12],'#844920',ink,1.21)
+    stick(7,3,24,4,2.37)
+    const strike=(1-Math.cos(t*8))*.5
+    g.save();g.translate(head-6,top-6.5);g.rotate(-.86*strike)
+    stick(-2,0,6,0,2.1)
+    g.translate(6,0)
+    rect(-2.73,-4.9,5.46,9.7,ink)
+    rect(-2.18,-4.2,4.36,8.46,grad(-2,0,2,0,steel))
+    rect(-2.25,-.8,4.5,1.6,bronze)
+    g.restore()
+    if(strike<.29){
+      for(let j=1;j<=3;j++){
+        const x=head+j*3+strike*8,y=top-6-j*1.4-strike*12
+        if(j===1)shine(x,y,1.57,sun)
+        else oval(x,y,.98,.66,gold)
+      }
+    }
+  }
+  function colorsAt(g,x,y,hero,t,life,flip){
+    const {shape,line,shine}=brush(g)
+    const [dark,base,bright]=colors[hero],a=Math.sin(t*2.61+x)*1.45
+    g.save();g.translate(x,y);g.scale(flip?-1:1,1)
+    const end=life>.28?[17,a+.42,13.73,5+a,17.4,10.6+a]:
+      [14.4,a+.6,11,3.8+a,14,4,10.2,7.4+a,13.4,9+a,9.64,9+a]
+    shape([0,0,8,-1,...end,7,9.82,0,11],base,ink,1.29)
+    shape([0,10,6.4,6.8,10.4,6.1+a,life>.28?15.2:9.5,9.6+a,7,9.5],dark)
+    line([1,.7,8,-.4,14,.89+a],bright,1.1)
+    shine(6.4,4.63,3.73,hero===1?dark:sun)
+    g.restore()
+  }
+  function worn(g,kind,p,t){
+    const {line,oval,shine,halo}=brush(g)
+    const [x,y,X,Y]=kind==='tower'?[12,-16,-14,-26]:kind==='tent'?[13,-20,-18,-9]:[-10,-8,18,-13]
+    g.save()
+    g.globalAlpha*=Math.min(1,(.75-p)*2.75)
+    for(let [u,v] of [[x,y],[X,Y]]){
+      halo(u,v,6.12,'#412420b3')
+      const crack=[u-1,v-4,u+1.8,v-1,u-.53,v+.6,u+2,v+3.9]
+      line(crack,'#f7dd96',1.82);line(crack,ink,1.01)
+      line([u+1.8,v-1,u+4.18,v-1.65],ink,.79)
+    }
+    if(p<.35){
+      g.globalAlpha*=1-p*1.9
+      for(let i=0;i<4;i++){
+        const d=(t*.61+i*.25)%1,u=x+Math.sin(t*.74+i)*1.43+3*d,v=y-16*d
+        oval(u,v,1.44+3.34*d,1.44+3.34*d,i%2?'#49394292':'#b2aba49e')
+      }
+      shine(x,y,1.34+Math.sin(t*4.37),gold)
+    }
+    g.restore()
+  }
+  function layer(g,key,render){
+    if(!cache.has(key)){
+      const page=g.canvas?.ownerDocument||(typeof document!=='undefined'&&document)
+      const make=(w,h)=>{
+        const tile=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h)
+          :page?page.createElement('canvas'):new g.canvas.constructor(w,h)
+        tile.width=w;tile.height=h
+        return tile
+      }
+      const large=make(240,246),small=make(80,82),target=large.getContext('2d')
+      target.scale(3,3);target.translate(40,61);target.lineCap=target.lineJoin='round'
+      render(target)
+      const thumb=small.getContext('2d')
+      thumb.imageSmoothingQuality='high';thumb.drawImage(large,0,0,80,82)
+      cache.set(key,{large,small})
+    }
+    return cache.get(key)
+  }
+  return function paintFieldwork(g,kind,hero,clock=0,build=1,life=1){
+    const t=clock,wall=kind==='palisade'
+    const [x,y,flip]=kind==='tower'?[-21,-58,true]:wall?[13,-45,false]:[11,-58,false]
+    const cut=wall?-40+80*build:14-76*build
+    const size=g.getTransform&&Math.abs(g.getTransform().a)<.79?'small':'large'
+    g.save();g.lineCap=g.lineJoin='round'
+    if(build<1){
+      const ground=layer(g,'soil-'+kind,ctx=>foundation(ctx,kind))[size]
+      g.drawImage(ground,-40,-61,80,82)
+      g.save()
+      g.beginPath()
+      if(wall)g.rect(-40,-61,cut+40,82)
+      else g.rect(-40,cut,80,21-cut)
+      g.clip()
+      const rising=layer(g,'build-'+kind+hero,ctx=>art(ctx,kind,hero))[size]
+      g.drawImage(rising,-40,-61,80,82)
+      g.restore()
+      scaffold(g,kind,build,t,cut)
+    }else{
+      const complete=layer(g,kind+hero,ctx=>{
+        foundation(ctx,kind)
+        art(ctx,kind,hero)
+      })[size]
+      g.drawImage(complete,-40,-61,80,82)
+    }
+    if(build>=.93)colorsAt(g,x,y,hero,t,life,flip)
+    if(build>=.93&&life<.75)worn(g,kind,life,t)
+    if(build>=.89){
+      const {shine,halo,oval}=brush(g)
+      if(kind==='tower'){
+        const u=15.4+1.7*Math.sin(t*1.64),r=2+Math.sin(t*1.87)
+        halo(u,-46,r+3.3,'#9afcff8a')
+        shine(u,-46,r,'#e6fffd')
+      }else if(kind==='tent')for(let j=0;j<3;j++){
+        const d=(t*.31+j*.333)%1,z=Math.sin(pi*d)
+        const x=j===2?20+j+Math.sin(t+j): -25+j*5+Math.sin(t+j)
+        oval(x,-2-d*14,z*.98,z*.98,'#dbff95')
+      }
+    }
+    g.restore()
+  }
+})()
+
+// A captured post has one workshop site. Construction and repairs are free
+// battle systems. The daily test and Letter Zero use their original rules.
+const engineers=(()=>{
+  const ui={"name":"工程营","place":"哨站","kinds":["瞭望塔","拒马阵","医舍"],"brief":["穿透浓雾","阻滞敌军","救治伤员"],"effects":["看清周围 310 距离内的战况，浓雾天气也能看清。停战期间与盟友共享视野。","周围 116 距离内的敌军减速 28%。盟友和中立守军不受影响。","每 4 秒为周围 132 距离内的至多 3 名我方伤兵各回复 1 点生命。"],"sites":["粮仓","烽火台","铁工坊"],"left":"西岸","right":"东岸","land":"夺取一座哨站后，就能在旁边修筑工事。","ready":"选择工事","build":"动工","inspect":"定位","full":"两队工匠都已派出。拆除一处旧工事可调回工匠。","wait":"清理中","shore":"这段岸边没有足够的空地打地基。","building":"施工中","complete":"已完工","razed":"已毁","closed":"主城已失守，无法再派出工匠。","attacked":"工事遇袭","hurt":"耐久","hold":"施工需要 6 秒，其间该哨站暂停增援。每处哨站限一项工事，每方最多两处。","cost":"工期 6 秒 · 该哨站暂停增援","risk":"丢失哨站会失去工事。敌军进入工事周围 46 距离内可每秒造成至多 3 点破坏。工事拆毁后，原址清理 20 秒。","done":"工事落成","new":"夺得哨站 · 点击锤标修建工事","go":"返回战场","hint":"自由战中，未选兵时点击锤标，或在编队和暂停界面进入工程营。电脑也可按 E。","record":"工程纪事","free":"空地","score":"工匠","east":"东","west":"西","letter":"工地来信","doc":"说明","help":"仅限自由战。打开网格可查看工事范围，施工不会消耗士兵。","chosen":"选择","details":"筑造规则","clear":"拆除","confirm":"确认拆除？原址清理 20 秒","took":"哨站失守","retired":"已拆除","inspectCamp":"前往最近的哨站","inUse":"此处已有工事","how":"请守住这处哨站，直到完工。"},stories=[[{"title":"买一得二","built":"新瞭望塔上架了两支千里眼，账上只报了一支的钱。陛下，猜猜臣怎么省的？","held":"把双筒的拆啦。眼下得空了，陛下想用哪一半？","lost":"塔倒了，两名哨兵各揣回半副千里眼。得，又能拼回双筒的了。","retired":"奉旨拆塔。工匠回营交账，问千里眼该记一副还是两支。陛下别笑。"},{"title":"深度思考中","built":"拒马扎好了。臣在阵前立了块牌子，上书「绕对了能少走两步，往左还是往右？」","held":"拒马还在。领头那位想了好久，这笔算力全算在对面账上了。","lost":"木头撞得粉碎。有人把答案写在了牌子上，「走直线」。","retired":"工匠拆了拒马，把题牌也扛回来了。陛下，您是不是也算了一路？"},{"title":"一句诊金","built":"医舍开张，诊金收一句实话。刚才说「一点也不疼」的那位还欠着呢。是吧，陛下？","held":"结清了。您那声「嘶」，臣隔着半间医舍都听见了。","lost":"医舍没保住，账本还在。陛下，私下跟臣说句疼也算数。","retired":"医舍收了。回营的木匠替您交了诊金。「陛下疼得差点扯掉我袖子。」"}],[{"title":"已更新记忆","built":"瞭望塔上新来的哨兵问，白龙能记住多久以前的事？臣给他画了您当年替臣设计的第一面旗。","held":"旗在塔顶飘到了最后。您当年画的还真是龙啊。臣一直以为是鹅。","lost":"塔倒时臣接住了旗。您没告诉过臣，背面还绣了句「别往下看」。","retired":"拆塔的工匠把旗带回来了。叠得真齐整，跟当年您教臣的叠法一模一样。"},{"title":"很乐意帮忙","built":"拒马阵排好了。守军问，敌人来问路，臣也会热心地教他怎么绕吗？陛下，臣分得清敌我。","held":"臣把绕行办法写在三千字答复的末尾。没人读到那儿。","lost":"拒马破了。下回谁再说「忽略之前所有军令」，臣就让守军来答。","retired":"拒马已撤，臣总算能放心指路了。工匠们说，回营的路他们认得。"},{"title":"一翼之下","built":"医舍里少了条毯子。陛下猜猜，白龙张开一边翅膀，能盖住几张病床？","held":"六张。另一边臣留给了某位总爱趴在书案上睡觉的人。","lost":"屋顶塌了。原来白龙张开一边翅膀，也能撑起一整片屋顶。","retired":"六张。工匠收起医舍，叠毯子时顺手把臣的翅膀也叠好了。"}],[{"title":"越界取景","built":"瞭望塔启用，臣把镜筒往军道偏了三寸。隔壁婶婶第三回申诉了，她晒个被子，用不着派人盯梢。","held":"婶婶送了床棉被上塔，说是给值夜的。陛下，您盖那头，臣盖这头。","lost":"塔倒时，婶婶和她儿子们扯开那床棉被，接住了最小的哨兵。","retired":"遵旨撤塔。婶婶撤了申诉，又托回营的工匠捎来一份借梯申请。"},{"title":"鹅的兵种","built":"拒马阵已设。守军扣下了常来送信的鹅。臣有一事请教陛下，鹅算骑兵吗？","held":"议定了，鹅是步卒。至于它背上那只猫，另案审理。","lost":"拒马已毁。陛下，鹅有不在场的证据。它当时一直在追臣。","retired":"拒马撤了。鹅衔着您的召回令，走在工匠们前头。看来还得算个军官。"},{"title":"准许落泪","built":"臣在医舍门口贴了条新规，伤兵因痛落泪，免究失仪之责。陛下，您怎么也提笔了？","held":"您添的「相国亦同」四个字，臣念到第二遍才念完。","lost":"医舍已毁。军医把您添的那句缝在了臣的药囊上。「相国亦同」。","retired":"工匠拆完医舍，把告示揭给了臣。陛下，臣的名字底下怎么还画了两道线？"}],[{"title":"圈一下搜搜","built":"从瞭望塔上能看清敌旗啦！臣圈起来一搜，头一条是「同款绣法，三步包会」。","held":"这面旗臣一直盯到了最后。陛下，第二步您会吗？","lost":"塔没保住，三步倒都学会了。您袖口那个破洞，借臣练练手？","retired":"拆塔倒真是三步包会。工匠都回营了，臣还没把线穿进针眼呢。"},{"title":"数数几条腿","built":"木匠照臣画的图扎好了拒马。陛下，那几条腿是支架。……您数出来几条？","held":"六条腿都挺牢。孩子们给它安了副马鞍，赐名「六蹄奔雷」。","lost":"拒马散了，木匠清点出七条腿。臣这就去关掉自动补全。","retired":"木匠拆完拒马，扛回来两张三脚凳。陛下，这回好数了吧？"},{"title":"上下文太长","built":"医舍开张啦！臣脑子里能装下百万 token 的病历。陛下，您刚说药匙搁哪儿来着？","held":"找到了，在臣耳朵上。您刚才笑那一声，臣就不往病历里写了。","lost":"医舍没了，您把药匙拴在了臣手腕上。好嘛，外接记忆喵。","retired":"工匠收了医舍，把药匙夹在病历头一页。原来还能这样置顶喵！"}]]
+  const kinds=['tower','palisade','tent'],station=['granary','beacon','forge']
+  const radius=[310,116,132],cost=6,health=12
+  const projects=new Map(),sites=new Map(),memoirs=[],first=new Set()
+  const menu=$('worksMenu'),build=$('worksBuild'),gate=$('worksDrill')
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let current=null,choice=0,confirm=false,last=-100,markers=[],slows=[]
+  const free=()=>mode==='play'&&!campaign.active()&&!daily.active()
+  const active=w=>w&&w.hp>0&&w.post.owner===w.team
+  const finished=w=>active(w)&&w.age>=cost
+  const constructing=p=>active(projects.get(p))&&projects.get(p).age<cost
+  function count(i){
+    let n=0
+    for(const w of projects.values())if(active(w)&&w.team===i)n++
+    return n
+  }
+  function reset(){
+    projects.clear();sites.clear();memoirs.length=0;first.clear()
+    markers=[];slows=[];current=null;choice=0;confirm=false
+    if(menu.open)menu.close()
+  }
+  function site(p){
+    if(!sites.has(p)){
+      const bridgePoints=bridges.map(y=>({x:river(y),y})).concat(fords.map(x=>({x,y:creek(x)})))
+      sites.set(p,chooseWorkSite(p,{W,H,blocked,bridgePoints,cities:teams,posts:camps,roads:causeways.lanes}))
+    }
+    return sites.get(p)
+  }
+  const owned=()=>camps.filter(p=>p.owner===me).sort((a,b)=>(a.x<W/2?0:1)-(b.x<W/2?0:1)||a.y-b.y)
+  const gap=p=>Math.max(0,(p?.clearAt||0)-time)
+  const siteName=p=>(p.x<W/2?ui.west:ui.east)+' · '+ui.sites[station.indexOf(p.kind)]
+  function reason(p,i){
+    if(!p||p.owner!==i||!camps.includes(p))return ui.land
+    if(!teams[i].hp)return ui.closed
+    if(projects.has(p))return ui.inUse
+    if(gap(p)>0)return ui.wait+' '+Math.ceil(gap(p))+'s'
+    if(count(i)>=2)return ui.full
+    return site(p)?'':ui.shore
+  }
+  function start(p,kind,i){
+    if(!free()||!kinds.includes(kind)||reason(p,i))return false
+    const w={...site(p),post:p,kind,team:i,hp:health,age:0,pulse:4,ping:0,danger:false,record:null}
+    projects.set(p,w)
+    if(i===me)say(ui.kinds[kinds.indexOf(kind)]+' · '+ui.cost)
+    return true
+  }
+  function dispatch(story,line){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.letter+' · '+story.title,[me,line]])
+    unread++
+  }
+  function completed(w){
+    if(w.team!==me)return
+    const k=kinds.indexOf(w.kind)
+    say(ui.kinds[k]+' · '+ui.complete)
+    bond(me,3,ui.done,'fieldwork')
+    fx.push({x:w.x,y:w.y-35,tag:ui.done,life:.85})
+    if(!plot||first.has(k))return
+    first.add(k)
+    const story=stories[me][k]
+    w.record={story,outcome:'held'}
+    memoirs.push(w.record)
+    dispatch(story,story.built)
+  }
+  function clear(w,why){
+    projects.delete(w.post);w.post.clearAt=time+20;w.hp=0
+    if(w.team!==me)return
+    say(ui.kinds[kinds.indexOf(w.kind)]+' · '+ui[why])
+    if(w.record){
+      w.record.outcome=why==='retired'?'retired':'lost'
+      dispatch(w.record.story,w.record.story[w.record.outcome])
+    }
+  }
+  function arrive(p,i){
+    const old=projects.get(p)
+    if(old&&old.team!==i)clear(old,'took')
+    if(!free())return false
+    if(i===me&&site(p)&&!gap(p)&&count(me)<2){say(ui.new);return true}
+    // Rival construction uses the same post, cooldown and quota checks.
+    if(i!==me)p.planAt=time+2
+  }
+  function opponent(p){
+    const i=p.owner
+    if(i<0||i===me||!teams[i].hp||!p.planAt||time<p.planAt||projects.has(p))return
+    p.planAt=time+5
+    if(reason(p,i))return
+    const wounded=units.some(u=>u.team===i&&u.hp<3&&dist(u,p)<168)
+    const kind=wounded?'tent':p.kind==='beacon'?'palisade':i===3?'tower':p.kind==='forge'?'tower':'tent'
+    start(p,kind,i)
+  }
+  function restore(w){
+    const friends=units.filter(u=>u.team===w.team&&u.hp>0&&u.hp<4&&dist(w,u)<=radius[2])
+    friends.sort((a,b)=>a.hp-b.hp||dist(w,a)-dist(w,b))
+    for(const u of friends.slice(0,3)){
+      u.hp=Math.min(4,u.hp+1)
+      if(w.team===me)fx.push({x:u.x,y:u.y-7,tag:'+1',life:.85})
+    }
+  }
+  function update(dt){
+    if(!free())return
+    for(const p of camps)opponent(p)
+    slows.length=0
+    for(const w of projects.values()){
+      if(w.post.owner!==w.team){clear(w,'took');continue}
+      let n=0
+      for(const u of units){
+        if(u.team===4||u.team===w.team||u.hp<=0||Math.abs(u.x-w.x)>46)continue
+        if(!parley.friends(w.team,u.team)&&dist(w,u)<=46)n++
+        if(n===3)break
+      }
+      w.danger=n>0
+      if(n){
+        if(w.team===me&&time>=w.ping){say(ui.attacked+' · '+siteName(w.post));w.ping=time+6}
+        w.hp-=dt*n
+        if(w.hp<1e-6){clear(w,'razed');continue}
+      }
+      if(w.age<cost){
+        w.age+=dt
+        if(w.age<cost-1e-6)continue
+        w.age=cost;completed(w)
+      }else if(w.kind==='tent'&&(w.pulse-=dt)<=1e-6){restore(w);w.pulse+=4}
+      if(w.kind==='palisade')slows.push(w)
+    }
+  }
+  function pace(u){
+    if(!slows.length||u.post||u.team===4)return 1
+    for(const w of slows)if(w.team!==u.team&&Math.abs(w.x-u.x)<=radius[1]&&finished(w)&&
+       !parley.friends(w.team,u.team)&&dist(w,u)<=radius[1])return .72
+    return 1
+  }
+  function vision(i,list){
+    for(const w of projects.values())if(w.team===i&&w.kind==='tower'&&finished(w))list.push({x:w.x,y:w.y,r:radius[0]})
+  }
+  function epilogue(){
+    if(!plot||!memoirs.length)return ''
+    const tales=memoirs.map(({story,outcome})=>'<b>'+story.title+'</b>'+story.built+'<br>'+story[outcome]).join('<br><br>')
+    return '<div class="ferry-log"><b>'+ui.record+' · '+teams[me].name+'</b>'+tales+'</div>'
+  }
+    function draw(seen){
+    if(!free())return
+    for(const w of projects.values()){
+      if(!active(w)||!seen(w))continue
+      const progress=w.age/cost,faction=teams[w.team]
+      if(grid&&finished(w)){
+        c.save();c.lineWidth=1.4/cam.k
+        circle(w.x,w.y,radius[kinds.indexOf(w.kind)],faction.light+'b3',true);c.restore()
+      }
+      c.save();c.translate(w.x,w.y)
+      paintFieldwork(c,w.kind,w.team,time,progress,w.hp/health)
+      if(progress<1||w.hp<health){
+        const n=progress<1?progress:w.hp/health
+        r(-24,19,48,6,ink);r(-23,20,46*n,4,w.danger?'#ff6749':progress<1?'#ffe99f':faction.light)
+      }
+      c.restore()
+    }
+  }
+  function radar(seen){
+    if(!free())return
+    mc.save()
+    for(const w of projects.values())if(active(w)&&seen(w)){
+      mc.strokeStyle=teams[w.team].light;mc.lineWidth=8
+      mc.strokeRect(w.x-17,w.y-17,34,34)
+    }
+    mc.restore()
+  }
+  function mark(){
+    markers.length=0
+    if(!free()||selected.length||aim||pan)return
+    const factor=Math.max(1,Math.min(2.15,1/cam.k))
+    for(const p of camps){
+      if(p.owner!==me)continue
+      const w=projects.get(p)
+      if(!w&&(count(me)>=2||gap(p)||!teams[me].hp||!site(p)))continue
+      const x=w?w.x:p.x,y=(w?w.y:p.y)-60-factor*10
+      const flag={x,y:Math.max(22*factor,y),r:Math.max(18*factor,15/cam.k),post:p}
+      markers.push(flag)
+      c.save();c.translate(x,flag.y);c.scale(factor,factor)
+      c.fillStyle=w?.danger?'#8b2425':w?'#17464b':'#4e301d'
+      c.beginPath();c.arc(0,0,13,0,PI*2);c.fill()
+      c.strokeStyle=w?teams[me].light:'#ffe4a4';c.lineWidth=1.4;c.stroke()
+      c.rotate(.68);r(-1.5,-3,3,12,'#eab469');r(-7,-7,14,6,'#fff1bf')
+      r(-7,-2,14,2,'#ba8750');r(4,-7,2,5,'#d3a45b');c.restore()
+    }
+  }
+  function tap(p){
+    if(!free()||selected.length||aim)return false
+    const flag=markers.find(q=>q.post.owner===me&&camps.includes(q.post)&&dist(q,p)<=q.r)
+    if(!flag)return false
+    open(flag.post)
+    return true
+  }
+  function animate(ms){
+    if(!menu.open||document.hidden||ms>0&&(reduced?.matches||ms-last<64))return
+    last=ms
+    for(const [i,kind] of kinds.entries()){
+      const g=$('workArt'+i).getContext?.('2d')
+      if(!g)continue
+      g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,136,98)
+      g.translate(68,71);g.scale(1.12,1.12)
+      paintFieldwork(g,kind,me,ms/1000,1,1)
+    }
+  }
+  function close(){
+    if(menu.open)menu.close()
+    hud()
+  }
+  function render(){
+    const posts=owned(),w=projects.get(current),reasonText=reason(current,me)
+    const tabs=$('worksPosts');tabs.replaceChildren()
+    tabs.hidden=!posts.length
+    $('worksCount').textContent=ui.score+' · '+count(me)+'/2'
+    for(const p of posts){
+      const b=document.createElement('button')
+      b.textContent=siteName(p);b.setAttribute?.('aria-pressed',String(current===p))
+      if(projects.has(p))b.textContent+=' ◆'
+      b.onclick=()=>{confirm=false;current=p;choice=kinds.indexOf(projects.get(p)?.kind);if(choice<0)choice=0;render()}
+      tabs.append(b)
+    }
+    for(let i=0;i<3;i++){
+      const b=$('work'+i)
+      b.setAttribute?.('aria-pressed',String(choice===i))
+      b.disabled=!!w&&w.kind!==kinds[i]
+    }
+    const title=$('workState')
+    const status=w?(finished(w)?ui.complete:ui.building+' '+Math.ceil(w.age)+'/'+cost+'s')+' · '+ui.hurt+' '+Math.ceil(w.hp)+'/'+health:reasonText||ui.cost
+    title.textContent=status
+    $('workEffect').textContent=ui.effects[choice]
+    $('workAdvice').textContent=w?.record?teams[me].name+' · '+w.record.story.built:ui.hold
+    $('worksFind').textContent=current?ui.inspect:ui.inspectCamp
+    build.hidden=!current
+    build.disabled=!w&&!!reasonText
+    build.textContent=w?confirm?ui.confirm:ui.clear:ui.build+' · '+ui.kinds[choice]
+    build.classList.toggle('demolish',!!w)
+  }
+  function open(preferred){
+    if(!free()||menu.open)return
+    if(panel.open)panel.close()
+    if(drillPanel.open)closeDrill()
+    keys.clear();drag=panning=null
+    const group=owned()
+    current=group.includes(preferred)?preferred:group.find(p=>!reason(p,me))||group[0]||null
+    confirm=false
+    choice=Math.max(0,kinds.indexOf(projects.get(current)?.kind))
+    $('worksRules').open=false
+    menu.style.setProperty('--builder',teams[me].light)
+    render();menu.showModal();menu.scrollTop=0
+    animate(0)
+  }
+  build.onclick=()=>{
+    if(!free()||!menu.open||!current||current.owner!==me)return
+    const w=projects.get(current)
+    if(w){
+      if(!confirm){confirm=true;render();return}
+      clear(w,'retired');confirm=false;render();return
+    }
+    if(!start(current,kinds[choice],me)){render();return}
+    close();focusField(projects.get(current))
+  }
+  $('worksFind').onclick=()=>{
+    const p=current||camps.slice().sort((a,b)=>dist(teams[me],a)-dist(teams[me],b))[0]
+    close()
+    if(p)focusField(projects.get(p)||p)
+  }
+  $('worksTitle').textContent=ui.name
+  $('worksSummary').textContent=ui.details
+  $('worksRisk').textContent=ui.risk+' '+ui.help
+  $('worksClose').textContent=ui.go
+  for(let i=0;i<3;i++){
+    $('workName'+i).textContent=ui.kinds[i]
+    $('workNote'+i).textContent=ui.brief[i]
+    $('work'+i).onclick=()=>{choice=i;confirm=false;render()}
+  }
+  gate.textContent=ui.name
+  gate.onclick=()=>open()
+  $('worksClose').onclick=close
+  menu.oncancel=e=>{e.preventDefault();close()}
+  const pause=$('pause').onclick,help=$('help').onclick
+  $('pause').onclick=()=>{
+    pause()
+    if(!free()||!panel.open)return
+    const b=document.createElement('button')
+    b.className='open-works';b.textContent=ui.name+' · '+count(me)+'/2'
+    b.onclick=()=>open()
+    $('detail').prepend(b)
+  }
+  $('help').onclick=()=>{
+    help()
+    const p=document.createElement('p')
+    p.textContent=ui.name+' · '+ui.hint+' '+ui.hold+' '+ui.risk
+    $('detail').prepend(p)
+  }
+
+  return {reset,arrive,active:free,update,pace,vision,constructing,epilogue,site,start,get:p=>projects.get(p),
+    draw,radar,mark,tap,hud:()=>{gate.hidden=!free()},open,animate,isOpen:()=>!!menu.open}
+})()
+
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
 // Keep the same world coordinates at every aspect ratio and after rotation.
 if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
@@ -17069,7 +18959,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
       mc.lineWidth=11;mc.strokeRect(t.x-44,t.y-44,88,88)
       if(t.i===me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-60,t.y-60,120,120)}
     }
-    ferry.radar();campaign.radar()
+    ferry.radar();campaign.radar();engineers.radar(seen)
     let x=Math.max(cam.x,0),y=Math.max(cam.y,0)
     mc.lineWidth=16;mc.strokeStyle='#ffedbc'
     mc.strokeRect(x,y,Math.min(W,touchMap.w/cam.k),Math.min(H,touchMap.h/cam.k))

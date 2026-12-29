@@ -8,6 +8,20 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.1 · Engineers
+
+In a free battle, hold an outpost and tap its hammer with no units selected. You can also press **E**, open **Squads → Engineers** or use the pause menu. Each army has two crews. A crew spends six seconds building and stays with its project. Local recruitment pauses during construction. No troops are consumed.
+
+| Fieldwork | Effect |
+| --- | --- |
+| Lookout | See 310 units through fog. A truce partner shares the view. |
+| Palisade | Hostile troops within 116 units move 28% slower. Overlapping palisades do not stack. |
+| Infirmary | Restore one HP to each of up to three wounded soldiers within 132 units every four seconds. |
+
+Toggle the grid to see ranges. Capture a post to remove its fieldwork or send troops within 46 units to damage it, up to 3 HP per second. The site takes 20 seconds to clear. To move a crew, dismantle its current work and confirm. Rival cities play by the same limits. Story mode adds a first dispatch for each building type and a closing line based on whether the work stood, fell or was dismantled.
+
+**工程营**　自由战拿下哨站后，未选兵时点锤标，或从编队、暂停界面进入工程营。电脑可按 **E**。瞭望塔能穿雾，拒马阵减慢敌军，医舍优先救治重伤员。每方限两队工匠，施工 6 秒期间该站暂停增援。开启网格查看作用范围。敌军可近身破坏，也能夺站摧毁。主动拆除可调回工匠，原址需清理 20 秒。每位相国都有三封工地来信，战后有留存、被毁或主动拆除三种回音。
+
 ### 2.0 · Daily Gazette
 
 [**Today’s challenge**](https://kevinyao0901.github.io/Pinned-Realms/?mode=daily&lang=en) · [**今日邸报**](https://kevinyao0901.github.io/Pinned-Realms/?mode=daily&lang=zh)

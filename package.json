@@ -1,11 +1,11 @@
 {
   "name": "pinned-realms",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node tests/daybook.cjs && node tests/roads.cjs && node tests/locale.cjs && node tests/game.cjs && node tests/touch.cjs && node tests/game.cjs en && node tests/touch.cjs en"
+    "test": "node build.mjs && node tests/worksite.cjs && node tests/daybook.cjs && node tests/roads.cjs && node tests/locale.cjs && node tests/game.cjs && node tests/touch.cjs && node tests/game.cjs en && node tests/touch.cjs en"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"

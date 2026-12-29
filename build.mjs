@@ -65,6 +65,10 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* DAILY */', () => read('daybook.js')+'\n'+read('daily-art.js')+'\n'+read('daily.js')
       .replace('/* TEXT */', () => localizedData('daily-ui',lang))
       .replace('/* STORY */', () => localizedData('daily-story',lang)))
+    .replace('/* ENGINEERS */', () => ['site.js','works-art.js','engineers.js'].map(read).join('\n')
+      .replace('/* DISPLAY */', () => read('works-display.js'))
+      .replace('/* TEXT */', () => localizedData('works-ui',lang))
+      .replace('/* STORY */', () => localizedData('works-story',lang)))
     .replace('/* MOBILE */', () => mobile ? translate(read('mobile8.js')) : '')
     .replace('go.disabled=true;', () =>
       "$('language').onclick=()=>modelWars.switchLanguage(mode==='play')\ngo.disabled=true;")
@@ -82,7 +86,7 @@ function buildLanguage(english, mobile, offline) {
     .replace('<button id="grid">','<button id="campaign" hidden></button><button id="grid">')+read('campaign.html')
   markup = markup.replace('<span id="formation"></span>','<button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div>')+read('drill.html')+read('parley.html')
   markup = markup.replace('<button id="pan">','<button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">')+read('charts.html')
-  markup = markup.replace('<article>', () => '<article><button id="dailyBadge" hidden aria-haspopup="dialog" aria-controls="dailySheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#e8b55c" stroke="#fff1b9" d="M4 3h26v27q0 3-4 3H7q-3 0-3-3z"/><path fill="#ffe7ac" d="M7 6h20v23H7z"/><path fill="#8c4f27" d="M9 9h16v4H9zm0 7h7v8H9zm9 0h7v2h-7zm0 4h7v2h-7z"/><circle fill="#c7472f" stroke="#ffd58c" cx="26" cy="26" r="8"/><path fill="#ffedab" d="m26 20 1.5 4 4.5.3-3.5 2.9 1.2 4.1-3.7-2.4-3.7 2.4 1.2-4.1-3.5-2.9 4.5-.3z"/></svg><span><b id="dailyLabel"></b><small id="dailyMeter"></small></span></button>')+read('daily.html')
+  markup = markup.replace('<article>', () => '<article><button id="dailyBadge" hidden aria-haspopup="dialog" aria-controls="dailySheet"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#e8b55c" stroke="#fff1b9" d="M4 3h26v27q0 3-4 3H7q-3 0-3-3z"/><path fill="#ffe7ac" d="M7 6h20v23H7z"/><path fill="#8c4f27" d="M9 9h16v4H9zm0 7h7v8H9zm9 0h7v2h-7zm0 4h7v2h-7z"/><circle fill="#c7472f" stroke="#ffd58c" cx="26" cy="26" r="8"/><path fill="#ffedab" d="m26 20 1.5 4 4.5.3-3.5 2.9 1.2 4.1-3.7-2.4-3.7 2.4 1.2-4.1-3.5-2.9 4.5-.3z"/></svg><span><b id="dailyLabel"></b><small id="dailyMeter"></small></span></button>')+read('daily.html')+read('works.html')
   if (english) {
     checkEnglish(markup, 'layout')
     checkEnglish(js, mobile ? 'mobile' : 'desktop')
@@ -97,7 +101,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)
