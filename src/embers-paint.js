@@ -95,5 +95,6 @@ function makeEmbersField(canvas){
     }
     if(!reduced)for(const f of s.fx)hit(f)
   }
-  return {paint,release}
+  function background(hero){terrain(hero);return base}
+  return {paint,release,background}
 }

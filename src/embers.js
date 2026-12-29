@@ -9,6 +9,13 @@ const lastBackup=(()=>{
   const pages=['bkLobby','bkRun','bkHold','bkAfter']
   const keysFor=['QWE','ASD','ZXC']
   let game=null,hero=0,page=0,previous=-1,last=-100,pace=1
+  let reframe=true,lastLetter=''
+  // Cold starts through a deep link can draw before a mobile webview
+  // exposes its first surface. Repaint static layers when it becomes visible.
+  const requestArt=()=>{reframe=true}
+  document.addEventListener?.('visibilitychange',requestArt)
+  window.addEventListener?.('pageshow',requestArt)
+  window.addEventListener?.('resize',requestArt)
   function sayAt(id,value){
     const el=$(id)
     if(el.textContent!==value)el.textContent=value
@@ -47,7 +54,7 @@ const lastBackup=(()=>{
     review(s.outcome,entry,false)
   }
   function view(i,title){
-    page=i;previous=-1;last=-100
+    page=i;previous=-1;last=-100;requestArt()
     box.classList.toggle('bk-live',i===1)
     pages.forEach((id,j)=>$(id).hidden=i!==j)
     sayAt('bkKicker',ui.tag+'  ·  '+teams[hero].name)
@@ -60,9 +67,8 @@ const lastBackup=(()=>{
   function paintIntro(){
     const g=$('bkPoster').getContext('2d'),t=teams[hero]
     // Crop the lantern wall and the estuary out of the actual battle map.
-    const scenery=surface(900,600)
-    drawEmbersTerrain(scenery.getContext('2d'),t.light)
-    g.setTransform(1.5,0,0,1.5,0,0);g.drawImage(scenery,0,0,900,287.5,0,0,720,230)
+    const scenery=art.background(hero)
+    g.setTransform(1.5,0,0,1.5,0,0);g.drawImage(scenery,0,0,1350,431.25,0,0,720,230)
     const wash=g.createLinearGradient(0,0,0,230)
     wash.addColorStop(0,'#10133200');wash.addColorStop(.69,'#0b233688');wash.addColorStop(1,'#050c24cc')
     g.fillStyle=wash;g.fillRect(0,0,720,230)
@@ -72,7 +78,6 @@ const lastBackup=(()=>{
     g.drawImage(t.icon,180,54,145,145)
     drawEmbersModel(g,'ark',365,188,125,0,t.light)
     drawEmbersModel(g,'echo',462,210,72,0,t.light)
-    scenery.width=1
   }
   function lobby(){
     game=null;view(0,ui.title)
@@ -103,8 +108,9 @@ const lastBackup=(()=>{
   }
   function review(name,entry,archived){
     view(3,ui.endings[name])
-    const tale=stories[hero],g=$('bkPicture').getContext('2d')
-    g.save();g.setTransform(1.5,0,0,1.5,0,0);drawBackupFinale(g,hero,name);g.restore()
+    lastLetter=name
+    const tale=stories[hero]
+    paintLetter()
     speech('bkLast',tale[name],tale.title)
     sayAt('bkStats',[ui.counter+' '+entry[0]+'/3',ui.kills+' '+entry[1],ui.broken+' '+entry[2]].join(' · '))
     $('bkLog').open=false
@@ -156,6 +162,9 @@ const lastBackup=(()=>{
     sayAt('bkInfo',info)
     sayAt('bkCommand',ready?ui.pick:s.pulse?ui.pulse:ui.empty)
     $('bkLaunch').hidden=!ready
+    const skill=hero===1&&s.reset?ui.reset:hero===2&&s.bindAt>s.elapsed?ui.bind+' '+Math.ceil(s.bindAt-s.elapsed)+'s':''
+    sayAt('bkCount',ui.kills+' '+s.kills+' · '+ui.broken+' '+s.breaches+(skill?' · '+skill:''))
+    $('bkCount').hidden=ready
     sayAt('bkStatus',cart==='lost'?ui.fail:cart==='safe'?ui.arrival:ui.status)
     lanes.forEach((el,i)=>{
       const count=ready?game.incoming(i):s.echoes.filter(e=>e.lane===i&&e.hp>0).length
@@ -227,8 +236,23 @@ const lastBackup=(()=>{
     const n=/^(?:Digit|Numpad)([123])$/.exec(e.code)
     if(n){e.preventDefault?.();signal(+n[1]-1)}
   }
+  function paintLetter(){
+    const g=$('bkPicture').getContext('2d')
+    g.save();g.setTransform(1.5,0,0,1.5,0,0);drawBackupFinale(g,hero,lastLetter);g.restore()
+  }
+  function refreshArt(){
+    reframe=false;last=-100
+    if(page===0)paintIntro()
+    else if(page===3)paintLetter()
+    else if(page===1&&game)art.paint(game,game.s.elapsed,true)
+    const block=page===0?'bkOpening':page===1?'bkNote':page===3?'bkLast':''
+    const face=block&&$(block).querySelector('canvas')
+    if(face)avatar(hero,face)
+  }
   function animate(ms){
-    if(document.hidden||page!==1||!game||game.s.phase==='camp')return
+    if(document.hidden)return
+    if(reframe)refreshArt()
+    if(page!==1||!game||game.s.phase==='camp')return
     const dt=previous<0?0:Math.max(0,ms-previous)*.001*pace
     const s=game.s
     previous=ms

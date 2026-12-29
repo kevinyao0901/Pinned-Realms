@@ -73,6 +73,7 @@ body[data-court] #courtModes{grid-template-columns:repeat(6,minmax(0,1fr))}
 #bkMeters .bk-red{color:#ffac98;background:#492438}
 #backupHall #bkNote{font-size:14px;min-height:90px;gap:9px}
 #backupHall #bkNote canvas{width:56px}
+#bkCount{display:grid;place-items:center;text-align:center;font-size:13px;min-height:44px;background:#0b1c2e;color:#ffdf9e;border-radius:7px}
 #bkCommand{font-weight:650;color:#f6e1b6;display:block;text-align:center}
 #bkLane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
 #backupHall #bkLane button{min-height:60px;flex-direction:column;gap:5px;padding:6px 1px}
@@ -132,6 +133,7 @@ body[data-court] #courtModes{grid-template-columns:repeat(6,minmax(0,1fr))}
  #backupHall #bkLane button{min-height:40px;gap:1px;padding:3px 0;font-size:12px}
  #bkLane span{font-size:11px}
  #backupHall #bkLaunch{min-height:34px;font-size:14px}
+ #bkCount{min-height:34px;font-size:11px}
  #bkInfo{font-size:11px;margin-top:4px;line-height:1.25;padding:3px 0}
  #backupHall #bkCamp button{font-size:12px;padding:3px;min-height:38px;gap:0}
  #bkCamp span{font-size:11px}
