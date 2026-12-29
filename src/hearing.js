@@ -29,9 +29,24 @@ const hearings=(()=>{
     term=openDocket(hero,saved)
     done=done&&term.state().done>=0
   }
-  function save(){
+  const completed=new Map()
+  function campOrders(i){
+    if(completed.has(i))return completed.get(i).slice()
     try{
-      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving}))
+      const packet=JSON.parse(localStorage.getItem(key+i)||'{}')||{}
+      let log=packet.done?packet.log:packet.previous
+      if(Array.isArray(log)&&log.length===8&&openDocket(i,log).state().done>=0){
+        completed.set(i,log.slice())
+        return log.slice()
+      }
+    }catch{}
+    return []
+  }
+  function save(){
+    if(done)completed.set(hero,term.log())
+    const previous=campOrders(hero)
+    try{
+      localStorage.setItem(key+hero,JSON.stringify({log:term.log(),seen,done,receiving,previous}))
       writing=true
     }catch{writing=false}
   }
@@ -121,7 +136,7 @@ const hearings=(()=>{
       row.append(button(ui.new,begin))
       row.append(button((done?ui.review:ui.resume)+' · '+s.n+'/8',()=>done?verdict():receiving||s.n===8?aftermath():ask(),'appeal-primary'))
     }else row.append(button(ui.begin,begin,'appeal-primary'))
-    card.append(row,shelf(),node('div','appeal-fine',writing?ui.save:ui.noSave))
+    card.append(row,shelf(),townMail.album(node),node('div','appeal-fine',writing?ui.save:ui.noSave))
     root.append(card)
   }
   function exhibit(index,copy){
@@ -206,10 +221,10 @@ const hearings=(()=>{
     }
     const row=node('div','appeal-controls')
     row.append(button(ui.retry,begin),button(ui.close,leave,'appeal-primary'))
-    card.append(d,row);root.append(card)
+    card.append(d,townMail.album(node),row);root.append(card)
   }
   entry.textContent=ui.short;entry.title=ui.entry
   entry.onclick=open
   dialog.oncancel=e=>{e.preventDefault();leave()}
-  return {isOpen:()=>!!dialog.open,open,animate}
+  return {isOpen:()=>!!dialog.open,open,animate,campOrders,caseTitle:id=>files[id].title}
 })()

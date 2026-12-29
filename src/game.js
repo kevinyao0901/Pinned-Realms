@@ -679,7 +679,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();chronicle.begin();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();chronicle.begin();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;townMail.begin();$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'晴空',icon:'☀',effect:'视野与行军正常',speed:1,sight:1},
 {label:'阵雨',icon:'☂',effect:'移速 −20%',speed:.8,sight:1},
@@ -1020,7 +1020,7 @@ honors.sample();citadels.update()
 const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
-if(!decided){election.update(dt);if(election.result()<0)lookout.update()}
+if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
 chronicle.capture()
 if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
@@ -1176,7 +1176,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw();townMail.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -1275,6 +1275,7 @@ let consumeSplit=()=>false
 /* CITADELS */
 /* LAMPS */
 /* APPEAL */
+/* TOWNMAIL */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){

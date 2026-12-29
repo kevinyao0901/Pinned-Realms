@@ -1,0 +1,32 @@
+{
+  "zh": {
+    "name": "百姓捎信",
+    "help": "任满后，拜同一位相国，在开启剧情的自由战里达成下列条件。每局至多收到 3 封信。要看另一封，请在新一任听证中改判。",
+    "sealed": "未收录的判词",
+    "when": [
+      "靠近河岸",
+      "八人同时行军",
+      "占领哨站",
+      "三人驻守两秒",
+      "遇到阵雨",
+      "有伤兵存活",
+      "侦察或远征",
+      "有人渡河"
+    ]
+  },
+  "en": {
+    "name": "From home",
+    "help": "Finish a term and start a free battle with the same chancellor and Story on. Meet the conditions below for up to three letters per battle. Change a ruling in another term to see the other letter.",
+    "sealed": "Unread ruling",
+    "when": [
+      "Near the river",
+      "March with eight troops",
+      "Hold a post",
+      "Three guards for 2s",
+      "Rain",
+      "Surviving wounded",
+      "Scout or march far",
+      "Cross the river"
+    ]
+  }
+}
