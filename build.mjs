@@ -20,7 +20,7 @@ const ui = localizer('en-controls.json')
 const story = localizer('en-story.json')
 const src = read('game.js')
 const first = src.indexOf('const portfolios=')
-const last = src.indexOf('function init(){sketchAt=')
+const last = src.indexOf('/* END STORY */')
 if (first < 0 || last <= first) throw Error('Story boundaries missing')
 const engine = ui(src.slice(0, first)) + story(src.slice(first, last)) + ui(src.slice(last))
 function checkEnglish(text, part) {
@@ -60,6 +60,8 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* PARLEY */', () => read('parley-art.js')+'\n'+read('parley.js')
       .replace('/* TEXT */', () => localizedData('parley-ui',lang))
       .replace('/* TALES */', () => localizedData('parley-tale',lang)))
+    .replace('/* CHARTS */', () => read('maps-art.js')+'\n'+read('charts.js')
+      .replace('/* TEXT */', () => localizedData('charts-ui',lang)))
     .replace('/* MOBILE */', () => mobile ? translate(read('mobile8.js')) : '')
     .replace('go.disabled=true;', () =>
       "$('language').onclick=()=>modelWars.switchLanguage(mode==='play')\ngo.disabled=true;")
@@ -76,6 +78,7 @@ function buildLanguage(english, mobile, offline) {
   markup = markup.replace('<article>', () => '<article>'+mission)
     .replace('<button id="grid">','<button id="campaign" hidden></button><button id="grid">')+read('campaign.html')
   markup = markup.replace('<span id="formation"></span>','<button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div>')+read('drill.html')+read('parley.html')
+  markup = markup.replace('<button id="pan">','<button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">')+read('charts.html')
   if (english) {
     checkEnglish(markup, 'layout')
     checkEnglish(js, mobile ? 'mobile' : 'desktop')
@@ -90,7 +93,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)

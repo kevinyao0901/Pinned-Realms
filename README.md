@@ -8,6 +8,14 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 1.9 · The royal atlas
+
+[Try GPT on map 147](https://kevinyao0901.github.io/Pinned-Realms/?seed=147&hero=gpt&lang=en). Open **Atlas** before a free battle to enter a map number or save up to six favorites on this device. Your capital bears a star. The same map gives you the same terrain, starting cities, ferry route and weather sequence for this version. Rival decisions and battle outcomes can change.
+
+**Copy link** shares the map number, chancellor and language. Your saves and custom sprites stay on your device. Find the atlas again on the pause and results screens. **Same map** starts a new attempt.
+
+**舆图**　[与白龙相国挑战第 147 号地图](https://kevinyao0901.github.io/Pinned-Realms/?seed=147&hero=gpt&lang=zh)。自由战拜相前可输入地图编号，在本机收藏六张舆图。对局暂停或结算时也能复制链接，好友打开便可从头挑战同一张地图。战后选择「原图再战」就能换种打法重试。
+
 ### 1.8 · Roads and rivers
 
 Use **Grid** to trace the gold roads between cities, outposts and crossings. Marching within 15 world units of the road center gives any army a **15% speed bonus**. Rain still slows troops. The bonus does not stack with the emergency recall sprint. Watch for the dust behind soldiers on the road.

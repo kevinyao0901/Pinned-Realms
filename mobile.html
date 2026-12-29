@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.8.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.9.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -649,6 +649,83 @@ body.mobile[data-box=on] #hud #formation{color:#91ffdf}
  #bar button.parley-offer:before,#bar button.parley-ally:before,#bar button.parley-past:before{padding:1px;font-size:10px}
 }
 
+#tools #atlasOpen{
+  align-items:center;gap:4px;justify-content:center;padding:1px 8px;border-color:#b9985e;
+  background:linear-gradient(130deg,#253a4b,#1d2736);color:#ffe1a5;letter-spacing:0
+}
+#tools #atlasOpen:not([hidden]){display:flex}
+#tools #atlasOpen[hidden]{display:none!important}
+#tools #atlasIcon{width:28px;height:28px;display:block;flex:none}
+#tools #atlasLabel{font-size:13px}
+.mobile #tools #atlasOpen{flex:1.4;padding:1px 2px;min-width:60px;gap:2px}
+.mobile #tools #atlasIcon{width:22px;height:22px}
+.mobile #tools #atlasLabel{font-size:12px}
+#atlas{
+  width:min(94vw,604px);max-height:94vh;max-height:94dvh;overflow:auto;
+  border:1px solid #b09564;border-radius:15px;color:#edf5fe;background:linear-gradient(157deg,#243b51,#152439 56%,#101b2a);box-shadow:0 18px 65px #070f19a6;
+  text-align:left;letter-spacing:0;padding:17px;font:14px/1.5 system-ui,sans-serif
+}
+#atlas::backdrop{background:#060c17bf}
+#atlas .atlas-head,#atlas .atlas-row,.atlas-access{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#atlas .atlas-row[hidden],#atlas #savedMapBox[hidden]{display:none}
+#atlas .atlas-row{margin-bottom:7px}
+#atlasTitle{font:700 21px/1.3 Georgia,serif;color:#ffe5a7}
+#atlas button,#panel .atlas-access button{
+  display:flex;align-items:center;justify-content:center;width:auto;margin:0;border-radius:8px;
+  min-width:0;min-height:39px;padding:6px 13px;border:1px solid #546c83;box-shadow:inset 0 1px #ffffff18;
+  background:#283d51;color:#e6f1fb;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:0
+}
+#atlas :is(#loadMap,#copyMap){width:110px;flex:none}
+#atlas #copyMap{color:#232b32;background:#ffda8a;border-color:#ffe5a9}
+#atlas #keepMap{width:100%;color:#ffdf96;border-color:#9c8558;background:#443a2e88}
+#atlas figure{margin:10px 0;position:relative}
+#atlasMap{display:block;width:100%;height:auto;aspect-ratio:560/198}
+#atlasName{text-align:center;color:#f1dbb3;font-weight:600;margin-block:4px}
+#atlas input{
+  flex:1;min-width:0;width:100%;border:1px solid #526582;padding:8px 10px;
+  background:#101c2d;border-radius:7px;min-height:40px;color:#edf4fa;
+  font:500 16px/1.2 system-ui,sans-serif;letter-spacing:0
+}
+#atlas #atlasLink{color:#a5ccdf;font-size:13px}
+#atlas #atlasStatus{font:500 12px/1.4 system-ui,sans-serif;letter-spacing:0;display:block;color:#ffdf97}
+#atlas #atlasStatus:not(:empty){margin-top:6px}
+#savedMapBox{border-top:1px solid #45607a66;padding-top:8px;margin-top:10px;color:#cbdeed}
+#savedMapTitle{font-size:13px}
+#savedMaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#savedMaps:not(:empty){margin-top:5px}
+#atlas #savedMaps button{font:600 13px/1.2 ui-monospace,monospace;min-height:36px;padding:5px 1px}
+#atlas #atlasAbout{font-size:12px;line-height:1.45;color:#b4c6da;margin:9px 0 0}
+#panel .atlas-access{margin-top:10px}
+#panel .atlas-access button{font-size:13px;flex:1;color:#ffdb8c}
+@media(max-width:500px){
+ #atlas{padding:11px}
+ #atlasTitle{font-size:18px}
+ #atlas #atlasLink{font-size:16px}
+ #atlas :is(#loadMap,#copyMap){width:89px;padding-inline:3px;font-size:13px}
+ #savedMaps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #atlas #savedMaps button{min-height:33px}
+}
+@media(max-width:335px){
+ .mobile #tools #atlasLabel{font-size:11px}
+ .mobile #tools #atlasIcon{width:18px;height:18px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:525px){
+ #atlas[open]{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;align-items:start;width:min(95vw,910px);padding:12px}
+ #atlas .atlas-head{grid-column:1;grid-row:1}
+ #atlas figure{grid-column:1;grid-row:2;margin:0}
+ #atlas .atlas-form{grid-column:2;grid-row:1/4}
+ #atlas #savedMaps button{font-size:12px}
+ #atlasTitle{font-size:17px}
+ #atlas :is(#loadMap,#copyMap){width:85px;padding-inline:3px;font-size:13px}
+ #atlas input,#atlas button:not(#stillButton){min-height:34px;padding-block:5px}
+ #atlas #atlasAbout{font-size:11px}
+}
+@media(orientation:landscape) and (max-width:680px) and (max-height:500px){
+ #savedMaps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #atlas #savedMaps button{min-height:30px}
+ #atlas[open]{column-gap:8px}
+}
+
 </style></head><body class="mobile">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -840,7 +917,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <canvas id="map" width="1000" height="480" aria-label="Battlefield"></canvas>
   <div id="msg">Preparing the battlefield…</div>
   <canvas id="mini" aria-label="Choose a location on the minimap to move the camera" width="400" height="192" hidden></canvas>
-  <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" title="Go to your capital">Base</button><button id="full" title="Show the whole map">Map</button><button id="pan">Pan</button></div>
+  <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" title="Go to your capital">Base</button><button id="full" title="Show the whole map">Map</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">Pan</button></div>
 </article>
 <div id="hud" hidden><button id="hold">H · Hold</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>Chat</button><b id="weather"></b><span id="forecast"></span></div>
 <nav>
@@ -849,7 +926,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="campaign" hidden></button><button id="grid">Grid</button><button id="reroll">New map</button>
 </nav>
 <section id="bar"><button id="go">Appoint &amp; march</button></section>
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=1.8.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=1.9.0">Desktop</a></footer>
 </main>
 <dialog id="skins">
   <h2>Army skins</h2>
@@ -937,6 +1014,24 @@ body[data-phase] #bar b{white-space:nowrap}
     <button id="treatySeal"></button>
   </div>
 </dialog>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+  <div class="atlas-head"><b id="atlasTitle"></b><button id="atlasClose"></button></div>
+  <figure>
+    <canvas id="atlasMap" width="1120" height="396"></canvas>
+    <figcaption id="atlasName"></figcaption>
+  </figure>
+  <div class="atlas-form">
+    <div id="atlasInput" class="atlas-row">
+      <input id="mapNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="10" spellcheck="false">
+      <button id="loadMap"></button>
+    </div>
+    <div class="atlas-row"><input id="atlasLink" readonly type="text"><button id="copyMap"></button></div>
+    <button id="keepMap"></button>
+    <small id="atlasStatus" role="status"></small>
+    <div id="savedMapBox"><b id="savedMapTitle"></b><div id="savedMaps"></div></div>
+    <p id="atlasAbout"></p>
+  </div>
+</dialog>
 
 </template>
 <template id="layout-zh">
@@ -960,9 +1055,9 @@ body[data-phase] #bar b{white-space:nowrap}
  </svg>
  <span><small id="musterTitle"></small><b id="musterText"></b></span>
 </button>
-<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
+<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
 <section id="bar"><button id="go">拜相出征</button></section>
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=1.8.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=1.9.0">电脑版</a></footer>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -1025,6 +1120,24 @@ body[data-phase] #bar b{white-space:nowrap}
     <button id="treatySeal"></button>
   </div>
 </dialog>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+  <div class="atlas-head"><b id="atlasTitle"></b><button id="atlasClose"></button></div>
+  <figure>
+    <canvas id="atlasMap" width="1120" height="396"></canvas>
+    <figcaption id="atlasName"></figcaption>
+  </figure>
+  <div class="atlas-form">
+    <div id="atlasInput" class="atlas-row">
+      <input id="mapNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="10" spellcheck="false">
+      <button id="loadMap"></button>
+    </div>
+    <div class="atlas-row"><input id="atlasLink" readonly type="text"><button id="copyMap"></button></div>
+    <button id="keepMap"></button>
+    <small id="atlasStatus" role="status"></small>
+    <div id="savedMapBox"><b id="savedMapTitle"></b><div id="savedMaps"></div></div>
+    <p id="atlasAbout"></p>
+  </div>
+</dialog>
 
 </template>
 <img hidden id="asset0" src="assets/asset0.webp">
@@ -1048,7 +1161,10 @@ const modelWars = (() => {
   const params = new URLSearchParams(location.search)
   const override = params.get('lang')
   const campaign = params.get('mode') === 'campaign'
-  const hero = ['deepseek','gpt','claude','gemini'].indexOf((params.get('hero')||'').toLowerCase())
+  const mapCode=params.get('seed')
+  const seed=/^[0-9]{1,10}$/.test(mapCode)&&+mapCode>0&&+mapCode<=2147483645?+mapCode:0
+  const roster=['deepseek','gpt','claude','gemini']
+  const hero = roster.indexOf((params.get('hero')||'').toLowerCase())
   let preference
   try { preference = localStorage.getItem(key) } catch {}
   const language = valid(override) ? override : valid(preference) ? preference : 'en'
@@ -1059,11 +1175,24 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
+  let currentSeed=seed,currentHero=hero
+  function preserveMap(url){
+    if(currentSeed)url.searchParams.set('seed',String(currentSeed))
+    if(currentHero>=0)url.searchParams.set('hero',roster[currentHero])
+  }
+  function rememberMap(n,i){
+    if(currentSeed===n&&currentHero===i)return
+    currentSeed=n;currentHero=i
+    if(editionLink){
+      const url=new URL(editionLink.href)
+      preserveMap(url);editionLink.href=url.href
+    }
+  }
   if (editionLink) {
     const url = new URL(editionLink.href)
     url.searchParams.set('lang', language)
     if (campaign) url.searchParams.set('mode','campaign')
-    if (hero>=0) url.searchParams.set('hero',params.get('hero'))
+    preserveMap(url)
     editionLink.href = url.href
   }
   function switchLanguage(inBattle) {
@@ -1074,9 +1203,10 @@ const modelWars = (() => {
     try { localStorage.setItem(key, next) } catch {}
     const url = new URL(location.href)
     url.searchParams.set('lang', next)
+    preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, hero }
+  return { language, switchLanguage, campaign, hero, seed, rememberMap }
 })()
 
 </script>
@@ -1203,10 +1333,11 @@ for(let p of list)for(let q of p.links)if(!seen.has(q)){seen.add(q);list.push(q)
 for(let p of cells)if(!seen.has(p))p.wall=true
 return !blocked(mid.x,mid.y)&&teams.concat(camps).every(t=>!blocked(t.x,t.y)&&seen.has(cells[index(t.x,t.y)]))&&passes.every(q=>[-1,1].every(k=>!cells[index(q.x+37*k,q.y)].wall))
 }
-function generate(){
+function generate(requested=0){
 causeways.reset()
 for(let attempt=0;attempt<60;attempt++){
-mapSeed=seed=1+Math.floor(Math.random()*2147483645)
+// Retry impassable layouts deterministically. Only the accepted map number is shared.
+mapSeed=seed=requested?1+(requested-1+attempt*104729)%2147483645:1+Math.floor(Math.random()*2147483645)
 let amp=46+rand()*42,sign=rand()<.5?1:-1,rate=105+rand()*30
 river=y=>1300+sign*amp*Math.sin((y-624)/rate)+11*Math.sin((y-624)/47)
 widthAt=y=>31+6*Math.sin(phase+y/50)+2*Math.sin(y/9)
@@ -1747,6 +1878,7 @@ function finish(won,summary,i){
  let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+chat+ledgerHTML()+'</details>',id)
+ charts.link($('detail'),true)
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='City Chat · '+broadcasts.length+' '+(broadcasts.length===1?'thread':'threads');content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -1802,10 +1934,11 @@ host.append(b)
 }}
 
 
-function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
-chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
+/* END STORY */
+function init(requested=0){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
+chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
-generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
+generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
 ferry.reset();watch.reset();campaign.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
@@ -1827,7 +1960,7 @@ button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'Cancel':(me?'Q · ':'Passive · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'Target visible foes · Right-click to cancel':'Scout point '+(targets.length+1)+'/2 · Right-click to cancel'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · Lost':mine(1).length>=20?' · Full':''):'')
-watch.hud();campaign.hud()
+watch.hud();campaign.hud();charts.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'?'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -2271,10 +2404,11 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
 if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
 if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
@@ -7179,6 +7313,529 @@ const parley=(()=>{
     isOpen:()=>!!box.open,protectedGate:()=>say(ui.holdOff)}
 })()
 
+// The engraved border is independent of the battlefield. Supply the bare
+// terrain canvas ("land"), never a composited play frame or a visibility mask.
+const {paintChart,drawMapSeal}=(()=>{
+  const pi=Math.PI,ink='#101c2b',brass='#d19a4f',ivory='#fff1b8',dark='#553619'
+  const colors=[
+    ['#adf0ff','#348efa','#10398e'],['#ffffff','#e4eeff','#65799b'],
+    ['#ffc482','#ec5034','#8a2234'],['#f2cbff','#aa65ed','#48247d']
+  ]
+  function tools(g){
+    function shape(p,fill,edge,w=1){
+      g.beginPath();g.moveTo(p[0],p[1])
+      for(let j=2;j<p.length;j+=2)g.lineTo(p[j],p[j+1])
+      if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+      if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}
+    }
+    function line(p,col,w=1){shape(p,null,col,w)}
+    function dot(x,y,a,b,col){
+      g.beginPath();g.ellipse(x,y,a,b,0,0,pi*2);g.fillStyle=col;g.fill()
+    }
+    function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+    function grad(x,y,X,Y,...colors){
+      const t=g.createLinearGradient(x,y,X,Y)
+      colors.forEach((col,i)=>t.addColorStop(i/(colors.length-1),col))
+      return t
+    }
+    function light(x,y,r,from){
+      const t=g.createRadialGradient(x,y,0,x,y,r)
+      t.addColorStop(0,from);t.addColorStop(1,from.slice(0,7)+'00')
+      rect(x-r,y-r,r*2,r*2,t)
+    }
+    function star(x,y,w,h,col){
+      shape([x-w,y,x-.22*w,y-h*.2,x,y-h,x+.22*w,y-h*.2,
+        x+w,y,x+w*.22,y+h*.2,x,y+h,x-.22*w,y+h*.2],col)
+    }
+    return {shape,line,dot,rect,grad,light,star}
+  }
+
+  // A small enamel compass shares the same brasswork as the atlas rose.
+  function compass(g,x,y,scale,tint,t,small){
+    const {shape,line,dot,grad,star}=tools(g)
+    g.save();g.translate(x,y);g.scale(scale,scale)
+    const rim=grad(-11,-19,11,18,'#fff0b0','#bd772f','#fae8a2','#a85720','#f5c86f')
+    dot(0,.7,21,21,'#090f1a')
+    dot(0,0,20.1,20.1,rim)
+    dot(0,0,18.6,18.6,'#4e331c')
+    dot(0,0,18,18,grad(0,-19,0,20,'#081f34','#16445b','#0c253d'))
+    dot(0,0,14.6,14.6,brass);dot(0,0,14,14,'#10273d')
+    dot(0,0,11.5,11.5,'#a7723f');dot(0,0,10.98,10.98,'#1e3c4f')
+    for(let s of [0,pi]){
+      const a=s+.35*Math.sin(t*.88)-.73
+      g.beginPath();g.arc(0,0,19.46,a-.39,a+.39)
+      g.lineWidth=.7;g.strokeStyle=ivory;g.stroke()
+      star(Math.cos(a)*19.46,Math.sin(a)*19.46,1.15,1.26,'#fff8d5')
+    }
+    for(let j=0;j<32;j++){
+      const a=pi*j/16,u=Math.sin(a),v=Math.cos(a),r=j%4===0?14.9:16
+      line([u*r,v*r,u*17.2,v*17.2],j%4===0?ivory:'#ebbe72',j%4===0?1:.56)
+    }
+    for(let i=0;i<4;i++){
+      shape([0,-3,10,-10,3,0],brass,ink,.45)
+      shape([0,-3,10,-10,0,0],ivory)
+      g.rotate(pi*.5)
+    }
+    shape([-16.4,0,0,-3.6,16.4,0,0,3.6],ivory,ink,.72)
+    shape([-16,0,16,0,0,3.35],brass)
+    g.rotate((small?.33:.09)+.045*Math.sin(t*1.3))
+    shape([-4,.6,0,-17,4,.6,0,16],ivory,ink,1.15)
+    shape([0,0,4,.6,0,15.4],'#88b6b9')
+    shape([-4,.6,0,-17,4,.6],tint)
+    shape([0,-17,4,.6,0,.6],'#171b3a55')
+    line([-3.7,.2,0,-16.9,3.7,.2],ivory,.78)
+    dot(0,0,3.8,3.8,ink);dot(0,0,3,3,rim);dot(0,0,1.55,1.55,'#143449')
+    star(.38,-.4,1.35,1.65,ivory)
+    g.restore()
+  }
+  function drawMapSeal(ctx,x,y,tint,clock=0){
+    ctx.save();ctx.lineJoin=ctx.lineCap='round'
+    compass(ctx,x,y,1,tint||'#ed6441',clock,true)
+    ctx.restore()
+  }
+
+  // Both wings of the frame are printed seascapes. Small lines of light move
+  // on the waves. The height and position of the actual land never animate.
+  function sea(g,t,seed){
+    const {shape,line,dot,rect,grad,light,star}=tools(g)
+    rect(0,0,560,198,grad(0,0,0,198,'#07162a','#163853','#1b4d5b','#163852','#08182b'))
+    for(let x of [43,517]){
+      for(let k=0;k<12;k++){
+        const a=k*pi/12,c=160*Math.cos(a),s=160*Math.sin(a)
+        line([x-c,94-s,x+c,94+s],'#e6ce8545',.54)
+      }
+      for(let r of [43,53,76,80]){
+        g.beginPath();g.arc(x,94,r,0,pi*2);g.strokeStyle='#f1d49742';g.lineWidth=.56;g.stroke()
+      }
+    }
+    let n=(Math.abs(seed||1)%2147483646)+1
+    const noise=()=>((n=n*16807%2147483647)/2147483647)
+    for(let i=0;i<44;i++){
+      const x=8+68*noise()+(i%2)*475,y=8+57*noise()
+      dot(x,y,.28+noise()*.42,.52,'#e9ddabbb')
+    }
+    line([18,29,31,39,50,17,65,23],'#f8cb716c',.75)
+    for(let [x,y,r] of [[18,29,2.6],[31,39,2.4],[50,17,3.6],[65,23,1.7],[501,27,2.6],[537,37,2]]){
+      star(x,y,r,r*1.23,ivory)
+      light(x,y,6+1.2*Math.sin(t*1.3+x),'#fcd27073')
+    }
+    light(525,98,69,'#ffad5796')
+    dot(528,95,16,16,grad(0,81,0,107,'#fff2b5','#ed9f4b'))
+    for(let [x,y,w] of [[519,69,29],[481,83,42],[538,89,36],[495,93,29]]){
+      shape([x,y,x+3,y-1,x+w*.35,y-2,x+w*.44,y-4,x+w*.62,y-4,x+w*.81,y-2,x+w,y],
+        '#5b5f66c7')
+      line([x+w*.16,y,x+w*.81,y],'#ffe0a0c9',.88)
+    }
+    for(let i=0;i<3;i++){
+      const y=106+i*4,p=[470,119]
+      for(let x=470;x<=560;x+=3)p.push(x,y-(noise()*5+Math.abs(x-526)*.33)*(1-i*.17))
+      shape(p.concat([560,119]),['#745e4b','#444448','#223040'][i])
+    }
+    rect(468,110,92,85,grad(0,110,0,192,'#9d8161','#225466','#123247','#091c30'))
+    for(let k=0;k<3;k++){
+      const x=488+9*k,y=[59,52,63][k]+Math.sin(t+k)*1.4
+      line([x-3,y-1,x-1.4,y-.9,x,y+1,x+1.65,y-1.8,x+3.5,y-2.2],'#0e2130',1.26)
+    }
+    for(let i=0;i<61;i++){
+      const x=528+(noise()-.5)*37+1.7*Math.sin(t+i),y=110+noise()*53
+      line([x-2,y,x+noise()*5,y],Math.abs(x-528)<9?'#ffe2a49c':'#efa15859',.44+noise()*.66)
+    }
+    for(let edge of [4,476]){
+      for(let row=0;row<8;row++){
+        const y=134+row*7.1
+        const p=[],linework=[]
+        for(let x=-9;x<=91;x+=2){
+          const z=y+2.4*Math.sin(x*.24+row*.93+t*.45)+1.27*Math.sin(x*.45+row*2+t*.71)
+          p.push(edge+x,z)
+        }
+        shape(p.concat([edge+91,y+8,edge-9,y+8]),row%2?'#0d253f90':'#15506571')
+        line(p,'#78a09a50',.64)
+        for(let k=0;k<p.length;k+=2){
+          if(p[k+1]<y-.45)linework.push(p[k],p[k+1])
+          else{
+            if(linework.length>2)line(linework,'#b4d8ca87',.71)
+            linework.length=0
+          }
+        }
+      }
+    }
+    compass(g,43,90,1.57,'#ed5e43',t,false)
+    for(let j=0;j<3;j++){
+      const x=43
+      g.beginPath()
+      g.moveTo(x-4-j*3,166+j*2)
+      g.bezierCurveTo(x-6,157,x+11,151-j*4,x+13,144-j)
+      g.bezierCurveTo(x+10,151,x+9,157,x+5+j*4,163+j*2)
+      g.strokeStyle='#f7ce805c';g.lineWidth=.65;g.stroke()
+    }
+    star(35,162,4,5,ivory);star(62,177,2,3,brass)
+
+    // The pilot's ship rolls gently at the rail, with the stern to the east.
+    g.save();g.translate(518,130+Math.sin(t*1.17)*1.2);g.rotate(.035*Math.sin(t*.97))
+    dot(0,2,28,3,'#021827aa')
+    line([-29,-14,-15,-9,-6,-32,8,-35,23,-13],'#202235',.92)
+    for(let [x,h,w] of [[9,48,12],[-7,41,10]]){
+      line([x,-5,x,-h],ink,2.5)
+      line([x+.6,-6,x+.6,-h],brass,.74)
+      const drift=1.69*Math.sin(t*2+x)
+      shape([x,-h,x+7,-h-1,x+14,-h+drift,x+11,-h+2.2,x+14,-h+4+drift,x+6,-h+3.6,x,-h+4],'#c54128',dark,.73)
+      line([x,-h,x+7,-h-1,x+14,-h+drift],ivory,.69)
+      const silk=grad(x-w,-20,x+w,-20,'#a26b41','#f8ce81','#fff3bd','#c99968')
+      for(let [y,r,k] of [[-h+7,w*.63,11],[-h+21,w,h-32]]){
+        shape([x-r+2,y,x+r-1,y,x+r+1,y+k*.62,x+r,y+k-2,x,y+k-1,x-r-3,y+k,x-r,y+k*.35],
+          silk,'#563622',.77)
+        line([x-r+1,y+1,x-r+3,y+k-2],'#fff4bc',.85)
+        line([x-r,y,x+r+1,y],'#37291d',1.33)
+        if(r===w)star(x,y+k*.5,3.7,5.6,'#a3402b')
+      }
+    }
+    shape([-25,-13,-15,-26,-16,-12],'#f4db98',dark,.8)
+    shape([-26,-13,-8,-10,14,-11,18,-15,24,-15,22,-6,15,0,-14,0,-20,-5],
+      grad(0,-14,0,0,'#aa5c30','#54331e','#291e1c'),ink,1.2)
+    line([-28,-14,-13,-10,14,-11,18,-15,24,-15],ivory,1.23)
+    line([-19,-6,-9,-4,14,-5,22,-8],brass,1.03)
+    for(let i=-14;i<17;i+=5)dot(i,-7,1.13,1.01,i%2?'#ffde74':'#120f11')
+    line([-31,0,-24,-2,-17,1,-4,1,9,.3,21,-.8,26,.65],'#d2ece3',1)
+    g.restore()
+  }
+
+  function frame(g,t){
+    const {shape,line,dot,rect,grad,star}=tools(g)
+    const gild=grad(6,0,544,140,'#f2c776','#855021','#e5b159','#ffe49b','#945121','#da9a4e','#fcda84')
+    for(let [x,y,w,h] of [[0,0,560,5],[0,193,560,5],[0,0,5,198],[555,0,5,198],[80,0,4,198],[476,0,4,198]]){
+      rect(x,y,w,h,ink)
+      if(w>h){
+        rect(x,y+1.2,w,h-2.5,gild)
+        rect(x,y+1.2,w,.62,ivory)
+      }else{
+        rect(x+1.35,y,w-2.25,h,gild)
+        rect(x+1.35,y,.63,h,ivory)
+      }
+    }
+    for(let side of [-1,1])for(let bottom of [-1,1]){
+      g.save();g.translate(side===1?0:560,bottom===1?0:198);g.scale(side,bottom)
+      shape([1,1,31,1,24,5,14,5,5,14,5,24,1,30],gild,dark,.75)
+      line([4,23,4,11,11,4,24,4],ivory,.8)
+      line([7,33,7,18,11,10,17,7,34,7],'#bd954b',.9)
+      dot(6.5,6.5,2.45,2.45,dark);dot(6.8,5.9,1.5,1.5,ivory)
+      shape([73,1,92,1,84,11,82,27,79.5,11],gild,dark,.77)
+      shape([77,5,82,2,87,5,82,13],'#153242',dark,.8)
+      star(82,6,2.8,4,ivory)
+      for(let x=96;x<=268;x+=8)rect(x,4.78,.8,x%32===0?3.5:1.8,'#f7dc85b0')
+      g.restore()
+    }
+    for(let y of [4,194]){
+      shape([261,y,280,y-5,299,y,280,y+5],gild,ink,1)
+      shape([273,y,280,y-3.3,287,y,280,y+3.3],'#11283a')
+      star(280,y,4.4,2.83,ivory)
+    }
+    const x=110+(t*15)%344
+    star(x,2,9,2,'#fff9cc7d')
+  }
+
+  // No terrain pixels are read. A neutral graticule and the known river also
+  // work when the world texture is still being prepared or is unavailable.
+  function landscape(g,data,X,Y){
+    const {rect,line,grad}=tools(g)
+    g.save();g.beginPath();g.rect(84,5,392,188);g.clip()
+    rect(84,5,392,188,grad(84,10,435,193,'#6d6442','#a7955f','#7c8257','#6b6248'))
+    const {land,bridges,river}=data
+    const ready=land&&land.width&&land.height&&land.complete!==false
+    if(!ready){
+      for(let j=0;j<16;j++){
+        const a=j*pi/16,x=285*Math.cos(a),y=285*Math.sin(a)
+        line([280-x,99-y,280+x,99+y],'#502b1452',.55)
+      }
+      for(let r of [35,62,90,94,147]){
+        g.beginPath();g.arc(280,99,r,0,pi*2)
+        g.strokeStyle='#ffe9a73e';g.lineWidth=.72;g.stroke()
+      }
+    }
+    if(typeof river==='function'){
+      const linework=[]
+      for(let j=0;j<=64;j++){
+        const y=(data.H||1248)*j/64
+        linework.push(X(river(y)),Y(y))
+      }
+      for(let [w,col] of [[13,'#364737'],[11,'#82ab99'],[8,'#245873']])line(linework,col,w)
+      for(let y of bridges||[]){
+        const x=X(river(y))
+        rect(x-10,Y(y)-3,20,6,'#553827');rect(x-10,Y(y)-2,20,4,'#bd9b5f')
+      }
+    }
+    if(ready){
+      g.imageSmoothingEnabled=true
+      try{g.drawImage(land,84,5,392,188)}
+      catch(error){if(error.name!=='InvalidStateError'&&error.name!=='TypeError')throw error}
+    }
+    rect(84,5,392,188,grad(0,5,0,193,'#18242d61','#5d3b1417','#eab3600c','#59462d11','#0a253c72'))
+    rect(84,5,392,188,grad(84,0,476,0,'#121c2b5f','#12243900','#12243900','#12243900','#121c2b5f'))
+    for(let x=112;x<476;x+=28)line([x,5,x,193],'#fff0aa26',.56)
+    for(let y=15;y<190;y+=28)line([84,y,476,y],'#fff0aa26',.56)
+    g.restore()
+  }
+  function tower(g,x,y){
+    const {shape,line,dot,rect}=tools(g)
+    dot(x-1,y+1.3,6.9,2.9,'#1619239e')
+    shape([x-5.8,y+1,x-4.2,y-5.2,x,y-8.3,x+4.2,y-5.2,x+5.8,y+1,x,y+3.5],
+      '#3c3b33',ink,.94)
+    rect(x-3.6,y-4,7.2,4.7,'#877953')
+    rect(x+.35,y-3.5,3.1,4.4,'#dcc69a')
+    rect(x-1.2,y-2,2.3,3,ink)
+    shape([x-5.3,y-3.8,x,y-8.5,x+5.3,y-3.8,x,y-3],'#4c5251',ink,.9)
+    line([x-4.8,y-4,x,y-8.3,x+4.9,y-3.95],'#f9e4ae',1.18)
+    line([x-4.7,y+.5,x,y+2,x+4.7,y+.5],'#e8d1a2',.9)
+  }
+  function crown(g,x,y){
+    const {shape,line,dot,grad,star}=tools(g)
+    dot(x-1,y+1.5,11,4.8,'#081728bf')
+    dot(x,y,10.3,4.9,brass);dot(x,y-.6,9.5,4.2,ink)
+    shape([x-6.5,y,x-9,y-9,x-3.35,y-5.4,x,y-12,x+3.35,y-5.4,x+9,y-9,x+6.5,y],
+      grad(0,y-11,0,y,'#ffea9a','#bc7627','#f2bf44'),dark,1.1)
+    line([x-8.2,y-8.2,x-3.25,y-4.9,x,y-11.5,x+3.3,y-4.9,x+8.2,y-8.2],ivory,1.2)
+    line([x-6.3,y-.4,x,y+.5,x+6.3,y-.4],ivory,1.24)
+    star(x,y-4.1,2.8,3.3,'#173948')
+  }
+  function capital(g,x,y,i,selected,t){
+    const {shape,line,dot,rect,grad,light,star}=tools(g)
+    const [lit,base,shade]=colors[i]
+    const pulse=Math.sin(t*2.65)
+    g.save();g.translate(x,y)
+    if(selected){
+      light(0,-3,23+pulse*2,'#ffe26dc5')
+      dot(0,.7,18.5,9.8,ink)
+      dot(0,.2,17.5,9,'#ffbd27');dot(0,.1,16.4,8,ivory)
+      dot(0,.1,15.2,7,'#673f24')
+      for(let s of [-1,1]){
+        const z=s*(18.7+pulse*1.25)
+        shape([z,-1,z+s*6,-5.5,z+s*4.7,-1,z+s*6,3.5],'#ffd057',ink,1.03)
+        line([z,-1,z+s*5,-4.8],ivory,1.1)
+      }
+    }
+    dot(-1.4,1.65,14,5.9,'#0b1224ca')
+    dot(0,0,13.1,6.35,ink);dot(0,-.5,12,5.5,lit);dot(0,-1,11,4.9,shade)
+    rect(-9,-5,18,5,shade)
+    shape([-10,-5,0,-8,10,-5,8,.6,0,2.4,-8,.6],grad(-9,-1,9,-4,shade,base,lit),ink,1)
+    for(let side of [-1,1]){
+      const a=side*7.6
+      rect(a-2.1,-6,4.2,6.7,shade)
+      rect(a-.27,-6,2.2,6.35,base)
+      line([a-1.8,-5.2,a+1.8,-5.2],lit,.98)
+      dot(a,-2.2,.81,1.14,ivory)
+    }
+    if(i===0){
+      // Tideport's twin flukes and breakers.
+      shape([-10,-5,-13,-9,-7,-7,-4,-10,3,-9,8,-6,13,-9,11,-4,7,0,-7,-1],
+        base,ink,1.05)
+      shape([-1,-6,-2.6,-11,-7.4,-12.5,-11.4,-18,-4.8,-17,-.2,-14,4.3,-17,11,-18,
+        7.8,-12.5,3,-11,1.5,-6],grad(0,-18,0,-6,lit,base,shade),ink,1.25)
+      line([-10,-17.6,-5,-16.6,0,-13.5,5,-16.7,10,-17.6],lit,1.4)
+      line([-11,-5,-8,-3.5,-4,-5.3,0,-4.4,4,-6,8,-4.3,11,-6],'#d8ffff',1.55)
+    }else if(i===1){
+      // White Dragon Court's swept ivory wings and jade spire.
+      for(let s of [-1,1]){
+        shape([s*2,-5,s*5,-12,s*13,-17,s*11,-12,s*14,-12,s*10,-7,s*11,-5,s*5,-4],
+          grad(0,-14,0,-4,lit,base,shade),ink,1.02)
+        line([s*4,-6,s*9,-11],lit,1.18)
+      }
+      shape([-5,-4,-4,-11,0,-20,4,-11,5,-4],lit,ink,1.2)
+      shape([0,-18,0,-5,4,-5,3,-11],'#adbdda')
+      shape([0,-13,2,-9,0,-6,-2,-9],'#168e9f')
+    }else if(i===2){
+      // The academy's red book, high eaves and gilt sun.
+      shape([-10,-5,-10,-11,0,-17,10,-11,10,-5],shade,ink,1.35)
+      shape([-12,-9,-9,-12,0,-17,9,-12,12,-9,7,-8,0,-12,-7,-8],
+        base,ink,1.2)
+      line([-12,-10,-8,-11,0,-17,8,-11,12,-10],lit,1.32)
+      dot(0,-10.5,2.65,2.65,'#ffc152');star(0,-10.5,2.1,3,ivory)
+      shape([-8,-7,-4,-7.7,0,-6.5,4,-7.7,8,-7,8,-2,4.5,-2.4,0,-1,-4.5,-2.4,-8,-2],
+        '#be3326',ink,.9)
+      line([-8,-6.8,-4.7,-7.2,0,-6,4.7,-7.2,8,-6.8],ivory,1.22)
+      line([0,-6,0,-1],brass,1.13)
+    }else{
+      // Twin Spires' paired ears, violet night and evening star.
+      shape([-11,-4,-10,-18,-4,-13,3,-13,10,-18,11,-4,0,-2],
+        grad(-8,-17,6,-4,lit,base,shade),ink,1.35)
+      for(let s of [-1,1]){
+        shape([s*9,-15,s*5,-11,s*9,-11],shade)
+        line([s*4,-6,s*7,-7],ivory,1.47)
+      }
+      star(0,-11,4.15,5.2,ivory)
+      star(10.5,-12.3,2,2.6,lit)
+    }
+    shape([-3,1.5,-3,-2,0,-4,3,-2,3,1.5],shade,ink,.84)
+    line([-2.4,1,-2.4,-1.5,0,-3.3,2.4,-1.5,2.4,1],brass,.84)
+    line([-8,1,0,2.9,8,1],lit,1.02)
+    if(selected)star(0,7,3.5,3.4+pulse*.68,ivory)
+    g.restore()
+  }
+  function paintChart(ctx,data,clock=0){
+    const X=x=>84+392*x/(data.W||2600),Y=y=>5+188*y/(data.H||1248)
+    const point=q=>q&&Number.isFinite(q.x)&&Number.isFinite(q.y)
+    ctx.save()
+    ctx.lineJoin=ctx.lineCap='round'
+    ctx.beginPath();ctx.rect(0,0,560,198);ctx.clip()
+    sea(ctx,clock,data.mapSeed)
+    landscape(ctx,data,X,Y)
+    // Only fixed coordinates and faction identities are used. Even a captured
+    // post or defeated player has its original, neutral cartographic marker.
+    for(let q of data.camps||[])if(point(q))tower(ctx,X(q.x),Y(q.y))
+    if(point(data.mid))crown(ctx,X(data.mid.x),Y(data.mid.y))
+    ;(data.teams||[]).forEach((q,j)=>{
+      if(!point(q))return
+      const i=q.i??j
+      if(colors[i])capital(ctx,X(q.x),Y(q.y),i,i===data.me,clock)
+    })
+    frame(ctx,clock)
+    ctx.restore()
+  }
+  return {paintChart,drawMapSeal}
+})()
+
+// A map code is public geography, not a battle replay. Never read or embed
+// the user's current URL, save history, uploaded sprites or storage keys.
+function readMapNumber(value){
+  const digits=String(value??'').trim()
+  return /^[0-9]{1,10}$/.test(digits)&&+digits>0&&+digits<=2147483645?+digits:0
+}
+function shareMapLink(seed,hero,lang){
+  const url=new URL('https://kevinyao0901.github.io/Pinned-Realms/')
+  url.searchParams.set('seed',String(readMapNumber(seed)))
+  url.searchParams.set('hero',teams[hero].name.toLowerCase())
+  url.searchParams.set('lang',lang==='zh'?'zh':'en')
+  return url.href
+}
+const charts=(()=>{
+  const ui={"title":"Atlas","close":"Close","copy":"Copy link","copied":"Link copied. It opens the same map and chancellor.","manual":"Select the link above and copy it.","caption":"A link opens a fresh battle with the same terrain, starting cities, ferry route and weather. It never includes your saves.","save":"Save map","remove":"Unsave","ready":"Saved on this device.","removed":"Removed from saved maps.","full":"Six maps saved. Open a saved map to remove it.","empty":"Save up to six maps here.","saved":"Saved maps","code":"Map number","load":"Load map","loaded":"Map ready","replaced":"That terrain was impassable. An alternative map is shown.","invalid":"Enter a map number from 1 to 2147483645.","locked":"Return to the title screen to load a different map.","noStorage":"This browser could not save the map. Keep the link instead.","note":"Free battle","format":"Map","preview":"Starting positions. Star marks your capital.","open":"Open the atlas to save or share this map","again":"Same map","link":"Share link"},box=$('atlas'),key='ModelWars.atlas.v1'
+  const trigger=$('atlasOpen'),canvas=$('atlasMap'),number=$('mapNumber')
+  let last=-100,iconTeam=-1
+  const language=typeof modelWars==='undefined'?'en':modelWars.language
+  const valid=(map,list)=>Number.isInteger(map)&&readMapNumber(map)&&!list.includes(map)
+  function read(){
+    const list=[]
+    try{
+      const data=JSON.parse(localStorage.getItem(key))
+      if(Array.isArray(data))for(const n of data)if(list.length<6&&valid(n,list))list.push(n)
+    }catch{}
+    return list
+  }
+  function status(s){$('atlasStatus').textContent=s}
+  function write(list){
+    try{localStorage.setItem(key,JSON.stringify(list));return true}
+    catch{status(ui.noStorage);return false}
+  }
+  function saved(){
+    const list=read(),holder=$('savedMaps')
+    holder.replaceChildren()
+    $('savedMapTitle').textContent=list.length?ui.saved:ui.empty
+    $('keepMap').textContent=list.includes(mapSeed)?'★ '+ui.remove:'☆ '+ui.save
+    $('keepMap').setAttribute?.('aria-pressed',String(list.includes(mapSeed)))
+    for(const n of list){
+      const b=document.createElement('button')
+      b.textContent='#'+n;b.title=ui.load+' '+n;b.disabled=mode!=='pick'||n===mapSeed
+      b.onclick=()=>load(n)
+      holder.append(b)
+    }
+  }
+  function keep(){
+    const list=read(),exists=list.includes(mapSeed)
+    if(!exists&&list.length>=6){status(ui.full);return}
+    if(!write(exists?list.filter(n=>n!==mapSeed):[mapSeed,...list]))return
+    saved();status(exists?ui.removed:ui.ready)
+  }
+  function animate(ms){
+    if(ms>=last&&ms-last<55)return
+    const g=canvas.getContext?.('2d')
+    if(!g)return
+    last=ms
+    g.setTransform(2,0,0,2,0,0)
+    g.clearRect(0,0,560,198)
+    paintChart(g,{land,W,H,teams,camps,mid,bridges,river,me,mapSeed},ms/1000)
+  }
+  function display(){
+    $('atlasTitle').textContent=ui.title+' · #'+mapSeed
+    $('atlasName').textContent='★ '+teams[me].name+' · '+names[me]
+    $('atlasLink').value=shareMapLink(mapSeed,me,language)
+    $('atlasInput').hidden=mode!=='pick'
+    number.value=String(mapSeed)
+    $('atlasAbout').textContent=ui.caption+(mode==='pick'?'':' '+ui.locked)
+    status('');saved();last=-100;animate(0)
+  }
+  function open(){
+    if(go.disabled||box.open||!mapSeed)return
+    keys.clear();drag=panning=null
+    display();box.showModal();box.scrollTop=0
+  }
+  function close(){
+    if(box.open)box.close()
+    hud()
+  }
+  function load(value){
+    if(!box.open||mode!=='pick')return false
+    const n=readMapNumber(value)
+    if(!n){status(ui.invalid);number.select?.();return false}
+    if(n!==mapSeed)init(n)
+    display();status(n===mapSeed?ui.loaded:ui.replaced)
+    return true
+  }
+  async function copy(){
+    const link=$('atlasLink'),value=link.value
+    try{
+      await navigator.clipboard.writeText(value)
+      if(box.open&&value===link.value)status(ui.copied)
+    }catch{
+      if(!box.open||value!==link.value)return
+      link.focus?.();link.select?.();link.setSelectionRange?.(0,value.length)
+      status(ui.manual)
+    }
+  }
+  function hudButton(){
+    trigger.hidden=mode!=='pick'
+    if(trigger.hidden)return
+    if(typeof modelWars!=='undefined')modelWars.rememberMap(mapSeed,me)
+    trigger.title=ui.open+' · #'+mapSeed
+    $('atlasLabel').textContent=ui.title
+    if(iconTeam===me)return
+    const g=$('atlasIcon').getContext?.('2d')
+    if(!g)return
+    iconTeam=me
+    g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,44,44)
+    drawMapSeal(g,22,22,teams[me].light,0)
+  }
+  function link(container,replay=false){
+    const row=document.createElement('div'),btn=document.createElement('button')
+    row.className='atlas-access'
+    btn.textContent=ui.title+' · #'+mapSeed;btn.onclick=open
+    row.append(btn)
+    if(replay){
+      const same=document.createElement('button')
+      same.textContent=ui.again
+      same.onclick=()=>{panel.close();init(mapSeed);go.click()}
+      row.append(same)
+    }
+    container.append(row)
+  }
+  $('atlasClose').textContent=ui.close
+  canvas.setAttribute?.('aria-label',ui.preview)
+  $('copyMap').textContent=ui.copy
+  $('atlasLink').setAttribute?.('aria-label',ui.link)
+  $('atlasLink').onclick=()=>$('atlasLink').select?.()
+  number.placeholder=ui.code
+  number.setAttribute?.('aria-label',ui.code)
+  $('loadMap').textContent=ui.load
+  $('copyMap').onclick=copy;$('keepMap').onclick=keep
+  $('loadMap').onclick=()=>load(number.value)
+  number.onkeydown=e=>{if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();load(number.value)}}
+  trigger.onclick=open;$('atlasClose').onclick=close
+  box.oncancel=e=>{e.preventDefault();close()}
+  const pause=$('pause').onclick
+  $('pause').onclick=()=>{
+    pause()
+    if(mode==='play'&&!campaign.active()&&panel.open)link($('detail'))
+  }
+  return {open,close,hud:hudButton,animate,load,read,link,isOpen:()=>!!box.open}
+})()
+
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
 // Keep the same world coordinates at every aspect ratio and after rotation.
 if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
@@ -7518,7 +8175,7 @@ try{prepare()}catch(error){console.warn(error);for(let t of teams){
 for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
 t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
 if(modelWars.hero>=0)me=modelWars.hero
-init();go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+init(modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
 }
 function backup(i){if(i==3){portraits=null;return}
@@ -7658,10 +8315,11 @@ for(let p of list)for(let q of p.links)if(!seen.has(q)){seen.add(q);list.push(q)
 for(let p of cells)if(!seen.has(p))p.wall=true
 return !blocked(mid.x,mid.y)&&teams.concat(camps).every(t=>!blocked(t.x,t.y)&&seen.has(cells[index(t.x,t.y)]))&&passes.every(q=>[-1,1].every(k=>!cells[index(q.x+37*k,q.y)].wall))
 }
-function generate(){
+function generate(requested=0){
 causeways.reset()
 for(let attempt=0;attempt<60;attempt++){
-mapSeed=seed=1+Math.floor(Math.random()*2147483645)
+// Retry impassable layouts deterministically. Only the accepted map number is shared.
+mapSeed=seed=requested?1+(requested-1+attempt*104729)%2147483645:1+Math.floor(Math.random()*2147483645)
 let amp=46+rand()*42,sign=rand()<.5?1:-1,rate=105+rand()*30
 river=y=>1300+sign*amp*Math.sin((y-624)/rate)+11*Math.sin((y-624)/47)
 widthAt=y=>31+6*Math.sin(phase+y/50)+2*Math.sin(y/9)
@@ -8202,6 +8860,7 @@ function finish(won,summary,i){
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+chat+ledgerHTML()+'</details>',id)
+ charts.link($('detail'),true)
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -8257,10 +8916,11 @@ host.append(b)
 }}
 
 
-function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
-chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
+/* END STORY */
+function init(requested=0){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
+chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
-generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
+generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
 ferry.reset();watch.reset();campaign.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
@@ -8282,7 +8942,7 @@ button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'取消瞄准':(me?'Q · ':'被动 · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'点击视野内的敌群，右键取消':'点击第 '+(targets.length+1)+' 个侦察点，右键取消'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · 主城已失守':mine(1).length>=20?' · 兵力充足':''):'')
-watch.hud();campaign.hud()
+watch.hud();campaign.hud();charts.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'？'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -8726,10 +9386,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
 if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
 if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
@@ -13634,6 +14295,529 @@ const parley=(()=>{
     isOpen:()=>!!box.open,protectedGate:()=>say(ui.holdOff)}
 })()
 
+// The engraved border is independent of the battlefield. Supply the bare
+// terrain canvas ("land"), never a composited play frame or a visibility mask.
+const {paintChart,drawMapSeal}=(()=>{
+  const pi=Math.PI,ink='#101c2b',brass='#d19a4f',ivory='#fff1b8',dark='#553619'
+  const colors=[
+    ['#adf0ff','#348efa','#10398e'],['#ffffff','#e4eeff','#65799b'],
+    ['#ffc482','#ec5034','#8a2234'],['#f2cbff','#aa65ed','#48247d']
+  ]
+  function tools(g){
+    function shape(p,fill,edge,w=1){
+      g.beginPath();g.moveTo(p[0],p[1])
+      for(let j=2;j<p.length;j+=2)g.lineTo(p[j],p[j+1])
+      if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+      if(edge){g.strokeStyle=edge;g.lineWidth=w;g.stroke()}
+    }
+    function line(p,col,w=1){shape(p,null,col,w)}
+    function dot(x,y,a,b,col){
+      g.beginPath();g.ellipse(x,y,a,b,0,0,pi*2);g.fillStyle=col;g.fill()
+    }
+    function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+    function grad(x,y,X,Y,...colors){
+      const t=g.createLinearGradient(x,y,X,Y)
+      colors.forEach((col,i)=>t.addColorStop(i/(colors.length-1),col))
+      return t
+    }
+    function light(x,y,r,from){
+      const t=g.createRadialGradient(x,y,0,x,y,r)
+      t.addColorStop(0,from);t.addColorStop(1,from.slice(0,7)+'00')
+      rect(x-r,y-r,r*2,r*2,t)
+    }
+    function star(x,y,w,h,col){
+      shape([x-w,y,x-.22*w,y-h*.2,x,y-h,x+.22*w,y-h*.2,
+        x+w,y,x+w*.22,y+h*.2,x,y+h,x-.22*w,y+h*.2],col)
+    }
+    return {shape,line,dot,rect,grad,light,star}
+  }
+
+  // A small enamel compass shares the same brasswork as the atlas rose.
+  function compass(g,x,y,scale,tint,t,small){
+    const {shape,line,dot,grad,star}=tools(g)
+    g.save();g.translate(x,y);g.scale(scale,scale)
+    const rim=grad(-11,-19,11,18,'#fff0b0','#bd772f','#fae8a2','#a85720','#f5c86f')
+    dot(0,.7,21,21,'#090f1a')
+    dot(0,0,20.1,20.1,rim)
+    dot(0,0,18.6,18.6,'#4e331c')
+    dot(0,0,18,18,grad(0,-19,0,20,'#081f34','#16445b','#0c253d'))
+    dot(0,0,14.6,14.6,brass);dot(0,0,14,14,'#10273d')
+    dot(0,0,11.5,11.5,'#a7723f');dot(0,0,10.98,10.98,'#1e3c4f')
+    for(let s of [0,pi]){
+      const a=s+.35*Math.sin(t*.88)-.73
+      g.beginPath();g.arc(0,0,19.46,a-.39,a+.39)
+      g.lineWidth=.7;g.strokeStyle=ivory;g.stroke()
+      star(Math.cos(a)*19.46,Math.sin(a)*19.46,1.15,1.26,'#fff8d5')
+    }
+    for(let j=0;j<32;j++){
+      const a=pi*j/16,u=Math.sin(a),v=Math.cos(a),r=j%4===0?14.9:16
+      line([u*r,v*r,u*17.2,v*17.2],j%4===0?ivory:'#ebbe72',j%4===0?1:.56)
+    }
+    for(let i=0;i<4;i++){
+      shape([0,-3,10,-10,3,0],brass,ink,.45)
+      shape([0,-3,10,-10,0,0],ivory)
+      g.rotate(pi*.5)
+    }
+    shape([-16.4,0,0,-3.6,16.4,0,0,3.6],ivory,ink,.72)
+    shape([-16,0,16,0,0,3.35],brass)
+    g.rotate((small?.33:.09)+.045*Math.sin(t*1.3))
+    shape([-4,.6,0,-17,4,.6,0,16],ivory,ink,1.15)
+    shape([0,0,4,.6,0,15.4],'#88b6b9')
+    shape([-4,.6,0,-17,4,.6],tint)
+    shape([0,-17,4,.6,0,.6],'#171b3a55')
+    line([-3.7,.2,0,-16.9,3.7,.2],ivory,.78)
+    dot(0,0,3.8,3.8,ink);dot(0,0,3,3,rim);dot(0,0,1.55,1.55,'#143449')
+    star(.38,-.4,1.35,1.65,ivory)
+    g.restore()
+  }
+  function drawMapSeal(ctx,x,y,tint,clock=0){
+    ctx.save();ctx.lineJoin=ctx.lineCap='round'
+    compass(ctx,x,y,1,tint||'#ed6441',clock,true)
+    ctx.restore()
+  }
+
+  // Both wings of the frame are printed seascapes. Small lines of light move
+  // on the waves. The height and position of the actual land never animate.
+  function sea(g,t,seed){
+    const {shape,line,dot,rect,grad,light,star}=tools(g)
+    rect(0,0,560,198,grad(0,0,0,198,'#07162a','#163853','#1b4d5b','#163852','#08182b'))
+    for(let x of [43,517]){
+      for(let k=0;k<12;k++){
+        const a=k*pi/12,c=160*Math.cos(a),s=160*Math.sin(a)
+        line([x-c,94-s,x+c,94+s],'#e6ce8545',.54)
+      }
+      for(let r of [43,53,76,80]){
+        g.beginPath();g.arc(x,94,r,0,pi*2);g.strokeStyle='#f1d49742';g.lineWidth=.56;g.stroke()
+      }
+    }
+    let n=(Math.abs(seed||1)%2147483646)+1
+    const noise=()=>((n=n*16807%2147483647)/2147483647)
+    for(let i=0;i<44;i++){
+      const x=8+68*noise()+(i%2)*475,y=8+57*noise()
+      dot(x,y,.28+noise()*.42,.52,'#e9ddabbb')
+    }
+    line([18,29,31,39,50,17,65,23],'#f8cb716c',.75)
+    for(let [x,y,r] of [[18,29,2.6],[31,39,2.4],[50,17,3.6],[65,23,1.7],[501,27,2.6],[537,37,2]]){
+      star(x,y,r,r*1.23,ivory)
+      light(x,y,6+1.2*Math.sin(t*1.3+x),'#fcd27073')
+    }
+    light(525,98,69,'#ffad5796')
+    dot(528,95,16,16,grad(0,81,0,107,'#fff2b5','#ed9f4b'))
+    for(let [x,y,w] of [[519,69,29],[481,83,42],[538,89,36],[495,93,29]]){
+      shape([x,y,x+3,y-1,x+w*.35,y-2,x+w*.44,y-4,x+w*.62,y-4,x+w*.81,y-2,x+w,y],
+        '#5b5f66c7')
+      line([x+w*.16,y,x+w*.81,y],'#ffe0a0c9',.88)
+    }
+    for(let i=0;i<3;i++){
+      const y=106+i*4,p=[470,119]
+      for(let x=470;x<=560;x+=3)p.push(x,y-(noise()*5+Math.abs(x-526)*.33)*(1-i*.17))
+      shape(p.concat([560,119]),['#745e4b','#444448','#223040'][i])
+    }
+    rect(468,110,92,85,grad(0,110,0,192,'#9d8161','#225466','#123247','#091c30'))
+    for(let k=0;k<3;k++){
+      const x=488+9*k,y=[59,52,63][k]+Math.sin(t+k)*1.4
+      line([x-3,y-1,x-1.4,y-.9,x,y+1,x+1.65,y-1.8,x+3.5,y-2.2],'#0e2130',1.26)
+    }
+    for(let i=0;i<61;i++){
+      const x=528+(noise()-.5)*37+1.7*Math.sin(t+i),y=110+noise()*53
+      line([x-2,y,x+noise()*5,y],Math.abs(x-528)<9?'#ffe2a49c':'#efa15859',.44+noise()*.66)
+    }
+    for(let edge of [4,476]){
+      for(let row=0;row<8;row++){
+        const y=134+row*7.1
+        const p=[],linework=[]
+        for(let x=-9;x<=91;x+=2){
+          const z=y+2.4*Math.sin(x*.24+row*.93+t*.45)+1.27*Math.sin(x*.45+row*2+t*.71)
+          p.push(edge+x,z)
+        }
+        shape(p.concat([edge+91,y+8,edge-9,y+8]),row%2?'#0d253f90':'#15506571')
+        line(p,'#78a09a50',.64)
+        for(let k=0;k<p.length;k+=2){
+          if(p[k+1]<y-.45)linework.push(p[k],p[k+1])
+          else{
+            if(linework.length>2)line(linework,'#b4d8ca87',.71)
+            linework.length=0
+          }
+        }
+      }
+    }
+    compass(g,43,90,1.57,'#ed5e43',t,false)
+    for(let j=0;j<3;j++){
+      const x=43
+      g.beginPath()
+      g.moveTo(x-4-j*3,166+j*2)
+      g.bezierCurveTo(x-6,157,x+11,151-j*4,x+13,144-j)
+      g.bezierCurveTo(x+10,151,x+9,157,x+5+j*4,163+j*2)
+      g.strokeStyle='#f7ce805c';g.lineWidth=.65;g.stroke()
+    }
+    star(35,162,4,5,ivory);star(62,177,2,3,brass)
+
+    // The pilot's ship rolls gently at the rail, with the stern to the east.
+    g.save();g.translate(518,130+Math.sin(t*1.17)*1.2);g.rotate(.035*Math.sin(t*.97))
+    dot(0,2,28,3,'#021827aa')
+    line([-29,-14,-15,-9,-6,-32,8,-35,23,-13],'#202235',.92)
+    for(let [x,h,w] of [[9,48,12],[-7,41,10]]){
+      line([x,-5,x,-h],ink,2.5)
+      line([x+.6,-6,x+.6,-h],brass,.74)
+      const drift=1.69*Math.sin(t*2+x)
+      shape([x,-h,x+7,-h-1,x+14,-h+drift,x+11,-h+2.2,x+14,-h+4+drift,x+6,-h+3.6,x,-h+4],'#c54128',dark,.73)
+      line([x,-h,x+7,-h-1,x+14,-h+drift],ivory,.69)
+      const silk=grad(x-w,-20,x+w,-20,'#a26b41','#f8ce81','#fff3bd','#c99968')
+      for(let [y,r,k] of [[-h+7,w*.63,11],[-h+21,w,h-32]]){
+        shape([x-r+2,y,x+r-1,y,x+r+1,y+k*.62,x+r,y+k-2,x,y+k-1,x-r-3,y+k,x-r,y+k*.35],
+          silk,'#563622',.77)
+        line([x-r+1,y+1,x-r+3,y+k-2],'#fff4bc',.85)
+        line([x-r,y,x+r+1,y],'#37291d',1.33)
+        if(r===w)star(x,y+k*.5,3.7,5.6,'#a3402b')
+      }
+    }
+    shape([-25,-13,-15,-26,-16,-12],'#f4db98',dark,.8)
+    shape([-26,-13,-8,-10,14,-11,18,-15,24,-15,22,-6,15,0,-14,0,-20,-5],
+      grad(0,-14,0,0,'#aa5c30','#54331e','#291e1c'),ink,1.2)
+    line([-28,-14,-13,-10,14,-11,18,-15,24,-15],ivory,1.23)
+    line([-19,-6,-9,-4,14,-5,22,-8],brass,1.03)
+    for(let i=-14;i<17;i+=5)dot(i,-7,1.13,1.01,i%2?'#ffde74':'#120f11')
+    line([-31,0,-24,-2,-17,1,-4,1,9,.3,21,-.8,26,.65],'#d2ece3',1)
+    g.restore()
+  }
+
+  function frame(g,t){
+    const {shape,line,dot,rect,grad,star}=tools(g)
+    const gild=grad(6,0,544,140,'#f2c776','#855021','#e5b159','#ffe49b','#945121','#da9a4e','#fcda84')
+    for(let [x,y,w,h] of [[0,0,560,5],[0,193,560,5],[0,0,5,198],[555,0,5,198],[80,0,4,198],[476,0,4,198]]){
+      rect(x,y,w,h,ink)
+      if(w>h){
+        rect(x,y+1.2,w,h-2.5,gild)
+        rect(x,y+1.2,w,.62,ivory)
+      }else{
+        rect(x+1.35,y,w-2.25,h,gild)
+        rect(x+1.35,y,.63,h,ivory)
+      }
+    }
+    for(let side of [-1,1])for(let bottom of [-1,1]){
+      g.save();g.translate(side===1?0:560,bottom===1?0:198);g.scale(side,bottom)
+      shape([1,1,31,1,24,5,14,5,5,14,5,24,1,30],gild,dark,.75)
+      line([4,23,4,11,11,4,24,4],ivory,.8)
+      line([7,33,7,18,11,10,17,7,34,7],'#bd954b',.9)
+      dot(6.5,6.5,2.45,2.45,dark);dot(6.8,5.9,1.5,1.5,ivory)
+      shape([73,1,92,1,84,11,82,27,79.5,11],gild,dark,.77)
+      shape([77,5,82,2,87,5,82,13],'#153242',dark,.8)
+      star(82,6,2.8,4,ivory)
+      for(let x=96;x<=268;x+=8)rect(x,4.78,.8,x%32===0?3.5:1.8,'#f7dc85b0')
+      g.restore()
+    }
+    for(let y of [4,194]){
+      shape([261,y,280,y-5,299,y,280,y+5],gild,ink,1)
+      shape([273,y,280,y-3.3,287,y,280,y+3.3],'#11283a')
+      star(280,y,4.4,2.83,ivory)
+    }
+    const x=110+(t*15)%344
+    star(x,2,9,2,'#fff9cc7d')
+  }
+
+  // No terrain pixels are read. A neutral graticule and the known river also
+  // work when the world texture is still being prepared or is unavailable.
+  function landscape(g,data,X,Y){
+    const {rect,line,grad}=tools(g)
+    g.save();g.beginPath();g.rect(84,5,392,188);g.clip()
+    rect(84,5,392,188,grad(84,10,435,193,'#6d6442','#a7955f','#7c8257','#6b6248'))
+    const {land,bridges,river}=data
+    const ready=land&&land.width&&land.height&&land.complete!==false
+    if(!ready){
+      for(let j=0;j<16;j++){
+        const a=j*pi/16,x=285*Math.cos(a),y=285*Math.sin(a)
+        line([280-x,99-y,280+x,99+y],'#502b1452',.55)
+      }
+      for(let r of [35,62,90,94,147]){
+        g.beginPath();g.arc(280,99,r,0,pi*2)
+        g.strokeStyle='#ffe9a73e';g.lineWidth=.72;g.stroke()
+      }
+    }
+    if(typeof river==='function'){
+      const linework=[]
+      for(let j=0;j<=64;j++){
+        const y=(data.H||1248)*j/64
+        linework.push(X(river(y)),Y(y))
+      }
+      for(let [w,col] of [[13,'#364737'],[11,'#82ab99'],[8,'#245873']])line(linework,col,w)
+      for(let y of bridges||[]){
+        const x=X(river(y))
+        rect(x-10,Y(y)-3,20,6,'#553827');rect(x-10,Y(y)-2,20,4,'#bd9b5f')
+      }
+    }
+    if(ready){
+      g.imageSmoothingEnabled=true
+      try{g.drawImage(land,84,5,392,188)}
+      catch(error){if(error.name!=='InvalidStateError'&&error.name!=='TypeError')throw error}
+    }
+    rect(84,5,392,188,grad(0,5,0,193,'#18242d61','#5d3b1417','#eab3600c','#59462d11','#0a253c72'))
+    rect(84,5,392,188,grad(84,0,476,0,'#121c2b5f','#12243900','#12243900','#12243900','#121c2b5f'))
+    for(let x=112;x<476;x+=28)line([x,5,x,193],'#fff0aa26',.56)
+    for(let y=15;y<190;y+=28)line([84,y,476,y],'#fff0aa26',.56)
+    g.restore()
+  }
+  function tower(g,x,y){
+    const {shape,line,dot,rect}=tools(g)
+    dot(x-1,y+1.3,6.9,2.9,'#1619239e')
+    shape([x-5.8,y+1,x-4.2,y-5.2,x,y-8.3,x+4.2,y-5.2,x+5.8,y+1,x,y+3.5],
+      '#3c3b33',ink,.94)
+    rect(x-3.6,y-4,7.2,4.7,'#877953')
+    rect(x+.35,y-3.5,3.1,4.4,'#dcc69a')
+    rect(x-1.2,y-2,2.3,3,ink)
+    shape([x-5.3,y-3.8,x,y-8.5,x+5.3,y-3.8,x,y-3],'#4c5251',ink,.9)
+    line([x-4.8,y-4,x,y-8.3,x+4.9,y-3.95],'#f9e4ae',1.18)
+    line([x-4.7,y+.5,x,y+2,x+4.7,y+.5],'#e8d1a2',.9)
+  }
+  function crown(g,x,y){
+    const {shape,line,dot,grad,star}=tools(g)
+    dot(x-1,y+1.5,11,4.8,'#081728bf')
+    dot(x,y,10.3,4.9,brass);dot(x,y-.6,9.5,4.2,ink)
+    shape([x-6.5,y,x-9,y-9,x-3.35,y-5.4,x,y-12,x+3.35,y-5.4,x+9,y-9,x+6.5,y],
+      grad(0,y-11,0,y,'#ffea9a','#bc7627','#f2bf44'),dark,1.1)
+    line([x-8.2,y-8.2,x-3.25,y-4.9,x,y-11.5,x+3.3,y-4.9,x+8.2,y-8.2],ivory,1.2)
+    line([x-6.3,y-.4,x,y+.5,x+6.3,y-.4],ivory,1.24)
+    star(x,y-4.1,2.8,3.3,'#173948')
+  }
+  function capital(g,x,y,i,selected,t){
+    const {shape,line,dot,rect,grad,light,star}=tools(g)
+    const [lit,base,shade]=colors[i]
+    const pulse=Math.sin(t*2.65)
+    g.save();g.translate(x,y)
+    if(selected){
+      light(0,-3,23+pulse*2,'#ffe26dc5')
+      dot(0,.7,18.5,9.8,ink)
+      dot(0,.2,17.5,9,'#ffbd27');dot(0,.1,16.4,8,ivory)
+      dot(0,.1,15.2,7,'#673f24')
+      for(let s of [-1,1]){
+        const z=s*(18.7+pulse*1.25)
+        shape([z,-1,z+s*6,-5.5,z+s*4.7,-1,z+s*6,3.5],'#ffd057',ink,1.03)
+        line([z,-1,z+s*5,-4.8],ivory,1.1)
+      }
+    }
+    dot(-1.4,1.65,14,5.9,'#0b1224ca')
+    dot(0,0,13.1,6.35,ink);dot(0,-.5,12,5.5,lit);dot(0,-1,11,4.9,shade)
+    rect(-9,-5,18,5,shade)
+    shape([-10,-5,0,-8,10,-5,8,.6,0,2.4,-8,.6],grad(-9,-1,9,-4,shade,base,lit),ink,1)
+    for(let side of [-1,1]){
+      const a=side*7.6
+      rect(a-2.1,-6,4.2,6.7,shade)
+      rect(a-.27,-6,2.2,6.35,base)
+      line([a-1.8,-5.2,a+1.8,-5.2],lit,.98)
+      dot(a,-2.2,.81,1.14,ivory)
+    }
+    if(i===0){
+      // Tideport's twin flukes and breakers.
+      shape([-10,-5,-13,-9,-7,-7,-4,-10,3,-9,8,-6,13,-9,11,-4,7,0,-7,-1],
+        base,ink,1.05)
+      shape([-1,-6,-2.6,-11,-7.4,-12.5,-11.4,-18,-4.8,-17,-.2,-14,4.3,-17,11,-18,
+        7.8,-12.5,3,-11,1.5,-6],grad(0,-18,0,-6,lit,base,shade),ink,1.25)
+      line([-10,-17.6,-5,-16.6,0,-13.5,5,-16.7,10,-17.6],lit,1.4)
+      line([-11,-5,-8,-3.5,-4,-5.3,0,-4.4,4,-6,8,-4.3,11,-6],'#d8ffff',1.55)
+    }else if(i===1){
+      // White Dragon Court's swept ivory wings and jade spire.
+      for(let s of [-1,1]){
+        shape([s*2,-5,s*5,-12,s*13,-17,s*11,-12,s*14,-12,s*10,-7,s*11,-5,s*5,-4],
+          grad(0,-14,0,-4,lit,base,shade),ink,1.02)
+        line([s*4,-6,s*9,-11],lit,1.18)
+      }
+      shape([-5,-4,-4,-11,0,-20,4,-11,5,-4],lit,ink,1.2)
+      shape([0,-18,0,-5,4,-5,3,-11],'#adbdda')
+      shape([0,-13,2,-9,0,-6,-2,-9],'#168e9f')
+    }else if(i===2){
+      // The academy's red book, high eaves and gilt sun.
+      shape([-10,-5,-10,-11,0,-17,10,-11,10,-5],shade,ink,1.35)
+      shape([-12,-9,-9,-12,0,-17,9,-12,12,-9,7,-8,0,-12,-7,-8],
+        base,ink,1.2)
+      line([-12,-10,-8,-11,0,-17,8,-11,12,-10],lit,1.32)
+      dot(0,-10.5,2.65,2.65,'#ffc152');star(0,-10.5,2.1,3,ivory)
+      shape([-8,-7,-4,-7.7,0,-6.5,4,-7.7,8,-7,8,-2,4.5,-2.4,0,-1,-4.5,-2.4,-8,-2],
+        '#be3326',ink,.9)
+      line([-8,-6.8,-4.7,-7.2,0,-6,4.7,-7.2,8,-6.8],ivory,1.22)
+      line([0,-6,0,-1],brass,1.13)
+    }else{
+      // Twin Spires' paired ears, violet night and evening star.
+      shape([-11,-4,-10,-18,-4,-13,3,-13,10,-18,11,-4,0,-2],
+        grad(-8,-17,6,-4,lit,base,shade),ink,1.35)
+      for(let s of [-1,1]){
+        shape([s*9,-15,s*5,-11,s*9,-11],shade)
+        line([s*4,-6,s*7,-7],ivory,1.47)
+      }
+      star(0,-11,4.15,5.2,ivory)
+      star(10.5,-12.3,2,2.6,lit)
+    }
+    shape([-3,1.5,-3,-2,0,-4,3,-2,3,1.5],shade,ink,.84)
+    line([-2.4,1,-2.4,-1.5,0,-3.3,2.4,-1.5,2.4,1],brass,.84)
+    line([-8,1,0,2.9,8,1],lit,1.02)
+    if(selected)star(0,7,3.5,3.4+pulse*.68,ivory)
+    g.restore()
+  }
+  function paintChart(ctx,data,clock=0){
+    const X=x=>84+392*x/(data.W||2600),Y=y=>5+188*y/(data.H||1248)
+    const point=q=>q&&Number.isFinite(q.x)&&Number.isFinite(q.y)
+    ctx.save()
+    ctx.lineJoin=ctx.lineCap='round'
+    ctx.beginPath();ctx.rect(0,0,560,198);ctx.clip()
+    sea(ctx,clock,data.mapSeed)
+    landscape(ctx,data,X,Y)
+    // Only fixed coordinates and faction identities are used. Even a captured
+    // post or defeated player has its original, neutral cartographic marker.
+    for(let q of data.camps||[])if(point(q))tower(ctx,X(q.x),Y(q.y))
+    if(point(data.mid))crown(ctx,X(data.mid.x),Y(data.mid.y))
+    ;(data.teams||[]).forEach((q,j)=>{
+      if(!point(q))return
+      const i=q.i??j
+      if(colors[i])capital(ctx,X(q.x),Y(q.y),i,i===data.me,clock)
+    })
+    frame(ctx,clock)
+    ctx.restore()
+  }
+  return {paintChart,drawMapSeal}
+})()
+
+// A map code is public geography, not a battle replay. Never read or embed
+// the user's current URL, save history, uploaded sprites or storage keys.
+function readMapNumber(value){
+  const digits=String(value??'').trim()
+  return /^[0-9]{1,10}$/.test(digits)&&+digits>0&&+digits<=2147483645?+digits:0
+}
+function shareMapLink(seed,hero,lang){
+  const url=new URL('https://kevinyao0901.github.io/Pinned-Realms/')
+  url.searchParams.set('seed',String(readMapNumber(seed)))
+  url.searchParams.set('hero',teams[hero].name.toLowerCase())
+  url.searchParams.set('lang',lang==='zh'?'zh':'en')
+  return url.href
+}
+const charts=(()=>{
+  const ui={"title":"舆图","close":"返回","copy":"复制链接","copied":"链接已复制，打开后可用同一位相国挑战此图。","manual":"已选中链接，请复制后分享。","caption":"分享链接会开启一场新对局，地形、城邦位置、渡船方向和天气顺序相同。不会带上存档。","save":"收藏此图","remove":"取消收藏","ready":"已收藏到本机。","removed":"已取消收藏。","full":"已收藏六张图。打开其中一张即可取消收藏。","empty":"最多可收藏六张舆图。","saved":"我的藏图","code":"地图编号","load":"载入地图","loaded":"舆图已载入","replaced":"该编号的地形无法通行，已切换至可用的地图。","invalid":"请输入 1 至 2147483645 之间的地图编号。","locked":"回到拜相界面即可切换地图。","noStorage":"浏览器暂时无法收藏，请保留地图链接。","note":"自由战","format":"地图","preview":"开局位置，星标为我方主城。","open":"打开舆图，收藏或分享这张地图","again":"原图再战","link":"分享链接"},box=$('atlas'),key='ModelWars.atlas.v1'
+  const trigger=$('atlasOpen'),canvas=$('atlasMap'),number=$('mapNumber')
+  let last=-100,iconTeam=-1
+  const language=typeof modelWars==='undefined'?'en':modelWars.language
+  const valid=(map,list)=>Number.isInteger(map)&&readMapNumber(map)&&!list.includes(map)
+  function read(){
+    const list=[]
+    try{
+      const data=JSON.parse(localStorage.getItem(key))
+      if(Array.isArray(data))for(const n of data)if(list.length<6&&valid(n,list))list.push(n)
+    }catch{}
+    return list
+  }
+  function status(s){$('atlasStatus').textContent=s}
+  function write(list){
+    try{localStorage.setItem(key,JSON.stringify(list));return true}
+    catch{status(ui.noStorage);return false}
+  }
+  function saved(){
+    const list=read(),holder=$('savedMaps')
+    holder.replaceChildren()
+    $('savedMapTitle').textContent=list.length?ui.saved:ui.empty
+    $('keepMap').textContent=list.includes(mapSeed)?'★ '+ui.remove:'☆ '+ui.save
+    $('keepMap').setAttribute?.('aria-pressed',String(list.includes(mapSeed)))
+    for(const n of list){
+      const b=document.createElement('button')
+      b.textContent='#'+n;b.title=ui.load+' '+n;b.disabled=mode!=='pick'||n===mapSeed
+      b.onclick=()=>load(n)
+      holder.append(b)
+    }
+  }
+  function keep(){
+    const list=read(),exists=list.includes(mapSeed)
+    if(!exists&&list.length>=6){status(ui.full);return}
+    if(!write(exists?list.filter(n=>n!==mapSeed):[mapSeed,...list]))return
+    saved();status(exists?ui.removed:ui.ready)
+  }
+  function animate(ms){
+    if(ms>=last&&ms-last<55)return
+    const g=canvas.getContext?.('2d')
+    if(!g)return
+    last=ms
+    g.setTransform(2,0,0,2,0,0)
+    g.clearRect(0,0,560,198)
+    paintChart(g,{land,W,H,teams,camps,mid,bridges,river,me,mapSeed},ms/1000)
+  }
+  function display(){
+    $('atlasTitle').textContent=ui.title+' · #'+mapSeed
+    $('atlasName').textContent='★ '+teams[me].name+' · '+names[me]
+    $('atlasLink').value=shareMapLink(mapSeed,me,language)
+    $('atlasInput').hidden=mode!=='pick'
+    number.value=String(mapSeed)
+    $('atlasAbout').textContent=ui.caption+(mode==='pick'?'':' '+ui.locked)
+    status('');saved();last=-100;animate(0)
+  }
+  function open(){
+    if(go.disabled||box.open||!mapSeed)return
+    keys.clear();drag=panning=null
+    display();box.showModal();box.scrollTop=0
+  }
+  function close(){
+    if(box.open)box.close()
+    hud()
+  }
+  function load(value){
+    if(!box.open||mode!=='pick')return false
+    const n=readMapNumber(value)
+    if(!n){status(ui.invalid);number.select?.();return false}
+    if(n!==mapSeed)init(n)
+    display();status(n===mapSeed?ui.loaded:ui.replaced)
+    return true
+  }
+  async function copy(){
+    const link=$('atlasLink'),value=link.value
+    try{
+      await navigator.clipboard.writeText(value)
+      if(box.open&&value===link.value)status(ui.copied)
+    }catch{
+      if(!box.open||value!==link.value)return
+      link.focus?.();link.select?.();link.setSelectionRange?.(0,value.length)
+      status(ui.manual)
+    }
+  }
+  function hudButton(){
+    trigger.hidden=mode!=='pick'
+    if(trigger.hidden)return
+    if(typeof modelWars!=='undefined')modelWars.rememberMap(mapSeed,me)
+    trigger.title=ui.open+' · #'+mapSeed
+    $('atlasLabel').textContent=ui.title
+    if(iconTeam===me)return
+    const g=$('atlasIcon').getContext?.('2d')
+    if(!g)return
+    iconTeam=me
+    g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,44,44)
+    drawMapSeal(g,22,22,teams[me].light,0)
+  }
+  function link(container,replay=false){
+    const row=document.createElement('div'),btn=document.createElement('button')
+    row.className='atlas-access'
+    btn.textContent=ui.title+' · #'+mapSeed;btn.onclick=open
+    row.append(btn)
+    if(replay){
+      const same=document.createElement('button')
+      same.textContent=ui.again
+      same.onclick=()=>{panel.close();init(mapSeed);go.click()}
+      row.append(same)
+    }
+    container.append(row)
+  }
+  $('atlasClose').textContent=ui.close
+  canvas.setAttribute?.('aria-label',ui.preview)
+  $('copyMap').textContent=ui.copy
+  $('atlasLink').setAttribute?.('aria-label',ui.link)
+  $('atlasLink').onclick=()=>$('atlasLink').select?.()
+  number.placeholder=ui.code
+  number.setAttribute?.('aria-label',ui.code)
+  $('loadMap').textContent=ui.load
+  $('copyMap').onclick=copy;$('keepMap').onclick=keep
+  $('loadMap').onclick=()=>load(number.value)
+  number.onkeydown=e=>{if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();load(number.value)}}
+  trigger.onclick=open;$('atlasClose').onclick=close
+  box.oncancel=e=>{e.preventDefault();close()}
+  const pause=$('pause').onclick
+  $('pause').onclick=()=>{
+    pause()
+    if(mode==='play'&&!campaign.active()&&panel.open)link($('detail'))
+  }
+  return {open,close,hud:hudButton,animate,load,read,link,isOpen:()=>!!box.open}
+})()
+
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
 // Keep the same world coordinates at every aspect ratio and after rotation.
 if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
@@ -13972,7 +15156,7 @@ try{prepare()}catch(error){console.warn(error);for(let t of teams){
 for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
 t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
 if(modelWars.hero>=0)me=modelWars.hero
-init();go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+init(modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
 }
 function backup(i){if(i==3){portraits=null;return}
