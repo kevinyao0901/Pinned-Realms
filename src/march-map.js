@@ -21,7 +21,7 @@ function makeMarchChart(canvas,place,ui){
     bg.drawImage(shroud,0,0,W,H)
     for(const t of teams){
       if(seen(t)&&!t.hp)continue
-      bg.drawImage(t.city,t.x-83,t.y-116,166,144)
+      bg.drawImage(citadels.image(t),t.x-83,t.y-116,166,144)
       bg.fillStyle=t.light;bg.fillRect(t.x-63,t.y+18,126,8)
     }
     for(const p of camps){

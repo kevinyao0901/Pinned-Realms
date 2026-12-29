@@ -1,0 +1,7 @@
+.hall-seat{margin-top:8px;padding:9px 12px;background:#101c30;color:#f1ddb9;border:1px solid #cda96f60;border-radius:10px;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;white-space:normal;text-align:left}
+.hall-seat summary{cursor:pointer;color:#ffde9f;font-weight:700;padding:5px 0}
+.hall-seat div{display:flex;gap:12px;align-items:center}
+.hall-seat canvas{display:block;position:static;flex:none;width:min(34%,170px);height:auto;border:0;box-shadow:none;object-fit:contain}
+.hall-seat small{display:block;font-size:13px;color:#b7d3e6;border-top:1px solid #65829855;padding-top:6px}
+.hall-seat p{margin:8px 0}
+@media(max-width:430px){.hall-seat div{gap:6px}.hall-seat canvas{width:32%}}

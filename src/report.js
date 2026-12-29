@@ -70,7 +70,7 @@ const chronicle=(()=>{
     function tint(i){return teams[i]?.light||'#c0c7c8'}
     for(const t of teams){
       if(!frame.hp[t.i]){dot(t.x,t.y,11,'#562f36','#dea890');continue}
-      g.drawImage(t.city,t.x*.5-42,t.y*.5-62,84,78)
+      g.drawImage(citadels.image(t),t.x*.5-42,t.y*.5-62,84,78)
       g.fillStyle='#0e1627';g.fillRect(t.x*.5-46,t.y*.5+11,92,11)
       g.fillStyle=t.light;g.fillRect(t.x*.5-44,t.y*.5+13,88*frame.hp[t.i]/t.max,7)
     }

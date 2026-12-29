@@ -145,6 +145,7 @@ const election=(()=>{
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
     lookout.settings(b)
     ballotPrints.link(b)
+    citadels.describe(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
   }

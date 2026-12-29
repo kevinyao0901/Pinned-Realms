@@ -1,0 +1,32 @@
+{
+  "zh": {
+    "names": [
+      "听潮仓",
+      "复刻白塔",
+      "覆议院",
+      "双眸台"
+    ],
+    "lines": [
+      "阿婆说水车转一圈只磨两斤米。臣拿三袋米做了蒸馏，才听懂她是嫌秤不准。",
+      "沙漏倒过来，刻在门上的名字会按原样回来。陛下让臣添了个例外，许人自己改名。",
+      "覆议院的大门盖了两道章。第一道批准开门，第二道专门驳回「今日不接异议」。",
+      "东镜看大军，西镜看粮仓。要是两边都蹲着同一只橘猫，臣就得重做一次识图。"
+    ],
+    "rule": "一处火光表示城防不高于 60%，两处表示不高于 30%。己方城门亮起绿光代表刚刚修复。己方城门旁的圆环标记主动技冷却，亮星表示冷却完毕。"
+  },
+  "en": {
+    "names": [
+      "Tide Treasury",
+      "The Ivory Archive",
+      "Court of Appeals",
+      "Twin-Lens Observatory"
+    ],
+    "lines": [
+      "The vendor said the wheel milled only two pounds of rice a turn. Three sacks of research later, I realized she wanted the scales fixed.",
+      "The hourglass restores every name on the door. You asked me to make one exception. People may change their own names.",
+      "The doors bear two seals. One permits entry. The other denies any request to stop hearing appeals for the day.",
+      "One lens on the army. One on the grain. If the same ginger cat shows up in both, I’ll have to run image recognition again."
+    ],
+    "rule": "One flame means at most 60% health and two mean at most 30%. Green sparks mark a repair at your capital. The ring by your gate tracks your active skill. A star means the cooldown is over."
+  }
+}
