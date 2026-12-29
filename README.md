@@ -8,6 +8,18 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.7 · Royal edicts
+
+In free battle, capture an outpost or hold on for 45 seconds to earn a seal. Tap **Edict**, press **V** or open **Pause**. The clock stops while you decide. Inspect all three proposals before signing one for the rest of the match. Your chancellor gains 4 Trust. With Story on, each decree has a different postscript in the battle report.
+
+| Edict | Effect |
+| --- | --- |
+| Swift post | Road march bonus rises from 15% to 35%. Recall keeps its own speed. |
+| High beacons | Soldier sight radius rises from 142 to 180, still affected by fog. |
+| Stone & mortar | After the first repair, the capital heals every second. The first repair still takes 10 seconds without a hit. |
+
+**御前议策**　自由战占领首座哨站或开战满 45 秒后可颁诏。巡驿加快驿道行军，烽火扩大士兵视野，守土提高主城修复速度。用印后本局不可更改，相国信任 +4。开启剧情后，战报中能看到十二种不同的民间回信。
+
 ### 2.6.1 · The court
 
 Your chancellor, map and five illustrated modes now share one screen. Choose a portrait or capital, then press **Battle** to take command. **Campaign**, **Daily**, **Market** and **Train** open their own events. The map stays interactive. The mobile toolbar spans the map and the court redraws its portraits on the first visible frame. **New map** rerolls the terrain and **Atlas** opens map tools.
