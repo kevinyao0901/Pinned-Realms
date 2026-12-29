@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.2.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=1.3.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -138,6 +138,34 @@ html[lang="zh-CN"] body.mobile #headerbar button {white-space:nowrap}
 @media(max-width:355px){
   html[lang="zh-CN"] body.mobile #headerbar,html[lang="zh-CN"] body.mobile header {gap:2px}
   html[lang="zh-CN"] body.mobile header h1{font-size:14px;letter-spacing:0}
+}
+
+#ferry {
+ position:absolute;z-index:1;left:9px;top:9px;display:flex;gap:7px;align-items:center;
+ overflow:hidden;min-height:43px;padding:5px 10px 6px 6px;border:1px solid #bc965d;
+ border-radius:7px;color:#ffde9d;background:linear-gradient(110deg,#2d2a2afa,#111e31ee);
+ box-shadow:0 2px 7px #060f1a6e;text-align:left;font-size:13px;line-height:1.25;
+ touch-action:manipulation;font-variant-numeric:tabular-nums;
+}
+#ferry[hidden]{display:none}
+#ferry svg{width:29px;height:29px}
+#ferry b,#ferry small{display:block;white-space:nowrap;letter-spacing:0}
+#ferry small{font:500 11.5px/1.3 system-ui,sans-serif;color:#e7edf4}
+#ferry i{position:absolute;bottom:0;left:0;height:2px;background:#ffcb72}
+#ferry.ready{border-color:#fff1ad;color:#fff4b1;background:linear-gradient(115deg,#6e431e,#402a27f0)}
+#ferry:focus-visible{outline:2px solid #a6ebef;outline-offset:2px}
+#ferry+canvas{touch-action:none}
+.ferry-log{padding:9px 12px;background:#111e33;border-left:2px solid #d2a464;font-size:14px;line-height:1.52}
+.ferry-log b{display:block;color:#ffdb93;margin:0 0 4px}
+.mobile #ferry{top:5px;left:5px;gap:4px;min-height:40px;padding:4px 7px 5px 4px;font-size:12px}
+.mobile #ferry svg{width:22px;height:22px}
+.mobile #ferry small{font-size:10.5px}
+@media(max-width:810px){
+ article:has(#ferry:not([hidden])) #msg{left:auto;right:5px;max-width:calc(100% - 149px);transform:none;top:6px;padding:5px 7px;white-space:normal;line-height:1.25}
+}
+@media(max-width:475px){
+ .mobile #ferry svg{width:20px;height:20px}
+ .mobile #ferry small{font-size:10px}
 }
 
 </style></head><body class="desktop">
@@ -308,7 +336,18 @@ body[data-phase] #bar b{white-space:nowrap}
   <div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>Model Wars</h1><small></small></div>
   <div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="zh-CN" title="Switch to Chinese">中文</button><button id="bonds">Trust</button><button id="album">Gallery</button><button id="skin">Skins</button><button id="help">Help</button><button id="pause">Pause</button></div>
 </header>
-<article>
+<article><button id="ferry" type="button" hidden>
+ <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M4 20q12 4 24 0l-4 6H8z" fill="#ba6334" stroke="#fcca7b" stroke-linejoin="round"/>
+  <path d="M9 20V9m14 11V9M5 10l11-6 11 6zm11-1v12" stroke="#eed29d" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M2 29q3-2 7 0t7 0 7 0 7 0" stroke="#90d2dd" stroke-width="1.5"/>
+  <rect x="12" y="11" width="8" height="8" rx="3" fill="#ff9254" stroke="#ffe9a9"/>
+  <path d="M16 13v4" stroke="#fff6c4" stroke-width="2"/>
+ </svg>
+ <span><b id="ferryName"></b><small id="ferryInfo"></small></span>
+ <i id="ferryMeter"></i>
+</button>
+
   <canvas id="map" width="1000" height="480" aria-label="Battlefield"></canvas>
   <div id="msg">Preparing the battlefield…</div>
   <canvas id="mini" aria-label="Choose a location on the minimap to move the camera" width="400" height="192" hidden></canvas>
@@ -321,7 +360,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="grid">Grid</button><button id="reroll">New map</button>
 </nav>
 <section id="bar"><button id="go">Appoint &amp; march</button></section>
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=1.2.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=1.3.0">Mobile</a></footer>
 </main>
 <dialog id="skins">
   <h2>Army skins</h2>
@@ -365,9 +404,20 @@ body[data-phase] #bar b{white-space:nowrap}
 </template>
 <template id="layout-zh">
 <main><noscript>请先下载本文件，再用 Edge 或 Chrome 打开，并允许 JavaScript 运行。</noscript><header><div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>模型争霸</h1></div><div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="en" title="切换到英文">EN</button><button id="bonds">信任</button><button id="album">结局相册</button><button id="skin">换小人</button><button id="help">？ 玩法</button><button id="pause">Ⅱ 暂停</button></div></header>
-<article><canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><span id="formation"></span><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
+<article><button id="ferry" type="button" hidden>
+ <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M4 20q12 4 24 0l-4 6H8z" fill="#ba6334" stroke="#fcca7b" stroke-linejoin="round"/>
+  <path d="M9 20V9m14 11V9M5 10l11-6 11 6zm11-1v12" stroke="#eed29d" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M2 29q3-2 7 0t7 0 7 0 7 0" stroke="#90d2dd" stroke-width="1.5"/>
+  <rect x="12" y="11" width="8" height="8" rx="3" fill="#ff9254" stroke="#ffe9a9"/>
+  <path d="M16 13v4" stroke="#fff6c4" stroke-width="2"/>
+ </svg>
+ <span><b id="ferryName"></b><small id="ferryInfo"></small></span>
+ <i id="ferryMeter"></i>
+</button>
+<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><span id="formation"></span><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
 <section id="bar"><button id="go">拜相出征</button></section>
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=1.2.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=1.3.0">手机版</a></footer>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -1124,7 +1174,7 @@ function finish(won,summary,i){
  }else storyText=['She hands you the grain ledger. A little flour still clings to her cuff.','Only when she’s counted every soldier and horse does she fold her white wings.','She draws a single page from the stack of files and places it before you. It’s the one that matters most.','She traces the route home with her fingertip until she’s sure even the last squad made it back.'][i]
  let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
- show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+chat+ledgerHTML()+'</details>',id)
+ show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+chat+ledgerHTML()+'</details>',id)
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='City Chat · '+broadcasts.length+' '+(broadcasts.length===1?'thread':'threads');content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -1184,6 +1234,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
+ferry.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -1327,6 +1378,7 @@ army.sort((a,b)=>dist(a,t)-dist(b,t))
 let count=t.hp&&army.length>=12&&time<115?Math.min(5,Math.floor(army.length/5)):0
 for(let u of army.slice(0,count))if(!u.hold&&dist(t,u)<75)hold(u,true)
 let mobile=army.slice(count)
+mobile=ferry.escort(t,mobile)
 if(time<36){
 let near=camps.filter(p=>p.owner!=t.i).sort((a,b)=>dist(t,a)-dist(t,b))[0]
 if(near&&dist(t,near)<920)order(mobile.slice(0,11),near)
@@ -1434,6 +1486,7 @@ if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
 groupUnits();for(let u of units)act(u,dt)
 units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
+ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){mode='end';hud()
@@ -1493,6 +1546,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
+ferry.radar()
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -1503,6 +1557,7 @@ face.setAttribute('aria-label',t.name+' portrait')
 return face}
 function profile(i){let f=avatar(i);f.className='headshot';return f}
 function tacticsHud(){radioTick()
+ferry.hud()
 let group=selected.length?selected:mine(),count=mine().filter(u=>u.hold).length
 $('hold').disabled=!group.length
 $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · Release':'H · Hold'
@@ -1571,6 +1626,7 @@ c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
 let z=ms/500;c.drawImage(land,0,0,W,H);if(grid)hexes();let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
 for(let j=0;j<22;j++){let y=(j*57+z*14)%H;if(bridges.every(b=>Math.abs(y-b)>30))r(river(y)+Math.sin(j*4)*25,y,2,7,'#afffff88')}
 
+ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 let sy=mid.y-8+Math.sin(z)*4
@@ -1578,6 +1634,7 @@ for(let k=-8;k<=8;k++){let w=[8,6,5,4,3,3,2,1,1][Math.abs(k)]*2;r(mid.x-w,sy+k*2
 r(mid.x-2,sy-5,4,10,white);r(mid.x-5,sy-2,10,4,white)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 if(mode=='play')mist(view)
+ferry.mark(seen)
 for(let p of zones.concat(sights))if(p.team==me||p.team!=3&&seen(p)){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -1615,6 +1672,471 @@ if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!f
 let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
 if(ms-last>150){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
+let focusField=p=>{cam.k=1.25;cam.x=p.x-500/cam.k;cam.y=p.y-240/cam.k;clampCam()}
+// The deck follows the river tangent. The posts, sails and lamps rise in screen
+// space, so their height stays consistent even on a tight bend.
+const {drawFerryBoat,drawFerryPier}=(()=>{
+  const edge='#251c22',gold='#efb957',sun='#ffe3a0',rope='#ebcc91'
+  const hull=[-8,-24,-11,-20,-13,-9,-13,7,-10,16,-6,22,0,27,6,22,10,16,13,7,13,-9,11,-20,8,-24]
+  const art=new Map()
+  // Cache small, detailed layers at above the maximum playable zoom.
+  function layer(key,w,h,paint){
+    if(!art.has(key)){
+      const target=surface(w*3,h*3),old=c
+      try{
+        c=target.getContext('2d')
+        c.scale(3,3);c.translate(w/2,h/2)
+        c.lineCap=c.lineJoin='round'
+        paint()
+        art.set(key,target)
+      }finally{c=old}
+    }
+    c.drawImage(art.get(key),-w/2,-h/2,w,h)
+  }
+  function timber(x,y,w,h,tint){
+    c.fillStyle=tint
+    c.fillRect(x,y,w,h)
+  }
+  function crate(x,y){
+    c.save();c.translate(x,y)
+    poly([-4,-3,4,-3,4,3,2,5,-4,5],'#653623',edge,.8)
+    poly([-4,-3,-2,-5,4,-5,4,2,-4,2],'#b57339',edge,.55)
+    stroke([-4,-2,-2,-4,3,-4],sun,.8)
+    stroke([-1,-5,-1,2,-1,4],rope,.9)
+    stroke([-4,-1,4,-1],rope,.85)
+    c.restore()
+  }
+  function deck(){
+    poly(hull,'#662625',edge,1.7)
+    poly([-8,-23,-11,-13,-11,6,-8,16,0,24,8,16,11,6,11,-13,8,-23],'#733925',gold,1.4)
+    for(let i=-21;i<21;i+=3){
+      const w=Math.min(9.6,8+(i+21)*.25,(24-i)*.73)
+      timber(-w,i,w*2,2.5,i%2?'#ad6d40':'#c38547')
+      timber(-w,i,w*1.3,.47,'#f5ba6e')
+    }
+    poly([-11,-18,10,-20,10,-3,-7,4,-10,-3],'#3825278c')
+    for(const side of [-1,1]){
+      c.save();c.scale(side,1)
+      stroke([7,-24,11,-20,13,-9,13,7,10,16,6,22,0,27],side===1?gold:sun,1.2)
+      stroke([8,-20,11,-9,11,7,8,16,0,24],'#1f3441',1.6)
+      for(let i=-16;i<=14;i+=6){
+        oval(Math.abs(i)>12?10:12,i,1.1,1.1,edge)
+        oval(Math.abs(i)>12?9.8:11.8,i-.3,.75,.75,sun)
+      }
+      c.restore()
+    }
+    // Lacquered stern canopy, bronze ridge caps and a striped bow.
+    poly([-9,-7,-11,-19,-8,-22,8,-22,11,-19,9,-7],'#14404d',edge,1.2)
+    poly([-10,-19,-8,-22,8,-22,10,-19,9,-17,-10,-17],'#418581')
+    for(let j=-17;j<-7;j+=3)stroke([-10,j,0,j+1,10,j],'#538884',.7)
+    stroke([-11,-10,-9,-8,0,-7,9,-8,11,-10],gold,1.6)
+    stroke([-10,-20,0,-19,10,-20],sun,1.1)
+    stroke([0,-21,0,-8],gold,1.1)
+    crate(-4,10);crate(4,8)
+    poly([-8,14,8,14,0,24],'#224758',edge,.65)
+    stroke([-5,15,0,21,5,15],sun,1)
+    for(const side of [-1,1])oval(side*7,18,1,1,'#fff6bb')
+  }
+  function glow(){
+    const gradient=c.createRadialGradient(0,0,0,0,0,11)
+    gradient.addColorStop(0,'#fff19bd9')
+    gradient.addColorStop(.36,'#ffb32882')
+    gradient.addColorStop(1,'#ff802000')
+    timber(-11,-11,22,22,gradient)
+  }
+  function lantern(){
+    stroke([0,2,0,7],'#af3820',1.4)
+    oval(0,6,.8,.7,gold)
+    oval(0,0,3.3,4,'#db4819',edge,1.1)
+    oval(0,0,2.3,3.7,'#ffae20')
+    oval(-.5,-.6,1.35,2.65,'#fffebd')
+    for(let y of [-4.4,3.4]){
+      timber(-2,y,4,1.3,edge)
+      timber(-1.5,y,3,.5,sun)
+    }
+  }
+  function lamp(x,y,phase){
+    c.save();c.translate(x,y)
+    c.globalAlpha*=.82+.14*Math.sin(time*4+phase)
+    layer('lit',22,22,glow)
+    c.rotate(.08*Math.sin(time*2.3+phase))
+    layer('lantern',10,16,lantern)
+    c.restore()
+  }
+  function dock(){
+    c.translate(-16,0)
+    poly([-2,-8,33,-8,37,13,2,15,-3,12],'#111d2959')
+    for(let x of [1,15,30]){
+      timber(x-1,-9,3,24,edge)
+      timber(x-1,-9,1.4,23,'#955334')
+    }
+    timber(-2,-10,35,22,edge)
+    for(let i=0;i<8;i++){
+      let x=i*4.1-1
+      timber(x,-9.5,3.8,19,i%2?'#ac6b3c':'#be8650')
+      timber(x,-9.5,1,18,'#e2ba7e')
+      timber(x+.8,9.5,3,1,'#754329')
+      timber(x+2,-6+(i%3)*2,.47,9,'#71401e77')
+      for(let y of [-7,6])oval(x+1.85,y,.46,.46,edge)
+    }
+    for(let x of [0,16,31])for(let y of [-9,9]){
+      oval(x+1,y+.5,3,1.8,'#43241577')
+      timber(x-1.8,y-5,3.6,6,'#563424')
+      timber(x-1.7,y-5,1.3,5,'#93522a')
+      timber(x-1.8,y-2.2,3.6,1.1,rope)
+      oval(x,y-5,2.25,1.6,edge)
+      oval(x,y-5.4,1.9,1.1,'#f1ca8f')
+    }
+    stroke([0,-13,6,-11,11,-11,16,-13],rope,.8)
+    stroke([0,5,6,7,11,7,16,5],rope,.8)
+    crate(25,1);crate(17,2)
+    oval(10,-2,3.7,3.2,edge)
+    oval(10,-3,3.5,3,'#a76234')
+    oval(10,-6,3.5,2.4,edge)
+    oval(10,-6,2.8,1.8,rope)
+    stroke([7,-3,9,-2,12,-2,13,-3],'#604636',1)
+    stroke([23,-5,23,-30],edge,3.6)
+    stroke([22,-5,22,-30],'#e39949',1.2)
+    stroke([13,-25,32,-25],edge,3)
+    stroke([13,-26,32,-26],sun,1)
+    stroke([18,-25,23,-20],'#96542c',2)
+    oval(23,-31,2.2,2.2,gold)
+    stroke([15,-25,15,-20],edge,.9)
+  }
+  function berth(y){
+    // Keep the leading corner clear of the bow where the current bends.
+    return Math.max(19+Math.abs(river(y+6)-river(y-6))*.7,widthAt(y)-10)
+  }
+  function drawFerryPier(bridgeY,owner,active){
+    const y=bridgeY-54,x=river(y)+berth(y)
+    const team=teams[owner]
+    c.save();c.translate(x+16,y)
+    layer('quay',48,68,dock)
+    c.translate(-16,0)
+    const flutter=Math.sin(time*3+y)
+    poly([24,-24,32,-24,32+flutter,-10,28+flutter,-13,24+flutter,-10],team?.dark||'#a03928',edge,.9)
+    stroke([25,-23,31,-23],gold,.9)
+    gem(28+flutter*.35,-18,2.8,3.6,team?.light||sun,team?.color||gold)
+    if(active)lamp(15,-18,y)
+    else{
+      oval(15,-18,3.2,4.3,edge)
+      oval(15,-18,2.6,3.6,'#ab4227')
+      stroke([15,-14,15,-12],gold,1.1)
+    }
+    c.restore()
+  }
+  function sail(owner){
+    const team=teams[owner]
+    const cloth=c.createLinearGradient(-13,-8,13,-3)
+    cloth.addColorStop(0,team?.dark||'#9c2b1a')
+    cloth.addColorStop(.25,team?.color||'#e45520')
+    cloth.addColorStop(.56,team?.light||'#ffbc55')
+    cloth.addColorStop(1,team?.color||'#d63e1e')
+    poly([-13,-2,-10,-10,-8,-18,-5,-25,9,-28,8,-24,11,-19,10,-15,12,-11,11,-8,14,-4,2,-2,-5,-1],cloth,edge,1.7)
+    poly([9,-28,8,-24,11,-19,10,-15,12,-11,11,-8,14,-4,4,-2,7,-12],'#46172144')
+    stroke([-13,-2,-10,-10,-8,-18,-5,-25,9,-28],sun,1.1)
+    for(const rib of [[-14,-2,-5,-1,3,-2,15,-4],[-11,-9,-4,-7,4,-8,13,-11],[-9,-15,-4,-13,4,-14,12,-18],[-7,-21,-4,-19,4,-20,10,-23]]){
+      stroke(rib,'#58221a',1.3)
+      stroke(rib,'#fbd17d',.6)
+    }
+    // Gilt star inside a dark enamel seal, legible in the four livery colours.
+    oval(0,-13,5.6,5.6,sun)
+    oval(0,-13,4.9,4.9,'#163440')
+    poly([0,-17.5,1.4,-14.4,4.5,-13,1.4,-11.6,0,-8.5,-1.4,-11.6,-4.5,-13,-1.4,-14.4],team?.light||'#ffdc67')
+  }
+  function steering(side,motion){
+    c.save();c.scale(side,1)
+    for(let i=-1;i<=1;i++){
+      const y=i*7+1
+      const tip=y+motion
+      stroke([9,y,19,tip],edge,2.1)
+      stroke([9,y,19,tip],sun,.95)
+      stroke([17,y+motion*.8,20,tip],'#e69a48',2.1)
+      stroke([20,tip-2,21,tip,20,tip+2],'#cffafa8f',.9)
+    }
+    c.restore()
+  }
+  function wake(){
+    for(let side of [-1,1]){
+      c.save();c.scale(side,1)
+      stroke([0,27,7,22,12,16,15,6,15,-10,18,-25],'#bcf3eabe',1.6)
+      for(let j=0;j<5;j++){
+        let v=(time*1.2+j*.2)%1,y=17-v*47
+        const x=14+v*6
+        stroke([x-1,y,x,y-3,x+.4,y-5],'#cfedee94',1.1)
+      }
+      c.restore()
+    }
+  }
+  function drawFerryBoat(x,y,direction,owner,moored){
+    const angle=Math.atan((river(y+15)-river(y-15))/30)
+    const cs=Math.cos(angle),sn=Math.sin(angle),t=time*3.5
+    const bob=Math.sin(t*.7)*.55
+    const X=(a,b)=>a*cs+b*sn*direction
+    const Y=(a,b)=>b*cs*direction-a*sn
+    c.save();c.translate(x,y)
+    c.lineJoin=c.lineCap='round'
+    if(moored){
+      const post=berth(y)
+      for(let side of [-1,1]){
+        const ax=X(11,side*9),ay=Y(11,side*9)-3,by=9*side*direction-4
+        stroke([ax,ay,(ax+post)/2,(ay+by)/2+1.4,post,by],rope,.95)
+      }
+    }
+    c.save();c.rotate(-angle);c.scale(1,direction)
+    oval(2,2,15,27,'#0b21377a')
+    if(!moored){
+      const channel=Math.min(widthAt(y-15),widthAt(y),widthAt(y+15))
+      c.save();c.scale(Math.min(1,(channel-1)*cs/21),1)
+      wake()
+      for(let side of [-1,1])steering(side,Math.sin(t)*5)
+      c.restore()
+    }
+    poly(hull,'#392326',edge,1.6)
+    c.restore()
+    // The trim and keel stay below the deck through the whole bobbing cycle.
+    c.save();c.translate(0,-1.6+bob*.4);c.rotate(-angle);c.scale(1,direction)
+    poly(hull,'#8c3822',gold,.7);c.restore()
+    c.save();c.translate(0,-3.8+bob);c.rotate(-angle);c.scale(1,direction)
+    layer('deck',32,60,deck);c.restore()
+    function post(a,b,k){
+      const px=X(a,b),py=Y(a,b)+bob
+      stroke([px,py-3,px,py-13],edge,2.2)
+      stroke([px-.4,py-3,px-.4,py-13],gold,.7)
+      lamp(px,py-13,k)
+      // Keep reflected light on the water instead of painting over the deck.
+      const side=a?Math.sign(a):direction===1?-1:1
+      const rx=X(a?16*side:9*side,b),ry=Y(a?16*side:9*side,b)
+      for(let i=0;i<4;i++){
+        const dx=rx+Math.sin(t+k+2*i)*1.3
+        const dy=ry+.5+i*1.4
+        if(dy<24)stroke([dx-1,dy,dx+2,dy],i%2?'#ffbc4077':'#ffde8fb0',1)
+      }
+    }
+    function mast(){
+      const mx=X(0,2),my=Y(0,2)-4+bob
+      for(const side of [-1,1])stroke([mx,my-31,X(11*side,4),Y(11*side,4)-4+bob],rope,.7)
+      c.save();c.translate(mx,my)
+      stroke([0,1,0,-35],edge,2.8)
+      stroke([-.55,0,-.55,-35],gold,.95)
+      const v=Math.sin(t*1.3)*1.2
+      poly([0,-35,8,-36,14,-35+v,11,-32+v,14,-30+v,8,-31,0,-29],teams[owner]?.light||sun,edge,.8)
+      c.rotate(.03*Math.sin(t*.9))
+      // Keep the lower boom clear of both the bow and stern lanterns.
+      layer('sail'+(teams[owner]?.i??-1),32,60,()=>sail(owner))
+      c.restore()
+    }
+    if(direction>0){post(-10,-13,1);post(10,-13,2);mast();post(0,20,3)}
+    else{post(0,20,3);mast();post(-10,-13,1);post(10,-13,2)}
+    c.restore()
+  }
+  return {drawFerryBoat,drawFerryPier}
+})()
+
+// A public sailing schedule. Orders, defenders and unloading stay under fog.
+const ferry=(()=>{
+  const ui={"stops":["North","Crown","South"],"route":"Ferry","sail":"Arrives in ","hold":"Hold 3s","crew":"Send 3","blocked":"Contested","captured":"Dock secured","cargo":"Open cargo","decide":"Heal or scout","aid":"Field medicine","lights":"Signal lanterns","aidText":"All troops recover 2 HP","lightsText":"Scout 3 bridges for 20s","vow":"A welcome at the quay","arrived":"The ferry is here. Hold the bridge with 3 troops.","hint":"Keep 3 troops alone in the gold ring for 3s.","ready":"Cargo aboard. Tap the lantern to choose.","crewText":"Couriers joined","setting":"The boat is tied up. Your chancellor breaks the seal on a river dispatch.","topic":"River dispatch","quick":"Choose a shipment","guide":"Tap the lantern to locate the next landing. The boat calls at three bridges, in either direction. Each stop lasts 12 seconds. Be first to keep at least 3 soldiers alone in the gold ring for 3 seconds. The first success earns 4 trust with your chancellor and a choice of medicine or signal lanterns. Tap the cargo to choose when to use it. Later stops bring 3 couriers each, up to the army limit of 50. Rivals can claim the same rewards.","result":"Landings","more":"Three couriers join you at each further landing."}, stories=[{"title":"The Price of Three Words","speech":"The boat charges by the word. Every letter home just says “Safe.”\nOne old soldier took me aside. Could I count “I miss you” as a single token?","choices":["“Hand out the medicine. Put his postage on my tab.”","“Light all three bridges. Letters written by lantern light go free.”"],"replies":["I’ll write for him till his hand heals. You’re on envelope duty, Your Majesty.","There goes my budget. Oh, look. He’s already asking for another sheet."],"after":["You seal his letter. She slips two coins back into your palm. “I got it down to one.”","At dawn she finds a scrap of paper by the last lantern. You recognize your own words. “Get some sleep, Chancellor.”"],"reunion":["Three couriers sign on, bringing a reply for the old soldier. “We miss you too.” She enters one token in the ledger.","Three couriers join up with a sack of replies. She tips it out on your desk. “Best return on an investment I’ve ever seen.”"]},{"title":"Regenerate Again?","speech":"A child sent me a question. “Do white dragons cry?”\nI’ve tried five drafts. One of them starts with tear ducts. Your Majesty, a little help?","choices":["“Bring the medicine ashore. Tell him you’re scared of it too.”","“Light the three bridges. Fly low enough for him to see you nod.”"],"replies":["I can handle a little sting. Could you hold my tail? It has its doubts.","One nod. I can do that. Would you mind crossing out the bit about tear ducts?"],"after":["The boy in the infirmary won’t let anyone near his scraped knee. She holds out a wing. “I’ll go first.”","She nods. A whole row of children nods back. By the seventh round you’ve stopped trying to call her in."],"reunion":["Three couriers report for duty. The boy sent a medal for bravery, cut from a bandage. She asks you to pin it on.","It takes all three new couriers to unfold the boy’s gift. A handkerchief, embroidered “Dragon Size.”"]},{"title":"A Sprout Appeals","speech":"The post office flagged a letter for “shipping a live creature.” Two appeals denied.\nLook, Your Majesty. Someone tucked a bean inside. It sprouted on the way.","choices":["“Distribute the medicine. Save an empty jar for our passenger.”","“Light the three bridges. Hear the appeal in public.”"],"replies":["Then I’ll register our passenger at my address. Does Your Majesty happen to know the bean’s surname?","The clerk insists on a signature. Pass me the ink pad. A leaf print should do."],"after":["You set the little jar on her desk. The register now reads “Bean, first name pending, in the Chancellor’s care.”","She presses the tiny leaf print between the pages of the code. A note in the margin reads “Next time, hear it the same day.”"],"reunion":["Three couriers enlist. Each brings a jar of soil from home. She measures the windowsill, then quietly measures yours.","The three new couriers bring a revised postal code. She turns straight to the index. “Your Majesty. We’ve set a precedent under B.”"]},{"title":"A Very Close Match","speech":"A missing cat flyer came in on the boat. Top image search result? My official portrait.\nThe cat has a nick in its left ear. Look closer. I’m the one on the RIGHT!","choices":["“Send the medicine round. Ask the medics about that ear.”","“Light the three bridges. Stay beside me so they know which is which.”"],"replies":["The medics say to check the empty crates. And to stop scratching my ear. They’ve checked it twice.","Someone’s shouting “Found her!” already. Your Majesty, could you tuck my tail under your cloak?"],"after":["The cat is asleep on a roll of gauze. Your chancellor adds a line to the flyer. “Rarely wears court robes.”","You watch the river together until dawn. When you lift your cloak, there’s an extra tail underneath."],"reunion":["Three couriers enlist. One brings the cat, one brings a fish, and the third points at your chancellor. “Do we get paid for both?”","The three new couriers have a picture from the bridge. Two pairs of eyes shine under your cloak. She asks for a copy."]}]
+  const radius=83, dwell=12, crossing=15, holdFor=3
+  const button=$('ferry'), originalHelp=$('help').onclick
+  let route, direction, counts, decision, shipments
+  function reset(){
+    direction=mapSeed%2?1:-1
+    counts=teams.map(()=>0);decision=-1;shipments=0
+    route=[0,1,2].map((key,i)=>{
+      let id=direction>0?key:2-key,y=bridges[id]
+      let arrival=18+i*(dwell+crossing)
+      return {id,x:river(y),y,arrival,depart:arrival+dwell,leader:-1,owner:-1,progress:0,contested:false}
+    })
+  }
+  function next(){return route.find(s=>time<s.depart)}
+  function pending(){return counts[me]>0&&decision<0}
+  function supply(i,kind){
+    if(kind===0)for(let u of mine(i))u.hp=Math.min(u.hp+2,4)
+    else for(let s of route)sights.push({x:s.x,y:s.y,team:i,r:180,end:time+20})
+  }
+  function accept(kind){
+    if(!pending())return
+    decision=kind;supply(me,kind)
+    if(plot){
+      let tale=stories[me],line=tale.choices[kind]
+      broadcasts.unshift([$('clock').textContent,tale.title,[me,tale.speech],[-1,line.replace(/^[“「]|[”」]$/g,'')],[me,tale.replies[kind]]])
+      unread++
+    }
+    say(kind?ui.lightsText:ui.aidText);hud()
+  }
+  function openCargo(){
+    const tale=stories[me],notes=[ui.aidText,ui.lightsText]
+    if(!plot){
+      show(ui.quick,'<p>'+ui.more+'</p>')
+      notes.forEach((note,k)=>{
+        const b=document.createElement('button')
+        b.textContent=(k?ui.lights:ui.aid)+' · '+note
+        b.onclick=()=>{panel.close();accept(k)}
+        $('detail').append(b)
+      })
+      return
+    }
+    scene(me,tale.title,ui.topic,tale.speech)
+    $('setting').textContent=ui.setting
+    tale.choices.forEach((line,k)=>choice(line,notes[k],()=>accept(k)))
+  }
+  button.onclick=()=>{
+    if(mode!=='play'||story.open||panel.open||feed.open||skinPanel.open||viewer.open||collection.open)return
+    if(pending()){openCargo();return}
+    const s=next()
+    if(s){focusField(s);say(ui.hint)}
+  }
+  $('help').onclick=()=>{
+    originalHelp()
+    const p=document.createElement('p')
+    p.innerHTML='<strong>'+ui.topic+'</strong>　'+ui.guide
+    $('detail').prepend(p)
+  }
+  function deliver(s,i){
+    s.owner=i;counts[i]++
+    if(counts[i]===1){
+      if(i===me){
+        bond(i,4,ui.vow,'ferry');say(ui.ready)
+      }else supply(i,mine(i).some(u=>u.hp<=2)?0:1)
+    }else{
+      const n=Math.max(0,Math.min(3,50-mine(i).length))
+      for(let k=0;k<n;k++){
+        spawn(teams[i]);let u=units.at(-1)
+        const v=snap({x:s.x+(k-1)*24,y:s.y-15})
+        u.tx=u.x=v.x;u.ty=u.y=v.y
+      }
+      if(i===me){
+        shipments+=n
+        say(ui.crewText+' +'+n)
+        fx.push({x:s.x,y:s.y,tag:'+'+n,life:.85})
+      }
+    }
+    hud()
+  }
+  function update(dt){
+    let s=next()
+    if(!s||time<s.arrival||s.owner>=0)return
+    if(time-dt<s.arrival&&time>notice&&!pending())say(ui.arrived)
+    let i=-1,n=0
+    s.contested=false
+    for(let u of units){
+      if(u.team>3||u.hp<=0||dist(s,u)>radius)continue
+      if(i>=0&&u.team!==i){s.contested=true;break}
+      i=u.team;n++
+    }
+    if(n<3||s.contested)i=-1
+    if(s.leader!==i){s.leader=i;s.progress=0}
+    if(i>=0){
+      s.progress+=Math.min(dt,time-s.arrival)
+      if(s.progress>=holdFor-1e-6)deliver(s,i)
+    }
+  }
+  function escort(t,army){
+    // A light detachment may race for the quay. It never reads the identity
+    // of another claimant without first bringing the bridge into view.
+    const s=next()
+    if(!s||army.length<10||!t.hp)return army
+    let distance=Math.min(...army.map(u=>dist(s,u)))
+    if(distance>Math.min(1110,(s.depart-time-holdFor)*61*sky().speed))return army
+    if(s.owner>=0&&sees(s,eyes(t.i)))return army
+    if(s.arrival-time>6+distance/55)return army
+    const n=Math.min(7,Math.floor(army.length*.35))
+    let squad=army.slice().sort((a,b)=>dist(a,s)-dist(b,s)).slice(0,n)
+    if(squad.length<3)return army
+    order(squad,s)
+    return army.filter(u=>!squad.includes(u))
+  }
+  function hud(){
+    const s=next(),cargo=pending()
+    button.hidden=mode!=='play'||!s&&!cargo
+    if(button.hidden)return
+    let name=ui.cargo,note=ui.decide,meter=1
+    if(!cargo){
+      const delta=s.arrival-time
+      name=ui.stops[s.id]+' · '+ui.route
+      if(delta>0){note=ui.sail+Math.ceil(delta)+'s';meter=1-delta/(s===route[0]?18:crossing)}
+      else{
+        const known=s.owner===me||sees(s,eyes(me))
+        let status=known&&s.owner>=0?ui.captured:known&&s.contested?ui.blocked:s.leader===me?ui.hold:ui.crew
+        note=status+' · '+Math.ceil(s.depart-time)+'s'
+        meter=s.leader===me?s.progress/holdFor:(s.depart-time)/dwell
+      }
+    }
+    $('ferryName').textContent=name;$('ferryInfo').textContent=note
+    $('ferryMeter').style.width=Math.round(Math.max(0,Math.min(1,meter))*100)+'%'
+    button.classList.toggle('ready',cargo)
+    button.title=cargo?ui.quick:ui.hint
+  }
+  function boat(){
+    let y=direction>0?-42:H+42,depart=0,owner=-1
+    for(const s of route){
+      const end=s.y-54
+      if(time<s.arrival){
+        const f=(time-depart)/(s.arrival-depart)
+        return {y:y+(end-y)*f,owner,moored:false}
+      }
+      if(time<s.depart)return {y:end,owner:s.owner,moored:true}
+      y=end;depart=s.depart;owner=s.owner
+    }
+    if(time<depart+9)return {y:y+((direction>0?H+42:-42)-y)*(time-depart)/9,owner,moored:false}
+  }
+  function draw(seen){
+    const s=next()
+    for(const p of route)drawFerryPier(p.y,seen(p)?p.owner:-1,mode==='play'&&p===s)
+    const b=mode==='pick'?{y:route[0].y-54,moored:true,owner:-1}:boat()
+    if(!b)return
+    const x=river(b.y)
+    c.save()
+    // Clip the boat behind the bridge decks, including the two breakable passes.
+    const over=bridges.filter(y=>Math.abs(y-b.y)<112)
+    if(over.length){
+      c.beginPath();c.rect(0,0,W,H)
+      for(let y of over)c.rect(river(y)-72,y-27,144,55)
+      c.clip('evenodd')
+    }else{c.beginPath();c.rect(0,0,W,H);c.clip()}
+    drawFerryBoat(x,b.y,direction,seen({x,y:b.y})?b.owner:-1,b.moored)
+    c.restore()
+  }
+  function mark(seen){
+    const s=next()
+    if(!s||mode!=='play')return
+    const known=seen(s)||s.owner===me
+    const color=known&&s.owner>=0?teams[s.owner].light:'#ffcd67'
+    c.save();c.translate(s.x,s.y)
+    c.lineWidth=2/Math.max(.45,cam.k);c.strokeStyle=color
+    if(time<s.arrival)c.setLineDash([8,7])
+    c.beginPath();c.arc(0,0,radius,0,2*PI);c.stroke()
+    if(known&&s.owner<0&&s.progress>0){
+      c.strokeStyle=teams[s.leader].light;c.lineWidth=6/Math.max(.6,cam.k)
+      c.beginPath();c.arc(0,0,radius,-PI/2,-PI/2+2*PI*s.progress/holdFor);c.stroke()
+    }
+    c.setLineDash([]);c.translate(0,-radius-7+Math.sin(time*4)*2)
+    let k=Math.min(2.25,1/Math.max(.1,cam.k));c.scale(k,k)
+    poly([-8,-12,0,-3,8,-12,0,-21],'#192746',color,1.6)
+    gem(0,-12,4,5,color,'#c37c49');c.restore()
+  }
+  function radar(){
+    const s=next()
+    if(!s)return
+    mc.save();mc.translate(s.x,s.y);mc.rotate(PI/4)
+    mc.fillStyle='#132036';mc.fillRect(-43,-43,86,86)
+    mc.fillStyle='#ffc653';mc.fillRect(-33,-33,66,66)
+    mc.fillStyle='#412f26';mc.fillRect(-14,-14,28,28)
+    mc.restore()
+  }
+  function epilogue(){
+    if(!counts[me])return ''
+    let body=ui.result+' '+counts[me]+'/3'
+    if(shipments)body+=' · '+ui.crewText+' +'+shipments
+    if(plot&&decision>=0){
+      const tale=stories[me]
+      body+='<br>'+tale.replies[decision]+'<br>'+(counts[me]>1?tale.reunion:tale.after)[decision]
+    }
+    return '<div class="ferry-log"><b>'+ui.topic+'</b>'+body+'</div>'
+  }
+  return {reset,update,escort,draw,mark,radar,hud,epilogue,next,boat}
+})()
+
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
@@ -2330,7 +2852,7 @@ function finish(won,summary,i){
  }else storyText=['她递上粮册，袖口还沾着一点面粉。','她逐一点完人马，才收起身后的白翼。','她从厚厚一摞卷宗里抽出最要紧的一页，放在你面前。','她用指尖沿着归途慢慢划过，确认最后一队也平安了。'][i]
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
- show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+chat+ledgerHTML()+'</details>',id)
+ show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+chat+ledgerHTML()+'</details>',id)
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -2390,6 +2912,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
+ferry.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -2533,6 +3056,7 @@ army.sort((a,b)=>dist(a,t)-dist(b,t))
 let count=t.hp&&army.length>=12&&time<115?Math.min(5,Math.floor(army.length/5)):0
 for(let u of army.slice(0,count))if(!u.hold&&dist(t,u)<75)hold(u,true)
 let mobile=army.slice(count)
+mobile=ferry.escort(t,mobile)
 if(time<36){
 let near=camps.filter(p=>p.owner!=t.i).sort((a,b)=>dist(t,a)-dist(t,b))[0]
 if(near&&dist(t,near)<920)order(mobile.slice(0,11),near)
@@ -2640,6 +3164,7 @@ if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
 groupUnits();for(let u of units)act(u,dt)
 units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
+ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){mode='end';hud()
@@ -2699,6 +3224,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
+ferry.radar()
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -2709,6 +3235,7 @@ face.setAttribute('aria-label',t.name+' 头像')
 return face}
 function profile(i){let f=avatar(i);f.className='headshot';return f}
 function tacticsHud(){radioTick()
+ferry.hud()
 let group=selected.length?selected:mine(),count=mine().filter(u=>u.hold).length
 $('hold').disabled=!group.length
 $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · 解除驻守':'H · 就地驻守'
@@ -2777,6 +3304,7 @@ c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
 let z=ms/500;c.drawImage(land,0,0,W,H);if(grid)hexes();let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
 for(let j=0;j<22;j++){let y=(j*57+z*14)%H;if(bridges.every(b=>Math.abs(y-b)>30))r(river(y)+Math.sin(j*4)*25,y,2,7,'#afffff88')}
 
+ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 let sy=mid.y-8+Math.sin(z)*4
@@ -2784,6 +3312,7 @@ for(let k=-8;k<=8;k++){let w=[8,6,5,4,3,3,2,1,1][Math.abs(k)]*2;r(mid.x-w,sy+k*2
 r(mid.x-2,sy-5,4,10,white);r(mid.x-5,sy-2,10,4,white)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 if(mode=='play')mist(view)
+ferry.mark(seen)
 for(let p of zones.concat(sights))if(p.team==me||p.team!=3&&seen(p)){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -2821,6 +3350,471 @@ if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!f
 let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
 if(ms-last>150){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
+let focusField=p=>{cam.k=1.25;cam.x=p.x-500/cam.k;cam.y=p.y-240/cam.k;clampCam()}
+// The deck follows the river tangent. The posts, sails and lamps rise in screen
+// space, so their height stays consistent even on a tight bend.
+const {drawFerryBoat,drawFerryPier}=(()=>{
+  const edge='#251c22',gold='#efb957',sun='#ffe3a0',rope='#ebcc91'
+  const hull=[-8,-24,-11,-20,-13,-9,-13,7,-10,16,-6,22,0,27,6,22,10,16,13,7,13,-9,11,-20,8,-24]
+  const art=new Map()
+  // Cache small, detailed layers at above the maximum playable zoom.
+  function layer(key,w,h,paint){
+    if(!art.has(key)){
+      const target=surface(w*3,h*3),old=c
+      try{
+        c=target.getContext('2d')
+        c.scale(3,3);c.translate(w/2,h/2)
+        c.lineCap=c.lineJoin='round'
+        paint()
+        art.set(key,target)
+      }finally{c=old}
+    }
+    c.drawImage(art.get(key),-w/2,-h/2,w,h)
+  }
+  function timber(x,y,w,h,tint){
+    c.fillStyle=tint
+    c.fillRect(x,y,w,h)
+  }
+  function crate(x,y){
+    c.save();c.translate(x,y)
+    poly([-4,-3,4,-3,4,3,2,5,-4,5],'#653623',edge,.8)
+    poly([-4,-3,-2,-5,4,-5,4,2,-4,2],'#b57339',edge,.55)
+    stroke([-4,-2,-2,-4,3,-4],sun,.8)
+    stroke([-1,-5,-1,2,-1,4],rope,.9)
+    stroke([-4,-1,4,-1],rope,.85)
+    c.restore()
+  }
+  function deck(){
+    poly(hull,'#662625',edge,1.7)
+    poly([-8,-23,-11,-13,-11,6,-8,16,0,24,8,16,11,6,11,-13,8,-23],'#733925',gold,1.4)
+    for(let i=-21;i<21;i+=3){
+      const w=Math.min(9.6,8+(i+21)*.25,(24-i)*.73)
+      timber(-w,i,w*2,2.5,i%2?'#ad6d40':'#c38547')
+      timber(-w,i,w*1.3,.47,'#f5ba6e')
+    }
+    poly([-11,-18,10,-20,10,-3,-7,4,-10,-3],'#3825278c')
+    for(const side of [-1,1]){
+      c.save();c.scale(side,1)
+      stroke([7,-24,11,-20,13,-9,13,7,10,16,6,22,0,27],side===1?gold:sun,1.2)
+      stroke([8,-20,11,-9,11,7,8,16,0,24],'#1f3441',1.6)
+      for(let i=-16;i<=14;i+=6){
+        oval(Math.abs(i)>12?10:12,i,1.1,1.1,edge)
+        oval(Math.abs(i)>12?9.8:11.8,i-.3,.75,.75,sun)
+      }
+      c.restore()
+    }
+    // Lacquered stern canopy, bronze ridge caps and a striped bow.
+    poly([-9,-7,-11,-19,-8,-22,8,-22,11,-19,9,-7],'#14404d',edge,1.2)
+    poly([-10,-19,-8,-22,8,-22,10,-19,9,-17,-10,-17],'#418581')
+    for(let j=-17;j<-7;j+=3)stroke([-10,j,0,j+1,10,j],'#538884',.7)
+    stroke([-11,-10,-9,-8,0,-7,9,-8,11,-10],gold,1.6)
+    stroke([-10,-20,0,-19,10,-20],sun,1.1)
+    stroke([0,-21,0,-8],gold,1.1)
+    crate(-4,10);crate(4,8)
+    poly([-8,14,8,14,0,24],'#224758',edge,.65)
+    stroke([-5,15,0,21,5,15],sun,1)
+    for(const side of [-1,1])oval(side*7,18,1,1,'#fff6bb')
+  }
+  function glow(){
+    const gradient=c.createRadialGradient(0,0,0,0,0,11)
+    gradient.addColorStop(0,'#fff19bd9')
+    gradient.addColorStop(.36,'#ffb32882')
+    gradient.addColorStop(1,'#ff802000')
+    timber(-11,-11,22,22,gradient)
+  }
+  function lantern(){
+    stroke([0,2,0,7],'#af3820',1.4)
+    oval(0,6,.8,.7,gold)
+    oval(0,0,3.3,4,'#db4819',edge,1.1)
+    oval(0,0,2.3,3.7,'#ffae20')
+    oval(-.5,-.6,1.35,2.65,'#fffebd')
+    for(let y of [-4.4,3.4]){
+      timber(-2,y,4,1.3,edge)
+      timber(-1.5,y,3,.5,sun)
+    }
+  }
+  function lamp(x,y,phase){
+    c.save();c.translate(x,y)
+    c.globalAlpha*=.82+.14*Math.sin(time*4+phase)
+    layer('lit',22,22,glow)
+    c.rotate(.08*Math.sin(time*2.3+phase))
+    layer('lantern',10,16,lantern)
+    c.restore()
+  }
+  function dock(){
+    c.translate(-16,0)
+    poly([-2,-8,33,-8,37,13,2,15,-3,12],'#111d2959')
+    for(let x of [1,15,30]){
+      timber(x-1,-9,3,24,edge)
+      timber(x-1,-9,1.4,23,'#955334')
+    }
+    timber(-2,-10,35,22,edge)
+    for(let i=0;i<8;i++){
+      let x=i*4.1-1
+      timber(x,-9.5,3.8,19,i%2?'#ac6b3c':'#be8650')
+      timber(x,-9.5,1,18,'#e2ba7e')
+      timber(x+.8,9.5,3,1,'#754329')
+      timber(x+2,-6+(i%3)*2,.47,9,'#71401e77')
+      for(let y of [-7,6])oval(x+1.85,y,.46,.46,edge)
+    }
+    for(let x of [0,16,31])for(let y of [-9,9]){
+      oval(x+1,y+.5,3,1.8,'#43241577')
+      timber(x-1.8,y-5,3.6,6,'#563424')
+      timber(x-1.7,y-5,1.3,5,'#93522a')
+      timber(x-1.8,y-2.2,3.6,1.1,rope)
+      oval(x,y-5,2.25,1.6,edge)
+      oval(x,y-5.4,1.9,1.1,'#f1ca8f')
+    }
+    stroke([0,-13,6,-11,11,-11,16,-13],rope,.8)
+    stroke([0,5,6,7,11,7,16,5],rope,.8)
+    crate(25,1);crate(17,2)
+    oval(10,-2,3.7,3.2,edge)
+    oval(10,-3,3.5,3,'#a76234')
+    oval(10,-6,3.5,2.4,edge)
+    oval(10,-6,2.8,1.8,rope)
+    stroke([7,-3,9,-2,12,-2,13,-3],'#604636',1)
+    stroke([23,-5,23,-30],edge,3.6)
+    stroke([22,-5,22,-30],'#e39949',1.2)
+    stroke([13,-25,32,-25],edge,3)
+    stroke([13,-26,32,-26],sun,1)
+    stroke([18,-25,23,-20],'#96542c',2)
+    oval(23,-31,2.2,2.2,gold)
+    stroke([15,-25,15,-20],edge,.9)
+  }
+  function berth(y){
+    // Keep the leading corner clear of the bow where the current bends.
+    return Math.max(19+Math.abs(river(y+6)-river(y-6))*.7,widthAt(y)-10)
+  }
+  function drawFerryPier(bridgeY,owner,active){
+    const y=bridgeY-54,x=river(y)+berth(y)
+    const team=teams[owner]
+    c.save();c.translate(x+16,y)
+    layer('quay',48,68,dock)
+    c.translate(-16,0)
+    const flutter=Math.sin(time*3+y)
+    poly([24,-24,32,-24,32+flutter,-10,28+flutter,-13,24+flutter,-10],team?.dark||'#a03928',edge,.9)
+    stroke([25,-23,31,-23],gold,.9)
+    gem(28+flutter*.35,-18,2.8,3.6,team?.light||sun,team?.color||gold)
+    if(active)lamp(15,-18,y)
+    else{
+      oval(15,-18,3.2,4.3,edge)
+      oval(15,-18,2.6,3.6,'#ab4227')
+      stroke([15,-14,15,-12],gold,1.1)
+    }
+    c.restore()
+  }
+  function sail(owner){
+    const team=teams[owner]
+    const cloth=c.createLinearGradient(-13,-8,13,-3)
+    cloth.addColorStop(0,team?.dark||'#9c2b1a')
+    cloth.addColorStop(.25,team?.color||'#e45520')
+    cloth.addColorStop(.56,team?.light||'#ffbc55')
+    cloth.addColorStop(1,team?.color||'#d63e1e')
+    poly([-13,-2,-10,-10,-8,-18,-5,-25,9,-28,8,-24,11,-19,10,-15,12,-11,11,-8,14,-4,2,-2,-5,-1],cloth,edge,1.7)
+    poly([9,-28,8,-24,11,-19,10,-15,12,-11,11,-8,14,-4,4,-2,7,-12],'#46172144')
+    stroke([-13,-2,-10,-10,-8,-18,-5,-25,9,-28],sun,1.1)
+    for(const rib of [[-14,-2,-5,-1,3,-2,15,-4],[-11,-9,-4,-7,4,-8,13,-11],[-9,-15,-4,-13,4,-14,12,-18],[-7,-21,-4,-19,4,-20,10,-23]]){
+      stroke(rib,'#58221a',1.3)
+      stroke(rib,'#fbd17d',.6)
+    }
+    // Gilt star inside a dark enamel seal, legible in the four livery colours.
+    oval(0,-13,5.6,5.6,sun)
+    oval(0,-13,4.9,4.9,'#163440')
+    poly([0,-17.5,1.4,-14.4,4.5,-13,1.4,-11.6,0,-8.5,-1.4,-11.6,-4.5,-13,-1.4,-14.4],team?.light||'#ffdc67')
+  }
+  function steering(side,motion){
+    c.save();c.scale(side,1)
+    for(let i=-1;i<=1;i++){
+      const y=i*7+1
+      const tip=y+motion
+      stroke([9,y,19,tip],edge,2.1)
+      stroke([9,y,19,tip],sun,.95)
+      stroke([17,y+motion*.8,20,tip],'#e69a48',2.1)
+      stroke([20,tip-2,21,tip,20,tip+2],'#cffafa8f',.9)
+    }
+    c.restore()
+  }
+  function wake(){
+    for(let side of [-1,1]){
+      c.save();c.scale(side,1)
+      stroke([0,27,7,22,12,16,15,6,15,-10,18,-25],'#bcf3eabe',1.6)
+      for(let j=0;j<5;j++){
+        let v=(time*1.2+j*.2)%1,y=17-v*47
+        const x=14+v*6
+        stroke([x-1,y,x,y-3,x+.4,y-5],'#cfedee94',1.1)
+      }
+      c.restore()
+    }
+  }
+  function drawFerryBoat(x,y,direction,owner,moored){
+    const angle=Math.atan((river(y+15)-river(y-15))/30)
+    const cs=Math.cos(angle),sn=Math.sin(angle),t=time*3.5
+    const bob=Math.sin(t*.7)*.55
+    const X=(a,b)=>a*cs+b*sn*direction
+    const Y=(a,b)=>b*cs*direction-a*sn
+    c.save();c.translate(x,y)
+    c.lineJoin=c.lineCap='round'
+    if(moored){
+      const post=berth(y)
+      for(let side of [-1,1]){
+        const ax=X(11,side*9),ay=Y(11,side*9)-3,by=9*side*direction-4
+        stroke([ax,ay,(ax+post)/2,(ay+by)/2+1.4,post,by],rope,.95)
+      }
+    }
+    c.save();c.rotate(-angle);c.scale(1,direction)
+    oval(2,2,15,27,'#0b21377a')
+    if(!moored){
+      const channel=Math.min(widthAt(y-15),widthAt(y),widthAt(y+15))
+      c.save();c.scale(Math.min(1,(channel-1)*cs/21),1)
+      wake()
+      for(let side of [-1,1])steering(side,Math.sin(t)*5)
+      c.restore()
+    }
+    poly(hull,'#392326',edge,1.6)
+    c.restore()
+    // The trim and keel stay below the deck through the whole bobbing cycle.
+    c.save();c.translate(0,-1.6+bob*.4);c.rotate(-angle);c.scale(1,direction)
+    poly(hull,'#8c3822',gold,.7);c.restore()
+    c.save();c.translate(0,-3.8+bob);c.rotate(-angle);c.scale(1,direction)
+    layer('deck',32,60,deck);c.restore()
+    function post(a,b,k){
+      const px=X(a,b),py=Y(a,b)+bob
+      stroke([px,py-3,px,py-13],edge,2.2)
+      stroke([px-.4,py-3,px-.4,py-13],gold,.7)
+      lamp(px,py-13,k)
+      // Keep reflected light on the water instead of painting over the deck.
+      const side=a?Math.sign(a):direction===1?-1:1
+      const rx=X(a?16*side:9*side,b),ry=Y(a?16*side:9*side,b)
+      for(let i=0;i<4;i++){
+        const dx=rx+Math.sin(t+k+2*i)*1.3
+        const dy=ry+.5+i*1.4
+        if(dy<24)stroke([dx-1,dy,dx+2,dy],i%2?'#ffbc4077':'#ffde8fb0',1)
+      }
+    }
+    function mast(){
+      const mx=X(0,2),my=Y(0,2)-4+bob
+      for(const side of [-1,1])stroke([mx,my-31,X(11*side,4),Y(11*side,4)-4+bob],rope,.7)
+      c.save();c.translate(mx,my)
+      stroke([0,1,0,-35],edge,2.8)
+      stroke([-.55,0,-.55,-35],gold,.95)
+      const v=Math.sin(t*1.3)*1.2
+      poly([0,-35,8,-36,14,-35+v,11,-32+v,14,-30+v,8,-31,0,-29],teams[owner]?.light||sun,edge,.8)
+      c.rotate(.03*Math.sin(t*.9))
+      // Keep the lower boom clear of both the bow and stern lanterns.
+      layer('sail'+(teams[owner]?.i??-1),32,60,()=>sail(owner))
+      c.restore()
+    }
+    if(direction>0){post(-10,-13,1);post(10,-13,2);mast();post(0,20,3)}
+    else{post(0,20,3);mast();post(-10,-13,1);post(10,-13,2)}
+    c.restore()
+  }
+  return {drawFerryBoat,drawFerryPier}
+})()
+
+// A public sailing schedule. Orders, defenders and unloading stay under fog.
+const ferry=(()=>{
+  const ui={"stops":["北桥","王座","南桥"],"route":"河灯驿船","sail":"靠岸还需 ","hold":"守桥 3 秒","crew":"派 3 人","blocked":"争夺中","captured":"已接船","cargo":"拆船货","decide":"疗伤或点灯","aid":"随船伤药","lights":"两岸引灯","aidText":"全军回复 2 点生命","lightsText":"照亮三座桥 20 秒","vow":"桥头接船","arrived":"驿船靠岸，派 3 人守桥","hint":"金圈内至少 3 人，独守 3 秒即可接船","ready":"船货已到，点左上角河灯领取","crewText":"信使投军","setting":"缆绳系稳了。相国从船上取来一封信，当着你的面拆开。","topic":"渡口来信","quick":"选择船货","guide":"点左上角河灯定位下一处渡口。驿船随机从南或北出发，依次在三座桥各停 12 秒。抢先派至少 3 名士兵在金圈内独守 3 秒即可接船。首次接船获相国信任 +4，点船货可随时选取伤药或引灯。之后每次接船有 3 名信使当场投军，最多 50 人。对手也能接船，规则相同。","result":"接船次数","more":"此后每接一次船，便有 3 名信使就地投军。"}, stories=[{"title":"三个字的邮钱","speech":"陛下，驿船按字收钱，大伙儿的家书上就写了个「安」。\n有位老兵悄悄问我，「想你们」这三个字，能不能算一个 token？","choices":["「取药分给各营。他的邮钱，记我账上。」","「点亮三座桥。今夜灯下写的信，一律免邮。」"],"replies":["他手上有伤，臣替他写。封信的活儿就劳驾陛下了。","这下可超支了。哎，您看，他已经在讨第二张纸了。"],"after":["你刚封好信，她就往你手心塞回两枚铜钱。「算过了，收一个字的钱就够。」","天亮时，她在最后一盏灯下捡到一张纸条。上头是你的字，「相国，早些睡。」"],"reunion":["三名信使来投，捎回老兵的家书。「我们也想你。」她提笔，在账上记了一个字。","三名信使来投，背来一麻袋回信。她往你案上一倒，「臣做过的买卖，就数这笔最划算。」"]},{"title":"第五次重新生成","speech":"有个孩子捎信来问，「白龙也会哭吗？」\n臣拟了五版回信，有一版从泪腺讲起。陛下，您帮我想想？","choices":["「接药上岸。告诉他，你上药也怕疼。」","「点亮三桥。飞低些，让他看见你点头。」"],"replies":["这点疼臣还是忍得住的。劳您按一下我的尾巴。它忍不住。","点个头就好。这个我会。劳您把泪腺那段划掉吧。"],"after":["医帐里，磕破膝盖的孩子怎么也不肯上药。她伸出一边翅膀，「我先来。」","白龙点一下头，岸上一排孩子也点一下头。数到第七回，你索性由着她去了。"],"reunion":["三名信使来投，带来孩子拿绷带剪的勇士勋章。她低下头，请你替她别上。","新来的三名信使合力才抖开那孩子送的手帕。一角歪歪扭扭绣着「白龙专用」。"]},{"title":"豆芽的第三次申诉","speech":"有封家书被驿站判了「夹带活物」，申诉两次都没能解封。\n陛下，您瞧。信里夹的那颗豆子，半路上发芽了。","choices":["「开箱发药。留个空药罐，安置这位乘客。」","「点亮三桥。相国，就在灯下公开审理吧。」"],"replies":["那就暂且落户相府。敢问陛下，这颗豆子贵姓？","驿丞坚持要本人签字画押。借您的印泥一用，按个叶印好了。"],"after":["你把小药罐搁到她案头。户册上已添了一行，「豆某，名待考，暂住相府。」","她把小小的叶印夹进律书。页边多了一行批注，「下回须当日受理。」"],"reunion":["三名信使来投，各捎了一罐家乡的土。她量完自家窗台，又悄悄来量你的。","来投的三名信使带了新版驿律。她径直翻到目录，「陛下，豆某如今也有判例了。」"]},{"title":"以图搜猫","speech":"驿船捎来一张寻猫启事。臣以图搜图，排第一的居然是我的朝服像。\n它左耳缺个小角，您仔细看。……右边这张才是我！","choices":["「把药发下去。顺便问问军医见没见过这只耳朵。」","「点亮三桥找猫。你留在我身边，免得又认错。」"],"replies":["军医说去空药箱里找找。还让我别挠耳朵了，他都检查过两遍了。","桥头已经有人喊「找到了」！陛下，借您披风藏一下尾巴。"],"after":["那只猫枕着纱布睡着了。相国提笔，在启事底下补了一句，「平日不穿朝服。」","你们并肩守着河灯。天快亮时，你掀开披风，底下多了一条尾巴。"],"reunion":["三名信使来投。一人抱猫，一人提鱼，第三个指着相国问，「这只也有赏吗？」","来投的三名信使捎来一张桥头合影。你的披风下亮着两双眼睛。她悄悄多洗了一张。"]}]
+  const radius=83, dwell=12, crossing=15, holdFor=3
+  const button=$('ferry'), originalHelp=$('help').onclick
+  let route, direction, counts, decision, shipments
+  function reset(){
+    direction=mapSeed%2?1:-1
+    counts=teams.map(()=>0);decision=-1;shipments=0
+    route=[0,1,2].map((key,i)=>{
+      let id=direction>0?key:2-key,y=bridges[id]
+      let arrival=18+i*(dwell+crossing)
+      return {id,x:river(y),y,arrival,depart:arrival+dwell,leader:-1,owner:-1,progress:0,contested:false}
+    })
+  }
+  function next(){return route.find(s=>time<s.depart)}
+  function pending(){return counts[me]>0&&decision<0}
+  function supply(i,kind){
+    if(kind===0)for(let u of mine(i))u.hp=Math.min(u.hp+2,4)
+    else for(let s of route)sights.push({x:s.x,y:s.y,team:i,r:180,end:time+20})
+  }
+  function accept(kind){
+    if(!pending())return
+    decision=kind;supply(me,kind)
+    if(plot){
+      let tale=stories[me],line=tale.choices[kind]
+      broadcasts.unshift([$('clock').textContent,tale.title,[me,tale.speech],[-1,line.replace(/^[“「]|[”」]$/g,'')],[me,tale.replies[kind]]])
+      unread++
+    }
+    say(kind?ui.lightsText:ui.aidText);hud()
+  }
+  function openCargo(){
+    const tale=stories[me],notes=[ui.aidText,ui.lightsText]
+    if(!plot){
+      show(ui.quick,'<p>'+ui.more+'</p>')
+      notes.forEach((note,k)=>{
+        const b=document.createElement('button')
+        b.textContent=(k?ui.lights:ui.aid)+' · '+note
+        b.onclick=()=>{panel.close();accept(k)}
+        $('detail').append(b)
+      })
+      return
+    }
+    scene(me,tale.title,ui.topic,tale.speech)
+    $('setting').textContent=ui.setting
+    tale.choices.forEach((line,k)=>choice(line,notes[k],()=>accept(k)))
+  }
+  button.onclick=()=>{
+    if(mode!=='play'||story.open||panel.open||feed.open||skinPanel.open||viewer.open||collection.open)return
+    if(pending()){openCargo();return}
+    const s=next()
+    if(s){focusField(s);say(ui.hint)}
+  }
+  $('help').onclick=()=>{
+    originalHelp()
+    const p=document.createElement('p')
+    p.innerHTML='<strong>'+ui.topic+'</strong>　'+ui.guide
+    $('detail').prepend(p)
+  }
+  function deliver(s,i){
+    s.owner=i;counts[i]++
+    if(counts[i]===1){
+      if(i===me){
+        bond(i,4,ui.vow,'ferry');say(ui.ready)
+      }else supply(i,mine(i).some(u=>u.hp<=2)?0:1)
+    }else{
+      const n=Math.max(0,Math.min(3,50-mine(i).length))
+      for(let k=0;k<n;k++){
+        spawn(teams[i]);let u=units.at(-1)
+        const v=snap({x:s.x+(k-1)*24,y:s.y-15})
+        u.tx=u.x=v.x;u.ty=u.y=v.y
+      }
+      if(i===me){
+        shipments+=n
+        say(ui.crewText+' +'+n)
+        fx.push({x:s.x,y:s.y,tag:'+'+n,life:.85})
+      }
+    }
+    hud()
+  }
+  function update(dt){
+    let s=next()
+    if(!s||time<s.arrival||s.owner>=0)return
+    if(time-dt<s.arrival&&time>notice&&!pending())say(ui.arrived)
+    let i=-1,n=0
+    s.contested=false
+    for(let u of units){
+      if(u.team>3||u.hp<=0||dist(s,u)>radius)continue
+      if(i>=0&&u.team!==i){s.contested=true;break}
+      i=u.team;n++
+    }
+    if(n<3||s.contested)i=-1
+    if(s.leader!==i){s.leader=i;s.progress=0}
+    if(i>=0){
+      s.progress+=Math.min(dt,time-s.arrival)
+      if(s.progress>=holdFor-1e-6)deliver(s,i)
+    }
+  }
+  function escort(t,army){
+    // A light detachment may race for the quay. It never reads the identity
+    // of another claimant without first bringing the bridge into view.
+    const s=next()
+    if(!s||army.length<10||!t.hp)return army
+    let distance=Math.min(...army.map(u=>dist(s,u)))
+    if(distance>Math.min(1110,(s.depart-time-holdFor)*61*sky().speed))return army
+    if(s.owner>=0&&sees(s,eyes(t.i)))return army
+    if(s.arrival-time>6+distance/55)return army
+    const n=Math.min(7,Math.floor(army.length*.35))
+    let squad=army.slice().sort((a,b)=>dist(a,s)-dist(b,s)).slice(0,n)
+    if(squad.length<3)return army
+    order(squad,s)
+    return army.filter(u=>!squad.includes(u))
+  }
+  function hud(){
+    const s=next(),cargo=pending()
+    button.hidden=mode!=='play'||!s&&!cargo
+    if(button.hidden)return
+    let name=ui.cargo,note=ui.decide,meter=1
+    if(!cargo){
+      const delta=s.arrival-time
+      name=ui.stops[s.id]+' · '+ui.route
+      if(delta>0){note=ui.sail+Math.ceil(delta)+'s';meter=1-delta/(s===route[0]?18:crossing)}
+      else{
+        const known=s.owner===me||sees(s,eyes(me))
+        let status=known&&s.owner>=0?ui.captured:known&&s.contested?ui.blocked:s.leader===me?ui.hold:ui.crew
+        note=status+' · '+Math.ceil(s.depart-time)+'s'
+        meter=s.leader===me?s.progress/holdFor:(s.depart-time)/dwell
+      }
+    }
+    $('ferryName').textContent=name;$('ferryInfo').textContent=note
+    $('ferryMeter').style.width=Math.round(Math.max(0,Math.min(1,meter))*100)+'%'
+    button.classList.toggle('ready',cargo)
+    button.title=cargo?ui.quick:ui.hint
+  }
+  function boat(){
+    let y=direction>0?-42:H+42,depart=0,owner=-1
+    for(const s of route){
+      const end=s.y-54
+      if(time<s.arrival){
+        const f=(time-depart)/(s.arrival-depart)
+        return {y:y+(end-y)*f,owner,moored:false}
+      }
+      if(time<s.depart)return {y:end,owner:s.owner,moored:true}
+      y=end;depart=s.depart;owner=s.owner
+    }
+    if(time<depart+9)return {y:y+((direction>0?H+42:-42)-y)*(time-depart)/9,owner,moored:false}
+  }
+  function draw(seen){
+    const s=next()
+    for(const p of route)drawFerryPier(p.y,seen(p)?p.owner:-1,mode==='play'&&p===s)
+    const b=mode==='pick'?{y:route[0].y-54,moored:true,owner:-1}:boat()
+    if(!b)return
+    const x=river(b.y)
+    c.save()
+    // Clip the boat behind the bridge decks, including the two breakable passes.
+    const over=bridges.filter(y=>Math.abs(y-b.y)<112)
+    if(over.length){
+      c.beginPath();c.rect(0,0,W,H)
+      for(let y of over)c.rect(river(y)-72,y-27,144,55)
+      c.clip('evenodd')
+    }else{c.beginPath();c.rect(0,0,W,H);c.clip()}
+    drawFerryBoat(x,b.y,direction,seen({x,y:b.y})?b.owner:-1,b.moored)
+    c.restore()
+  }
+  function mark(seen){
+    const s=next()
+    if(!s||mode!=='play')return
+    const known=seen(s)||s.owner===me
+    const color=known&&s.owner>=0?teams[s.owner].light:'#ffcd67'
+    c.save();c.translate(s.x,s.y)
+    c.lineWidth=2/Math.max(.45,cam.k);c.strokeStyle=color
+    if(time<s.arrival)c.setLineDash([8,7])
+    c.beginPath();c.arc(0,0,radius,0,2*PI);c.stroke()
+    if(known&&s.owner<0&&s.progress>0){
+      c.strokeStyle=teams[s.leader].light;c.lineWidth=6/Math.max(.6,cam.k)
+      c.beginPath();c.arc(0,0,radius,-PI/2,-PI/2+2*PI*s.progress/holdFor);c.stroke()
+    }
+    c.setLineDash([]);c.translate(0,-radius-7+Math.sin(time*4)*2)
+    let k=Math.min(2.25,1/Math.max(.1,cam.k));c.scale(k,k)
+    poly([-8,-12,0,-3,8,-12,0,-21],'#192746',color,1.6)
+    gem(0,-12,4,5,color,'#c37c49');c.restore()
+  }
+  function radar(){
+    const s=next()
+    if(!s)return
+    mc.save();mc.translate(s.x,s.y);mc.rotate(PI/4)
+    mc.fillStyle='#132036';mc.fillRect(-43,-43,86,86)
+    mc.fillStyle='#ffc653';mc.fillRect(-33,-33,66,66)
+    mc.fillStyle='#412f26';mc.fillRect(-14,-14,28,28)
+    mc.restore()
+  }
+  function epilogue(){
+    if(!counts[me])return ''
+    let body=ui.result+' '+counts[me]+'/3'
+    if(shipments)body+=' · '+ui.crewText+' +'+shipments
+    if(plot&&decision>=0){
+      const tale=stories[me]
+      body+='<br>'+tale.replies[decision]+'<br>'+(counts[me]>1?tale.reunion:tale.after)[decision]
+    }
+    return '<div class="ferry-log"><b>'+ui.topic+'</b>'+body+'</div>'
+  }
+  return {reset,update,escort,draw,mark,radar,hud,epilogue,next,boat}
+})()
+
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'

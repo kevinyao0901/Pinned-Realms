@@ -27,11 +27,28 @@ function checkEnglish(text, part) {
   const leftovers = text.split('\n').filter(l => /[\u3400-\u9fff]/.test(l) && !l.trim().startsWith('//'))
   if (leftovers.length) throw Error(part + ' contains untranslated text\n' + leftovers.join('\n'))
 }
+// New episodes carry matched language packs. Inline only the active pack
+// into each engine so mobile and offline builds need no extra requests.
+function localizedData(name, lang) {
+  const data = JSON.parse(read(name+'.json'))
+  function validate(a,b,path) {
+    if (typeof a === 'string' && typeof b === 'string' && a.trim() && b.trim()) return
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' ||
+        Array.isArray(a)!==Array.isArray(b) || Object.keys(a).length!==Object.keys(b).length)
+      throw Error('Missing or mismatched translation '+path)
+    for (const k of Object.keys(a)) validate(a[k],b[k],path+'.'+k)
+  }
+  validate(data.en,data.zh,name)
+  return JSON.stringify(data[lang]).replaceAll('<','\\u003c')
+}
 function buildLanguage(english, mobile, offline) {
   const lang = english ? 'en' : 'zh'
   const translate = english ? ui : text => text
   const js = (english ? engine : src)
     .replace('/* BONDS */', () => translate(read('bonds.js')))
+    .replace('/* FERRY */', () => read('ferry-art.js')+'\n'+read('ferry.js')
+      .replace('/* TEXT */', () => localizedData('ferry-ui',lang))
+      .replace('/* STORY */', () => localizedData('ferry-story',lang)))
     .replace('/* MOBILE */', () => mobile ? translate(read('mobile8.js')) : '')
     .replace('go.disabled=true;', () =>
       "$('language').onclick=()=>modelWars.switchLanguage(mode==='play')\ngo.disabled=true;")
@@ -43,6 +60,7 @@ function buildLanguage(english, mobile, offline) {
     ? '<button id="language" lang="zh-CN" title="Switch to Chinese">中文</button>'
     : '<button id="language" lang="en" title="切换到英文">EN</button>'
   let markup = read(english ? 'en-layout.html' : 'layout.html').replace('<!-- SWITCH -->', link)
+  markup = markup.replace('<article>', () => '<article>'+read('ferry.html'))
   if (english) {
     checkEnglish(markup, 'layout')
     checkEnglish(js, mobile ? 'mobile' : 'desktop')
@@ -57,7 +75,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)

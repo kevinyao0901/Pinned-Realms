@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### New in 1.3 · Lantern Ferry
+
+A courier boat visits the north, central and south bridges in a random direction. Follow the lantern button to find its next stop. While the boat is docked, hold the gold ring with at least three soldiers and no rivals for three seconds. The boat waits twelve seconds at each crossing.
+
+On the first successful landing you gain 4 trust with your chancellor. Open the cargo when you need it. Medicine restores 2 HP to each soldier. Signal lanterns reveal all three crossings for 20 seconds. At later landings three couriers join your army, up to the cap of 50. Each chancellor has her own letter and its postscript changes when you meet the boat again.
+
 ### Command your army
 
 - **Touch** · Tap to move, drag to pan, pinch to zoom. Tap Select and drag a box, or hold a finger briefly before dragging. Tap Half to send half your selection.
@@ -46,6 +52,12 @@ Run `node build.mjs` with Node.js 20 or later to build both web pages and both o
 ## 离线游玩
 
 从 [Releases](https://github.com/kevinyao0901/Pinned-Realms/releases) 选择 v1.2.0 或更新的 Mobile 或 Desktop，下载单个 HTML 文件后用浏览器打开。手机系统若只显示文件预览，请使用上方在线入口。默认资源内嵌，只有主动选择联网加载社区图集时才需要外部连接。
+
+## 1.3 渡口来信
+
+河灯驿船每局从北方或南方出发，依次在三座桥各停 12 秒。点左上角的河灯定位下一站，趁停船时派至少 3 人在金圈内独守 3 秒。敌军也会来接船。
+
+首次接船获相国信任 +4。点船货可选择分发伤药，让全军回复 2 点生命，或点亮引灯，照亮三桥 20 秒。可以留到用得上时再拆。之后每次接船都有 3 名信使就地投军，最多 50 人。四位相国各有一封信，战后展开本局记录，还能读到随决定和接船次数而变的回信。
 
 ## 指挥部队
 
