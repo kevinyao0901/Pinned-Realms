@@ -17,7 +17,9 @@ const down=(x,y,i=5)=>map.onpointerdown({pointerId:i,pointerType:'touch',button:
 const move=(x,y,i=5)=>map.onpointermove({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40})
 const up=(x,y,i=5)=>map.onpointerup({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40})
 const tap=(x,y)=>{down(x,y);up(x,y)}
-init();$('plot').checked=false;go.click();draw(35)
+init();$('plot').checked=true;me=2;hud();assert(go.textContent.includes('拜 Claude 为相'));go.click()
+assert($('speaker').textContent.includes('相国'));$('skip').click();assert(!story.open)
+init();me=0;$('plot').checked=false;go.click();draw(35)
 assert.equal(els.pan.textContent,'框选部队')
 assert.equal(document.body.dataset.phase,'play')
 assert.equal(map.width,w0);assert.equal(map.height,h0)
