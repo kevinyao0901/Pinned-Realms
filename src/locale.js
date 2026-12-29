@@ -5,6 +5,7 @@ const modelWars = (() => {
   const params = new URLSearchParams(location.search)
   const override = params.get('lang')
   const campaign = params.get('mode') === 'campaign'
+  const daily=params.get('mode')==='daily'
   const mapCode=params.get('seed')
   const seed=/^[0-9]{1,10}$/.test(mapCode)&&+mapCode>0&&+mapCode<=2147483645?+mapCode:0
   const roster=['deepseek','gpt','claude','gemini']
@@ -19,7 +20,7 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
-  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':''
+  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':''
   let pinned=!!seed
   function preserveMap(url){
     if(currentMode)url.searchParams.set('mode',currentMode)
@@ -68,5 +69,5 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, hero, seed, rememberMap, setRoute }
+  return { language, switchLanguage, campaign, daily, hero, seed, rememberMap, setRoute }
 })()

@@ -1,0 +1,21 @@
+<dialog id="dailySheet" aria-labelledby="dailyTitle">
+  <div class="daily-head"><strong id="dailyName"></strong><time id="dailyDate"></time><button id="dailyExit"></button></div>
+  <div class="daily-picture">
+    <canvas id="dailyPrint" width="1120" height="290" aria-hidden="true"></canvas>
+    <div id="dailySelect"></div>
+    <div class="daily-paper">
+      <canvas id="dailyPortrait" width="184" height="184" aria-hidden="true"></canvas>
+      <div><small id="dailyBy"></small><h2 id="dailyTitle"></h2><p id="dailyLetter"></p></div>
+    </div>
+  </div>
+  <div class="daily-entry">
+    <div class="daily-body">
+      <b id="dailyGoal"></b><p id="dailyTip"></p>
+      <div id="dailySeals"></div>
+      <p id="dailyRules"></p>
+    </div>
+    <div id="dailyWeek"></div>
+    <div id="dailyActions"><button id="dailyLook"></button><button id="dailyRun"></button></div>
+    <small id="dailyNotice" role="status"></small>
+  </div>
+</dialog>

@@ -119,10 +119,11 @@ for(let p of list)for(let q of p.links)if(!seen.has(q)){seen.add(q);list.push(q)
 for(let p of cells)if(!seen.has(p))p.wall=true
 return !blocked(mid.x,mid.y)&&teams.concat(camps).every(t=>!blocked(t.x,t.y)&&seen.has(cells[index(t.x,t.y)]))&&passes.every(q=>[-1,1].every(k=>!cells[index(q.x+37*k,q.y)].wall))
 }
+let chartRequest=0
 function generate(requested=0){
 // Keep the static artwork and roads for immediate rematches on the same map.
 // Outpost and barricade objects belong to the battle that just ended.
-if(requested&&requested===mapSeed){
+if(requested&&(requested===mapSeed||requested===chartRequest)){
   const open=passes.some(p=>p.hp<=0)
   camps=camps.map(({x,y})=>({x,y,timer:14,progress:0,owner:-1}))
   passes=passes.map(({x,y,max})=>({x,y,hp:max,max,rock:true}))
@@ -177,7 +178,7 @@ for(let j=0;j<210&&cliffs.length<24;j++){
 let x=215+rand()*2170,y=50+rand()*1148,w=45+rand()*75,h=30+rand()*36
 if(lakes.some(q=>dist(q,{x,y})<q.w+w)||branch&&Math.abs(y-creek(x))<h+72||Math.abs(x-1300)<280||teams.some(t=>dist(t,{x,y})<w+210)||camps.some(t=>dist(t,{x,y})<w+72)||cliffs.some(([a,b,r])=>Math.hypot(x-a,y-b)<r+w+52))continue
 cliffs.push([x,y,w,h])}
-if(rebuild()){paint();return}
+if(rebuild()){paint();chartRequest=requested;return}
 }
 throw Error('地图不连通，请重绘。')
 }
@@ -635,7 +636,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();drillReset();parley.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();drillReset();parley.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -656,7 +657,7 @@ button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'取消瞄准':(me?'Q · ':'被动 · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'点击视野内的敌群，右键取消':'点击第 '+(targets.length+1)+' 个侦察点，右键取消'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · 主城已失守':mine(1).length>=20?' · 兵力充足':''):'')
-watch.hud();campaign.hud();charts.hud()
+watch.hud();campaign.hud();charts.hud();daily.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'？'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -665,7 +666,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'授予相印','partner');plot=$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'晴空',icon:'☀',effect:'视野与行军正常',speed:1,sight:1},
 {label:'阵雨',icon:'☂',effect:'移速 −20%',speed:.8,sight:1},
@@ -979,6 +980,7 @@ units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
 parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
+if(daily.active()){daily.step();return}
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){mode='end';hud()
 let won=live[0]?.i==me
@@ -1151,10 +1153,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(daily.isOpen()){daily.animate(ms);requestAnimationFrame(frame);return}
 if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
 if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
 if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
@@ -1172,6 +1175,7 @@ let consumeSplit=()=>false
 /* DRILL */
 /* PARLEY */
 /* CHARTS */
+/* DAILY */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
@@ -1179,8 +1183,9 @@ try{prepare()}catch(error){console.warn(error);for(let t of teams){
 for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
 t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
 if(modelWars.hero>=0)me=modelWars.hero
-init(modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
+if(modelWars.daily)daily.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')

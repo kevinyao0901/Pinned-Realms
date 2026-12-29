@@ -1,0 +1,166 @@
+{
+  "en": [
+    [
+      {
+        "title": "A Penny Whale",
+        "brief": "Old Zhou sent his daughter a sugar whale on the ferry. We can meet it at any stop. Your Majesty, does my nose really turn up like that?",
+        "success": "She bit the tail off first. “Now it can’t swim away.”",
+        "miss": "We missed the boat. Zhou’s made a bigger whale to go and find her calf."
+      },
+      {
+        "title": "One Pot, Two Shops",
+        "brief": "Once we hold two outposts, the wonton lady can open two shops. I’ve worked out how she can do it with one pot. Care to guess?",
+        "success": "Both signs are up. The arrows point to the same pot halfway between them.",
+        "miss": "We’re short a shop, but she sent two bowls to sample. You pick first."
+      },
+      {
+        "title": "The Busy Seal",
+        "brief": "A seal cutter offered you a free royal seal if he could copy the carving on the throne. Eight seconds in all. I’m afraid he had me at “free.”",
+        "success": "It reads “Sovereign busy. Try again later.” Go on, stamp my report first.",
+        "miss": "He got half the pattern and carved it on a radish for practice. Quite regal, I think."
+      }
+    ],
+    [
+      {
+        "title": "One Size Fits All",
+        "brief": "A weaver asked me how big a white dragon’s neck is. Her scarf is on the ferry. Let’s meet it at any stop. Promise you won’t laugh?",
+        "success": "It reaches from bow to stern. Come in out of the wind. Bring the whole guard.",
+        "miss": "No scarf yet. Could you check my reply? I may have written yards instead of feet."
+      },
+      {
+        "title": "Send Cake",
+        "brief": "Our new signal boy keeps flagging “Send cake” instead of “Send word.” Hold two outposts at once and I can coach him from the other end.",
+        "success": "Both outposts sent word. The cooks sent cake anyway.",
+        "miss": "We practiced here instead. Your Majesty, that’s our third cake."
+      },
+      {
+        "title": "The Third Revision",
+        "brief": "Our drummer wrote you an eight-second fanfare. He can rehearse it in bits as we hold the throne. He rejected all three of my edits.",
+        "success": "That last note was a recording of your sneeze. Hence my third suggestion.",
+        "miss": "He didn’t get through the tune. You’ve been humming it all evening, though."
+      }
+    ],
+    [
+      {
+        "title": "The Runaway Sock",
+        "brief": "A laundress lost a sock on the ferry. The ferryman claims it ran away. May we meet the boat and hear the other sock’s testimony?",
+        "success": "The ship’s cat was wearing it. The laundress dropped the case and billed him for a hat.",
+        "miss": "The ferry slipped by. We have a farewell note from the sock. I’ll have the handwriting checked."
+      },
+      {
+        "title": "The Kite Appeal",
+        "brief": "One outpost banned kites. Another held a kite contest. Once we hold both, I’ll hear the tailor’s appeal. He won first prize and a fine.",
+        "success": "Fine dismissed. Your Majesty, your own kite belongs in the junior division.",
+        "miss": "No joint ruling yet. The tailor folded his ticket into a very fine swallow."
+      },
+      {
+        "title": "A Brief Objection",
+        "brief": "The tea seller’s daughter has eight seconds of advice for me, in installments as we hold the throne. I welcome criticism. Why are you smiling?",
+        "success": "“Could you write a little less?” I’ve cut my six-page reply down to “Yes.”",
+        "miss": "We ran out of time after “Dear Auntie Chancellor.” I’m rather taken with the title."
+      }
+    ],
+    [
+      {
+        "title": "Moonlight in Stereo",
+        "brief": "A blind woman asked how moonlight looks on the river. Let’s meet the ferry. I’ll record the ripples and paint her a picture in sound.",
+        "success": "“Who’s snoring in the corner of the picture?” Your Majesty, why look at me?",
+        "miss": "We missed the boat. You tapped a cup, I swirled the water. We got a lovely crescent."
+      },
+      {
+        "title": "A Tall Order",
+        "brief": "The stilt walker wants a full-length portrait. We need two outposts at once. One camera for his head, one for his feet. I’ll do the rest!",
+        "success": "He loves it. Just one question. Whose fluffy tail is that around his waist?",
+        "miss": "One angle short. All I got was a pair of shoes. The cobblers are bidding for it."
+      },
+      {
+        "title": "The Extra Tick",
+        "brief": "The throne ticks once a second. The clockmaker’s apprentice needs eight ticks in all. We can take turns. Here, Your Majesty, borrow an ear.",
+        "success": "Eight taps. His verdict? The clock is fine. It’s my tail hitting the chair.",
+        "miss": "We fell short of eight. I’ll take my ear back now. And I’m keeping the scarf you wrapped it in."
+      }
+    ]
+  ],
+  "zh": [
+    [
+      {
+        "title": "一文钱的鲸",
+        "brief": "老周拿一文钱的糖给闺女吹了头蓝鲸，托驿船捎来。咱们哪站接都成。陛下，臣的鼻尖真有这么翘？",
+        "success": "小姑娘先咬掉了尾巴。她说，这样它就游不走了。",
+        "miss": "没接着船。老周又吹了头大鲸，说当娘的得去找找。"
+      },
+      {
+        "title": "一锅两铺",
+        "brief": "卖馄饨的阿婆想等咱们同时拿下两座哨站，就开两家铺子。臣替她算过了，一口锅就够。陛下猜怎么开？",
+        "success": "两边都挂了招牌，箭头齐齐指向正中间那口锅。",
+        "miss": "两家铺子没开成，试吃的馄饨倒有两碗。您先挑。"
+      },
+      {
+        "title": "陛下繁忙",
+        "brief": "老刻工说，借王座上的花纹拓个样，就白送您一枚印。守够八秒就成，分几回也行。臣一听白送，便替您应了。",
+        "success": "印文是「陛下繁忙，请稍后再奏」。您先拿臣的折子试试。",
+        "miss": "花纹没拓全，老师傅先刻了个萝卜章。臣瞧着也挺威风。"
+      }
+    ],
+    [
+      {
+        "title": "白龙的尺码",
+        "brief": "小织工问臣白龙的脖子有多粗。照着答复织的围巾就在驿船上，哪站都能接。陛下，您先答应臣别笑。",
+        "success": "从船头一直拖到船尾。陛下，进来避避风吧。把卫队也带上。",
+        "miss": "围巾没接着。劳您看看底稿，臣是不是把「尺」写成「丈」了？"
+      },
+      {
+        "title": "平安与平菇",
+        "brief": "新来的小旗手一紧张，就把「平安」打成「平菇」。陛下，只要同时守住两座哨站，臣就能去对面陪他练。",
+        "success": "两边都报了平安。伙房还是多炒了一碟平菇。",
+        "miss": "没凑齐两站，臣陪他在营里练了。陛下，这已是第三碟平菇了。"
+      },
+      {
+        "title": "第三条建议",
+        "brief": "小鼓手为您写了八秒的登殿曲，想趁咱们坐镇王座时分段排练。臣提了三条修改建议，他一条都没采纳。",
+        "success": "最后一声，录的是您打喷嚏。……这就是臣想删的第三处。",
+        "miss": "曲子没排完。倒是陛下，回来的路上已经哼了一路。"
+      }
+    ],
+    [
+      {
+        "title": "袜子出走案",
+        "brief": "洗衣娘状告驿船弄丢了袜子，船夫坚称它是自行出走。陛下，臣想接一趟船，听听另一只的证词。",
+        "success": "失踪那只戴在船猫头上。洗衣娘撤了诉，另收一顶帽子钱。",
+        "miss": "船没接着，倒收到袜子的出走声明一份。臣要验笔迹。"
+      },
+      {
+        "title": "风筝上诉记",
+        "brief": "这座哨站禁放风筝，那座哨站办风筝赛。等咱们同时管到两处，臣想替那位既拿了头奖又挨了罚的小裁缝讨个说法。",
+        "success": "罚单撤了。陛下，您的风筝还得去童子组重新报名。",
+        "miss": "两站未能会审。小裁缝把罚单折成了只挺漂亮的燕子。"
+      },
+      {
+        "title": "从简",
+        "brief": "茶摊小姑娘备了八秒钟的劝谏，要趁咱们坐镇王座时分几回念给臣听。臣自然虚心纳谏。……陛下笑什么？",
+        "success": "「相国姐姐，能不能少写两页？」臣把六页的答复删到一个「好」。",
+        "miss": "时辰不够，只听见一句「相国姐姐」。这称呼倒可以常用。"
+      }
+    ],
+    [
+      {
+        "title": "听月亮",
+        "brief": "有位眼睛看不见的阿婆想知道月光落进河里是什么模样。陛下，咱接一趟驿船，臣想录下船头的水声，给她画张有声的画。",
+        "success": "阿婆听完问，画角落里谁在打呼噜？陛下，您看我做什么！",
+        "miss": "没赶上船。您敲杯沿，臣晃水，咱们也录了个月牙儿。"
+      },
+      {
+        "title": "全景高跷",
+        "brief": "踩高跷的师傅想拍张全身照。陛下，得同时拿下两座哨站，一边拍头，一边拍脚。剩下的交给臣来拼！",
+        "success": "师傅很满意，只想问问腰间那截毛茸茸的尾巴是谁的。",
+        "miss": "差个机位，只拍到一双鞋。城里几家鞋铺倒是抢着要。"
+      },
+      {
+        "title": "谁在敲王座",
+        "brief": "王座底下一秒响一下，钟表铺的小学徒说得听够八声才好断定。咱们分几回守着听。来，陛下，臣的耳朵借您一只。",
+        "success": "八声听全了。小学徒说钟没坏，是臣的尾巴在拍椅子喵。",
+        "miss": "没听够八声。陛下，耳朵归臣，您裹上来的围巾也归臣了喵。"
+      }
+    ]
+  ]
+}

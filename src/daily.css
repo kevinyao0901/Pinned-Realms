@@ -1,0 +1,114 @@
+#dailyBadge{
+  position:absolute;right:9px;top:9px;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;
+  color:#fff0b7;background:linear-gradient(115deg,#5d3728fa,#231d29f7);border:1px solid #f0bf75;
+  text-align:left;font:700 14px/1.25 system-ui,sans-serif;letter-spacing:0;border-radius:9px;box-shadow:0 2px 6px #10142380;
+  font-variant-numeric:tabular-nums;touch-action:manipulation;min-height:44px
+}
+#dailyBadge.daily-safe{background:#183e39ed;border-color:#b8e3a5;color:#c7fac6}
+#dailyBadge b,#dailyBadge small{display:block;text-align:left;font:inherit}
+#dailyBadge small{font-size:11px;color:#f6d096;font-weight:500}
+#dailyBadge svg{width:28px;height:28px;flex:none}
+#dailyBadge[hidden],#dailySheet [hidden]{display:none!important}
+.mobile #dailyBadge{right:6px;top:5px;font-size:12px;min-height:38px;gap:5px;padding:4px 7px}
+.mobile #dailyBadge svg{width:21px;height:21px}
+.mobile #dailyBadge small{font-size:10px}
+@media(max-width:1024px){
+ article:has(#msg:not(:empty)) #dailyBadge.daily-live{visibility:hidden}
+}
+#dailySheet{
+  width:min(95vw,610px);max-height:94vh;max-height:94dvh;overflow:auto;padding:16px 20px;
+  background:linear-gradient(147deg,#263c48,#152332 60%,#0f1925);border:1px solid #d5ad66;
+  color:#f5e4be;box-shadow:0 12px 55px #0008;letter-spacing:0;border-radius:14px;
+  font:14px/1.45 system-ui,sans-serif;text-align:left
+}
+#dailySheet::backdrop{background:#090d17c7}
+#dailySheet p,#dailySheet h2{margin:0}
+#dailySheet .daily-head,#dailyActions,#dailySelect,#dailyWeek,#dailySeals{
+  display:flex;align-items:center;gap:8px;justify-content:space-between
+}
+#dailyName{color:#ffe2a0;font:700 22px/1.15 Georgia,serif;letter-spacing:.02em}
+#dailyDate{display:block;color:#d6d3cb;font:600 13px/1.2 ui-monospace,monospace}
+#dailyPrint{display:block;width:100%;height:auto;aspect-ratio:560/145;margin:9px 0;border-radius:4px}
+#dailySheet button{
+  width:auto;min-height:40px;padding:7px 12px;margin:0;display:flex;align-items:center;justify-content:center;
+  color:#f8ede1;background:#263951;border:1px solid #506681;border-radius:7px;
+  font:600 14px/1.25 system-ui,sans-serif;letter-spacing:0;box-shadow:inset 0 1px #ffffff18;touch-action:manipulation
+}
+#dailySheet #dailySelect button{
+  color:var(--party);padding:6px 2px;gap:3px;flex:1;min-width:0;font-size:14px;
+  flex-direction:column;background:#162435;border:1px solid #617389
+}
+#dailySheet #dailySelect button[aria-pressed=true]{
+  background:linear-gradient(#344a56,#223547);border-color:var(--party);box-shadow:inset 0 -2px var(--party)
+}
+#dailySelect small{color:#fbd78a;font-size:11px;letter-spacing:.12em;font-weight:400;line-height:1}
+#dailySheet .daily-paper{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;margin:9px 0;
+  background:linear-gradient(120deg,#ffe9b8,#f1d4a0 70%,#eaca8e);
+  color:#402d23;border:1px solid #c59e60;border-radius:6px;box-shadow:inset 0 0 12px #bf955536
+}
+#dailyPortrait{width:76px;height:76px;flex:none;border-radius:50%;background:#f8e8c8;border:2px solid var(--daily-ink);box-shadow:0 0 0 2px #ffefcb}
+#dailySheet #dailyBy{font:700 12px/1.2 system-ui,sans-serif;color:#754223;letter-spacing:.02em}
+#dailySheet #dailyTitle{font:700 20px/1.3 Georgia,serif;color:#3b2820;margin:2px 0 4px}
+#dailySheet #dailyLetter{font:500 15px/1.48 system-ui,sans-serif;color:#33261d}
+#dailySheet .daily-body{background:#0c172598;border:1px solid #354559;border-radius:7px;padding:10px 13px;line-height:1.4}
+#dailyGoal{color:#ffda8d;display:block;font-size:16px}
+#dailySheet #dailyTip{color:#d1e3e9;margin:3px 0;font-size:14px}
+#dailySheet #dailyRules{color:#b5c9d7;font-size:12.5px;line-height:1.45}
+#dailySeals{margin:8px 0;gap:4px}
+#dailySeals span{flex:1;color:#b1c4d5;background:#1f3044;border:1px solid #364f68;border-radius:6px;text-align:center;
+  padding:5px 1px;font:600 12px/1.2 system-ui,sans-serif}
+#dailySeals .stamped{background:#703c2e;border-color:#de9a61;color:#ffe4aa}
+#dailyWeek{gap:5px;padding:8px 0 0;justify-content:center}
+#dailyWeek b{font-size:12px;color:#bacbd7;margin-right:3px}
+#dailyWeek span{
+  padding:4px 0;flex:1;max-width:56px;text-align:center;font:600 12px/1.3 system-ui,sans-serif;
+  background:#101d2d;color:#a9bbcd;border-radius:5px;border:1px solid #3e5265
+}
+#dailyWeek span.active{color:#ffda8d;background:#48372a}
+#dailyWeek span:last-child{border-color:#e6c27c}
+#dailyActions{margin:10px 0 5px}
+#dailySheet #dailyRun{flex:1;min-height:43px;font-size:16px;color:#30210e;background:linear-gradient(#ffe3a4,#e7b45b);border-color:#ffe7aa}
+#dailySheet #dailyNotice{display:block;font:500 12px/1.45 system-ui,sans-serif;color:#bfcede;text-align:center}
+@media(max-width:540px),(max-height:600px){
+ #dailySheet{padding:10px}
+ #dailySheet #dailyExit{padding:5px 8px;font-size:13px;min-height:36px}
+ #dailyName{font-size:18px}
+ #dailyDate{font-size:11px}
+ #dailySheet #dailySelect{gap:4px}
+ #dailySheet #dailySelect button{font-size:12px}
+ #dailyPrint{margin:7px 0}
+ #dailySheet .daily-paper{padding:9px;gap:9px;margin:8px 0}
+ #dailyPortrait{width:54px;height:54px}
+ #dailySheet #dailyTitle{font-size:18px;margin:2px 0}
+ #dailySheet #dailyLetter{font-size:14px;line-height:1.4}
+ #dailySheet .daily-body{padding:8px}
+ #dailyGoal{font-size:14px}
+ #dailySheet #dailyTip{font-size:13px}
+ #dailySheet #dailyRules,#dailySheet #dailyNotice{font-size:12px}
+ #dailyWeek{gap:3px}
+ #dailyWeek b,#dailyWeek span{font-size:11px}
+ #dailySheet #dailyRun{font-size:14px}
+}
+@media(max-width:365px){
+ #dailyName{font-size:16px}
+ #dailySheet #dailySelect button{font-size:11px}
+ #dailySheet #dailyLetter{font-size:13px}
+ #dailySheet .daily-paper{display:flow-root}
+ #dailyPortrait{float:left;margin:0 10px 6px 0;width:45px;height:45px}
+ #dailySheet #dailyTitle{font-size:16px}
+ #dailySheet #dailyDate{font-size:10px}
+ #dailySheet .daily-head{gap:4px}
+}
+@media(orientation:landscape) and (max-height:565px) and (min-width:540px){
+ #dailySheet[open]{display:grid;width:min(97vw,940px);padding:10px;gap:0 12px;grid-template-columns:1fr 1fr;align-content:start;align-items:start}
+ #dailySheet .daily-head{grid-column:1}
+ #dailySheet .daily-picture{grid-column:1;grid-row:2}
+ #dailySheet .daily-entry{grid-column:2;grid-row:1/3;align-self:center}
+ #dailyPortrait{float:left;width:42px;height:42px;margin:0 8px 4px 0}
+ #dailySheet .daily-paper{display:flow-root;margin-bottom:0;padding:7px}
+ #dailySheet #dailyLetter{font-size:13px;line-height:1.35}
+ #dailySheet #dailyTitle{font-size:16px}
+ #dailySheet #dailySelect button{font-size:11px}
+ #dailySheet #dailyRules,#dailySheet #dailyNotice{font-size:11px}
+}
