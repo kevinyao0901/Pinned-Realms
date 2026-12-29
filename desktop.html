@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.5.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.6.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1817,6 +1817,31 @@ body[data-court] main #openHonors{
 .hall-seat p{margin:8px 0}
 @media(max-width:430px){.hall-seat div{gap:6px}.hall-seat canvas{width:32%}}
 
+#forecast.lamp-ready{cursor:pointer;color:#ffe4a7;text-decoration:underline dotted;text-underline-offset:3px;touch-action:manipulation;min-height:32px;display:flex;align-items:center}
+#forecast.lamp-ready:focus-visible{outline:2px solid #fce4a5}
+#panel .lamp-pref{margin-top:9px;border-top:1px solid #bbd1f01d;padding-top:9px;display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;text-align:left;font-size:13px}
+#panel .lamp-key{min-height:44px;font-size:13px}
+#panel:has(.lamp-pane){width:min(520px,96vw);max-height:94dvh;overflow:auto;padding:16px}
+#panel:has(.lamp-pane) #reset{display:none!important}
+#panel:has(.lamp-pane) #back{width:100%;justify-content:center;font-size:15px;min-height:42px;box-shadow:none}
+#panel .lamp-pane{display:grid;gap:10px;font:14px/1.45 system-ui,sans-serif;color:#e1ebf9;white-space:normal}
+.lamp-head,.lamp-speech{display:flex;align-items:center;gap:12px;background:#0e1c31;border-radius:12px;border:1px solid #866c44;padding:8px 14px}
+.lamp-head b{color:#ffe0a1;font-size:1.2em}
+#panel .lamp-head canvas,#panel .lamp-speech canvas{position:static;display:block;width:54px;height:auto;box-shadow:none;flex:none}
+.lamp-orders{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,20%) minmax(88px,23%);gap:6px;align-items:center}
+.lamp-orders strong{color:#ffe3a4}
+#panel .lamp-orders button{box-shadow:none;justify-content:center;font:600 14px/1.2 system-ui;min-height:44px;margin:0;width:100%;padding:6px;white-space:normal}
+#panel .lamp-orders button:last-child{color:#ffd985;background:#42301c;border:1px solid #b6935d}
+#panel .lamp-pane small{letter-spacing:0;color:#b7cde5;font-size:13px}
+@media(max-width:500px){
+ #panel .lamp-pref{grid-template-columns:minmax(114px,39%) minmax(0,1fr)}
+ .lamp-orders{grid-template-columns:1fr 1fr}
+ .lamp-orders strong{grid-column:1/-1}
+ #panel .lamp-pane{font-size:13px;gap:7px}
+ #panel .lamp-head canvas{width:42px}
+}
+@media(max-height:500px) and (orientation:landscape){#panel .lamp-pref{grid-column:1/-1}}
+
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -2031,7 +2056,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=3.5.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.6.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2368,7 +2393,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=3.5.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.6.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -3026,7 +3051,10 @@ return other<0?ownEyes(i):ownEyes(i).concat(ownEyes(other))}
 function ownEyes(i){
 let t=teams[i],range=decrees.range(i),sources=mine(i).map(u=>({x:u.x,y:u.y,r:range}))
 if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
-for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
+for(let p of sources)p.r*=sky().sight
+const bonus=lamps.sight(i)
+for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:(p.kind==='beacon'?246:144)*sky().sight+bonus})
+engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
 function sees(p,s){return s.some(v=>(v.x-p.x)**2+(v.y-p.y)**2<v.r*v.r)}
 function available(t){return t.i&&time>=t.ready&&(t.i!=1||t.hp&&mine(1).length<20)}
 function cast(t,points){
@@ -3504,7 +3532,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -3555,7 +3583,8 @@ if(time<changeAt)return
 climate=forecast
 forecast=(climate+1+Math.floor(rand()*2))%climates.length
 changeAt+=30;if(climate)radioPush(climate===1?'rain':'fog')
-say(sky().icon+' '+sky().label+' · '+sky().effect)}
+const award=lamps.settle()
+say(award||sky().icon+' '+sky().label+' · '+sky().effect)}
 function drawWeather(){
 if(!climate||mode!='play')return
 c.save()
@@ -3769,7 +3798,7 @@ else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
 let q=near?target:via?route(u,via):pathTo(u,target)
-let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
+let f=Math.min(1,dt*sky().speed*lamps.speed(u.team)*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
 if(blocked(u.x,u.y)){
@@ -3955,7 +3984,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
-ferry.radar();campaign.radar();engineers.radar(seen)
+ferry.radar();campaign.radar();engineers.radar(seen);lamps.radar()
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -3973,6 +4002,7 @@ $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · Release':'H · 
 drillHud()
 $('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
 $('forecast').textContent=climates[forecast].label+' in '+Math.max(1,Math.ceil(changeAt-time))+'s'
+lamps.sync()
 $('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
 $('home').textContent=time-underFire<5&&teams[me].hp?'Under fire!':'Base'
 $('hud').hidden=mode!='play'
@@ -4037,7 +4067,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -11941,6 +11971,7 @@ const doctrines=(()=>{
     army=ferry.escort(t,army)
     army=reserves(t,army)
     if(!army.length)return
+    army=lamps.dispatch(t,r,army,view)
     army=campaignForVotes(t,army,view)
     if(!army.length)return
     if(time<55&&t.hp)opening(t,army,view)
@@ -16370,7 +16401,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"inbound":"Approach spotted","entrench":"Guard duty","relief":"Relief on the march","honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"Approach spotted","entrench":"Guard duty","relief":"Relief on the march","honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","lamp":"Weather lamp lit","lampOrder":"Lamp guards sent","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -19677,7 +19708,7 @@ const election=(()=>{
       btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
       btn.setAttribute('aria-pressed',String(rule===key))
       btn.onclick=()=>{
-        rule=key;reset();updateLabel()
+        rule=key;reset();updateLabel();hud()
         if(typeof modelWars!=='undefined')modelWars.setRule(rule)
         buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
       }
@@ -19685,6 +19716,7 @@ const election=(()=>{
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
     lookout.settings(b)
+    lamps.settings(b)
     ballotPrints.link(b)
     citadels.describe(b)
     $('back').textContent=ui.cancel
@@ -20660,6 +20692,324 @@ const citadels=(()=>{
   return {reset,update,image,render,describe}
 })()
 
+// One instance per map. Weather codes match game.js (0 clear, 1 rain, 2 fog).
+// Pass parley.friends for a live truce check. Allied troops neither help nor veto.
+function makeSeasonLamps(seed,friends=()=>false){
+  const key=seed>>>0,phase=[key%3,Math.floor(key/3)%3]
+  const faction=i=>Number.isInteger(i)&&i>=0&&i<4
+  let winners=0,activeWeather=-1
+
+  // Same bank split as watch.reset(). Return the original camp references.
+  // Never cache these references: a rematch can replace camps on the same map.
+  function pair(camps,round){
+    const banks=[[],[]],turn=Number.isSafeInteger(round)&&round>=0?round:0
+    for(const p of camps)banks[p.x<1300?0:1].push(p)
+    const targets=[]
+    for(let i=0;i<2;i++){
+      const bank=banks[i]
+      if(!bank.length)continue
+      bank.sort((a,b)=>a.y-b.y||a.x-b.x)
+      targets.push(bank[(phase[i]+turn%bank.length)%bank.length])
+    }
+    return targets
+  }
+
+  // A friendly post can see the whole 64-unit circle even in fog.
+  // Elsewhere expose only the requesting side's own headcount.
+  function status(camp,units,time,side){
+    const valid=faction(side),owned=valid&&camp.owner===side
+    let count=0,locked=0,contested=false
+    if(valid)for(const u of units){
+      if(!owned&&u.team!==side)continue
+      if(!(u.hp>0)||!(Math.hypot(u.x-camp.x,u.y-camp.y)<64))continue
+      if(u.team===side){
+        if(u.lock>time)locked++
+        else count++
+      }else if(u.team===4||faction(u.team)&&!friends(side,u.team))contested=true
+    }
+    return {owned,count,locked,contested,ready:owned&&count>=3&&!contested}
+  }
+
+  // Call once per weather boundary. All awards last until the next resolve.
+  function resolve(camps,units,round,time,weather){
+    winners=0
+    activeWeather=weather
+    const result=[]
+    for(const camp of pair(camps,round)){
+      const i=camp.owner
+      if(!faction(i)||won(i)||!status(camp,units,time,i).ready)continue
+      winners|=1<<i
+      result.push(i)
+    }
+    return result
+  }
+  function won(i){return faction(i)&&!!(winners&(1<<i))}
+  function speed(i,weather){return weather===1&&activeWeather===1&&won(i)?1.16:1}
+  // Add to each owned post's radius AFTER the ordinary fog penalty.
+  function sight(i,weather){return weather===2&&activeWeather===2&&won(i)?60:0}
+
+  // Geometry alone determines priority. An optional caller filter may exclude
+  // sites based on public information or a currently visible observation.
+  function recommend(camps,round,origin,allowed){
+    let best=null,distance=Infinity
+    for(const p of pair(camps,round)){
+      if(allowed&&!allowed(p))continue
+      const d=(p.x-origin.x)**2+(p.y-origin.y)**2
+      if(d<distance){best=p;distance=d}
+    }
+    return best?{x:best.x,y:best.y}:null
+  }
+  return {pair,status,resolve,won,speed,sight,recommend}
+}
+
+function drawForecastVane(g,x,y,w,weather,t,fill=0,claimed=false){
+if(!(w>0))return;
+const a='#171c30',b=claimed?'#ffe36d':'#d58a3e',c='#fff2af',
+d=['#ffca42','#66deff','#e4ddff'][weather]||c,
+e=['#794022','#16446c','#484765'][weather]||a,
+m=w<45,r=Math.sin((t||0)*3)*3;
+function P(f,...v){
+g.beginPath();g.moveTo(v[0],v[1]);
+for(let i=2;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);
+if(f){g.closePath();g.fillStyle=f;g.fill()}
+g.strokeStyle=a;g.lineWidth=m?4:2;g.stroke()
+}
+function L(x,y,u,v,f,z){
+g.beginPath();g.moveTo(x,y);g.lineTo(u,v);
+g.strokeStyle=f;g.lineWidth=z;g.stroke()
+}
+function O(x,y,r,f){
+g.beginPath();g.arc(x,y,r,0,6.284);g.fillStyle=f;g.fill()
+}
+g.save();g.translate(x,y);g.scale(w/100,w/100);
+g.lineCap=g.lineJoin='round';
+P('#613727',-38,-4,-34,-15,-26,-46,27,-46,35,-15,39,-4);
+L(-31,-9,-23,-44,b,5);L(30,-9,23,-44,b,5);
+L(0,-103,0,-139,a,8);L(-1,-104,-1,-140,b,4);
+P(d,-46,-130+r,-23,-118,-23,-134,-46,-141+r,-38,-134+r);
+L(-24,-129,32,-129,a,7);L(-24,-130,32,-130,b,3);
+P(b,24,-139,47,-129,24,-119,29,-129);
+O(0,-140,5,b);O(-1,-141,2,c);
+P(b,-33,-98,32,-98,30,-40,23,-32,-25,-32,-32,-41);
+P(e,-26,-95,25,-95,23,-42,-24,-42);
+P('#664031',-40,-98,-15,-110,0,-121,17,-110,40,-98,29,-93,-30,-93);
+L(-37,-99,36,-99,b,5);L(-34,-100,1,-119,c,2);
+if(!m){
+L(-29,-91,-27,-42,c,2);
+L(28,-91,26,-42,'#894425',2);
+L(-20,-90,15,-90,'#ffffff55',2);
+for(let i=-20;i<=20;i+=10)O(i,-36,2,c)
+}
+if(weather===0){
+for(let i=0;i<8;i++){
+let u=Math.cos(i*.7854),v=Math.sin(i*.7854);
+L(15*u,-68+15*v,20*u,-68+20*v,d,4)
+}
+O(0,-68,12,d);O(-3,-71,6,c)
+}else if(weather===1){
+O(-10,-76,7,c);O(0,-80,10,c);O(10,-76,7,c);
+L(-12,-73,12,-73,c,7);
+for(let j=-1;j<=1;j++)L(j*12+3,-63+r*.4,j*12-3,-51+r*.4,d,5)
+}else{
+for(let j=-1;j<=1;j++){
+let q=j?r:-r;
+L(-17+q,-68+12*j,16+q,-68+12*j,d,6)
+}
+}
+P(b,-37,-30,36,-30,40,-8,30,-3,-31,-3,-40,-8);
+P(a,-30,-25,30,-25,30,-9,-30,-9);
+for(let i=0;i<3;i++){
+let u=i*19-19,z=Math.max(0,Math.min(1,fill*3-i));
+O(u,-17,7,'#574138');
+if(z||claimed){O(u,-17,claimed?7:7*Math.sqrt(z),claimed?c:d);
+if(!m)O(u-2,-19,2,c)}
+}
+g.restore()
+}
+
+// Optional free-battle objective. Site positions and weather are public.
+const lamps=(()=>{
+  const ui={"name":"Weather lamps","on":"On","off":"Off","short":"Guard a lamp at the turn of the weather for a bonus. Tap the forecast to send troops.","rules":"Weather turns every 30s. Own a marked post and keep 3 unpinned troops inside its ring with no enemies or neutral guards. One lamp is enough. Bonuses do not stack.","weather":["Instantly repair up to 3 HP at a standing capital","March 16% faster in this rain","Add 60 sight to each outpost in this fog"],"banks":["West bank","East bank"],"ready":"Ready to light","locked":"Pinned","busy":"Contested","capture":"Capture first","need":"Short by","send":"Send","watch":"Locate","success":"Lamp lit","away":"Missed","current":"Active","shortcut":"Open the weather lamp orders","s":"s","armies":"Send up to 8 nearby mobile troops. Guards, escorts and relief troops stay put.","units":" troops","goal":["Win by force or vote.","Win by force."]},letters=[["Clear skies! The old basket maker braced our gate with spare bamboo. Free of charge.","His straw capes are so light! Our troops march faster in rain. So does his bill collector.","The basket maker’s new shade lets the watch lamp reach farther. Same oil bill, too.","We missed the lighting. The old basket maker waived his travel fee. Now I owe him a favor."],["Clear skies brought Mo out to paint a white dragon on our patched gate. Right number of claws this time.","Mo painted wings on the rain capes. Our troops march so fast I might borrow one myself.","Mo’s watch lamp cuts right through the fog. Who does that dragon on it remind you of, Your Majesty?","We missed the lighting. Mo wants me to regenerate a sunny day. Would you explain, Your Majesty?"],["Our young clerk marked the gate repairs urgent at sunrise. The builders beat me to my signature.","Our clerk stamped the rain capes “Urgent.” The troops really do march faster in them.","The clerk went to measure our lamp’s reach in the fog. We’ll need a longer measuring tape.","We missed the lighting. The clerk proposed blaming the weather. Motion denied. I owe you a report."],["Sun’s out! Pip the magpie brought nails for the gate repairs. Image search says he’s a blacksmith.","We’re flying along in our rain capes! Pip the magpie is still chasing us to get his nest back.","With the watch lamp lit, I can see through the fog. Your silver button’s in Pip’s nest, Your Majesty!","We missed the lighting. Pip brought a shiny bead and wants to know if that’ll do. Meow?"]]
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const forecastKey=$('forecast')
+  const node=(tag,cls='',txt='')=>{
+    const e=document.createElement(tag);e.className=cls
+    if(txt)e.textContent=txt
+    return e
+  }
+  let enabled=false,round=0,sites=[],rule=null,sent=false,spoke=[],last=null
+  function active(){return enabled&&mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()}
+  function reset(){
+    round=0;sent=false;spoke=[];last=null
+    rule=makeSeasonLamps(mapSeed,parley.friends)
+    sites=rule.pair(camps,round)
+  }
+  const count=p=>rule.status(p,units,time,me)
+  function tell(column){
+    if(!plot||spoke[column])return
+    spoke[column]=true
+    last=letters[me][column]
+    broadcasts.unshift([$('clock').textContent,ui.name,[me,last]]);unread++
+  }
+  function settle(){
+    if(!active())return ''
+    const tried=sent||sites.some(p=>{const s=count(p);return s.count+s.locked>0})
+    const winners=rule.resolve(camps,units,round,time,climate)
+    if(!climate)for(const i of winners){
+      const t=teams[i]
+      if(t.hp>0)t.hp=Math.min(t.max,t.hp+3)
+    }
+    sites=rule.pair(camps,++round);sent=false
+    if(!rule.won(me)){if(tried)tell(3);return ''}
+    tell(climate)
+    chronicle.event('lamp',me,climates[climate].label)
+    return ui.success+' · '+ui.weather[climate]
+  }
+  // Bonuses are cleared on every map reset. Daily, training and story
+  // scenarios never resolve the lamps, even if free battle has them on.
+  function speed(i){return enabled&&rule?rule.speed(i,climate):1}
+  function sight(i){return enabled&&rule?rule.sight(i,climate):0}
+  function draw(){
+    if(!active())return
+    const size=Math.min(104,Math.max(31,20/cam.k))
+    for(const p of sites){
+      const s=count(p)
+      const tone=s.ready?'#9ffbcc':s.contested?'#ff9a88':'#ffde80'
+      c.save();c.strokeStyle=tone;c.lineWidth=Math.min(5,1.35/cam.k)
+      c.setLineDash([9,6]);c.beginPath();c.arc(p.x,p.y,64,0,Math.PI*2);c.stroke();c.restore()
+      const sign=p.x>W-160?-1:1
+      drawForecastVane(c,p.x+(32+size*.4)*sign,p.y+5,size,forecast,
+        reduced?.matches?0:time,Math.min(s.count/3,1),s.ready)
+    }
+  }
+  function radar(){
+    if(!active())return
+    mc.save()
+    for(const p of sites){
+      mc.strokeStyle='#ffdb74';mc.lineWidth=12;mc.beginPath();mc.arc(p.x,p.y,62,0,Math.PI*2);mc.stroke()
+    }
+    mc.restore()
+  }
+  function dispatch(t,r,army,view){
+    const i=t.i,eta=changeAt-time
+    if(!active()||!t.hp||watch.alarm(t)||eta>17||army.length<7)return army
+    const ballot=election.state()
+    if(ballot.leader!==-1&&ballot.support[ballot.leader]>=ballot.goal/2)return army
+    if(r.lamp!==round){
+      if(army.length<14||eta<3)return army
+      const free=army.filter(u=>!(u.lock>time)&&u.mail==null&&!watch.sprint(u))
+      if(free.length<10)return army
+      const choices=sites.filter(p=>!sees(p,view)||!parley.friends(i,p.owner))
+      let best=Infinity,group=null,post=null
+      for(const p of choices){
+        const squad=free.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,7)
+        const d=dist(squad[4],p)
+        if(d<best&&d<Math.min(620,Math.max(70,(eta-2)*48))){
+          best=d;group=squad;post=p
+        }
+      }
+      if(!post)return army
+      r.lamp=round;r.column=group;r.lampPost=post
+    }
+    const p=r.lampPost
+    if(sees(p,view)&&parley.friends(i,p.owner))return army
+    const crew=army.filter(u=>r.column.includes(u))
+    if(crew.length<3)return army
+    const march=[]
+    for(const u of crew){
+      if(dist(u,p)<52&&p.owner===i){if(!u.hold)hold(u,true)}
+      else march.push(u)
+    }
+    if(march.length)order(march,{x:p.x,y:p.y,team:4})
+    return army.filter(u=>!crew.includes(u))
+  }
+  function settings(host){
+    const row=node('div','lamp-pref'),key=node('button','lamp-key')
+    function sync(){
+      key.textContent=ui.name+' · '+(enabled?ui.on:ui.off)
+      key.setAttribute('aria-pressed',String(enabled))
+    }
+    key.onclick=()=>{enabled=!enabled;sync();hud()}
+    sync();row.append(key,node('span','',ui.short));host.append(row)
+  }
+  function mobile(p){
+    return mine().filter(u=>u.hp>0&&!u.hold&&!(u.lock>time)&&!watch.sprint(u)&&u.mail==null)
+      .sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,8)
+  }
+  function command(p,move){
+    if(!active()||!panel.open)return
+    if(move){
+      const group=mobile(p)
+      if(!group.length)return
+      sent=true
+      order(group,{x:p.x,y:p.y,team:4})
+      selected=selected.filter(u=>!group.includes(u))
+      chronicle.event('lampOrder',me,String(group.length),3)
+      say(ui.send+' · '+group.length+ui.units)
+    }
+    panel.close();focusField(p);fx.push({x:p.x,y:p.y,life:.52,ring:true});hud()
+  }
+  function inspect(){
+    if(!active()||aim||touchInUse()||drag||story.open)return
+    if(panel.open)panel.close()
+    clearFieldInput(true);show(ui.name,'')
+    const root=node('div','lamp-pane')
+    const head=node('div','lamp-head'),icon=surface(126,186)
+    drawForecastVane(icon.getContext('2d'),63,178,119,forecast,0,1,true)
+    const top=node('div')
+    top.append(node('b','',climates[forecast].label+' · '+Math.max(1,Math.ceil(changeAt-time))+ui.s),
+      node('div','',ui.weather[forecast]))
+    head.append(icon,top);root.append(head,node('div','',ui.rules))
+    if(rule.won(me)&&climate!==0)root.append(node('b','',ui.current+' · '+ui.weather[climate]))
+    for(const p of sites){
+      const s=count(p)
+      const title=ui.banks[+(p.x>=mid.x)]+' · '+s.count+'/3 · '+
+        (s.ready?ui.ready:!s.owned?ui.capture:s.contested?ui.busy:ui.need+' '+Math.max(0,3-s.count))+
+        (s.locked?' · '+ui.locked+' '+s.locked:'')
+      const row=node('div','lamp-orders'),size=mobile(p).length
+      const look=node('button','',ui.watch),move=node('button','',ui.send+' ×'+size)
+      look.onclick=()=>command(p,false)
+      move.onclick=()=>command(p,true);move.disabled=!size
+      row.append(node('strong','',title),look,move);root.append(row)
+    }
+    root.append(node('small','',ui.armies))
+    if(plot&&last){
+      const chat=node('div','lamp-speech')
+      chat.append(avatar(me),node('span','',last));root.append(chat)
+    }
+    $('detail').append(root)
+    panel.scrollTop=0
+  }
+  let previous=null
+  function sync(){
+    const on=active()
+    if(on!==previous){
+      previous=on
+      forecastKey.classList.toggle('lamp-ready',on)
+      forecastKey.tabIndex=on?0:-1
+      if(on){forecastKey.setAttribute?.('role','button');forecastKey.title=ui.shortcut}
+      else{forecastKey.removeAttribute?.('role');forecastKey.title=''}
+    }
+    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.weather[climate]
+    const footer=$('matchGoal')
+    const text=campaign.active()||daily.active()?'':ui.goal[election.rule()==='conquest'?1:0]
+    if(footer&&footer.textContent!==text)footer.textContent=text
+  }
+  forecastKey.onclick=()=>{if(!panel.open)inspect()}
+  forecastKey.onkeydown=e=>{
+    if(!active()||!['Enter',' '].includes(e.key))return
+    e.stopPropagation();e.preventDefault();inspect()
+  }
+  const prior=$('pause').onclick
+  $('pause').onclick=()=>{
+    prior()
+    if(!active()||!panel.open)return
+    const entry=node('button','vote-pause',ui.name+' · '+forecastKey.textContent)
+    entry.onclick=inspect;$('detail').prepend(entry)
+  }
+  return {reset,active,settle,speed,sight,draw,radar,dispatch,settings,inspect,sync}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -20971,7 +21321,10 @@ return other<0?ownEyes(i):ownEyes(i).concat(ownEyes(other))}
 function ownEyes(i){
 let t=teams[i],range=decrees.range(i),sources=mine(i).map(u=>({x:u.x,y:u.y,r:range}))
 if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
-for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
+for(let p of sources)p.r*=sky().sight
+const bonus=lamps.sight(i)
+for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:(p.kind==='beacon'?246:144)*sky().sight+bonus})
+engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
 function sees(p,s){return s.some(v=>(v.x-p.x)**2+(v.y-p.y)**2<v.r*v.r)}
 function available(t){return t.i&&time>=t.ready&&(t.i!=1||t.hp&&mine(1).length<20)}
 function cast(t,points){
@@ -21449,7 +21802,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -21500,7 +21853,8 @@ if(time<changeAt)return
 climate=forecast
 forecast=(climate+1+Math.floor(rand()*2))%climates.length
 changeAt+=30;if(climate)radioPush(climate===1?'rain':'fog')
-say(sky().icon+' '+sky().label+' · '+sky().effect)}
+const award=lamps.settle()
+say(award||sky().icon+' '+sky().label+' · '+sky().effect)}
 function drawWeather(){
 if(!climate||mode!='play')return
 c.save()
@@ -21714,7 +22068,7 @@ else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
 let q=near?target:via?route(u,via):pathTo(u,target)
-let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
+let f=Math.min(1,dt*sky().speed*lamps.speed(u.team)*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
 if(blocked(u.x,u.y)){
@@ -21900,7 +22254,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
-ferry.radar();campaign.radar();engineers.radar(seen)
+ferry.radar();campaign.radar();engineers.radar(seen);lamps.radar()
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -21918,6 +22272,7 @@ $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · 解除驻守':'
 drillHud()
 $('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
 $('forecast').textContent=Math.max(1,Math.ceil(changeAt-time))+' 秒后 '+climates[forecast].label
+lamps.sync()
 $('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
 $('home').textContent=time-underFire<5&&teams[me].hp?'主城受袭':'主城'
 $('hud').hidden=mode!='play'
@@ -21982,7 +22337,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -29886,6 +30241,7 @@ const doctrines=(()=>{
     army=ferry.escort(t,army)
     army=reserves(t,army)
     if(!army.length)return
+    army=lamps.dispatch(t,r,army,view)
     army=campaignForVotes(t,army,view)
     if(!army.length)return
     if(time<55&&t.hp)opening(t,army,view)
@@ -34315,7 +34671,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"inbound":"来袭预判","entrench":"就地驻防","relief":"增援出发","honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"来袭预判","entrench":"就地驻防","relief":"增援出发","honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","lamp":"候风灯点亮","lampOrder":"前往守灯","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -37622,7 +37978,7 @@ const election=(()=>{
       btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
       btn.setAttribute('aria-pressed',String(rule===key))
       btn.onclick=()=>{
-        rule=key;reset();updateLabel()
+        rule=key;reset();updateLabel();hud()
         if(typeof modelWars!=='undefined')modelWars.setRule(rule)
         buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
       }
@@ -37630,6 +37986,7 @@ const election=(()=>{
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
     lookout.settings(b)
+    lamps.settings(b)
     ballotPrints.link(b)
     citadels.describe(b)
     $('back').textContent=ui.cancel
@@ -38603,6 +38960,324 @@ const citadels=(()=>{
     card.append(imageWrap,hint);host.append(card)
   }
   return {reset,update,image,render,describe}
+})()
+
+// One instance per map. Weather codes match game.js (0 clear, 1 rain, 2 fog).
+// Pass parley.friends for a live truce check. Allied troops neither help nor veto.
+function makeSeasonLamps(seed,friends=()=>false){
+  const key=seed>>>0,phase=[key%3,Math.floor(key/3)%3]
+  const faction=i=>Number.isInteger(i)&&i>=0&&i<4
+  let winners=0,activeWeather=-1
+
+  // Same bank split as watch.reset(). Return the original camp references.
+  // Never cache these references: a rematch can replace camps on the same map.
+  function pair(camps,round){
+    const banks=[[],[]],turn=Number.isSafeInteger(round)&&round>=0?round:0
+    for(const p of camps)banks[p.x<1300?0:1].push(p)
+    const targets=[]
+    for(let i=0;i<2;i++){
+      const bank=banks[i]
+      if(!bank.length)continue
+      bank.sort((a,b)=>a.y-b.y||a.x-b.x)
+      targets.push(bank[(phase[i]+turn%bank.length)%bank.length])
+    }
+    return targets
+  }
+
+  // A friendly post can see the whole 64-unit circle even in fog.
+  // Elsewhere expose only the requesting side's own headcount.
+  function status(camp,units,time,side){
+    const valid=faction(side),owned=valid&&camp.owner===side
+    let count=0,locked=0,contested=false
+    if(valid)for(const u of units){
+      if(!owned&&u.team!==side)continue
+      if(!(u.hp>0)||!(Math.hypot(u.x-camp.x,u.y-camp.y)<64))continue
+      if(u.team===side){
+        if(u.lock>time)locked++
+        else count++
+      }else if(u.team===4||faction(u.team)&&!friends(side,u.team))contested=true
+    }
+    return {owned,count,locked,contested,ready:owned&&count>=3&&!contested}
+  }
+
+  // Call once per weather boundary. All awards last until the next resolve.
+  function resolve(camps,units,round,time,weather){
+    winners=0
+    activeWeather=weather
+    const result=[]
+    for(const camp of pair(camps,round)){
+      const i=camp.owner
+      if(!faction(i)||won(i)||!status(camp,units,time,i).ready)continue
+      winners|=1<<i
+      result.push(i)
+    }
+    return result
+  }
+  function won(i){return faction(i)&&!!(winners&(1<<i))}
+  function speed(i,weather){return weather===1&&activeWeather===1&&won(i)?1.16:1}
+  // Add to each owned post's radius AFTER the ordinary fog penalty.
+  function sight(i,weather){return weather===2&&activeWeather===2&&won(i)?60:0}
+
+  // Geometry alone determines priority. An optional caller filter may exclude
+  // sites based on public information or a currently visible observation.
+  function recommend(camps,round,origin,allowed){
+    let best=null,distance=Infinity
+    for(const p of pair(camps,round)){
+      if(allowed&&!allowed(p))continue
+      const d=(p.x-origin.x)**2+(p.y-origin.y)**2
+      if(d<distance){best=p;distance=d}
+    }
+    return best?{x:best.x,y:best.y}:null
+  }
+  return {pair,status,resolve,won,speed,sight,recommend}
+}
+
+function drawForecastVane(g,x,y,w,weather,t,fill=0,claimed=false){
+if(!(w>0))return;
+const a='#171c30',b=claimed?'#ffe36d':'#d58a3e',c='#fff2af',
+d=['#ffca42','#66deff','#e4ddff'][weather]||c,
+e=['#794022','#16446c','#484765'][weather]||a,
+m=w<45,r=Math.sin((t||0)*3)*3;
+function P(f,...v){
+g.beginPath();g.moveTo(v[0],v[1]);
+for(let i=2;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);
+if(f){g.closePath();g.fillStyle=f;g.fill()}
+g.strokeStyle=a;g.lineWidth=m?4:2;g.stroke()
+}
+function L(x,y,u,v,f,z){
+g.beginPath();g.moveTo(x,y);g.lineTo(u,v);
+g.strokeStyle=f;g.lineWidth=z;g.stroke()
+}
+function O(x,y,r,f){
+g.beginPath();g.arc(x,y,r,0,6.284);g.fillStyle=f;g.fill()
+}
+g.save();g.translate(x,y);g.scale(w/100,w/100);
+g.lineCap=g.lineJoin='round';
+P('#613727',-38,-4,-34,-15,-26,-46,27,-46,35,-15,39,-4);
+L(-31,-9,-23,-44,b,5);L(30,-9,23,-44,b,5);
+L(0,-103,0,-139,a,8);L(-1,-104,-1,-140,b,4);
+P(d,-46,-130+r,-23,-118,-23,-134,-46,-141+r,-38,-134+r);
+L(-24,-129,32,-129,a,7);L(-24,-130,32,-130,b,3);
+P(b,24,-139,47,-129,24,-119,29,-129);
+O(0,-140,5,b);O(-1,-141,2,c);
+P(b,-33,-98,32,-98,30,-40,23,-32,-25,-32,-32,-41);
+P(e,-26,-95,25,-95,23,-42,-24,-42);
+P('#664031',-40,-98,-15,-110,0,-121,17,-110,40,-98,29,-93,-30,-93);
+L(-37,-99,36,-99,b,5);L(-34,-100,1,-119,c,2);
+if(!m){
+L(-29,-91,-27,-42,c,2);
+L(28,-91,26,-42,'#894425',2);
+L(-20,-90,15,-90,'#ffffff55',2);
+for(let i=-20;i<=20;i+=10)O(i,-36,2,c)
+}
+if(weather===0){
+for(let i=0;i<8;i++){
+let u=Math.cos(i*.7854),v=Math.sin(i*.7854);
+L(15*u,-68+15*v,20*u,-68+20*v,d,4)
+}
+O(0,-68,12,d);O(-3,-71,6,c)
+}else if(weather===1){
+O(-10,-76,7,c);O(0,-80,10,c);O(10,-76,7,c);
+L(-12,-73,12,-73,c,7);
+for(let j=-1;j<=1;j++)L(j*12+3,-63+r*.4,j*12-3,-51+r*.4,d,5)
+}else{
+for(let j=-1;j<=1;j++){
+let q=j?r:-r;
+L(-17+q,-68+12*j,16+q,-68+12*j,d,6)
+}
+}
+P(b,-37,-30,36,-30,40,-8,30,-3,-31,-3,-40,-8);
+P(a,-30,-25,30,-25,30,-9,-30,-9);
+for(let i=0;i<3;i++){
+let u=i*19-19,z=Math.max(0,Math.min(1,fill*3-i));
+O(u,-17,7,'#574138');
+if(z||claimed){O(u,-17,claimed?7:7*Math.sqrt(z),claimed?c:d);
+if(!m)O(u-2,-19,2,c)}
+}
+g.restore()
+}
+
+// Optional free-battle objective. Site positions and weather are public.
+const lamps=(()=>{
+  const ui={"name":"候风灯","on":"开","off":"关","short":"逢天气交替，守灯可得加成。战中点天气预报派兵。","rules":"每 30 秒换天时，守住任一标灯哨站即可。需占领哨站，灯圈内至少有 3 名未被禁锢的己方士兵，且没有敌军和中立守卫。两灯不叠加。","weather":["主城立刻修复至多 3 点，废墟无效","本轮雨中行军速度提高 16%","本轮雾中哨站视野增加 60"],"banks":["西岸","东岸"],"ready":"可以点灯","locked":"被禁锢","busy":"争夺中","capture":"待占领","need":"还差","send":"调派","watch":"定位","success":"点灯成功","away":"未赶上","current":"现有效果","shortcut":"点此查看候风灯","s":"秒","armies":"只调动附近至多 8 名机动士兵，保留驻军、押运和回援队。","units":" 人","goal":["歼灭敌军或赢得公投","歼灭敌军获胜"]},letters=[["天晴了，老篾匠拿余料给城门添了道竹箍。陛下，没花钱。","老篾匠的蓑衣真轻。雨里行军快了，送账单的也快了。","老篾匠给哨灯编了新罩子。一份灯油照两段路，划算。","没赶上点灯。老篾匠不肯收跑腿钱，臣倒欠了笔人情。"],["画匠阿墨趁晴给补过的城门画了条白龙。这回爪子数对了。","穿上阿墨画着翅膀的蓑衣，雨里走得真快。臣都想借一件。","阿墨点亮了哨灯，雾里看得远了。陛下，灯上那条龙像谁？","错过点灯，阿墨问臣能否重新生成个晴天。劳您替臣解释。"],["天一晴，小书记就把补城门列为急件。工匠比臣签字还快。","小书记给蓑衣盖了个「急」字。雨里行军果然快了。","小书记要登记雾中哨灯照多远。灯一亮，量尺不够长了。","错过点灯，小书记提议归咎天气。臣驳回了。该检讨的是臣。"],["天晴补城门，喜鹊小七衔来了钉子。识图说它是铁匠喵。","披上蓑衣赶路快多啦。喜鹊小七还在后头追它的窝！","哨灯一亮，隔着雾都看清了。陛下，您的银扣在小七窝里！","没赶上点灯。喜鹊小七叼来颗亮珠子，问能不能凑合用喵。"]]
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const forecastKey=$('forecast')
+  const node=(tag,cls='',txt='')=>{
+    const e=document.createElement(tag);e.className=cls
+    if(txt)e.textContent=txt
+    return e
+  }
+  let enabled=false,round=0,sites=[],rule=null,sent=false,spoke=[],last=null
+  function active(){return enabled&&mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()}
+  function reset(){
+    round=0;sent=false;spoke=[];last=null
+    rule=makeSeasonLamps(mapSeed,parley.friends)
+    sites=rule.pair(camps,round)
+  }
+  const count=p=>rule.status(p,units,time,me)
+  function tell(column){
+    if(!plot||spoke[column])return
+    spoke[column]=true
+    last=letters[me][column]
+    broadcasts.unshift([$('clock').textContent,ui.name,[me,last]]);unread++
+  }
+  function settle(){
+    if(!active())return ''
+    const tried=sent||sites.some(p=>{const s=count(p);return s.count+s.locked>0})
+    const winners=rule.resolve(camps,units,round,time,climate)
+    if(!climate)for(const i of winners){
+      const t=teams[i]
+      if(t.hp>0)t.hp=Math.min(t.max,t.hp+3)
+    }
+    sites=rule.pair(camps,++round);sent=false
+    if(!rule.won(me)){if(tried)tell(3);return ''}
+    tell(climate)
+    chronicle.event('lamp',me,climates[climate].label)
+    return ui.success+' · '+ui.weather[climate]
+  }
+  // Bonuses are cleared on every map reset. Daily, training and story
+  // scenarios never resolve the lamps, even if free battle has them on.
+  function speed(i){return enabled&&rule?rule.speed(i,climate):1}
+  function sight(i){return enabled&&rule?rule.sight(i,climate):0}
+  function draw(){
+    if(!active())return
+    const size=Math.min(104,Math.max(31,20/cam.k))
+    for(const p of sites){
+      const s=count(p)
+      const tone=s.ready?'#9ffbcc':s.contested?'#ff9a88':'#ffde80'
+      c.save();c.strokeStyle=tone;c.lineWidth=Math.min(5,1.35/cam.k)
+      c.setLineDash([9,6]);c.beginPath();c.arc(p.x,p.y,64,0,Math.PI*2);c.stroke();c.restore()
+      const sign=p.x>W-160?-1:1
+      drawForecastVane(c,p.x+(32+size*.4)*sign,p.y+5,size,forecast,
+        reduced?.matches?0:time,Math.min(s.count/3,1),s.ready)
+    }
+  }
+  function radar(){
+    if(!active())return
+    mc.save()
+    for(const p of sites){
+      mc.strokeStyle='#ffdb74';mc.lineWidth=12;mc.beginPath();mc.arc(p.x,p.y,62,0,Math.PI*2);mc.stroke()
+    }
+    mc.restore()
+  }
+  function dispatch(t,r,army,view){
+    const i=t.i,eta=changeAt-time
+    if(!active()||!t.hp||watch.alarm(t)||eta>17||army.length<7)return army
+    const ballot=election.state()
+    if(ballot.leader!==-1&&ballot.support[ballot.leader]>=ballot.goal/2)return army
+    if(r.lamp!==round){
+      if(army.length<14||eta<3)return army
+      const free=army.filter(u=>!(u.lock>time)&&u.mail==null&&!watch.sprint(u))
+      if(free.length<10)return army
+      const choices=sites.filter(p=>!sees(p,view)||!parley.friends(i,p.owner))
+      let best=Infinity,group=null,post=null
+      for(const p of choices){
+        const squad=free.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,7)
+        const d=dist(squad[4],p)
+        if(d<best&&d<Math.min(620,Math.max(70,(eta-2)*48))){
+          best=d;group=squad;post=p
+        }
+      }
+      if(!post)return army
+      r.lamp=round;r.column=group;r.lampPost=post
+    }
+    const p=r.lampPost
+    if(sees(p,view)&&parley.friends(i,p.owner))return army
+    const crew=army.filter(u=>r.column.includes(u))
+    if(crew.length<3)return army
+    const march=[]
+    for(const u of crew){
+      if(dist(u,p)<52&&p.owner===i){if(!u.hold)hold(u,true)}
+      else march.push(u)
+    }
+    if(march.length)order(march,{x:p.x,y:p.y,team:4})
+    return army.filter(u=>!crew.includes(u))
+  }
+  function settings(host){
+    const row=node('div','lamp-pref'),key=node('button','lamp-key')
+    function sync(){
+      key.textContent=ui.name+' · '+(enabled?ui.on:ui.off)
+      key.setAttribute('aria-pressed',String(enabled))
+    }
+    key.onclick=()=>{enabled=!enabled;sync();hud()}
+    sync();row.append(key,node('span','',ui.short));host.append(row)
+  }
+  function mobile(p){
+    return mine().filter(u=>u.hp>0&&!u.hold&&!(u.lock>time)&&!watch.sprint(u)&&u.mail==null)
+      .sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,8)
+  }
+  function command(p,move){
+    if(!active()||!panel.open)return
+    if(move){
+      const group=mobile(p)
+      if(!group.length)return
+      sent=true
+      order(group,{x:p.x,y:p.y,team:4})
+      selected=selected.filter(u=>!group.includes(u))
+      chronicle.event('lampOrder',me,String(group.length),3)
+      say(ui.send+' · '+group.length+ui.units)
+    }
+    panel.close();focusField(p);fx.push({x:p.x,y:p.y,life:.52,ring:true});hud()
+  }
+  function inspect(){
+    if(!active()||aim||touchInUse()||drag||story.open)return
+    if(panel.open)panel.close()
+    clearFieldInput(true);show(ui.name,'')
+    const root=node('div','lamp-pane')
+    const head=node('div','lamp-head'),icon=surface(126,186)
+    drawForecastVane(icon.getContext('2d'),63,178,119,forecast,0,1,true)
+    const top=node('div')
+    top.append(node('b','',climates[forecast].label+' · '+Math.max(1,Math.ceil(changeAt-time))+ui.s),
+      node('div','',ui.weather[forecast]))
+    head.append(icon,top);root.append(head,node('div','',ui.rules))
+    if(rule.won(me)&&climate!==0)root.append(node('b','',ui.current+' · '+ui.weather[climate]))
+    for(const p of sites){
+      const s=count(p)
+      const title=ui.banks[+(p.x>=mid.x)]+' · '+s.count+'/3 · '+
+        (s.ready?ui.ready:!s.owned?ui.capture:s.contested?ui.busy:ui.need+' '+Math.max(0,3-s.count))+
+        (s.locked?' · '+ui.locked+' '+s.locked:'')
+      const row=node('div','lamp-orders'),size=mobile(p).length
+      const look=node('button','',ui.watch),move=node('button','',ui.send+' ×'+size)
+      look.onclick=()=>command(p,false)
+      move.onclick=()=>command(p,true);move.disabled=!size
+      row.append(node('strong','',title),look,move);root.append(row)
+    }
+    root.append(node('small','',ui.armies))
+    if(plot&&last){
+      const chat=node('div','lamp-speech')
+      chat.append(avatar(me),node('span','',last));root.append(chat)
+    }
+    $('detail').append(root)
+    panel.scrollTop=0
+  }
+  let previous=null
+  function sync(){
+    const on=active()
+    if(on!==previous){
+      previous=on
+      forecastKey.classList.toggle('lamp-ready',on)
+      forecastKey.tabIndex=on?0:-1
+      if(on){forecastKey.setAttribute?.('role','button');forecastKey.title=ui.shortcut}
+      else{forecastKey.removeAttribute?.('role');forecastKey.title=''}
+    }
+    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.weather[climate]
+    const footer=$('matchGoal')
+    const text=campaign.active()||daily.active()?'':ui.goal[election.rule()==='conquest'?1:0]
+    if(footer&&footer.textContent!==text)footer.textContent=text
+  }
+  forecastKey.onclick=()=>{if(!panel.open)inspect()}
+  forecastKey.onkeydown=e=>{
+    if(!active()||!['Enter',' '].includes(e.key))return
+    e.stopPropagation();e.preventDefault();inspect()
+  }
+  const prior=$('pause').onclick
+  $('pause').onclick=()=>{
+    prior()
+    if(!active()||!panel.open)return
+    const entry=node('button','vote-pause',ui.name+' · '+forecastKey.textContent)
+    entry.onclick=inspect;$('detail').prepend(entry)
+  }
+  return {reset,active,settle,speed,sight,draw,radar,dispatch,settings,inspect,sync}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')

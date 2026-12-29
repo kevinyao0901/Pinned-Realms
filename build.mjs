@@ -93,6 +93,9 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* PRINTS */', () => ['print-index.js','prints.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('prints-ui',lang))
       .replace('/* STORY */', () => localizedData('prints-tales',lang)))
+    .replace('/* LAMPS */', () => ['lamp-rule.js','lamp-art.js','lamps.js'].map(read).join('\n')
+      .replace('/* TEXT */', () => localizedData('lamp-ui',lang))
+      .replace('/* STORY */', () => localizedData('lamp-letters',lang)))
     .replace('/* CITADELS */', () => ['citadel-art.js','citadels.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('citadel-ui',lang)))
     .replace('/* LOOKOUT */', () => ['approach.js','vane.js','lookout.js'].map(read).join('\n')
@@ -148,7 +151,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css'),read('lamps.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)

@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.6 · Weather lamps
+
+Turn on **Weather lamps** under Battle rules. In a free battle, tap the forecast or open Pause to locate a lamp or send up to eight mobile troops. At the weather change every 30 seconds, own a marked post and have three unpinned soldiers in the ring with no hostiles. Clear skies repair up to 3 capital HP. Rain grants a 16% marching bonus over normal rainy speed. Fog adds 60 sight to each post. A second lamp adds no extra bonus. Two new sites rotate into play. Read the chancellor's reports in Chat with Story enabled.
+
+**候风灯**　在「战局规则」开启后，点战场上的天气预报或从暂停页调兵。每 30 秒换天时占有一处标灯哨站，圈内至少有 3 名未禁锢的己方士兵且没有敌军或中立守卫，即可点灯。晴天主城立即修复至多 3 点，雨天按雨中速度提高 16%，雾天哨站视野增加 60。双灯不叠加，换天后改为另两处哨站。开剧情可在群聊里读到相国的守灯见闻。
+
 ### 3.5 · Four capitals
 
 The Tide Treasury, Ivory Archive, Court of Appeals and Twin-Lens Observatory replace the capital sprites on the field and the march map. Open **Battle rules** to read the chancellor’s building notes. Fire on visible buildings signals 60% or 30% health. Watch for green repairs and a cooldown ring on your own gate. The fallback sprites remain available on slow connections.
