@@ -8,6 +8,14 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.4 · The lookout
+
+**Battle rules → Lookout** cycles between Warn (default), Auto-pause and Off. Four visible soldiers from the same realm on a sustained approach trigger a bearing at the threatened post or capital. The estimate uses only observed movement, so a column can turn away. In Auto-pause the game stops at most once per 40 seconds.
+
+While an approach is visible, open **Pause → Lookout** to find the position, garrison nearby troops or dispatch up to six reinforcements. This order never activates Recall or takes its cooldown.
+
+**守望台**　同一阵营至少四名可见敌兵持续接近我方主城或哨站时，守点外侧会标出来袭方向。自动暂停可在战局规则中开启。点暂停页预警可以定位守点，命令近处的部队驻守，或抽调最多六名机动兵增援。预警只估计眼前动向，不会穿透迷雾。
+
 ### 3.3 · The front page in pictures
 
 Open **Battle rules → Front Page album** to revisit your election endings. The elected and outvoted prints belong to your own chancellor. Collect both for a private aside. The pictures can be zoomed and panned. Arrow keys browse unlocked prints. Escape steps back and Close returns straight to the previous screen.

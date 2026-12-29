@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.3.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.4.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1935,6 +1935,60 @@ body[data-court] main #openHonors{
  #voteAlbum .ink-controls button{font-size:12px;padding:6px}
 }
 
+.look-hall,.look-switch{
+  display:grid;gap:8px;font:14px/1.45 system-ui,"Microsoft YaHei",sans-serif;
+  color:#f1e2c9;white-space:normal;text-align:left
+}
+.look-switch{
+  grid-template-columns:auto 1fr;align-items:center;
+  border-block:1px solid #d6ad752e;padding:10px 0;margin-top:8px
+}
+.look-card{
+  display:block;position:static;max-width:none;width:100%;height:auto;
+  box-sizing:border-box;border:1px solid #d3a96c66;border-radius:14px;
+  color:#ffedcb;background:linear-gradient(150deg,#203651,#131f36);padding:6px 10px 10px
+}
+.look-desc{font-size:13px;color:#e5dccf}
+.look-head,.look-speech{display:flex;align-items:center;gap:10px}
+.look-head b{display:block;color:var(--look-color);font-size:16px}
+.look-speech{padding:8px;background:#142438;border-radius:8px}
+.look-head canvas,.look-switch canvas,.look-speech canvas,.look-speech img{
+  position:static;display:block;width:54px;height:54px;flex:none;margin:0;border:none;box-shadow:none
+}
+.look-head canvas{width:66px;height:66px}
+.look-switch canvas{width:36px;height:36px}
+.look-orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.look-orders button,.look-switch button,.look-alert{
+  width:100%;margin:0;padding:8px;min-height:44px;height:auto;min-width:0;
+  font:600 14px/1.3 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:normal;
+  color:#ffe7b8;background:#233750;border:1px solid #d9b97985;border-radius:10px;
+  touch-action:manipulation;white-space:normal;transform:none
+}
+.look-alert{margin-bottom:8px;color:#ffd393;background:#43242c}
+.look-switch button{display:flex;align-items:center;justify-content:center;gap:5px}
+.look-orders button:disabled{opacity:.55}
+.look-orders button:focus-visible,.look-switch button:focus-visible,.look-alert:focus-visible{
+  outline:2px solid #ffe3a1;outline-offset:1px
+}
+@media(max-width:620px){
+ .look-switch{grid-template-columns:1fr}
+ .look-head b{font-size:14px}
+ .look-orders button,.look-switch button{font-size:13px;padding:6px 4px}
+ .look-orders,.look-head{gap:5px}
+ .look-head canvas{width:54px;height:54px}
+}
+@media(max-height:390px){
+ .look-head canvas{width:45px;height:45px}
+ .look-switch{padding:6px}
+ .look-card{padding:4px 6px 6px}
+}
+#panel .vote-board .look-switch button{flex-direction:row;padding:7px 10px}
+#panel .vote-board .ink-link{margin-top:10px}
+#panel:has(.look-hall){max-height:94dvh;overflow:auto;width:min(94vw,580px);padding:15px}
+#panel:has(.look-hall) #reset{display:none!important}
+#panel:has(.look-hall) #actions{display:block;margin-top:9px}
+#panel:has(.look-hall) #back{width:100%;min-height:44px}
+
 </style></head><body class="mobile">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -2149,7 +2203,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=3.3.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=3.4.0">Desktop</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2486,7 +2540,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=3.3.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=3.4.0">电脑版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2873,7 +2927,7 @@ function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(
 function disk(x,y,w,h,col){for(let j=-h;j<=h;j+=2){let a=Math.round(w*Math.sqrt(1-j*j/(h*h)));r(x-a,y+j,a*2,2,col)}}
 const ink='#20203c',cream='#ffedcf',white='#fffef4'
 const teams=[['DeepSeek','Whale Maiden','#70caff','#3885f1','#244cb3',137,131],['GPT','White Dragon','#ffffff','#edf2ff','#637089',863,131],['Claude','Noble Lady','#ffa178','#ef6846','#ac3841',137,370],['Gemini','Catgirl','#d1a2ff','#a06bf0','#6033a6',863,370]].map(([name,role,light,color,dark,x,y],i)=>({name,role,light,color,dark,x,y,i}))
-let marchSplit=null
+let marchSplit=null,touchInUse=()=>false
 let me=0,mode='pick',units=[],time=0,selected=[],drag=null,owner=-1,fx=[],notice=0
 let seed=7388,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 function poly(p,col,line,w=1){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.closePath();c.fillStyle=col;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
@@ -3622,7 +3676,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -3995,7 +4049,7 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-honors.sample();election.update(dt)
+honors.sample();lookout.update();election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
@@ -4178,7 +4232,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads();engineers.mark();academy.draw();marchBook.overlay()
+lookout.draw(ms);drawSquads();engineers.mark();academy.draw();marchBook.overlay()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
@@ -14943,6 +14997,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   let splitNext=false
   marchSplit=()=>splitNext
   const fingers=new Map()
+  touchInUse=()=>fingers.size>0
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
   drillTouchReset=(keepHalf=false)=>{
@@ -15267,7 +15322,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Defeat all rival capitals and soldiers, or win the public vote. The court’s Battle rules let you change when voting starts or turn it off."],["Front Page Vote","Hold at least three posts with six troops alone inside the throne circle for 45s of support. Open the vote tally to send a squad or find the throne."],["Chronicle","Open Pause to see your troop count over time. After a free battle, use Replay to reveal all armies and jump to key events."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["March orders","Open Squads → Route or press M. Place up to 4 flags and check bridge times. The gold flag is your destination."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Royal edict","Free battle only. Capture an outpost or last 45s, then tap Edict or press V. Sign once for stronger roads, sight or repairs."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."],["The Last Backup","Choose Backup. Move guards between posts on each road. Save the core and deliver at least two out of three carts."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
+  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Defeat all rival capitals and soldiers, or win the public vote. The court’s Battle rules let you change when voting starts or turn it off."],["Front Page Vote","Hold at least three posts with six troops alone inside the throne circle for 45s of support. Open the vote tally to send a squad or find the throne."],["Chronicle","Open Pause to see your troop count over time. After a free battle, use Replay to reveal all armies and jump to key events."],["Lookout","Choose Warn or Auto-pause in Battle rules. Arcs point to a visible column approaching your post or capital. Open Pause to find the site, garrison troops or send relief. Estimates can be wrong."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["March orders","Open Squads → Route or press M. Place up to 4 flags and check bridge times. The gold flag is your destination."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Royal edict","Free battle only. Capture an outpost or last 45s, then tap Edict or press V. Sign once for stronger roads, sight or repairs."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."],["The Last Backup","Choose Backup. Move guards between posts on each road. Save the core and deliver at least two out of three carts."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -16817,7 +16872,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"Approach spotted","entrench":"Guard duty","relief":"Relief on the march","honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -20131,6 +20186,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    lookout.settings(b)
     ballotPrints.link(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
@@ -20554,6 +20610,360 @@ const honors=(()=>{
   return {reset,begin,observe,sample,archive,draw,animate,sync}
 })()
 
+// A lookout has no access to waypoints, AI intentions or hidden positions.
+// Supply fresh coordinates only for hostiles seen right now. Objects used as
+// keys are opaque identities. A lost contact cannot contribute old velocity.
+function makeBearingBook(){
+  let last=-1,tracks=new Map(),previous=new Map(),readings=[]
+  const length=Math.hypot
+  const point=p=>Number.isFinite(p.x)&&Number.isFinite(p.y)
+  const bearing=(dx,dy)=>(Math.round(Math.atan2(dx,-dy)*4/Math.PI)+8)%8
+  function clear(){last=-1;tracks.clear();previous.clear();readings=[]}
+  function sample(t,contacts,posts){
+    if(!Number.isFinite(t)){clear();return []}
+    if(t<last||t-last>.8)clear()
+    if(last>=0&&t-last<.18)return readings
+    const dt=t-last,next=new Map(),clusters=new Map()
+    last=t
+    const nodes=posts.filter(point)
+    for(const p of contacts){
+      if(!point(p)||p.id==null||next.has(p.id)||!Number.isInteger(p.side)||p.side<0||p.side>3)continue
+      const q=tracks.get(p.id)
+      const row={x:p.x,y:p.y,side:p.side,vx:0,vy:0,age:0}
+      next.set(p.id,row)
+      if(!q||q.side!==p.side)continue
+      const vx=(p.x-q.x)/dt,vy=(p.y-q.y)/dt,v=length(vx,vy)
+      if(v<3||v>180)continue
+      const alpha=q.age?1-Math.exp(-dt/.38):1
+      row.vx=q.vx+(vx-q.vx)*alpha;row.vy=q.vy+(vy-q.vy)*alpha
+      row.age=q.age+dt
+      if(row.age<.36||vx*row.vx+vy*row.vy<0)continue
+      const speed=length(row.vx,row.vy)
+      if(speed<3)continue
+      let choice=null,best=1e9,sector=-1
+      for(const site of nodes){
+        const dx=p.x-site.x,dy=p.y-site.y,r=length(dx,dy)
+        if(r>480||r<(site.home?44:64))continue
+        const closing=-(dx*row.vx+dy*row.vy)/r
+        const lateral=Math.abs(dx*row.vy-dy*row.vx)/speed
+        if(closing<speed*.66||closing<3||lateral>(site.home?100:80))continue
+        const eta=Math.max(0,(r-(site.home?44:64))/closing)
+        if(eta>10)continue
+        const cost=eta+lateral*.025
+        if(cost<best){choice={site,eta};best=cost;sector=bearing(dx,dy)}
+      }
+      if(!choice)continue
+      const {site,eta}=choice,key=site.key+'|'+p.side
+      if(!clusters.has(key))clusters.set(key,{key,site,side:p.side,slices:Array.from({length:8},()=>[])})
+      clusters.get(key).slices[sector].push({id:p.id,x:p.x,y:p.y,eta})
+    }
+    tracks=next
+    const now=new Map(),result=[]
+    for(const {key,site,side,slices} of clusters.values()){
+      // A column straddling north and north-west should still read as one force.
+      let group=[]
+      for(let j=0;j<8;j++){
+        const pair=slices[j].concat(slices[(j+1)%8])
+        if(pair.length>group.length)group=pair
+      }
+      if(group.length<4)continue
+      group.sort((a,b)=>a.eta-b.eta)
+      const n=group.length,mid=group[n>>1],x=group.reduce((s,p)=>s+p.x,0)/n,y=group.reduce((s,p)=>s+p.y,0)/n
+      const dir=bearing(x-site.x,y-site.y),prior=previous.get(key)
+      const diff=Math.abs(dir-(prior?.dir??dir))
+      const steady=prior&&Math.min(diff,8-diff)<=1
+      const row={key,site,side,n,x,y,dir,members:group.map(g=>g.id),eta:mid.eta,since:steady?prior.since:t}
+      now.set(key,row)
+      if(steady)result.push(row)
+    }
+    previous=now
+    readings=result.sort((a,b)=>(a.eta-(a.site.home?3:0))-(b.eta-(b.site.home?3:0))||b.n-a.n||a.side-b.side)
+    return readings
+  }
+  return {sample,clear,read:()=>readings}
+}
+// A dispatch can follow one formation for a short time. Only tell the
+// sovereign it changed course if the same column was seen turning away.
+function followColumn(item,t){
+  const {site,side,members}=item
+  const distance=p=>Math.hypot(p.x-site.x,p.y-site.y)
+  let crossed=false,missing=0,retreat=0,last=t,quiet=0
+  const distances=new Map(),limit=site.home?44:64
+  function sample(now,contacts,sites){
+    const dt=now-last;last=now
+    if(dt<=0)return ''
+    if(dt>.8||now-t>24||!sites.some(p=>p.key===site.key))return 'end'
+    let near=0,back=0,present=0
+    const next=new Map()
+    for(const p of contacts){
+      const d=distance(p)
+      if(d<=limit+38)near++
+      if(!members.includes(p.id)||p.side!==side)continue
+      present++
+      if(d<=limit+2)crossed=true
+      const prior=distances.get(p.id)
+      if(prior!=null&&d-prior>=dt*8)back++
+      next.set(p.id,d)
+    }
+    distances.clear()
+    for(const [id,d] of next)distances.set(id,d)
+    if(crossed){
+      quiet=near===0?quiet+dt:0
+      if(quiet>=4)return site.home?'city':'post'
+    }else{
+      missing=present<3?missing+dt:0
+      if(missing>.4)return 'end'
+      retreat=back>=3?retreat+dt:0
+      if(retreat>=.56)return 'feint'
+    }
+    return ''
+  }
+  return {sample}
+}
+
+// Oblique brass direction vane with an inset glass compass.
+function drawLookout(g,x,y,w,angle,color,time=0,icon=false){
+  const dim='#102431',wood='#482c26',brass='#d69545',edge='#ffe4a0',paper='#fff3ce'
+  const k=w/100
+  function path(pts,fill,stroke,width=1){
+    g.beginPath()
+    for(let i=0;i<pts.length;i+=2)(i?g.lineTo:g.moveTo).call(g,pts[i],pts[i+1])
+    if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+    if(stroke){g.lineJoin=g.lineCap='round';g.lineWidth=width;g.strokeStyle=stroke;g.stroke()}
+  }
+  function round(cx,cy,rx,ry,fill,stroke,line=1){
+    g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2)
+    if(fill){g.fillStyle=fill;g.fill()}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=line;g.stroke()}
+  }
+  g.save();g.translate(x,y);g.scale(k,k)
+  if(!icon){
+    round(0,29,43,11,'#080f1b66')
+    path([-29,12,0,0,29,12,29,24,0,35,-29,24],wood,dim,2)
+    path([-29,12,0,24,0,35,-29,24],'#985334')
+    path([-20,18,-14,-15,14,-15,20,18,0,27],wood,dim,2)
+    path([-20,18,-14,-14,0,-9,0,27],'#c67e47')
+    for(const s of [-1,1]){
+      path([s*17,16,s*3,21,s*3,24,s*17,18],brass)
+      path([s*13,-6,s*4,-3,s*4,14,s*16,10],dim,brass,1)
+      path([s*10,-2,s*7,-1,s*7,11,s*12,9],color)
+    }
+  }
+  const cy=icon?0:-18,z=icon?1:.64
+  g.translate(0,cy);g.scale(1,z)
+  const ring=g.createLinearGradient(-28,-38,27,39)
+  for(const [stop,c] of [[0,'#fff8cb'],[.24,brass],[.51,'#8c481e'],[.82,edge],[1,'#a4632e']])ring.addColorStop(stop,c)
+  if(!icon)round(0,8,44,44,wood,dim,2.6)
+  round(0,0,45,45,ring,dim,3.4);round(0,0,39,39,dim,edge,1.2)
+  round(0,0,32,32,'#184355','#40707a',1)
+  for(let j=0;j<8;j++){
+    const a=j*Math.PI/4,dx=Math.sin(a),dy=-Math.cos(a)
+    const s=j%2?2.6:4.6
+    path([dx*36,dy*36,dx*24-dy*s,dy*24+dx*s,dx*16,dy*16,dx*24+dy*s,dy*24-dx*s],j%2?brass:paper)
+    if(w>=52)for(let n=1;n<4;n++){
+      const b=a+n*Math.PI/16,r=Math.cos(b),q=Math.sin(b)
+      path([r*34,q*34,r*37,q*37],null,edge,.9)
+    }
+  }
+  const tip=32+2.3*Math.sin(time*4)
+  g.rotate(angle)
+  path([0,-tip,10,12,0,8,-10,12],color,dim,3)
+  path([0,-tip,0,7,-10,12],paper)
+  path([-9,10,0,7,9,10,0,27],brass,dim,1.5)
+  round(0,0,6,6,edge,dim,2);round(0,0,3,3,color)
+  g.restore()
+}
+
+// Visible approaches only. The optional pause never activates Recall, changes
+// production, moves troops, or modifies what the other realms know.
+const lookout=(()=>{
+  const ui={"label":"Lookout","settings":["Off","Warn","Auto-pause"],"desc":"In free battles, the lookout warns if four visible troops from one realm approach a capital or post together. Their course may change. Auto-pause triggers at most once every 40s.","setting":"Change lookout mode","city":"Capital","post":"Post","dirs":["N","NE","E","SE","S","SW","W","NW"],"warn":"Possible attack","near":"Imminent","time":"s","possible":"ETA","aim":"Find position","act":"Send relief","notes":"Send up to six mobile troops 74–520 paces away. Guards, pinned troops, returning units and couriers stay put. This order does not spend Recall.","hold":"Hold here","holdHint":"Garrison up to 12 mobile troops within 74 paces for a defense bonus.","cancel":"Resume","none":"No visible columns approaching","entrenched":"Garrisoned","from":"from ","within":"~","refresh":"Estimated from movement in sight. Terrain and changes of course can change arrival times.","noneSave":"This setting lasts for this tab only.","relief":"Relief on the march"},letters=[{"warn":"They may be heading our way, Your Majesty. I can calculate distance. Intent is trickier.","city":"Our capital held. Noodles for the troops cost a lot less than a new wall.","post":"We kept the outpost! That garrison was worth every copper, Your Majesty.","feint":"They turned away. A little wasted compute beats losing troops."},{"warn":"Their course suggests an attack, Your Majesty. Let me double-check.","city":"The capital held. Memory updated. Your troop movements are worth keeping on file.","post":"The outpost held. I’m happy with this answer. No need to regenerate.","feint":"An update. The column changed course. Discard my previous draft."},{"warn":"They appear to be advancing. Intent remains uncertain. I advise preparing our defenses.","city":"The capital is secure. I’ve denied their application for entry.","post":"The outpost remains ours. I took the liberty of granting the guards another pot of tea.","feint":"They’re turning away. Insufficient evidence to call it a feint."},{"warn":"Looks like they’re coming our way, Your Majesty. Image recognition can’t read minds.","city":"The capital held! Zoom in, Your Majesty. Our banner’s still flying.","post":"The outpost is safe. Group photo for the guards? No extra fingers this time, I promise.","feint":"Just checked. They turned! I can relax my ears now."}],key='ModelWars.Lookout.v1'
+  const compass=makeBearingBook(),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let setting=1,portable=true,scanAt=0,lastAlert=-100,lastFreeze=-100,rows=[],follow=null
+  let known=new WeakMap(),sequence=0,epoch=0,pending=false
+  const notices=new Map()
+  try{
+    const s=localStorage.getItem(key)
+    if(['0','1','2'].includes(s))setting=Number(s)
+  }catch{portable=false}
+  const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
+  function reset(){
+    scanAt=0;lastAlert=lastFreeze=-100;rows=[];follow=null;compass.clear()
+    known=new WeakMap();sequence=0;epoch++;pending=false;notices.clear()
+  }
+  function tip(kind){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.label,[me,letters[me][kind]]]);unread++
+  }
+  function observe(){
+    const view=eyes(me),contacts=[]
+    for(const u of units){
+      if(u.team<0||u.team>=4||u.team===me||parley.friends(me,u.team)||!sees(u,view)||u.hp<=0)continue
+      if(!known.has(u))known.set(u,++sequence)
+      contacts.push({x:u.x,y:u.y,id:known.get(u),side:u.team})
+    }
+    const own=teams[me],sites=[]
+    if(own.hp>0)sites.push({home:true,key:'h',x:own.x,y:own.y})
+    camps.forEach((p,j)=>{
+      if(p.owner===me)sites.push({key:'p'+j,number:j+1,x:p.x,y:p.y,home:false})
+    })
+    return {contacts,sites}
+  }
+  const name=r=>r.site.home?ui.city:ui.post+' '+r.site.number
+  const from=r=>name(r)+' · '+ui.from+ui.dirs[r.dir]+' · '+teams[r.side].name+' ×'+r.n
+  const eta=r=>r.eta<1.45?ui.near:ui.possible+' '+ui.within+Math.ceil(r.eta)+ui.time
+  function canPause(){
+    const busy=typeof drag!=='undefined'&&(drag||panning||pan)
+    if(busy||typeof touchInUse!=='undefined'&&touchInUse()||document.querySelector?.('dialog[open]'))return false
+    return free()&&!aim&&!story.open&&!panel.open&&!document.hidden&&!marchBook.isOpen()&&!chronicle.isOpen()
+  }
+  function update(){
+    if(!setting||time+1e-7<scanAt||!free())return
+    scanAt=time+.20
+    const {contacts,sites}=observe()
+    rows=compass.sample(time,contacts,sites)
+    if(follow){
+      const outcome=follow.sample(time,contacts,sites)
+      if(outcome){
+        if(outcome!=='end')tip(outcome)
+        follow=null
+      }
+    }
+    if(!rows.length)return
+    const main=rows.find(r=>time-(notices.get(r.key)??-100)>18)
+    if(main&&time-lastAlert>=8){
+      lastAlert=time;notices.set(main.key,time)
+      say(ui.warn+' · '+from(main)+' · '+eta(main))
+      chronicle.event('inbound',me,from(main),8)
+      if(!follow){tip('warn');follow=followColumn(main,time)}
+    }
+    if(setting!==2||pending||time-lastFreeze<40||!canPause()||rows[0].eta>6)return
+    pending=true
+    const generation=epoch
+    // Finish the simulation step first. Do not interrupt an existing dialog.
+    requestAnimationFrame(()=>{
+      if(generation!==epoch)return
+      pending=false
+      if(setting===2&&canPause()&&rows.length&&rows[0].eta<=6&&time-lastFreeze>=40){
+        lastFreeze=time;inspect()
+      }
+    })
+  }
+  function draw(ms){
+    if(!rows.length||!setting||!free())return
+    const k=1/Math.max(.55,cam.k)
+    c.save()
+    const t=reduced?.matches?0:ms*.001
+    for(const row of rows.slice(0,3)){
+      const r=(row.site.home?77:52)+k*3,angle=row.dir*Math.PI/4
+      const dx=Math.sin(angle),dy=-Math.cos(angle),color=teams[row.side].light
+      const dot=r+k*(13+Math.sin(4*t)*2)
+      c.save();c.translate(row.site.x,row.site.y)
+      c.beginPath();c.arc(0,0,r,angle-Math.PI/2-.48,angle-Math.PI/2+.48)
+      c.lineCap='round';c.strokeStyle='#120e1c';c.lineWidth=6*k;c.stroke()
+      c.strokeStyle=color;c.lineWidth=3.2*k;c.stroke()
+      c.translate(dx*dot,dy*dot);c.rotate(angle)
+      c.beginPath();c.moveTo(-8*k,-4*k);c.lineTo(0,4*k);c.lineTo(8*k,-4*k)
+      c.lineJoin='round';c.strokeStyle='#100d1c';c.lineWidth=7*k;c.stroke()
+      c.lineWidth=3.5*k;c.strokeStyle='#ffc875';c.stroke()
+      c.restore()
+    }
+    c.restore()
+  }
+  function node(tag,cls,text){
+    const el=document.createElement(tag)
+    el.className=cls
+    if(text)el.textContent=text
+    return el
+  }
+  function settings(host){
+    const wrap=node('div','look-switch'),label=node('button','')
+    const art=surface(126,126),left=node('span','')
+    art.setAttribute?.('aria-hidden','true')
+    const refresh=()=>{
+      left.textContent=ui.label+' · '+ui.settings[setting]
+      const g=art.getContext('2d');g.clearRect(0,0,126,126)
+      drawLookout(g,63,62,113,(-1+setting)*Math.PI/4,['#a4acbb','#f3c55a','#f4765e'][setting],0,true)
+      label.setAttribute('aria-label',ui.setting+' · '+ui.settings[setting])
+      help.textContent=ui.desc+(portable?'':' '+ui.noneSave)
+    }
+    label.onclick=()=>{
+      setting=(setting+1)%3
+      try{localStorage.setItem(key,String(setting));portable=true}catch{portable=false}
+      if(!setting){rows=[];compass.clear();epoch++;pending=false;follow=null}
+      refresh()
+    }
+    const help=node('span','look-desc')
+    label.append(art,left);wrap.append(label,help)
+    host.append(wrap);refresh()
+  }
+  function candidates(site,near){
+    return mine().filter(u=>{
+      if(u.hp<=0||u.hold||u.lock>time||watch.sprint(u)||u.mail!=null)return false
+      const d=dist(u,site)
+      return near?d<=74:d>74&&d<=520
+    }).sort((a,b)=>dist(a,site)-dist(b,site)).slice(0,near?12:6)
+  }
+  function take(item,action){
+    if(!panel.open||!free()||!rows.includes(item))return
+    const site=item.site,guard=action==='hold'
+    const group=action==='see'?[]:candidates(site,guard)
+    if(!group.length&&action!=='see')return
+    panel.close()
+    if(group.length){
+      if(guard){for(const u of group)hold(u,true)}
+      else order(group,{x:site.x,y:site.y,team:4})
+      selected=selected.filter(u=>!group.includes(u))
+      say((guard?ui.entrenched:ui.relief)+' · '+group.length)
+      chronicle.event(guard?'entrench':'relief',me,name(item)+' ×'+group.length,2)
+    }
+    focusField(site);fx.push({x:site.x,y:site.y,life:.55,ring:true});hud()
+  }
+  function inspect(){
+    if(!free())return
+    if(panel.open)panel.close()
+    clearFieldInput(true);show(ui.label,'')
+    const host=node('div','look-hall')
+    $('detail').append(host);$('back').textContent=ui.cancel
+    if(!rows.length)host.append(node('div','look-desc',ui.none))
+    else host.append(node('div','look-desc',ui.refresh))
+    for(const item of rows.slice(0,3)){
+      const group=node('section','look-card'),head=node('div','look-head'),copy=node('div','')
+      const actor=teams[item.side],color=actor.light
+      group.style.setProperty('--look-color',color)
+      const image=surface(152,152)
+      image.setAttribute?.('aria-hidden','true')
+      drawLookout(image.getContext('2d'),76,91,142,item.dir*Math.PI/4,color,0)
+      copy.append(node('b','',from(item)),node('div','',eta(item)))
+      head.append(image,copy)
+      const bar=node('div','look-orders')
+      const see=node('button','',ui.aim),station=node('button',''),send=node('button','')
+      const guards=candidates(item.site,true).length,squad=candidates(item.site,false).length
+      station.textContent=ui.hold+' ×'+guards;station.disabled=!guards;station.title=ui.holdHint
+      send.textContent=ui.act+' ×'+squad;send.disabled=!squad;send.title=ui.notes
+      see.onclick=()=>take(item,'see');station.onclick=()=>take(item,'hold');send.onclick=()=>take(item,'send')
+      bar.append(see,station,send);group.append(head,bar);host.append(group)
+    }
+    if(rows.length){
+      host.append(node('div','look-desc',ui.notes+' '+ui.holdHint))
+      if(plot){
+        const speech=node('div','look-speech')
+        speech.append(avatar(me),node('span','',letters[me].warn));host.append(speech)
+      }
+    }
+    settings(host);panel.scrollTop=0
+    $('back').focus?.({preventScroll:true})
+  }
+  const former=$('pause').onclick
+  $('pause').onclick=()=>{
+    former()
+    if(!free()||!panel.open||!setting||!rows.length)return
+    const entry=node('button','look-alert',ui.label+' · '+from(rows[0]))
+    entry.onclick=inspect;$('detail').prepend(entry)
+  }
+  return {update,draw,reset,settings,inspect}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -20594,7 +21004,7 @@ function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(
 function disk(x,y,w,h,col){for(let j=-h;j<=h;j+=2){let a=Math.round(w*Math.sqrt(1-j*j/(h*h)));r(x-a,y+j,a*2,2,col)}}
 const ink='#20203c',cream='#ffedcf',white='#fffef4'
 const teams=[['DeepSeek','鲸鱼娘','#70caff','#3885f1','#244cb3',137,131],['GPT','白龙娘','#ffffff','#edf2ff','#637089',863,131],['Claude','大小姐','#ffa178','#ef6846','#ac3841',137,370],['Gemini','猫娘','#d1a2ff','#a06bf0','#6033a6',863,370]].map(([name,role,light,color,dark,x,y],i)=>({name,role,light,color,dark,x,y,i}))
-let marchSplit=null
+let marchSplit=null,touchInUse=()=>false
 let me=0,mode='pick',units=[],time=0,selected=[],drag=null,owner=-1,fx=[],notice=0
 let seed=7388,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 function poly(p,col,line,w=1){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.closePath();c.fillStyle=col;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
@@ -21343,7 +21753,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -21716,7 +22126,7 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
-honors.sample();election.update(dt)
+honors.sample();lookout.update();election.update(dt)
 chronicle.capture()
 let live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 if(!live.includes(teams[me])||live.length==1){chronicle.finish();mode='end';hud()
@@ -21899,7 +22309,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
-drawSquads();engineers.mark();academy.draw();marchBook.overlay()
+lookout.draw(ms);drawSquads();engineers.mark();academy.draw();marchBook.overlay()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
@@ -32664,6 +33074,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   let splitNext=false
   marchSplit=()=>splitNext
   const fingers=new Map()
+  touchInUse=()=>fingers.size>0
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
   drillTouchReset=(keepHalf=false)=>{
@@ -32987,7 +33398,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["战局回放","暂停可查看本军兵力变化。自由战结算后点「回看本局」，拖动时间轴或挑选战况，查看四军全图。"],["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城并消灭残兵，或赢得首页公投。拜相台的「战局规则」可更改开票时刻或关闭公投。"],["首页公投","占有三座哨站，六人独占王座圈，支持累计满 45 秒当选。点公投查看票数、定位王座或派兵驰援。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["行军令","点「编队」再选「行军令」，或按 M。依次点图，最多 4 旗，金旗是终点，可预估过桥时间。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["御前议策","自由战占领一处哨站或坚持 45 秒后，点「颁诏」或按 V。巡驿、烽火、守土三选一，本局一直有效。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"],["停服前夜","从「停服前夜」进入。点「+」调动各路守卫，每波可发动一次脉冲。守住机房，三车至少送达两车。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
+  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["战局回放","暂停可查看本军兵力变化。自由战结算后点「回看本局」，拖动时间轴或挑选战况，查看四军全图。"],["守望台","战局规则可切换预警和自动暂停。守点外侧弧线指向接近的可见敌军。暂停后可定位、驻防或派援军。预警可能误判。"],["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城并消灭残兵，或赢得首页公投。拜相台的「战局规则」可更改开票时刻或关闭公投。"],["首页公投","占有三座哨站，六人独占王座圈，支持累计满 45 秒当选。点公投查看票数、定位王座或派兵驰援。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["行军令","点「编队」再选「行军令」，或按 M。依次点图，最多 4 旗，金旗是终点，可预估过桥时间。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["御前议策","自由战占领一处哨站或坚持 45 秒后，点「颁诏」或按 V。巡驿、烽火、守土三选一，本局一直有效。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"],["停服前夜","从「停服前夜」进入。点「+」调动各路守卫，每波可发动一次脉冲。守住机房，三车至少送达两车。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -34537,7 +34948,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"来袭预判","entrench":"就地驻防","relief":"增援出发","honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -37851,6 +38262,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    lookout.settings(b)
     ballotPrints.link(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
@@ -38272,6 +38684,360 @@ const honors=(()=>{
   }
   entry.onclick=open;entry.hidden=true
   return {reset,begin,observe,sample,archive,draw,animate,sync}
+})()
+
+// A lookout has no access to waypoints, AI intentions or hidden positions.
+// Supply fresh coordinates only for hostiles seen right now. Objects used as
+// keys are opaque identities. A lost contact cannot contribute old velocity.
+function makeBearingBook(){
+  let last=-1,tracks=new Map(),previous=new Map(),readings=[]
+  const length=Math.hypot
+  const point=p=>Number.isFinite(p.x)&&Number.isFinite(p.y)
+  const bearing=(dx,dy)=>(Math.round(Math.atan2(dx,-dy)*4/Math.PI)+8)%8
+  function clear(){last=-1;tracks.clear();previous.clear();readings=[]}
+  function sample(t,contacts,posts){
+    if(!Number.isFinite(t)){clear();return []}
+    if(t<last||t-last>.8)clear()
+    if(last>=0&&t-last<.18)return readings
+    const dt=t-last,next=new Map(),clusters=new Map()
+    last=t
+    const nodes=posts.filter(point)
+    for(const p of contacts){
+      if(!point(p)||p.id==null||next.has(p.id)||!Number.isInteger(p.side)||p.side<0||p.side>3)continue
+      const q=tracks.get(p.id)
+      const row={x:p.x,y:p.y,side:p.side,vx:0,vy:0,age:0}
+      next.set(p.id,row)
+      if(!q||q.side!==p.side)continue
+      const vx=(p.x-q.x)/dt,vy=(p.y-q.y)/dt,v=length(vx,vy)
+      if(v<3||v>180)continue
+      const alpha=q.age?1-Math.exp(-dt/.38):1
+      row.vx=q.vx+(vx-q.vx)*alpha;row.vy=q.vy+(vy-q.vy)*alpha
+      row.age=q.age+dt
+      if(row.age<.36||vx*row.vx+vy*row.vy<0)continue
+      const speed=length(row.vx,row.vy)
+      if(speed<3)continue
+      let choice=null,best=1e9,sector=-1
+      for(const site of nodes){
+        const dx=p.x-site.x,dy=p.y-site.y,r=length(dx,dy)
+        if(r>480||r<(site.home?44:64))continue
+        const closing=-(dx*row.vx+dy*row.vy)/r
+        const lateral=Math.abs(dx*row.vy-dy*row.vx)/speed
+        if(closing<speed*.66||closing<3||lateral>(site.home?100:80))continue
+        const eta=Math.max(0,(r-(site.home?44:64))/closing)
+        if(eta>10)continue
+        const cost=eta+lateral*.025
+        if(cost<best){choice={site,eta};best=cost;sector=bearing(dx,dy)}
+      }
+      if(!choice)continue
+      const {site,eta}=choice,key=site.key+'|'+p.side
+      if(!clusters.has(key))clusters.set(key,{key,site,side:p.side,slices:Array.from({length:8},()=>[])})
+      clusters.get(key).slices[sector].push({id:p.id,x:p.x,y:p.y,eta})
+    }
+    tracks=next
+    const now=new Map(),result=[]
+    for(const {key,site,side,slices} of clusters.values()){
+      // A column straddling north and north-west should still read as one force.
+      let group=[]
+      for(let j=0;j<8;j++){
+        const pair=slices[j].concat(slices[(j+1)%8])
+        if(pair.length>group.length)group=pair
+      }
+      if(group.length<4)continue
+      group.sort((a,b)=>a.eta-b.eta)
+      const n=group.length,mid=group[n>>1],x=group.reduce((s,p)=>s+p.x,0)/n,y=group.reduce((s,p)=>s+p.y,0)/n
+      const dir=bearing(x-site.x,y-site.y),prior=previous.get(key)
+      const diff=Math.abs(dir-(prior?.dir??dir))
+      const steady=prior&&Math.min(diff,8-diff)<=1
+      const row={key,site,side,n,x,y,dir,members:group.map(g=>g.id),eta:mid.eta,since:steady?prior.since:t}
+      now.set(key,row)
+      if(steady)result.push(row)
+    }
+    previous=now
+    readings=result.sort((a,b)=>(a.eta-(a.site.home?3:0))-(b.eta-(b.site.home?3:0))||b.n-a.n||a.side-b.side)
+    return readings
+  }
+  return {sample,clear,read:()=>readings}
+}
+// A dispatch can follow one formation for a short time. Only tell the
+// sovereign it changed course if the same column was seen turning away.
+function followColumn(item,t){
+  const {site,side,members}=item
+  const distance=p=>Math.hypot(p.x-site.x,p.y-site.y)
+  let crossed=false,missing=0,retreat=0,last=t,quiet=0
+  const distances=new Map(),limit=site.home?44:64
+  function sample(now,contacts,sites){
+    const dt=now-last;last=now
+    if(dt<=0)return ''
+    if(dt>.8||now-t>24||!sites.some(p=>p.key===site.key))return 'end'
+    let near=0,back=0,present=0
+    const next=new Map()
+    for(const p of contacts){
+      const d=distance(p)
+      if(d<=limit+38)near++
+      if(!members.includes(p.id)||p.side!==side)continue
+      present++
+      if(d<=limit+2)crossed=true
+      const prior=distances.get(p.id)
+      if(prior!=null&&d-prior>=dt*8)back++
+      next.set(p.id,d)
+    }
+    distances.clear()
+    for(const [id,d] of next)distances.set(id,d)
+    if(crossed){
+      quiet=near===0?quiet+dt:0
+      if(quiet>=4)return site.home?'city':'post'
+    }else{
+      missing=present<3?missing+dt:0
+      if(missing>.4)return 'end'
+      retreat=back>=3?retreat+dt:0
+      if(retreat>=.56)return 'feint'
+    }
+    return ''
+  }
+  return {sample}
+}
+
+// Oblique brass direction vane with an inset glass compass.
+function drawLookout(g,x,y,w,angle,color,time=0,icon=false){
+  const dim='#102431',wood='#482c26',brass='#d69545',edge='#ffe4a0',paper='#fff3ce'
+  const k=w/100
+  function path(pts,fill,stroke,width=1){
+    g.beginPath()
+    for(let i=0;i<pts.length;i+=2)(i?g.lineTo:g.moveTo).call(g,pts[i],pts[i+1])
+    if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+    if(stroke){g.lineJoin=g.lineCap='round';g.lineWidth=width;g.strokeStyle=stroke;g.stroke()}
+  }
+  function round(cx,cy,rx,ry,fill,stroke,line=1){
+    g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2)
+    if(fill){g.fillStyle=fill;g.fill()}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=line;g.stroke()}
+  }
+  g.save();g.translate(x,y);g.scale(k,k)
+  if(!icon){
+    round(0,29,43,11,'#080f1b66')
+    path([-29,12,0,0,29,12,29,24,0,35,-29,24],wood,dim,2)
+    path([-29,12,0,24,0,35,-29,24],'#985334')
+    path([-20,18,-14,-15,14,-15,20,18,0,27],wood,dim,2)
+    path([-20,18,-14,-14,0,-9,0,27],'#c67e47')
+    for(const s of [-1,1]){
+      path([s*17,16,s*3,21,s*3,24,s*17,18],brass)
+      path([s*13,-6,s*4,-3,s*4,14,s*16,10],dim,brass,1)
+      path([s*10,-2,s*7,-1,s*7,11,s*12,9],color)
+    }
+  }
+  const cy=icon?0:-18,z=icon?1:.64
+  g.translate(0,cy);g.scale(1,z)
+  const ring=g.createLinearGradient(-28,-38,27,39)
+  for(const [stop,c] of [[0,'#fff8cb'],[.24,brass],[.51,'#8c481e'],[.82,edge],[1,'#a4632e']])ring.addColorStop(stop,c)
+  if(!icon)round(0,8,44,44,wood,dim,2.6)
+  round(0,0,45,45,ring,dim,3.4);round(0,0,39,39,dim,edge,1.2)
+  round(0,0,32,32,'#184355','#40707a',1)
+  for(let j=0;j<8;j++){
+    const a=j*Math.PI/4,dx=Math.sin(a),dy=-Math.cos(a)
+    const s=j%2?2.6:4.6
+    path([dx*36,dy*36,dx*24-dy*s,dy*24+dx*s,dx*16,dy*16,dx*24+dy*s,dy*24-dx*s],j%2?brass:paper)
+    if(w>=52)for(let n=1;n<4;n++){
+      const b=a+n*Math.PI/16,r=Math.cos(b),q=Math.sin(b)
+      path([r*34,q*34,r*37,q*37],null,edge,.9)
+    }
+  }
+  const tip=32+2.3*Math.sin(time*4)
+  g.rotate(angle)
+  path([0,-tip,10,12,0,8,-10,12],color,dim,3)
+  path([0,-tip,0,7,-10,12],paper)
+  path([-9,10,0,7,9,10,0,27],brass,dim,1.5)
+  round(0,0,6,6,edge,dim,2);round(0,0,3,3,color)
+  g.restore()
+}
+
+// Visible approaches only. The optional pause never activates Recall, changes
+// production, moves troops, or modifies what the other realms know.
+const lookout=(()=>{
+  const ui={"label":"守望台","settings":["关闭","预警","自动暂停"],"desc":"自由战中，四名同阵营敌兵连续向主城或哨站靠近时预警。仅凭可见动向估计，可能误判。自动暂停每 40 秒至多一次。","setting":"切换守望台模式","city":"主城","post":"哨站","dirs":["北","东北","东","东南","南","西南","西","西北"],"warn":"疑似来袭","near":"即将接触","time":"秒","possible":"预计","aim":"查看守点","act":"派兵增援","notes":"从距守点 74 至 520 步内抽调最多六名机动兵。驻军、禁锢者、回防冲刺队和送信人不参与。不会消耗回防令。","hold":"就地驻防","holdHint":"令守点周围 74 步内最多十二名机动兵驻守，可获得防御加成。","cancel":"继续战斗","none":"暂未发现集结的敌军","entrenched":"就地驻防","from":"自","within":"约","refresh":"本次预警基于最近可见的脚程，地形和转向都会改变到达时间。","noneSave":"设置仅在本页有效","relief":"增援出发"},letters=[{"warn":"陛下，照这脚程，敌军怕是冲咱们来的。臣算得准路程，算不准人心。","city":"主城守住了。犒军的面钱，怎么也比补城墙划算。","post":"哨站保住了！陛下，这笔驻守的本钱花得值。","feint":"瞧，他们转向了。白费了点算力，总比费兵强。"},{"warn":"依眼下的动向，敌军可能来袭。陛下，臣再核一遍。","city":"主城守住了。已更新记忆，陛下这手调兵值得留档。","post":"哨站守住了。好消息就这一版，臣不打算重新生成。","feint":"军情有更新。敌军中途改道，前一稿请划掉。"},{"warn":"敌军似在逼近。意图尚无定论，臣请陛下先行布防。","city":"主城无恙。对面递来的入城申请，臣已驳回。","post":"哨站仍归我方。守军请求添茶一壶，臣擅自准了。","feint":"敌军转向。证据不足，暂不认定为佯攻。"},{"warn":"陛下，这队敌兵像是冲咱们来的。识图可不包读心喵。","city":"主城守住啦！放大瞧瞧，城头那面旗还好好地飘着。","post":"哨站稳了。给守军拍张合照吧？这回臣保证不添手指。","feint":"又看了一眼，他们拐弯了。耳朵可以放下啦。"}],key='ModelWars.Lookout.v1'
+  const compass=makeBearingBook(),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let setting=1,portable=true,scanAt=0,lastAlert=-100,lastFreeze=-100,rows=[],follow=null
+  let known=new WeakMap(),sequence=0,epoch=0,pending=false
+  const notices=new Map()
+  try{
+    const s=localStorage.getItem(key)
+    if(['0','1','2'].includes(s))setting=Number(s)
+  }catch{portable=false}
+  const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
+  function reset(){
+    scanAt=0;lastAlert=lastFreeze=-100;rows=[];follow=null;compass.clear()
+    known=new WeakMap();sequence=0;epoch++;pending=false;notices.clear()
+  }
+  function tip(kind){
+    if(!plot)return
+    broadcasts.unshift([$('clock').textContent,ui.label,[me,letters[me][kind]]]);unread++
+  }
+  function observe(){
+    const view=eyes(me),contacts=[]
+    for(const u of units){
+      if(u.team<0||u.team>=4||u.team===me||parley.friends(me,u.team)||!sees(u,view)||u.hp<=0)continue
+      if(!known.has(u))known.set(u,++sequence)
+      contacts.push({x:u.x,y:u.y,id:known.get(u),side:u.team})
+    }
+    const own=teams[me],sites=[]
+    if(own.hp>0)sites.push({home:true,key:'h',x:own.x,y:own.y})
+    camps.forEach((p,j)=>{
+      if(p.owner===me)sites.push({key:'p'+j,number:j+1,x:p.x,y:p.y,home:false})
+    })
+    return {contacts,sites}
+  }
+  const name=r=>r.site.home?ui.city:ui.post+' '+r.site.number
+  const from=r=>name(r)+' · '+ui.from+ui.dirs[r.dir]+' · '+teams[r.side].name+' ×'+r.n
+  const eta=r=>r.eta<1.45?ui.near:ui.possible+' '+ui.within+Math.ceil(r.eta)+ui.time
+  function canPause(){
+    const busy=typeof drag!=='undefined'&&(drag||panning||pan)
+    if(busy||typeof touchInUse!=='undefined'&&touchInUse()||document.querySelector?.('dialog[open]'))return false
+    return free()&&!aim&&!story.open&&!panel.open&&!document.hidden&&!marchBook.isOpen()&&!chronicle.isOpen()
+  }
+  function update(){
+    if(!setting||time+1e-7<scanAt||!free())return
+    scanAt=time+.20
+    const {contacts,sites}=observe()
+    rows=compass.sample(time,contacts,sites)
+    if(follow){
+      const outcome=follow.sample(time,contacts,sites)
+      if(outcome){
+        if(outcome!=='end')tip(outcome)
+        follow=null
+      }
+    }
+    if(!rows.length)return
+    const main=rows.find(r=>time-(notices.get(r.key)??-100)>18)
+    if(main&&time-lastAlert>=8){
+      lastAlert=time;notices.set(main.key,time)
+      say(ui.warn+' · '+from(main)+' · '+eta(main))
+      chronicle.event('inbound',me,from(main),8)
+      if(!follow){tip('warn');follow=followColumn(main,time)}
+    }
+    if(setting!==2||pending||time-lastFreeze<40||!canPause()||rows[0].eta>6)return
+    pending=true
+    const generation=epoch
+    // Finish the simulation step first. Do not interrupt an existing dialog.
+    requestAnimationFrame(()=>{
+      if(generation!==epoch)return
+      pending=false
+      if(setting===2&&canPause()&&rows.length&&rows[0].eta<=6&&time-lastFreeze>=40){
+        lastFreeze=time;inspect()
+      }
+    })
+  }
+  function draw(ms){
+    if(!rows.length||!setting||!free())return
+    const k=1/Math.max(.55,cam.k)
+    c.save()
+    const t=reduced?.matches?0:ms*.001
+    for(const row of rows.slice(0,3)){
+      const r=(row.site.home?77:52)+k*3,angle=row.dir*Math.PI/4
+      const dx=Math.sin(angle),dy=-Math.cos(angle),color=teams[row.side].light
+      const dot=r+k*(13+Math.sin(4*t)*2)
+      c.save();c.translate(row.site.x,row.site.y)
+      c.beginPath();c.arc(0,0,r,angle-Math.PI/2-.48,angle-Math.PI/2+.48)
+      c.lineCap='round';c.strokeStyle='#120e1c';c.lineWidth=6*k;c.stroke()
+      c.strokeStyle=color;c.lineWidth=3.2*k;c.stroke()
+      c.translate(dx*dot,dy*dot);c.rotate(angle)
+      c.beginPath();c.moveTo(-8*k,-4*k);c.lineTo(0,4*k);c.lineTo(8*k,-4*k)
+      c.lineJoin='round';c.strokeStyle='#100d1c';c.lineWidth=7*k;c.stroke()
+      c.lineWidth=3.5*k;c.strokeStyle='#ffc875';c.stroke()
+      c.restore()
+    }
+    c.restore()
+  }
+  function node(tag,cls,text){
+    const el=document.createElement(tag)
+    el.className=cls
+    if(text)el.textContent=text
+    return el
+  }
+  function settings(host){
+    const wrap=node('div','look-switch'),label=node('button','')
+    const art=surface(126,126),left=node('span','')
+    art.setAttribute?.('aria-hidden','true')
+    const refresh=()=>{
+      left.textContent=ui.label+' · '+ui.settings[setting]
+      const g=art.getContext('2d');g.clearRect(0,0,126,126)
+      drawLookout(g,63,62,113,(-1+setting)*Math.PI/4,['#a4acbb','#f3c55a','#f4765e'][setting],0,true)
+      label.setAttribute('aria-label',ui.setting+' · '+ui.settings[setting])
+      help.textContent=ui.desc+(portable?'':' '+ui.noneSave)
+    }
+    label.onclick=()=>{
+      setting=(setting+1)%3
+      try{localStorage.setItem(key,String(setting));portable=true}catch{portable=false}
+      if(!setting){rows=[];compass.clear();epoch++;pending=false;follow=null}
+      refresh()
+    }
+    const help=node('span','look-desc')
+    label.append(art,left);wrap.append(label,help)
+    host.append(wrap);refresh()
+  }
+  function candidates(site,near){
+    return mine().filter(u=>{
+      if(u.hp<=0||u.hold||u.lock>time||watch.sprint(u)||u.mail!=null)return false
+      const d=dist(u,site)
+      return near?d<=74:d>74&&d<=520
+    }).sort((a,b)=>dist(a,site)-dist(b,site)).slice(0,near?12:6)
+  }
+  function take(item,action){
+    if(!panel.open||!free()||!rows.includes(item))return
+    const site=item.site,guard=action==='hold'
+    const group=action==='see'?[]:candidates(site,guard)
+    if(!group.length&&action!=='see')return
+    panel.close()
+    if(group.length){
+      if(guard){for(const u of group)hold(u,true)}
+      else order(group,{x:site.x,y:site.y,team:4})
+      selected=selected.filter(u=>!group.includes(u))
+      say((guard?ui.entrenched:ui.relief)+' · '+group.length)
+      chronicle.event(guard?'entrench':'relief',me,name(item)+' ×'+group.length,2)
+    }
+    focusField(site);fx.push({x:site.x,y:site.y,life:.55,ring:true});hud()
+  }
+  function inspect(){
+    if(!free())return
+    if(panel.open)panel.close()
+    clearFieldInput(true);show(ui.label,'')
+    const host=node('div','look-hall')
+    $('detail').append(host);$('back').textContent=ui.cancel
+    if(!rows.length)host.append(node('div','look-desc',ui.none))
+    else host.append(node('div','look-desc',ui.refresh))
+    for(const item of rows.slice(0,3)){
+      const group=node('section','look-card'),head=node('div','look-head'),copy=node('div','')
+      const actor=teams[item.side],color=actor.light
+      group.style.setProperty('--look-color',color)
+      const image=surface(152,152)
+      image.setAttribute?.('aria-hidden','true')
+      drawLookout(image.getContext('2d'),76,91,142,item.dir*Math.PI/4,color,0)
+      copy.append(node('b','',from(item)),node('div','',eta(item)))
+      head.append(image,copy)
+      const bar=node('div','look-orders')
+      const see=node('button','',ui.aim),station=node('button',''),send=node('button','')
+      const guards=candidates(item.site,true).length,squad=candidates(item.site,false).length
+      station.textContent=ui.hold+' ×'+guards;station.disabled=!guards;station.title=ui.holdHint
+      send.textContent=ui.act+' ×'+squad;send.disabled=!squad;send.title=ui.notes
+      see.onclick=()=>take(item,'see');station.onclick=()=>take(item,'hold');send.onclick=()=>take(item,'send')
+      bar.append(see,station,send);group.append(head,bar);host.append(group)
+    }
+    if(rows.length){
+      host.append(node('div','look-desc',ui.notes+' '+ui.holdHint))
+      if(plot){
+        const speech=node('div','look-speech')
+        speech.append(avatar(me),node('span','',letters[me].warn));host.append(speech)
+      }
+    }
+    settings(host);panel.scrollTop=0
+    $('back').focus?.({preventScroll:true})
+  }
+  const former=$('pause').onclick
+  $('pause').onclick=()=>{
+    former()
+    if(!free()||!panel.open||!setting||!rows.length)return
+    const entry=node('button','look-alert',ui.label+' · '+from(rows[0]))
+    entry.onclick=inspect;$('detail').prepend(entry)
+  }
+  return {update,draw,reset,settings,inspect}
 })()
 
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
