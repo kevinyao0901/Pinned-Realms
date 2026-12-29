@@ -1,0 +1,128 @@
+#hearOpen{display:none}
+body[data-court] #hearOpen{
+ display:flex;flex:none;justify-content:center;gap:5px;min-height:35px;
+ padding:5px 10px;font:650 13px/1.2 system-ui,sans-serif;color:#fff0c2;letter-spacing:0;
+ background:linear-gradient(130deg,#79332a,#522537);border:1px solid #dca764;border-radius:6px;box-shadow:none
+}
+body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
+#hearing{
+ --gold:#f8d593;--ink:#142033;--brass:#a87f4a;--line:#b386514e;
+ width:min(880px,96vw);max-width:96vw;max-height:95dvh;overflow:auto;
+ margin:auto;padding:0;border:1px solid #c49256;border-radius:17px;
+ background:radial-gradient(ellipse at 17% 0%,#32404e00 0,#08142680 88%),linear-gradient(150deg,#1b324a,#151b32);
+ box-shadow:0 26px 99px #040812cc,inset 0 1px #fff3;
+ color:#e1eaf3;text-align:left;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:0;overscroll-behavior:contain
+}
+#hearing[open]{display:block}
+#hearing::backdrop{background:#06101ce0;backdrop-filter:blur(6px)}
+#hearing *{box-sizing:border-box;letter-spacing:0}
+#hearing button{
+ position:static;display:flex;align-items:center;justify-content:center;
+ gap:8px;min-height:43px;margin:0;padding:9px 15px;max-width:100%;
+ background:#24374c;border:1px solid #627590;border-radius:9px;box-shadow:none;
+ color:#e9f2ff;font:650 15px/1.3 system-ui,sans-serif;white-space:normal;
+ text-align:center;cursor:pointer;touch-action:manipulation
+}
+#hearing button:hover{border-color:#ffdfa2;background-color:#334c64;filter:brightness(1.05)}
+#hearing button:focus-visible,#hearing summary:focus-visible{outline:3px solid #fbe3a7;outline-offset:2px}
+#hearing button:disabled{opacity:.53;cursor:default}
+#hearing button.appeal-primary{background:linear-gradient(120deg,#ffe5a0,#ecb861);border-color:#fff3bf;color:#412614}
+#hearing .appeal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px 12px;background:linear-gradient(110deg,#382637,#192439);border-bottom:1px solid #bd9259}
+#hearing .appeal-bar h2{margin:2px 0 0;font:700 clamp(20px,2.2vw,29px)/1.18 Georgia,"Songti SC",serif;color:#fff1ca;outline:none}
+#hearing .appeal-tag{font-size:12px;color:var(--gold);font-weight:650;letter-spacing:1.5px}
+#hearing .appeal-close{min-width:77px;font-size:14px;flex:none;border-color:var(--line);background:#08162966}
+#hearing .appeal-page{display:grid;gap:14px;padding:18px 24px 22px}
+#hearing:is([data-scene=lobby],[data-scene=end]) .appeal-page{padding:0;gap:0}
+#hearing .appeal-scene{
+ position:relative;isolation:isolate;padding:0;border:0;border-radius:0;
+ width:100%;height:clamp(142px,31dvh,324px);overflow:hidden;background:#321d1c
+}
+#hearing .appeal-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+#hearing .appeal-scene span{position:absolute;right:10px;bottom:8px;color:#ffebc3;font-size:12px;padding:5px 9px;background:#09142bde;border:1px solid #ffe2a977;border-radius:20px}
+#hearing .appeal-full{width:100%;height:auto;display:block;border-radius:9px}
+#hearing .appeal-card,#hearing .appeal-hearing,#hearing .appeal-rulings,#hearing .appeal-options{display:grid;gap:13px;align-content:center;min-width:0}
+#hearing:is([data-scene=lobby],[data-scene=end]) .appeal-card{padding:17px 24px 20px;gap:10px}
+#hearing .appeal-grid{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:23px}
+#hearing .appeal-voice,#hearing .appeal-claim{display:flex;align-items:center;gap:15px}
+#hearing .appeal-voice{background:linear-gradient(100deg,#172238,#0e192b);border:1px solid var(--line);border-left:3px solid var(--realm);border-radius:11px;padding:10px 15px 10px 10px}
+#hearing .appeal-voice strong{display:block;color:var(--realm);font-size:14px;margin-bottom:3px}
+#hearing canvas{position:static;display:block;flex:none;margin:0;height:auto;max-width:100%;border:0;border-radius:0;box-shadow:none;background:none}
+#hearing .appeal-voice canvas{width:72px;border-radius:10px}
+#hearing .appeal-claim canvas{width:34%;max-width:170px}
+#hearing .appeal-claim strong,#hearing .appeal-goal,#hearing .appeal-past b{display:block;color:var(--gold)}
+#hearing .appeal-controls{display:flex;align-items:center;gap:10px}
+#hearing .appeal-controls button{flex:1}
+#hearing .appeal-controls .appeal-primary{flex:1.8}
+#hearing .appeal-fine{font-size:12px;text-align:center;color:#afc2d4}
+#hearing .appeal-echo{font-size:14px;padding:9px 12px;border-left:2px solid #d6a34d;background:#0e1c318c}
+#hearing .appeal-echo b{color:var(--gold)}
+#hearing .appeal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#hearing .appeal-stats>div{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0a162b9c;
+ border-radius:8px;padding:7px 14px;color:#becfe0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums
+}
+#hearing .appeal-stats b{font-size:19px;color:var(--gold)}
+#hearing .appeal-stats .change{background:transparent;font-size:12px;padding:3px 0}
+#hearing .appeal-stats .change b{font-size:15px}
+#hearing .appeal-stats b.minus{color:#ffad99}
+#hearing .appeal-stats b.plus{color:#91e8c7}
+#hearing .appeal-choose{
+ display:grid;gap:6px;text-align:left;justify-content:stretch;border-color:#a88b63;padding:13px 16px;
+ background:linear-gradient(115deg,#26374a,#1d2a3f);line-height:1.4
+}
+#hearing .appeal-choose:hover{border-color:#ffdb8b;box-shadow:inset 0 0 0 1px #ffdb8b}
+#hearing .appeal-seal{background:#211e31;color:#ffd696;border-color:#bc956366}
+#hearing .appeal-seal[aria-pressed=true]{border-color:#efad73;background:linear-gradient(120deg,#90332d,#692135)}
+#hearing [data-seal] .appeal-choose{border-color:#edac77;background:linear-gradient(110deg,#47262b,#262b44)}
+#hearing .appeal-shelf{background:#08152766;border:1px solid var(--line);border-radius:10px;color:#dfe6f5}
+#hearing .appeal-shelf summary{padding:10px 14px;cursor:pointer;font-size:14px;color:var(--gold)}
+#hearing .appeal-past{padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+#hearing .appeal-past b{margin-bottom:4px}
+#hearing[data-scene=ruling] .appeal-claim{justify-content:center}
+#hearing[data-scene=ruling] .appeal-claim canvas{max-width:147px}
+@media(max-width:700px){
+ #hearing{width:min(96vw,540px);max-height:96dvh;font-size:14px;border-radius:13px}
+ #hearing .appeal-bar{gap:6px;padding:12px 14px}
+ #hearing .appeal-bar h2{font-size:20px}
+ #hearing .appeal-tag{font-size:11px;letter-spacing:.6px}
+ #hearing .appeal-page,#hearing:is([data-scene=lobby],[data-scene=end]) .appeal-card{gap:10px;padding:12px 14px}
+ #hearing .appeal-grid{grid-template-columns:1fr;gap:12px}
+ #hearing .appeal-hearing,#hearing .appeal-rulings,#hearing .appeal-options{gap:9px}
+ #hearing .appeal-voice{padding:8px;gap:9px}
+ #hearing .appeal-voice canvas{width:58px}
+ #hearing .appeal-claim{gap:10px}
+ #hearing .appeal-claim canvas{width:27%}
+ #hearing .appeal-seal,#hearing .appeal-choose,#hearing button{font-size:14px;min-height:43px;padding:8px 11px;line-height:1.3}
+ #hearing .appeal-close{min-width:62px}
+ #hearing .appeal-choose{gap:4px}
+ #hearing .appeal-stats{gap:6px}
+ #hearing .appeal-stats>div{padding:6px 8px;font-size:13px;gap:3px}
+ #hearing .appeal-stats b{font-size:16px}
+ #hearing .appeal-stats .change{padding:0}
+ #hearing .appeal-stats .change b{font-size:14px}
+ #hearing .appeal-scene{height:auto;aspect-ratio:16/8.2}
+ #hearing .appeal-echo,#hearing .appeal-shelf summary,#hearing .appeal-past{font-size:13px}
+ body[data-court] nav:has(#hearOpen){gap:5px;flex-wrap:wrap}
+ body[data-court] #hearOpen{font-size:12px;padding:5px 8px}
+}
+@media(max-width:380px){
+ #hearing .appeal-stats>div{font-size:12px;padding-inline:5px}
+ #hearing .appeal-page{padding:10px}
+ #hearing .appeal-voice canvas{width:45px}
+ body[data-court] #hearOpen::before{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #hearing .appeal-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+ #hearing{font-size:13px;width:96vw;max-height:96dvh}
+ #hearing .appeal-bar{padding:8px 14px}
+ #hearing .appeal-bar h2{font-size:19px}
+ #hearing .appeal-page{padding:10px 14px;gap:8px}
+ #hearing .appeal-voice canvas{width:43px}
+ #hearing .appeal-claim canvas{width:25%}
+ #hearing .appeal-controls button,#hearing .appeal-seal,#hearing .appeal-choose{min-height:38px;padding:6px 10px;font-size:13px}
+ #hearing .appeal-options,#hearing .appeal-hearing,#hearing .appeal-rulings{gap:6px}
+ #hearing .appeal-stats>div{padding-block:2px}
+ #hearing .appeal-stats b{font-size:15px}
+ #hearing .appeal-scene{height:142px}
+ body[data-court] #hearOpen{min-height:26px;font-size:12px;padding-block:3px}
+}

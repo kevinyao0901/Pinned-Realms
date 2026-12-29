@@ -20,7 +20,8 @@ const lamps=(()=>{
     if(!plot||spoke[column])return
     spoke[column]=true
     last=letters[me][column]
-    broadcasts.unshift([$('clock').textContent,ui.name,[me,last]]);unread++
+    const stamp=[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    broadcasts.unshift([stamp,ui.name,[me,last]]);unread++
   }
   function settle(){
     if(!active())return ''

@@ -1,0 +1,294 @@
+{
+  "zh": [
+    {
+      "title": "一坊一张嘴",
+      "who": "织坊学徒阿青",
+      "petition": "掌柜问完布价，公用机的免费次数就没了。我们连末班船改了点都不知道。",
+      "advice": "限额只认机器。陛下，臣省下来的算力，叫姑娘们拿脚程补上了。",
+      "choices": [
+        {
+          "label": "查船期一律免费，不占额度",
+          "outcome": "整条街都来织坊查船期。掌柜捏着一匹布，排到了打烊。",
+          "aside": "他想收排队费。臣让他去递个申请，排在最后。"
+        },
+        {
+          "label": "照工册分额度，每人一份",
+          "outcome": "阿青赶上了末班船。替她上夜班的短工没进工册，还在门口等人念船期。",
+          "aside": "陛下，工册借臣一晚。封底还能添几行。"
+        }
+      ]
+    },
+    {
+      "title": "扇面泄天机",
+      "who": "戏迷柳嫂",
+      "petition": "我耳背，听戏靠扇面上打的唱词。媒婆才上场，扇子就说婚事没成。",
+      "advice": "戏楼想省几个 token，开了自动摘要。好嘛，三折戏省成了一句剧透。",
+      "choices": [
+        {
+          "label": "边唱边上字，有错再改",
+          "outcome": "花旦唱「我心似铁」，满池扇子亮出「我姓谢」。柳嫂头一个笑出声。",
+          "aside": "柳嫂请臣明晚陪她捉错字。陛下，后排还空一把椅子。"
+        },
+        {
+          "label": "逐句核对戏本，只显核准的词",
+          "outcome": "丑角临时添了个包袱，满堂笑得直拍腿。柳嫂的扇上还写着「丑角上」。",
+          "aside": "陛下也笑晚了半拍。臣瞧见了，您在等她。"
+        }
+      ]
+    },
+    {
+      "title": "县志第十三卷",
+      "who": "博古馆小学徒",
+      "petition": "讲解机说这鼎是牛师傅铸的，连他家门牌都有。先生要我找出处，我找了半个月。",
+      "advice": "臣查到它引的那卷县志了。全县一共十二卷，它引的是第十三卷。",
+      "choices": [
+        {
+          "label": "保留工匠故事，标明虚构",
+          "outcome": "听完故事，孩子们给牛师傅画了三位徒弟，托馆里把画挂到「虚构」牌下。",
+          "aside": "陛下，那个头上长角的小徒弟，是您添上去的吧？"
+        },
+        {
+          "label": "只讲有出处的，存疑就留白",
+          "outcome": "鼎前只剩「铸者不详」。孩子们趴在展柜边，数起泥范上留下的指印。",
+          "aside": "臣只说了句「不知道」，他们倒问了整整一下午。"
+        }
+      ]
+    },
+    {
+      "title": "谁借了晚安",
+      "who": "水手阿禾",
+      "petition": "我出海前给闺女录了句晚安。留声匣学会我的嗓子，邻居都想借去哄娃。",
+      "advice": "声线已经存进记忆。可谁能借、借几回，匣子从没问过阿禾。",
+      "choices": [
+        {
+          "label": "本人圈定听众和故事，准反复播放",
+          "outcome": "阿禾圈了整个院子。返航那晚，七个孩子排着队等她亲口说晚安。",
+          "aside": "她刚补录了句「今晚放假」。陛下，臣想替她置顶。"
+        },
+        {
+          "label": "每次外借都要本人点头",
+          "outcome": "海上收不到借声请求，邻居们只好轮流讲故事。阿禾闺女学会了六种口音的晚安。",
+          "aside": "方才那句是您家乡的说法？臣想再听一遍，好记准些。"
+        }
+      ]
+    },
+    {
+      "title": "一把伞的风险",
+      "who": "伞匠梅师傅",
+      "petition": "我问徒弟该怎么挑伞骨，问事机又弹出风险提示。教一批徒弟，得写几份保证书？",
+      "advice": "臣调了记录。它读到「骨」字就拒答了，连前头那个「伞」字都没顾上。",
+      "choices": [
+        {
+          "label": "核准一套伞谱，同行直接取用",
+          "outcome": "半条街用上了新伞谱。三家铺子做出的伞，连偏出去的那根骨头都一模一样。",
+          "aside": "陛下，臣申请把审图的差事还给梅师傅。"
+        },
+        {
+          "label": "保留逐次复核，派专人加急",
+          "outcome": "头一张回执送到时，雨刚好停了。小徒弟把它折成了顶遮阳帽。",
+          "aside": "下一趟臣亲自跑。您看着日头，替臣记个时辰。"
+        }
+      ]
+    },
+    {
+      "title": "长达三百页的梨",
+      "who": "果贩老许",
+      "petition": "我跟客栈就差一笔梨账，两台代笔机写了三百页。念完这案子，我的梨还卖不卖了？",
+      "advice": "三百页臣读得下。可没人替老许看摊，长上下文也保不住梨新鲜。",
+      "choices": [
+        {
+          "label": "双方先认百字摘要，当堂调解",
+          "outcome": "梨钱当堂结清。傍晚老许又递了张条子，「劳驾，梨筐也得还我。」",
+          "aside": "筐臣去搬。下回请陛下提醒臣，先问人家还有没有后半句。"
+        },
+        {
+          "label": "另排庭期，逐页查验原件",
+          "outcome": "翻到第二百页，夹着张旧收条。客栈去年还多付了一筐梨钱。",
+          "aside": "老许送了筐梨去抵账。您案上那颗，臣可留着付钱的凭据。"
+        }
+      ]
+    },
+    {
+      "title": "船长的另一只眼",
+      "who": "船长的女儿阿岚",
+      "petition": "爹一辈子戴眼罩。修图机给旧照补了只眼睛，我娘看半天，问这位叔叔是谁。",
+      "advice": "它把眼罩圈成了缺损区。陛下，这回得先问问家里人，哪儿才算缺了一块。",
+      "choices": [
+        {
+          "label": "保留一键修补，原照并排可选",
+          "outcome": "阿岚把两张都摆上了壁炉。外孙一进门就问，外公的双胞胎兄弟也当过船长吗？",
+          "aside": "幸亏臣没点「全家合照」。差一点又添一位亲戚喵。"
+        },
+        {
+          "label": "只清霉斑，缺处留给家人补",
+          "outcome": "老太太亲手在照片破角画了朵歪歪的小花。她说，那是成亲那天别上去的。",
+          "aside": "陛下，这朵花您可别替臣扶正。她说当年就戴歪了。"
+        }
+      ]
+    },
+    {
+      "title": "等一下，蹬一下",
+      "who": "渡口船娘春姐",
+      "petition": "我冲岸上喊「等一下」，传话海螺翻成「蹬一下」。伙计一脚就把船蹬远了。",
+      "advice": "臣把原声和画面开了双窗。听着像叫人开船，可她两只脚都还在岸上呀！",
+      "choices": [
+        {
+          "label": "译完就播，留个原声回放键",
+          "outcome": "这回翻对了。码头上人人都想按一下回放，春姐那声「等一下」足足喊了一刻钟。",
+          "aside": "陛下，把爪……把手从回放键上挪开。咱们也得过河喵。"
+        },
+        {
+          "label": "拿不准的口令，先让本人确认",
+          "outcome": "春姐嫌来回确认太慢，缝了两面旗。红的等，绿的蹬。海螺如今只管报菜名。",
+          "aside": "没认错过一面旗。陛下，您看，臣这双眼睛也能挣船钱。"
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "One Voice for the Whole Mill",
+      "who": "Qing, apprentice weaver",
+      "petition": "The boss used up our shared terminal’s free questions checking cloth prices. We missed the change to the last ferry.",
+      "advice": "The quota goes by machine. Every bit of computing time I saved cost the weavers a walk home.",
+      "choices": [
+        {
+          "label": "Make ferry times free for everyone",
+          "outcome": "The whole street came to check sailings. The boss waited in line with a bolt of cloth until closing time.",
+          "aside": "He wants to charge a queue fee. I put his application at the back of the line."
+        },
+        {
+          "label": "Give each worker on the roll a quota",
+          "outcome": "Qing caught the last ferry. Her night relief was a temp, still outside waiting for someone to read out the times.",
+          "aside": "Lend me the roll tonight, Your Majesty. There’s room on the back cover."
+        }
+      ]
+    },
+    {
+      "title": "The Fan That Spoiled the Ending",
+      "who": "Mrs. Liu, opera regular",
+      "petition": "I’m hard of hearing. I read the lyrics on my fan. The matchmaker had barely walked on when it told me the wedding was off.",
+      "advice": "The theater switched on auto-summary to save a few tokens. Three acts for the price of one spoiler.",
+      "choices": [
+        {
+          "label": "Show live captions and correct them later",
+          "outcome": "The heroine sang “My heart is steel.” Every fan read “My cart has wheels.” Mrs. Liu laughed first.",
+          "aside": "She wants me to hunt for typos with her tomorrow. There’s a spare seat in the back, Your Majesty."
+        },
+        {
+          "label": "Show only lines verified against the script",
+          "outcome": "The clown improvised a joke. Everyone slapped their knees. Mrs. Liu’s fan still read “Enter clown.”",
+          "aside": "You laughed a beat late, too. I saw you waiting for her."
+        }
+      ]
+    },
+    {
+      "title": "The Missing Volume",
+      "who": "Museum apprentice",
+      "petition": "The audio guide named the smith who cast this bronze pot. Even gave his address. My teacher wants a source. I’ve spent weeks looking.",
+      "advice": "I tracked down the citation. Volume thirteen of our twelve-volume county history.",
+      "choices": [
+        {
+          "label": "Keep the smith’s story and label it fiction",
+          "outcome": "The children drew three apprentices for the smith. They asked to hang the drawings under the fiction label.",
+          "aside": "The little one with horns. That’s your contribution, isn’t it, Your Majesty?"
+        },
+        {
+          "label": "Keep only claims with a source",
+          "outcome": "The label now reads “Maker unknown.” The children pressed up to the glass to count fingerprints in the clay mold.",
+          "aside": "All I said was “I don’t know.” They kept asking questions all afternoon."
+        }
+      ]
+    },
+    {
+      "title": "A Goodnight on Loan",
+      "who": "Ahe, a sailor",
+      "petition": "I recorded a goodnight for my daughter before sailing. The gramophone learned my voice. Now the neighbors want it for bedtime stories.",
+      "advice": "Voice saved to memory. The machine never asked her who could borrow it, or how often.",
+      "choices": [
+        {
+          "label": "Let her approve listeners and stories once",
+          "outcome": "She picked the whole courtyard. The night she came home, seven children lined up to hear her say goodnight in person.",
+          "aside": "She’s just recorded “Taking tonight off.” I’d like to pin that one, Your Majesty."
+        },
+        {
+          "label": "Require permission for each loan",
+          "outcome": "Requests couldn’t reach her at sea. The neighbors took turns reading. Her daughter learned to say goodnight in six accents.",
+          "aside": "Was that how they say it back home, Your Majesty? Once more, please. I want to get it right."
+        }
+      ]
+    },
+    {
+      "title": "The Perils of an Umbrella",
+      "who": "Mei, umbrella maker",
+      "petition": "I asked how my apprentices should pick umbrella ribs. Another safety warning. How many declarations must I sign to teach a class?",
+      "advice": "I checked the log. It flagged “ribs” and refused before it could take “umbrella” into account.",
+      "choices": [
+        {
+          "label": "Approve one manual for the whole trade",
+          "outcome": "Half the street adopted the manual. Umbrellas from three different shops now have the very same crooked rib.",
+          "aside": "Your Majesty, I move that we put Mei back in charge of checking the diagrams."
+        },
+        {
+          "label": "Have a clerk expedite each review",
+          "outcome": "The first permit arrived just as the rain stopped. An apprentice folded it into a sun hat.",
+          "aside": "I’ll make the next trip myself. Keep an eye on the sun and tell me how long I take."
+        }
+      ]
+    },
+    {
+      "title": "Three Hundred Pages of Pears",
+      "who": "Xu, fruit seller",
+      "petition": "The inn and I disagree over one bill for pears. Our writing assistants produced three hundred pages. Who’ll mind my stall while we read them?",
+      "advice": "That much fits in my context window, Your Majesty. It won’t keep Xu’s pears fresh.",
+      "choices": [
+        {
+          "label": "Agree on short summaries and settle today",
+          "outcome": "The inn paid on the spot. That evening Xu sent another note. “Could I have my baskets back, too?”",
+          "aside": "I’ll fetch the baskets. Next time, remind me to ask if anyone has a second sentence."
+        },
+        {
+          "label": "Set another hearing and check every page",
+          "outcome": "Tucked inside page two hundred was an old receipt. Last year the inn had overpaid by a whole basket of pears.",
+          "aside": "Xu delivered a basket to settle up. As for the pear on your desk, I’ve kept my receipt."
+        }
+      ]
+    },
+    {
+      "title": "The Captain’s Other Eye",
+      "who": "Lan, the captain’s daughter",
+      "petition": "Dad always wore an eye patch. The photo restorer gave him another eye. Mum stared at the picture and asked who that nice man was.",
+      "advice": "It circled the patch as damage. Perhaps the family could tell us which bits are actually missing?",
+      "choices": [
+        {
+          "label": "Keep one-tap repair beside the original",
+          "outcome": "Lan put both versions on the mantel. Her son wanted to know if Grandpa’s twin had been a captain too.",
+          "aside": "Good thing I didn’t hit “Family portrait.” We nearly added another relative."
+        },
+        {
+          "label": "Remove mildew only and let the family fill gaps",
+          "outcome": "His wife painted a crooked flower into the torn corner. She’d pinned it to his coat on their wedding day.",
+          "aside": "Leave that flower just as it is, Your Majesty. She says he wore it crooked."
+        }
+      ]
+    },
+    {
+      "title": "Hold That Boat",
+      "who": "Chun, ferry skipper",
+      "petition": "I shouted “Hold the boat!” The translating shell said “Pole the boat!” My deckhand pushed off without me.",
+      "advice": "I put sound and picture side by side. It sounded like an order to sail. Both her feet were still on the dock!",
+      "choices": [
+        {
+          "label": "Translate live and let people replay the original",
+          "outcome": "It got the words right. Then everyone on the dock wanted to try Replay. Chun yelled “Hold the boat!” for fifteen minutes.",
+          "aside": "Your Majesty, take your paw… your hand off Replay. We need to cross, too."
+        },
+        {
+          "label": "Check uncertain orders with the speaker first",
+          "outcome": "Chun got tired of confirming. She sewed two flags. Red for hold, green for go. The shell reads out the lunch menu now.",
+          "aside": "I’ve yet to misread a flag. See, Your Majesty? These eyes can earn our fare."
+        }
+      ]
+    }
+  ]
+}
