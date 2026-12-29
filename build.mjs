@@ -1,3 +1,4 @@
+import {printFrames} from './src/print-build.mjs'
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
@@ -89,6 +90,9 @@ function buildLanguage(english, mobile, offline) {
       .replace('/* STORY */', () => localizedData('edicts',lang)))
     .replace('/* MARCH */', () => ['march-art.js','march-trace.js','march-map.js','march.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('march-ui',lang)))
+    .replace('/* PRINTS */', () => ['print-index.js','prints.js'].map(read).join('\n')
+      .replace('/* TEXT */', () => localizedData('prints-ui',lang))
+      .replace('/* STORY */', () => localizedData('prints-tales',lang)))
     .replace('/* HONORS */', () => ['commission.js','banner-art.js','honors.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('honors-ui',lang))
       .replace('/* STORY */', () => localizedData('honors-tale',lang)))
@@ -139,7 +143,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)
@@ -156,7 +160,7 @@ for (const edition of ['Desktop','Mobile']) {
       '<meta name="theme-color" content="#111a28"><title>Model Wars</title>', preview,
       '<style>\n'+css+'\n</style></head><body class="'+edition.toLowerCase()+'">',
       '<noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>',
-      en.layout, zh.layout, images, '<script id="locale">\n'+read('locale.js')+'\n</script>',
+      en.layout, zh.layout, images, printFrames(offline), '<script id="locale">\n'+read('locale.js')+'\n</script>',
       en.game, zh.game, '</body></html>\n'
     ].join('\n'))
     console.log('Built',target)

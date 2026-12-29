@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.2.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.3.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1659,6 +1659,102 @@ body[data-court] main #openHonors{
   #panel .honor-kicker,#panel .honor-hint{margin-block:0}
 }
 
+/* Album. Keep the host interface in place under the native modal dialog. */
+#voteAlbum:not([open]){display:none}
+#voteAlbum[open]{
+  display:block;box-sizing:border-box;position:fixed;inset:0;margin:auto;
+  width:min(980px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;
+  max-width:none;padding:0 14px 14px;border:1px solid #dcb87688;
+  box-shadow:0 14px 80px #0008;border-radius:17px;color:#fbebc9;text-align:left;
+  background:radial-gradient(120% 85% at 50% 0,#293956,#121b2d 73%);overflow:auto;
+  font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;
+  white-space:normal;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom
+}
+#voteAlbum::backdrop{background:#020917c9}
+#voteAlbum *{box-sizing:border-box}
+#voteAlbum button,.ink-link,.ink-open{
+  display:block;position:static;width:auto;height:auto;min-width:0;min-height:42px;margin:0;
+  font:600 14px/1.35 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:normal;
+  padding:8px 14px;white-space:normal;cursor:pointer;border:1px solid #f7d18c60;
+  background:#162640;color:#ffdfa6;border-radius:10px;text-shadow:none;
+  touch-action:manipulation;box-shadow:none;transform:none
+}
+#voteAlbum button:hover:not(:disabled),.ink-link:hover,.ink-open:hover{background:#2d4464;border-color:#ffe0a0}
+#voteAlbum button:focus-visible,.ink-link:focus-visible,.ink-open:focus-visible{outline:2px solid #ffebaf;outline-offset:1px}
+#voteAlbum button:disabled{opacity:.66;cursor:default;filter:none}
+#voteAlbum .ink-header{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;position:sticky;
+  top:0;padding:10px 0;z-index:2;background:#172338;box-shadow:0 0 0 14px #172338
+}
+#voteAlbum .ink-header b{font-size:16px;text-align:center;letter-spacing:.04em}
+#voteAlbum .ink-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0 0}
+#voteAlbum .ink-tile{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px 6px 12px;color:#fff0d7}
+#voteAlbum .ink-tile b{font-size:16px}
+.ink-by{font-weight:650;letter-spacing:.03em;color:var(--ink-color);font-size:13px}
+.ink-cut,.ink-scene{
+  width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  aspect-ratio:16 / 9;overflow:hidden;border-radius:6px;gap:2px;color:#d6c7af;
+  background:repeating-linear-gradient(45deg,#ffe5b008 0 1px,transparent 1px 7px),#091425
+}
+.ink-cut img,.ink-scene img{
+  display:block;width:100%;height:100%;min-height:0;min-width:0;max-width:none;max-height:none;
+  object-fit:contain;object-position:center;border:none;border-radius:0;opacity:1;position:static;
+  filter:none;transform:none;box-shadow:none;pointer-events:auto;touch-action:auto;user-select:none
+}
+.ink-cut.unavailable,.ink-scene.unavailable{padding:8px;font-size:13px}
+#voteAlbum .ink-seal{font-size:36px;color:var(--ink-color);font-weight:400;line-height:.95}
+#voteAlbum .ink-note,.ink-result .ink-note{display:block;color:#f2dcc0;font-size:13px;margin:10px 0 2px}
+#voteAlbum .ink-sheet{padding-top:15px}
+#voteAlbum .ink-crop{
+  background:#07111e;border-radius:9px;overflow:hidden;touch-action:pan-x pan-y pinch-zoom;
+  overscroll-behavior:contain;cursor:zoom-in
+}
+#voteAlbum .ink-scene{width:min(100%,103vh);width:min(100%,103dvh);margin:auto}
+#voteAlbum .ink-zoom{
+  height:min(68vh,820px);height:min(68dvh,820px);
+  overflow:auto;cursor:grab;scrollbar-color:#d6ae71 #192939
+}
+#voteAlbum .ink-zoom:active{cursor:grabbing}
+#voteAlbum .ink-zoom .ink-scene{width:clamp(1100px,210%,1960px);max-width:none}
+#voteAlbum .ink-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px}
+#voteAlbum .ink-copy{margin:auto;max-width:720px;text-align:center;padding:6px 4px}
+#voteAlbum .ink-copy h3{font:600 23px/1.2 Georgia,"Songti SC","SimSun",serif;color:#ffe0a6;margin:6px auto}
+#voteAlbum .ink-copy p{margin:5px 0 0;font-size:16px}
+#voteAlbum .ink-pair{
+  display:flex;align-items:center;gap:12px;background:#080f1d60;border:1px solid #b28e6244;
+  border-radius:11px;padding:10px 13px;font-size:14px;text-align:left;margin-top:12px
+}
+#voteAlbum .ink-pair img,#voteAlbum .ink-pair canvas{width:42px;height:42px;flex:none;object-fit:cover;position:static;border-radius:50%}
+.ink-link,.ink-open{width:100%;margin-top:9px}
+.ink-open{max-width:470px;margin-inline:auto;text-align:center;padding:6px}
+.ink-open .ink-cut{width:100%;margin-bottom:6px}
+@media(max-width:720px){
+ #voteAlbum[open]{padding:0 9px 9px}
+ #voteAlbum .ink-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+ #voteAlbum button{font-size:13px;padding:6px 9px;min-height:44px}
+ #voteAlbum .ink-tile{padding:4px 4px 8px}
+ #voteAlbum .ink-tile b{font-size:14px}
+ #voteAlbum .ink-header{gap:6px;padding:7px 0;box-shadow:0 0 0 9px #172338}
+ #voteAlbum .ink-header b{letter-spacing:normal;font-size:14px}
+ #voteAlbum .ink-copy h3{font-size:21px}
+ #voteAlbum .ink-sheet{padding-top:10px}
+ #voteAlbum .ink-by{font-size:12px}
+ #voteAlbum .ink-pair{gap:9px;padding:9px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #voteAlbum .ink-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #voteAlbum .ink-header{position:static;box-shadow:none}
+ #voteAlbum .ink-scene{width:min(100%,137vh);width:min(100%,137dvh)}
+ #voteAlbum .ink-sheet{padding-top:0}
+ #voteAlbum .ink-controls{padding-top:6px}
+}
+@media(max-width:365px){
+ #voteAlbum .ink-header b{font-size:12px}
+ #voteAlbum .ink-header button{padding:5px 7px}
+ #voteAlbum .ink-seal{font-size:23px}
+ #voteAlbum .ink-controls button{font-size:12px;padding:6px}
+}
+
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -1873,7 +1969,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=3.2.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="mobile.html?v=3.3.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2210,7 +2306,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=3.2.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="mobile.html?v=3.3.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2498,6 +2594,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <img hidden loading="lazy" id="ending6" src="assets/ending6.webp">
 <img hidden loading="lazy" id="ending7" src="assets/ending7.webp">
 <img hidden loading="lazy" id="ending8" src="assets/ending8.webp">
+<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span></template>
 <script id="locale">
 // A URL override works for shared links and in browsers that block storage.
 const modelWars = (() => {
@@ -3912,7 +4009,7 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -18860,6 +18957,233 @@ const lastBackup=(()=>{
   return {open,shortcut,pause,animate,isOpen:()=>!!box.open}
 })()
 
+// The same realm can both win and lose a vote. Keep the two prints separate.
+// Saves only contain the eight unlock bits. Artwork and captions come from the game.
+function makePrintIndex(storage){
+  const key='ModelWars.Ballots.v1'
+  const order=[0,4,1,5,2,6,3,7],valid=i=>Number.isInteger(i)&&i>=0&&i<4
+  let bits=0,portable=true
+  function refresh(){
+    try{
+      const value=storage.getItem(key)
+      if(typeof value==='string'&&/^(0|[1-9]\d{0,2})$/.test(value)&&+value<256)
+        bits|=+value
+    }catch{portable=false}
+  }
+  refresh()
+  const has=n=>order.includes(n)&&!!(bits&(1<<n))
+  function award(hero,winner){
+    if(!valid(hero)||!valid(winner))return null
+    refresh()
+    const n=hero+(winner===hero?0:4),fresh=!has(n)
+    bits|=1<<n
+    try{storage.setItem(key,String(bits));portable=true}catch{portable=false}
+    return {n,fresh}
+  }
+  const pair=i=>valid(i)&&has(i)&&has(i+4)
+  const seen=()=>order.filter(has)
+  function step(n,dir){
+    const list=seen(),j=list.indexOf(n)
+    if(j<0||(dir!==1&&dir!==-1))return -1
+    return list[(j+dir+list.length)%list.length]
+  }
+  return {has,pair,award,seen,refresh,step,portable:()=>portable}
+}
+
+// Optional end-of-vote prints. This dialog is stacked above the result or
+// rule sheet, so leaving the album always returns to the previous screen.
+const ballotPrints=(()=>{
+  const ui={"label":"Front Page album","tag":"After the vote","close":"Close","return":"All prints","next":"Next","prev":"Previous","unseen":"Not collected","won":"Elected","lost":"Outvoted","saved":"New print","again":"View print","expand":"Zoom in","reduce":"Fit","locked":"Appoint this chancellor in Standard or Rush. Finish by a vote to collect a print for her election or defeat. Conquest endings belong to a different story.","volatile":"Saving is unavailable. New prints will last until this tab closes.","missing":"The print is unavailable. You can still read its inscription.","hint":"Tap the picture to zoom and drag to explore.","image":"Illustration","retry":"Retry","both":"Collected both sides of her story","pairs":["Mrs. Lin made us pancakes with those scallions. We have to pick them up in person. I’ve charged the bridge toll to breakfast.","Qi measured both our shoulders for his thank-you gift. You guessed it, Your Majesty. One long bench for the study.","I used the big stamp to veto my own night shift. It’s still raining. Here, have a bit more of the umbrella.","I made two prints. Take the sharp one. I like this blurry one. The glass caught your smile."]},tales=[["Top of the Market","Her first errand as the default on the front page was to buy two bunches of scallions with you for Mrs. Lin.","The whale chancellor holds a bundle of scallions. A market vendor smiles behind her."],["A Keeper","The white dragon delivered the offer herself. Qi was so pleased he framed the envelope too.","The white dragon brings good news to the carpenter’s shop."],["Objection Sustained","Her first decree gave dissenters a stamp bigger than the royal seal.","The red-haired chancellor in a print shop with an imposing cross stamp."],["Watch the Birdie","“I got the whole city in the shot. Would you mind asking the one up front to get off my camera?”","A white dove steals the scene atop the cat chancellor’s camera."],["One Last Copper","Mrs. Lin had sworn she’d save that last copper. “Some questions are better asked in person,” she said at the bridge.","Lamplight falls on a coin at the rain-soaked bridge where the whale chancellor waits."],["Hands Off","Qi weighted his offer letter with a plane. “Nobody touches Regenerate this time.”","The carpenter grins at the indignant dragon. A wooden plane pins down his letter."],["The First Appeal","The first appeal asked why, if she’d lost, she still had to work the night shift.","The red-haired chancellor hears appeals as townspeople queue under umbrellas."],["The Third Dove","She could fix a smile in the darkroom. You filled your crown with millet. By the third dove, she’d forgotten about retouching.","The cat chancellor laughs as three doves discover the millet in the crown."]]
+  const index=makePrintIndex({
+    getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)
+  })
+  const mount=document.createElement('dialog')
+  mount.id='voteAlbum';mount.setAttribute('aria-label',ui.label)
+  let selected=-1,zoomed=false,toggle=null,trigger=null,onReturn=null
+  function node(tag,cls,text){
+    const el=document.createElement(tag)
+    el.className=cls||''
+    if(text)el.textContent=text
+    return el
+  }
+  function button(text,action,cls){
+    const btn=node('button',cls,text)
+    btn.type='button';btn.onclick=action;return btn
+  }
+  function src(n){
+    const base=$('printSources')
+    return base?.content?.querySelector?.('[data-print="'+n+'"]')?.getAttribute('data-src')||''
+  }
+  function art(n,slot,big){
+    const path=src(n)
+    function fail(){
+      slot.classList.add('unavailable')
+      slot.replaceChildren(node('span','',ui.missing))
+      if(path&&big){
+        const retry=button(ui.retry,e=>{
+          e.stopPropagation();slot.replaceChildren();slot.classList.remove('unavailable');art(n,slot,true)
+        })
+        slot.append(retry)
+      }
+    }
+    if(!path){fail();return}
+    const img=node('img','')
+    img.alt=big?tales[n][2]:''
+    img.decoding='async';img.draggable=false
+    img.onerror=fail;img.src=path;slot.append(img)
+  }
+  const total=()=>index.seen().length+'/8'
+  const who=n=>teams[n%4].name+' · '+(n<4?ui.won:ui.lost)
+  function exit(){
+    if(!mount.open)return
+    mount.close();mount.replaceChildren();mount.remove()
+    onReturn?.();onReturn=null
+    trigger?.focus?.({preventScroll:true});trigger=null
+    selected=-1;toggle=null;zoomed=false
+  }
+  function base(){
+    mount.replaceChildren();mount.scrollTop=0
+    toggle=null;zoomed=false
+    const header=node('div','ink-header'),close=button(ui.close,exit,'ink-close')
+    const title=node('b','',ui.label+' · '+total())
+    header.append(title,close);mount.append(header)
+    if(!index.portable())mount.append(node('p','ink-note',ui.volatile))
+    return {header,close}
+  }
+  function library(){
+    const old=selected
+    selected=-1
+    const {close}=base()
+    const grid=node('div','ink-tiles')
+    let focal=close
+    for(let hero=0;hero<4;hero++){
+      for(const n of [hero,hero+4]){
+        const unlocked=index.has(n),card=button('',()=>view(n),'ink-tile')
+        const frame=node('span','ink-cut')
+        card.style.setProperty('--ink-color',teams[hero].light)
+        if(unlocked)art(n,frame,false)
+        else{
+          card.disabled=true
+          frame.append(node('span','ink-seal','✧'),node('span','',ui.unseen))
+        }
+        card.append(frame,node('span','ink-by',who(n)))
+        if(unlocked)card.append(node('b','',tales[n][0]))
+        if(old===n)focal=card
+        grid.append(card)
+      }
+    }
+    mount.append(grid,node('p','ink-note',ui.locked))
+    focal.focus?.({preventScroll:false})
+  }
+  function step(dir){
+    const n=index.step(selected,dir)
+    if(n>=0&&n!==selected)view(n)
+  }
+  function back(){
+    if(zoomed)toggle?.()
+    else if(selected>=0)library()
+    else exit()
+  }
+  function view(n){
+    if(!index.has(n))return library()
+    selected=n
+    const {header}=base(),i=n%4
+    const all=button(ui.return,library,'ink-return')
+    header.prepend(all)
+    const panel=node('div','ink-sheet')
+    const image=node('div','ink-scene'),scroller=node('div','ink-crop')
+    const info=node('div','ink-copy')
+    panel.style.setProperty('--ink-color',teams[i].light)
+    art(n,image,true)
+    scroller.append(image);scroller.tabIndex=0
+    scroller.setAttribute('aria-label',ui.image)
+    info.setAttribute('aria-live','polite')
+    info.append(node('div','ink-by',who(n)),node('h3','',tales[n][0]),node('p','',tales[n][1]))
+    if(index.pair(i)){
+      const aside=node('div','ink-pair')
+      aside.append(avatar(i),node('span','',ui.pairs[i]))
+      aside.setAttribute('aria-label',ui.both)
+      info.append(aside)
+    }
+    const controls=node('div','ink-controls')
+    const prev=button('‹ '+ui.prev,()=>step(-1)),next=button(ui.next+' ›',()=>step(1))
+    prev.disabled=next.disabled=index.seen().length<2
+    const scale=button(ui.expand,()=>toggle?.())
+    controls.append(prev,scale,next)
+    panel.append(scroller,controls,info)
+    mount.append(panel)
+    function zoom(x=.5,y=.5){
+      zoomed=!zoomed
+      scroller.classList.toggle('ink-zoom',zoomed)
+      scale.textContent=zoomed?ui.reduce:ui.expand
+      scale.setAttribute('aria-pressed',String(zoomed))
+      scroller.scrollLeft=zoomed?scroller.scrollWidth*x-scroller.clientWidth/2:0
+      scroller.scrollTop=zoomed?scroller.scrollHeight*y-scroller.clientHeight/2:0
+    }
+    toggle=zoom
+    let drag=null,moved=false
+    scroller.onpointerdown=e=>{
+      moved=false
+      if(!zoomed||e.pointerType==='touch'||e.button!==0||e.target!==image.firstChild)return
+      drag={x:e.clientX,y:e.clientY,l:scroller.scrollLeft,t:scroller.scrollTop}
+      scroller.setPointerCapture?.(e.pointerId)
+    }
+    scroller.onpointermove=e=>{
+      if(!drag)return
+      const x=e.clientX-drag.x,y=e.clientY-drag.y
+      if(Math.hypot(x,y)>4)moved=true
+      if(!moved)return
+      scroller.scrollLeft=drag.l-x;scroller.scrollTop=drag.t-y
+    }
+    scroller.onpointerup=scroller.onlostpointercapture=scroller.onpointercancel=()=>{drag=null}
+    scroller.onclick=e=>{
+      if(moved||e.target.tagName!=='IMG')return
+      const r=e.target.getBoundingClientRect()
+      zoom((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
+    }
+    scroller.title=ui.hint
+    all.focus?.({preventScroll:true})
+  }
+  function show(where,initial,after){
+    if(mount.open)return
+    index.refresh();trigger=where;onReturn=after
+    if(!mount.isConnected)document.body.append(mount)
+    if(index.has(initial))view(initial);else library()
+    mount.showModal()
+  }
+  mount.oncancel=e=>{e.preventDefault();back()}
+  function shortcut(e){
+    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||selected<0||zoomed)return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
+    }
+  }
+  function link(host){
+    index.refresh()
+    const reset=()=>{btn.textContent=ui.label+' · '+total()}
+    const btn=button('',()=>show(btn,-1,reset),'ink-link')
+    btn.setAttribute('aria-haspopup','dialog');reset();host.append(btn)
+  }
+  function award(hero,winner,host,story){
+    const a=index.award(hero,winner)
+    if(!a)return
+    const {n,fresh}=a
+    const wrap=node('div','ink-result')
+    const card=button('',()=>show(card,n),'ink-open')
+    card.setAttribute('aria-haspopup','dialog')
+    if(story){
+      const frame=node('span','ink-cut')
+      art(n,frame,false)
+      card.append(frame)
+    }
+    card.append(node('span','',(fresh?ui.saved:ui.again)+' · '+tales[n][0]+'  ›'))
+    wrap.append(card)
+    if(!index.portable())wrap.append(node('span','ink-note',ui.volatile))
+    host.append(wrap)
+  }
+  return {link,award,shortcut,isOpen:()=>mount.open}
+})()
+
 // Public support is independent of hidden army counts. Read current flags
 // and living occupants after combat, once. Only the single eligible party
 // may gain support. Losing the last soldier or a required flag slowly leaks it.
@@ -19225,6 +19549,7 @@ const election=(()=>{
       line.append(avatar(me),node('span','',quotes[me][i===me?'won':'lost']))
       block.append(line)
     }
+    ballotPrints.award(me,i,block,plot)
     detail.prepend(block)
   }
   function updateLabel(){
@@ -19293,6 +19618,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    ballotPrints.link(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
   }
@@ -21071,7 +21397,7 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -36019,6 +36345,233 @@ const lastBackup=(()=>{
   return {open,shortcut,pause,animate,isOpen:()=>!!box.open}
 })()
 
+// The same realm can both win and lose a vote. Keep the two prints separate.
+// Saves only contain the eight unlock bits. Artwork and captions come from the game.
+function makePrintIndex(storage){
+  const key='ModelWars.Ballots.v1'
+  const order=[0,4,1,5,2,6,3,7],valid=i=>Number.isInteger(i)&&i>=0&&i<4
+  let bits=0,portable=true
+  function refresh(){
+    try{
+      const value=storage.getItem(key)
+      if(typeof value==='string'&&/^(0|[1-9]\d{0,2})$/.test(value)&&+value<256)
+        bits|=+value
+    }catch{portable=false}
+  }
+  refresh()
+  const has=n=>order.includes(n)&&!!(bits&(1<<n))
+  function award(hero,winner){
+    if(!valid(hero)||!valid(winner))return null
+    refresh()
+    const n=hero+(winner===hero?0:4),fresh=!has(n)
+    bits|=1<<n
+    try{storage.setItem(key,String(bits));portable=true}catch{portable=false}
+    return {n,fresh}
+  }
+  const pair=i=>valid(i)&&has(i)&&has(i+4)
+  const seen=()=>order.filter(has)
+  function step(n,dir){
+    const list=seen(),j=list.indexOf(n)
+    if(j<0||(dir!==1&&dir!==-1))return -1
+    return list[(j+dir+list.length)%list.length]
+  }
+  return {has,pair,award,seen,refresh,step,portable:()=>portable}
+}
+
+// Optional end-of-vote prints. This dialog is stacked above the result or
+// rule sheet, so leaving the album always returns to the previous screen.
+const ballotPrints=(()=>{
+  const ui={"label":"首页画集","tag":"公投后日谈","close":"合上","return":"返回目录","next":"后一幅","prev":"前一幅","unseen":"尚未收录","won":"当选","lost":"落选","saved":"本局新收录","again":"重看插画","expand":"放大","reduce":"还原","locked":"在标准局或快局中拜她为相。公投选出首页时，按她当选或落选收录一幅。攻破城池直接获胜不计入画集。","volatile":"此页暂时无法保存，关闭后新收录的画作会丢失。","missing":"原画暂未载入，题记仍可阅读。","hint":"点画面放大，拖动查看细节。","image":"原画","retry":"重试","both":"已收齐同一位相国的两面故事","pairs":["林婶把那两把葱做成了饼，捎话让陛下和臣亲自去吃。这次的过桥钱，臣算进早膳里了。","阿齐要谢您，量了两个人的肩宽。陛下，您猜得没错，他在给御书房做一条长凳。","先用大章驳回了自己通宵办公的提议。陛下，外头雨还没停，伞往您那边偏一点。","那张合照臣洗了两份。您留清楚的那张，糊的这张嘛，玻璃上能看见您在笑。"]},tales=[["早市的头条","当选第一天，首页收到的头一桩差事，是陪陛下替林婶买两把葱。","河畔早市，蓝衣鲸相抱着一捆葱，身后是笑眯眯的摊主。"],["破例不重写","白龙相国亲自把录用信送到木匠铺，阿齐高兴得把信封也裱了起来。","白衣龙相把好消息带到木匠铺。"],["准许反对","她当选后的第一份政令，是给不同意她的人刻一枚比玉玺还大的章。","红发相国站在印刷工坊里，身旁是醒目的叉号印章。"],["请看镜头","臣给全城拍了张合照，镜头最近的那位，劳烦您让它从相机上下来。","猫相身旁的老相机上，一只白鸽抢了镜。"],["最后一枚铜板","林婶明明说好不花这最后一文，过桥时却笑着说，有些事得当面问。","雨夜石桥，鲸相守在桥头，灯影映着一枚铜钱。"],["别碰那颗键","阿齐拿木刨压住了录用信，说这回谁都别碰「重新生成」。","木匠笑得靠在门上，白龙相国鼓着脸，木刨下压着一封信。"],["第一位来访者","递进来的第一份异议写着，既然落选了，怎么还得她亲自值夜？","红发相国坐在异议受理处，窗外的队伍撑着伞。"],["第三只鸽子","她说笑容能后期补上，你便往王冠里撒了把小米，第三只鸽子一头栽进去时，她忘了要修图。","猫相笑弯了眼，三只白鸽聚在装着小米的王冠旁。"]]
+  const index=makePrintIndex({
+    getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)
+  })
+  const mount=document.createElement('dialog')
+  mount.id='voteAlbum';mount.setAttribute('aria-label',ui.label)
+  let selected=-1,zoomed=false,toggle=null,trigger=null,onReturn=null
+  function node(tag,cls,text){
+    const el=document.createElement(tag)
+    el.className=cls||''
+    if(text)el.textContent=text
+    return el
+  }
+  function button(text,action,cls){
+    const btn=node('button',cls,text)
+    btn.type='button';btn.onclick=action;return btn
+  }
+  function src(n){
+    const base=$('printSources')
+    return base?.content?.querySelector?.('[data-print="'+n+'"]')?.getAttribute('data-src')||''
+  }
+  function art(n,slot,big){
+    const path=src(n)
+    function fail(){
+      slot.classList.add('unavailable')
+      slot.replaceChildren(node('span','',ui.missing))
+      if(path&&big){
+        const retry=button(ui.retry,e=>{
+          e.stopPropagation();slot.replaceChildren();slot.classList.remove('unavailable');art(n,slot,true)
+        })
+        slot.append(retry)
+      }
+    }
+    if(!path){fail();return}
+    const img=node('img','')
+    img.alt=big?tales[n][2]:''
+    img.decoding='async';img.draggable=false
+    img.onerror=fail;img.src=path;slot.append(img)
+  }
+  const total=()=>index.seen().length+'/8'
+  const who=n=>teams[n%4].name+' · '+(n<4?ui.won:ui.lost)
+  function exit(){
+    if(!mount.open)return
+    mount.close();mount.replaceChildren();mount.remove()
+    onReturn?.();onReturn=null
+    trigger?.focus?.({preventScroll:true});trigger=null
+    selected=-1;toggle=null;zoomed=false
+  }
+  function base(){
+    mount.replaceChildren();mount.scrollTop=0
+    toggle=null;zoomed=false
+    const header=node('div','ink-header'),close=button(ui.close,exit,'ink-close')
+    const title=node('b','',ui.label+' · '+total())
+    header.append(title,close);mount.append(header)
+    if(!index.portable())mount.append(node('p','ink-note',ui.volatile))
+    return {header,close}
+  }
+  function library(){
+    const old=selected
+    selected=-1
+    const {close}=base()
+    const grid=node('div','ink-tiles')
+    let focal=close
+    for(let hero=0;hero<4;hero++){
+      for(const n of [hero,hero+4]){
+        const unlocked=index.has(n),card=button('',()=>view(n),'ink-tile')
+        const frame=node('span','ink-cut')
+        card.style.setProperty('--ink-color',teams[hero].light)
+        if(unlocked)art(n,frame,false)
+        else{
+          card.disabled=true
+          frame.append(node('span','ink-seal','✧'),node('span','',ui.unseen))
+        }
+        card.append(frame,node('span','ink-by',who(n)))
+        if(unlocked)card.append(node('b','',tales[n][0]))
+        if(old===n)focal=card
+        grid.append(card)
+      }
+    }
+    mount.append(grid,node('p','ink-note',ui.locked))
+    focal.focus?.({preventScroll:false})
+  }
+  function step(dir){
+    const n=index.step(selected,dir)
+    if(n>=0&&n!==selected)view(n)
+  }
+  function back(){
+    if(zoomed)toggle?.()
+    else if(selected>=0)library()
+    else exit()
+  }
+  function view(n){
+    if(!index.has(n))return library()
+    selected=n
+    const {header}=base(),i=n%4
+    const all=button(ui.return,library,'ink-return')
+    header.prepend(all)
+    const panel=node('div','ink-sheet')
+    const image=node('div','ink-scene'),scroller=node('div','ink-crop')
+    const info=node('div','ink-copy')
+    panel.style.setProperty('--ink-color',teams[i].light)
+    art(n,image,true)
+    scroller.append(image);scroller.tabIndex=0
+    scroller.setAttribute('aria-label',ui.image)
+    info.setAttribute('aria-live','polite')
+    info.append(node('div','ink-by',who(n)),node('h3','',tales[n][0]),node('p','',tales[n][1]))
+    if(index.pair(i)){
+      const aside=node('div','ink-pair')
+      aside.append(avatar(i),node('span','',ui.pairs[i]))
+      aside.setAttribute('aria-label',ui.both)
+      info.append(aside)
+    }
+    const controls=node('div','ink-controls')
+    const prev=button('‹ '+ui.prev,()=>step(-1)),next=button(ui.next+' ›',()=>step(1))
+    prev.disabled=next.disabled=index.seen().length<2
+    const scale=button(ui.expand,()=>toggle?.())
+    controls.append(prev,scale,next)
+    panel.append(scroller,controls,info)
+    mount.append(panel)
+    function zoom(x=.5,y=.5){
+      zoomed=!zoomed
+      scroller.classList.toggle('ink-zoom',zoomed)
+      scale.textContent=zoomed?ui.reduce:ui.expand
+      scale.setAttribute('aria-pressed',String(zoomed))
+      scroller.scrollLeft=zoomed?scroller.scrollWidth*x-scroller.clientWidth/2:0
+      scroller.scrollTop=zoomed?scroller.scrollHeight*y-scroller.clientHeight/2:0
+    }
+    toggle=zoom
+    let drag=null,moved=false
+    scroller.onpointerdown=e=>{
+      moved=false
+      if(!zoomed||e.pointerType==='touch'||e.button!==0||e.target!==image.firstChild)return
+      drag={x:e.clientX,y:e.clientY,l:scroller.scrollLeft,t:scroller.scrollTop}
+      scroller.setPointerCapture?.(e.pointerId)
+    }
+    scroller.onpointermove=e=>{
+      if(!drag)return
+      const x=e.clientX-drag.x,y=e.clientY-drag.y
+      if(Math.hypot(x,y)>4)moved=true
+      if(!moved)return
+      scroller.scrollLeft=drag.l-x;scroller.scrollTop=drag.t-y
+    }
+    scroller.onpointerup=scroller.onlostpointercapture=scroller.onpointercancel=()=>{drag=null}
+    scroller.onclick=e=>{
+      if(moved||e.target.tagName!=='IMG')return
+      const r=e.target.getBoundingClientRect()
+      zoom((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
+    }
+    scroller.title=ui.hint
+    all.focus?.({preventScroll:true})
+  }
+  function show(where,initial,after){
+    if(mount.open)return
+    index.refresh();trigger=where;onReturn=after
+    if(!mount.isConnected)document.body.append(mount)
+    if(index.has(initial))view(initial);else library()
+    mount.showModal()
+  }
+  mount.oncancel=e=>{e.preventDefault();back()}
+  function shortcut(e){
+    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||selected<0||zoomed)return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
+    }
+  }
+  function link(host){
+    index.refresh()
+    const reset=()=>{btn.textContent=ui.label+' · '+total()}
+    const btn=button('',()=>show(btn,-1,reset),'ink-link')
+    btn.setAttribute('aria-haspopup','dialog');reset();host.append(btn)
+  }
+  function award(hero,winner,host,story){
+    const a=index.award(hero,winner)
+    if(!a)return
+    const {n,fresh}=a
+    const wrap=node('div','ink-result')
+    const card=button('',()=>show(card,n),'ink-open')
+    card.setAttribute('aria-haspopup','dialog')
+    if(story){
+      const frame=node('span','ink-cut')
+      art(n,frame,false)
+      card.append(frame)
+    }
+    card.append(node('span','',(fresh?ui.saved:ui.again)+' · '+tales[n][0]+'  ›'))
+    wrap.append(card)
+    if(!index.portable())wrap.append(node('span','ink-note',ui.volatile))
+    host.append(wrap)
+  }
+  return {link,award,shortcut,isOpen:()=>mount.open}
+})()
+
 // Public support is independent of hidden army counts. Read current flags
 // and living occupants after combat, once. Only the single eligible party
 // may gain support. Losing the last soldier or a required flag slowly leaks it.
@@ -36384,6 +36937,7 @@ const election=(()=>{
       line.append(avatar(me),node('span','',quotes[me][i===me?'won':'lost']))
       block.append(line)
     }
+    ballotPrints.award(me,i,block,plot)
     detail.prepend(block)
   }
   function updateLabel(){
@@ -36452,6 +37006,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    ballotPrints.link(b)
     $('back').textContent=ui.cancel
     buttons[rules.indexOf(rule)].focus?.({preventScroll:true})
   }

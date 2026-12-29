@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.3 · The front page in pictures
+
+Open **Battle rules → Front Page album** to revisit your election endings. The elected and outvoted prints belong to your own chancellor. Collect both for a private aside. The pictures can be zoomed and panned. Arrow keys browse unlocked prints. Escape steps back and Close returns straight to the previous screen.
+
+**首页画集**　拜相台的「战局规则」可重温公投后日谈。每位相国各有当选、落选两幅画，集齐一对还会读到她留给君主的悄悄话。点画放大，拖动看细节。征服、教学、战役、每日挑战不会误开画页。收藏进度保存在当前浏览器。
+
 ### 3.2 · Eight royal standards
 
 Open **Banners** on the chancellor’s portrait. Each chancellor offers two commissions. Choose one before a free battle. Relieve a ferry, find a missing musician or hunt down a typo from both ends of a book. A completed task unlocks an embroidered banner on this device, even in defeat. Wear it over the capital or take it down. Banners are cosmetic and work in both languages.
