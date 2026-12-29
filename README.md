@@ -8,6 +8,16 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 4.3 · [The Muster Yard](https://kevinyao0901.github.io/Pinned-Realms/muster.html)
+
+Practise box selection in three short drills with any of four advisers. Drag or tap opposite corners. Select only the gold rings. On a keyboard move with the arrows and set corners with Space. All three drills run without a timer. Access them in Battle rules, the phone pause menu under Box selection or the standalone bilingual muster.html. Drills leave your saved battles untouched. Choose **Orders of the Day** for eight daily formations. Each order offers 125 points for a clean pick or 100 with the hint. The day changes at midnight UTC+8, and your best stays in this browser. Save a 1080 × 1440 scorecard after all three drills or a league season. Images stay on this device.
+
+**[点兵台](https://kevinyao0901.github.io/Pinned-Realms/muster.html?lang=zh)**　四种小人，三关点兵。拖动、点两个对角，或用方向键与空格选中带金环的兵。练习不计时，可看虚线示范，不改战局和存档。可从战局规则、手机暂停菜单的框选辅助里进入，或单独打开 muster.html。「八道急令」每天按北京时间零点更换八组阵形，每令全准 125 分，使用显形提示后上限 100 分。最高分只在本机保存。练习通关或联赛结束后，可在本地生成 1080 × 1440 的战绩图，下载 PNG 或长按留存。
+
+[War Council](https://kevinyao0901.github.io/Pinned-Realms/muster.html?mode=council) is a short, optional tactics game in the yard. Pick an adviser and issue two orders per turn after seeing the rival arrows. Hold the throne for three consecutive turns, or lead on Favor after nine. Reinforce, attack from two directions or pin a rival. The opponent’s planned orders stay fixed while you revise your own.
+
+**[御前推演](https://kevinyao0901.github.io/Pinned-Realms/muster.html?mode=council&lang=zh)**　看清对手的出发箭头后，每轮可下两令。驻守加一，夹击加二。连守王座三轮，或九轮后以民望胜出。可从点兵台进入，四位相国各有小城、棋局技能和专属对白。
+
 ### 4.2 · Homecoming
 
 Enable **Homecoming** in Battle rules before an ordinary free battle. After their capital falls, each realm gets one 90-second chance to rebuild. Control a post and keep five unbound troops in the ruins for 16 seconds. Losing all survivors still eliminates a realm. Opponents can take the last post or occupy the site. After three seconds of interruption, progress starts slipping. A restored capital opens at 25% health without automatic repairs for 10 seconds. Use the pause menu to send reinforcements. With story on, check the results for an illustrated keepsake after you rebuild, even if the city falls again. Campaigns, challenges and the league keep their original rules.

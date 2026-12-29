@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=4.2.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=4.3.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -2272,6 +2272,230 @@ body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
 #panel .rebuild-memo p{color:#ffe8c2;margin:9px 14px 14px;font:15px/1.6 Georgia,"Songti SC",serif}
 #panel .rebuild-memo summary:focus-visible{outline:3px solid #ffd787;outline-offset:-3px}
 
+#musterHall{
+  margin:auto;padding:0;border:1px solid #cbac6c;border-radius:18px;
+  background:#101e2a;color:#fff4d9;width:min(730px,96vw);max-width:96vw;max-height:96dvh;
+  overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 76px #070b1b99
+}
+#musterHall::backdrop{background:#030b17db;backdrop-filter:blur(7px)}
+/* The campaign's portrait row also styles sections and canvases. The board
+   must fill the same rectangle as its absolutely positioned city buttons. */
+#musterHall header{grid-area:auto}
+#musterHall section{margin:0;align-items:stretch}
+#musterHall section canvas{max-width:none;max-height:none;aspect-ratio:auto;object-fit:fill}
+#musterHall section button{height:auto}
+#musterHall .war-skill{display:block}
+#musterHall .yard{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:18px 22px;
+  background:radial-gradient(ellipse at 0% 0%,#243d49,transparent 66%),#101d2e;
+  font:15px/1.38 system-ui,"Microsoft YaHei",sans-serif;color:#e5eaf5;text-align:left;
+  overflow-wrap:anywhere;letter-spacing:0
+}
+#musterHall *{box-sizing:border-box}
+#musterHall header,#musterHall .yard-order,#musterHall .yard-options,#musterHall .yard-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;
+  position:static;height:auto;inset:auto;margin:0;padding:0;background:none;box-shadow:none;border:0
+}
+#musterHall h2{font:700 clamp(21px,4vw,30px)/1.15 Georgia,"Songti SC",serif;letter-spacing:0;color:#ffe5ac;margin:0}
+#musterHall button,#musterHall a,#panel .vote-board .yard-shortcut,#panel .glass-options .yard-shortcut{
+  position:static;display:flex;align-items:center;justify-content:center;
+  gap:6px;border-radius:9px;border:1px solid #6b8095;padding:7px 12px;
+  width:auto;max-width:100%;margin:0;min-height:43px;background:#20364b;color:#edf2fb;
+  font:650 14px/1.22 system-ui,sans-serif;text-decoration:none;letter-spacing:0;
+  white-space:normal;text-align:center;box-shadow:none;cursor:pointer;touch-action:manipulation
+}
+#musterHall button[hidden]{display:none!important}
+#musterHall .yard-options{flex:none}
+#musterHall .yard-options :is(button,a){width:auto!important}
+#musterHall .yard-options a,#musterHall .yard-tools .yard-next{color:#3b2311;background:linear-gradient(140deg,#ffebaf,#f7c768);border-color:#ffecac}
+#musterHall :is(.yard-options,.yard-tools) button:hover,#musterHall a:hover{filter:brightness(1.14)}
+#musterHall :is(a,button,.yard-field):focus-visible,#panel .yard-shortcut:focus-visible{outline:3px solid #fff1a5;outline-offset:2px}
+#musterHall .yard-advisers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#musterHall .yard-advisers button{padding:5px 4px;color:var(--tone);min-width:0}
+#musterHall .yard-advisers canvas{display:block;width:35px;height:35px;flex:none;position:static}
+#musterHall .yard-advisers button[aria-pressed=true]{border-color:var(--tone);background:#30495a;box-shadow:0 0 0 1px var(--tone) inset}
+#musterHall .yard-how,#musterHall .yard-foot{margin:0;font:inherit}
+#musterHall .yard-order{color:#fae0a2}
+#musterHall .yard-order span{font-size:14px;font-variant-numeric:tabular-nums;color:#b4f2e5}
+#musterHall canvas.yard-field{
+  display:block;width:100%;height:clamp(183px,40dvh,400px);max-height:none;
+  cursor:crosshair;touch-action:none;user-select:none;position:static;border:0;
+  border-radius:11px;box-shadow:0 0 0 1px #baa565;outline-offset:2px;
+  -webkit-touch-callout:none;-webkit-user-select:none
+}
+#musterHall .yard-report{color:#e7e8fa;padding:10px 13px;border-radius:6px;background:#0b16279c;border-left:3px solid #768fab}
+#musterHall .yard-report[data-state=yes]{color:#b9f6ea;border-color:#65c2a6}
+#musterHall .yard-report[data-state=retry]{color:#ffcdac;border-color:#e49564}
+#musterHall .yard-tools button{flex:1;padding:9px 4px}
+#musterHall .yard-tools button[aria-pressed=true]{color:#a7f3df;border-color:#4b9d94}
+#musterHall .yard-foot{font-size:13px;color:#b8cbde}
+#panel .vote-board button.yard-shortcut,#panel .glass-options button.yard-shortcut{width:100%;margin-top:8px;flex-direction:row;color:#f7dfaa;background:#263647}
+@media(max-width:539px),(max-height:620px){
+  #musterHall .yard{padding:12px 13px;font-size:14px;gap:9px}
+  #musterHall .yard-advisers{gap:6px}
+  #musterHall .yard-advisers button{flex-direction:column;font-size:12px;gap:2px;min-height:59px}
+  #musterHall .yard-advisers canvas{width:31px;height:31px}
+  #musterHall .yard-options :is(button,a){font-size:12px;padding:6px 8px}
+  #musterHall .yard-report{padding:7px 9px}
+  #musterHall .yard-order span{font-size:12px}
+  #musterHall .yard-options{gap:5px}
+}
+@media(max-width:360px){
+  #musterHall .yard{padding:10px;gap:8px;font-size:13px}
+  #musterHall h2{font-size:19px}
+  #musterHall .yard-options :is(button,a){font-size:11px;padding-inline:6px}
+  #musterHall .yard-advisers button{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:535px){
+  #musterHall{width:min(97vw,980px);max-height:96dvh}
+  #musterHall .yard{grid-template-columns:minmax(0,3fr) minmax(200px,2fr);gap:8px 13px;padding:9px 11px}
+  #musterHall header{grid-row:1;grid-column:1/-1}
+  #musterHall h2{font-size:21px}
+  #musterHall .yard-how{grid-column:2;grid-row:3;font-size:13px}
+  #musterHall .yard-advisers{grid-column:2;grid-row:2;gap:4px}
+  #musterHall .yard-advisers button{font-size:10px;padding:3px 1px;min-height:48px}
+  #musterHall .yard-advisers canvas{width:25px;height:25px}
+  #musterHall .yard-order{grid-column:1;grid-row:2;align-self:end}
+  #musterHall canvas.yard-field{grid-column:1;grid-row:3/7;height:clamp(163px,57dvh,313px)}
+  #musterHall .yard-report{grid-column:2;grid-row:4;font-size:13px}
+  #musterHall .yard-tools{grid-column:2;grid-row:5}
+  #musterHall .yard-foot{grid-column:2;grid-row:6;font-size:12px}
+  #musterHall .yard-tools button{font-size:12px;min-height:41px}
+}
+#musterHall .yard-day{display:flex;justify-content:center;grid-column:1/-1}
+#musterHall .yard-day button{width:100%;font-weight:600;color:#ffe0a4;background:linear-gradient(120deg,#4c3232,#604930);border-color:#c69159}
+#musterHall .yard-day .yard-exit{font-size:13px;background:#0e2034;color:#cce4f5;border-color:#53728a}
+#musterHall .yard-advisers button:disabled{cursor:default;opacity:.58}
+#musterHall .yard-advisers button[aria-pressed=true]:disabled{opacity:1}
+@media(max-width:340px){
+  #musterHall .yard-order{font-size:12px;gap:4px}
+  #musterHall .yard-order span{font-size:11px}
+}
+
+#musterHall .yard-report{min-height:3.9em;display:flex;align-items:center}
+#musterHall .yard-foot{min-height:2.8em}
+#musterHall .yard-field{scroll-margin-block:54px}
+@media(max-height:500px){#musterHall .yard-foot{min-height:0}#musterHall .yard-report{min-height:2em}}
+
+#cupHall details.realm-print,#musterHall details.realm-print{
+  padding:0 12px;border:1px solid #cbac6c73;border-radius:9px;background:#0e1c2d;grid-column:1/-1
+}
+:is(#cupHall,#musterHall) .realm-print summary{
+  padding:12px 0;min-height:44px;color:#f7d593;font-weight:650;cursor:pointer
+}
+:is(#cupHall,#musterHall) .realm-print summary:focus-visible{outline:2px solid #fff0a6;outline-offset:2px}
+:is(#cupHall,#musterHall) .realm-print img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:56dvh;
+  margin:0 auto 10px;border-radius:8px;-webkit-user-select:auto;-webkit-touch-callout:default;
+  pointer-events:auto
+}
+:is(#cupHall,#musterHall) .realm-print a[download]{
+  display:flex;align-items:center;justify-content:center;background:#f3d490;border:1px solid #ffe6af;
+  min-height:43px;text-decoration:none;color:#3a2416;border-radius:9px;font-weight:700
+}
+:is(#cupHall,#musterHall) .realm-print p{font:13px/1.45 system-ui,sans-serif;color:#b2c7db;margin:10px 0}
+
+#musterHall .yard[hidden],#musterHall .war-room [hidden]{display:none!important}
+#musterHall .war-room{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:radial-gradient(ellipse at top left,#273d48,#101d2e 60%);
+  color:#e3edf6;padding:14px 16px;font:14px/1.38 system-ui,"Microsoft YaHei",sans-serif;text-align:left;letter-spacing:0
+}
+#musterHall .war-room :is(div,section,b,p,span){letter-spacing:0}
+#musterHall .war-heading,#musterHall .war-cap,#musterHall .war-last,#musterHall .war-commands{
+  display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+#musterHall .war-room button{
+  min-width:0;min-height:43px;width:auto;flex:1;display:flex;flex-direction:row;align-items:center;
+  white-space:normal;padding:8px 6px;cursor:pointer;background:#21374d;font:600 14px/1.22 system-ui;
+  border:1px solid #57768f;letter-spacing:0;border-radius:8px;color:#e5effe
+}
+#musterHall .war-heading button{flex:0 0 auto;padding-inline:12px}
+#musterHall .war-room button:disabled{opacity:.54;cursor:default}
+#musterHall .war-last button.war-primary{background:linear-gradient(115deg,#ffedb7,#efba62);border-color:#ffe29a;color:#31200e}
+#musterHall .war-room :is(.war-last,.war-commands) button[aria-pressed=true]{background:#27544e;border-color:#73efd1;color:#c2fff0}
+#musterHall .war-cap{padding:3px 0 8px;font-weight:600;color:#f4d294}
+#musterHall .war-tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#musterHall .war-tally>div{display:grid;gap:2px;justify-items:center;padding:6px 2px;border-radius:7px;border:1px solid #8199ac3d;background:#08162587;font:14px/1.25 system-ui}
+#musterHall .war-tally>div.war-home{border-color:#ebc474;background:#5b493259;box-shadow:inset 0 -2px #ddbd7b}
+#musterHall .war-tally span{font-variant-numeric:tabular-nums}
+#musterHall .war-plane{
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:900/680;width:100%;
+  border-radius:12px;margin-top:9px;box-shadow:0 0 0 1px #bc8e54
+}
+#musterHall canvas.war-field{width:100%;height:100%;display:block;position:static;pointer-events:none}
+#musterHall .war-room button.war-site{
+  position:absolute;transform:translate(-50%,-50%);width:19%;height:27%;min-height:38px;min-width:38px;
+  border:0;background:none;box-shadow:none;padding:0;display:block;margin:0;
+  border-radius:24%;opacity:1;color:transparent;outline-offset:-5px;touch-action:manipulation
+}
+#musterHall .war-room .war-site:hover{background:#ffeab11b}
+#musterHall .war-site:focus-visible{outline:4px solid #fff0a9}
+#musterHall .war-under{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+#musterHall .war-skill{font-size:13px;color:#cddceb}
+#musterHall .war-hint{color:#ffeab2;min-height:2.6em;display:flex;align-items:center;line-height:1.3}
+#musterHall .war-hint[data-alert="1"]{color:#ffb797}
+#musterHall .war-commands button:last-child{flex:1.45}
+#musterHall .war-aside{padding:9px 11px;background:#09182a9c;border-left:3px solid var(--war);border-radius:7px}
+#musterHall details.war-report{border:1px solid #8fa8bf52;border-radius:8px;padding:0 10px;background:#102031}
+#musterHall .war-report summary{min-height:42px;padding:10px 0;cursor:pointer;font-weight:600;color:#ffdda8}
+#musterHall .war-report p{margin:0 0 9px;font:inherit;color:#d1deea}
+#musterHall .yard-wargame{width:100%;grid-column:1/-1;background:linear-gradient(135deg,#263f49,#275345);color:#deffdd;border-color:#6b9e8f}
+@media(max-width:480px){
+  #musterHall .war-room{padding:10px;gap:7px;font-size:13px}
+  #musterHall .war-room button{font-size:13px;padding:6px 3px}
+  #musterHall .war-tally>div{font-size:12px}
+  #musterHall .war-under{gap:6px}
+  #musterHall .war-tally{gap:4px}
+  #musterHall .war-skill{font-size:12px}
+}
+@media(min-width:720px) and (orientation:landscape){
+  #musterHall:has(.war-room){width:min(96vw,1100px)}
+  #musterHall .war-room{grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px 18px}
+  #musterHall .war-heading{grid-column:1/-1}
+}
+@media(max-height:510px) and (min-width:549px){
+  #musterHall .war-room{grid-template-columns:minmax(0,1.36fr) minmax(191px,1fr);gap:6px 10px;padding:7px 10px;font-size:12px}
+  #musterHall .war-heading{grid-column:1/-1}
+  #musterHall .war-tally>div{font-size:11px}
+  #musterHall .war-under{gap:5px}
+  #musterHall .war-room :is(button,.war-skill){font-size:11px;padding:5px}
+  #musterHall .war-room .war-commands{gap:4px}
+  #musterHall .war-room .war-cap{padding-bottom:4px}
+}
+#musterHall .war-warning{border-radius:7px;padding:7px 10px;background:#132834;color:#bbe3f2;border-left:3px solid #749acd}
+#musterHall .war-warning[data-kind=ok]{background:#173b36;color:#bcffe3;border-color:#67dcb2}
+#musterHall .war-warning[data-kind=risk]{background:#482738;color:#ffd2a5;border-color:#ef9063}
+#musterHall .war-room button.war-rewind{min-height:41px;font-size:13px;background:#262739;color:#f8d493;border-color:#927855}
+#musterHall .yard-tour{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#musterHall .yard-tour .yard-day,#musterHall .yard-tour .yard-wargame{grid-column:auto}
+#musterHall .yard-tour .yard-day button,#musterHall .yard-tour .yard-wargame{font-size:13px;min-height:43px;padding:7px 4px}
+#musterHall .yard-field{height:clamp(163px,36dvh,365px)}
+@media(max-width:540px){
+  #musterHall .yard-tour .yard-day button,#musterHall .yard-tour .yard-wargame{font-size:12.5px}
+  #musterHall .yard{gap:7px}
+}
+@media (orientation:landscape) and (max-height:535px){
+  #musterHall .yard-tour{grid-row:2;grid-column:1;align-self:end}
+  #musterHall .yard-order{grid-row:3;grid-column:1;align-self:center}
+  #musterHall canvas.yard-field{grid-row:4/7;height:clamp(148px,49dvh,275px)}
+  #musterHall .yard{gap:5px 12px}
+}
+#musterHall .war-tally b{white-space:nowrap}
+@media(max-width:400px){
+  #musterHall .war-tally>div{font-size:11px}
+  #musterHall .war-tally b{font-size:10.5px;letter-spacing:-.35px}
+}
+@media(max-width:340px){
+  #musterHall .war-tally>div{font-size:10px}
+  #musterHall .war-tally b{font-size:9.5px}
+}
+#musterHall .war-nav{display:flex;gap:5px;flex:none}
+#musterHall .war-nav button{width:auto!important;flex:none}
+@media(max-width:410px){
+  #musterHall .war-heading h2{font-size:19px}
+  #musterHall .war-nav button{padding:6px 7px;font-size:12px}
+}
+
 #panel .glass-options{
  border:1px solid #5c7991;border-radius:9px;margin:8px 0;
  background:#142339;color:#dbeaf9;font:13px/1.5 system-ui;white-space:normal;text-align:left
@@ -2497,7 +2721,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="desktop.html?v=4.2.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="desktop.html?v=4.3.0">Desktop</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2795,7 +3019,7 @@ body[data-phase] #bar b{white-space:nowrap}
     <div class="bk-actions"><button id="bkHome"></button><button class="bk-gold" id="bkRetry"></button></div>
   </div>
 </dialog>
-<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog>
+<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog><dialog id="musterHall"></dialog>
 </template>
 <template id="layout-zh">
 <main><noscript>请先下载本文件，再用 Edge 或 Chrome 打开，并允许 JavaScript 运行。</noscript><header><div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>模型争霸</h1></div><div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="en" title="切换到英文">EN</button><button id="bonds">信任</button><button id="album">结局相册</button><button id="skin">换小人</button><button id="help">？ 玩法</button><button id="pause">Ⅱ 暂停</button></div></header>
@@ -2834,7 +3058,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="desktop.html?v=4.2.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="desktop.html?v=4.3.0">电脑版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -3107,7 +3331,7 @@ body[data-phase] #bar b{white-space:nowrap}
     <div class="bk-actions"><button id="bkHome"></button><button class="bk-gold" id="bkRetry"></button></div>
   </div>
 </dialog>
-<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog>
+<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog><dialog id="musterHall"></dialog>
 </template>
 <img hidden id="asset0" src="assets/asset0.webp">
 <img hidden id="asset1" src="assets/asset1.webp">
@@ -4554,7 +4778,7 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(league.isOpen())return;if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(muster.isOpen())return;if(league.isOpen())return;if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -15311,6 +15535,1424 @@ const nightMarket=(()=>{
   return {open,link,animate,shortcut,pause,isOpen:()=>!!box.open}
 })()
 
+
+// Return positions in CSS pixels. The target squad always fits inside one
+// axis-aligned box, with space left for touch selection at phone widths.
+function paradeField(w,h,hero,stage,t){
+  if(w<160||h<100||!Number.isFinite(w+h))return null
+  const r=Math.max(7,Math.min(23,w/18,h/12)),s=r*2.55
+  const pawns=[]
+  const place=(team,x,y,letter)=>{
+    const point={team,x:w/2+x*s,y:h/2+y*s,key:pawns.length,letter}
+    pawns.push(point)
+  }
+  const other=(a)=>(hero+a)%4
+  const x=Math.cos(t*.88)*.50,y=Math.sin(t*.76)*.39
+  if(stage===0){
+    for(const a of [-.5,.5])for(const b of [-.5,.5])place(hero,a-.9,b)
+    for(let j=-1;j<=1;j++)place(other(j+2),1.22+.12*j,j)
+  }else if(stage===1){
+    for(let j=-1;j<=1;j++)for(const a of [-.5,.5])place(hero,.75+a,j)
+    for(let j=-1;j<=1;j++)place(other(j+2),-.92,j)
+    place(other(1),-.1,1.93)
+    place(other(3),1.54,-1.93)
+  }else{
+    for(const j of [-1,0,1])place(hero,j+x,.83+y)
+    for(const j of [-.5,.5])place(hero,j+x,-.10+y)
+    for(const a of [-1,1]){
+      place(other(a+2),a*(2.35+.12*Math.cos(t)),.72-.25*a)
+      place(other(2),a*1.42-x*.35,-1.51-y*.48)
+    }
+    place(other(1),x,-1.36)
+  }
+  const friends=pawns.filter(p=>p.team===hero)
+  const low=(prop)=>Math.min(...friends.map(p=>p[prop]))
+  const high=(prop)=>Math.max(...friends.map(p=>p[prop]))
+  return {w,h,r,pawns,friends,goal:[{x:low('x')-.78*r,y:low('y')-.78*r},{x:high('x')+.78*r,y:high('y')+.78*r}]}
+}
+function paradePick(field,a,b){
+  if(!a||!b||!field)return {ids:[],right:0,wrong:0,perfect:false}
+  const lowX=Math.min(a.x,b.x),lowY=Math.min(a.y,b.y)
+  const highX=Math.max(a.x,b.x),highY=Math.max(a.y,b.y)
+  const inside=field.pawns.filter(p=>p.x>=lowX&&p.x<=highX&&p.y>=lowY&&p.y<=highY)
+  const right=inside.filter(p=>field.friends.includes(p)).length
+  const wrong=inside.length-right
+  return {ids:inside.map(p=>p.key),right,wrong,perfect:right===field.friends.length&&!wrong}
+}
+function paradeSession(){
+  let held=null,corner=null,focus=null,result=null,stage=0,attempts=0
+  const pos=()=>({a:held?.from||corner,b:held?.point||focus,stage,attempts,result,armed:!!corner,drag:!!held})
+  function cancel(){
+    held=null;corner=null;focus=null
+    if(!result?.perfect)result=null
+  }
+  function down(id,p){
+    if(result?.perfect)return
+    if(held&&held.id!==id){cancel();return}
+    held={id,from:corner||p,start:p,point:p};focus=p;result=null
+  }
+  function move(id,p){
+    if(held&&id===held.id)held.point=p
+    if(!held&&corner)focus=p
+  }
+  function up(id,p,field){
+    if(!held||id!==held.id)return
+    if(!corner&&Math.hypot(p.x-held.start.x,p.y-held.start.y)<7){
+      corner=held.start;focus=corner;held=null;return
+    }
+    result=paradePick(field,held.from,p)
+    attempts++;held=corner=focus=null
+    return result
+  }
+  function advance(){
+    if(!result?.perfect)return false
+    if(stage===2){attempts=0;stage=0}
+    else stage++
+    held=corner=focus=result=null
+    return true
+  }
+  return {down,move,up,pos,advance,cancel}
+}
+// Everyone sees the same eight orders on a given day in UTC+8.
+// Scores are a personal practice record, with no network or account.
+function musterDay(now){
+  return new Date(now+8*3600000).toISOString().slice(0,10)
+}
+function eightOrders(day,store){
+  const key='ModelWars.MusterDaily.v1'
+  const date=Number(day.replaceAll('-',''))
+  let seed=(date^874362)>>>0
+  function rand(n){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0
+    return Math.floor(seed/4294967296*n)
+  }
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){
+      const other=rand(i+1),n=a[other];a[other]=a[i];a[i]=n
+    }
+    return a
+  }
+  let order=shuffle([0,1,2,3]),second=shuffle([0,1,2,3])
+  if(second[0]===order[3])second.push(second.shift())
+  order=order.concat(second)
+  const sizes=shuffle([[2,2],[3,1],[2,3],[1,3]]).concat(shuffle([[3,2],[4,2],[3,3],[4,1]]))
+  const levels=order.map((team,j)=>{
+    const [w,h]=sizes[j],cols=6,rows=4,x=rand(cols-w+1),y=rand(rows-h+1)
+    const pieces=[]
+    for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+      const inside=row>=y&&row<y+h&&col>=x&&col<x+w
+      if(!inside&&rand(7)<(j<3?4:1))continue
+      const kind=inside?team:(team+1+rand(3))%4
+      const jitter=(j+1)/88
+      pieces.push({team:kind,dx:col-2.5+(rand(7)-3)*jitter*.42,dy:row-1.5+(rand(7)-3)*jitter*.42})
+    }
+    return {team,pieces,total:w*h}
+  })
+  let points=0,hits=0,streak=0,longest=0,best=0,portable=true,index=0,help=false,result=null
+  const read=()=>{
+    try{
+      const previous=JSON.parse(store().getItem(key)||'null')
+      if(previous?.day===day&&Number.isInteger(previous.best)&&previous.best>=0&&previous.best<=1000){
+        best=Math.max(best,previous.best)
+      }
+      return previous?.day
+    }catch{portable=false}
+  }
+  read()
+  const status=()=>({day,points,hits,streak,longest,best,portable,index,help,result,
+    level:levels[index],finished:index===7&&!!result})
+  function assist(){if(!result)help=true}
+  function settle(pick){
+    if(result)return result
+    const count=levels[index].total
+    const good=Math.min(pick.right,count),wrong=pick.wrong
+    const clean=good===count&&!wrong
+    const score=Math.max(0,Math.floor(100*(good-wrong)/count))+(clean&&!help?25:0)
+    if(clean)hits++
+    streak=clean?streak+1:0;longest=Math.max(longest,streak)
+    points+=score
+    result={score,missing:count-good,wrong,clean}
+    if(index===7){
+      const newer=read()
+      best=Math.max(best,points)
+      if(newer&&newer>day)portable=false
+      if(portable)try{store().setItem(key,JSON.stringify({day,best}))}catch{portable=false}
+    }
+    return result
+  }
+  function next(){
+    if(!result||index===7)return false
+    index++;help=false;result=null
+    return true
+  }
+  return {status,assist,settle,next}
+}
+function eightOrderField(w,h,level){
+  if(w<160||h<100||!Number.isFinite(w+h))return null
+  const r=Math.min(w/16.8,h/11.6,24)
+  const pawns=level.pieces.map((p,i)=>({team:p.team,key:i,x:w*.5+p.dx*r*2.64,y:h*.5+p.dy*r*2.64}))
+  const friends=pawns.filter(p=>p.team===level.team)
+  const a={x:Math.min(...friends.map(p=>p.x))-r,y:Math.min(...friends.map(p=>p.y))-r}
+  const b={x:Math.max(...friends.map(p=>p.x))+r,y:Math.max(...friends.map(p=>p.y))+r}
+  return {w,h,r,pawns,friends,goal:[a,b],challenge:true}
+}
+function drawMusterPawn(g,x,y,r,i,t,marked){
+  g.save();g.translate(x,y);g.scale(r/16,r/16)
+  g.lineJoin=g.lineCap='round'
+  const A='#211b36',B=['#358de0','#fff7ed','#e64950','#9e64e8'][i]
+  const C=['#8deeff','#66d5db','#ffcb64','#ffc1ef'][i]
+  const D=['#174484','#7699ba','#8d263d','#593499'][i]
+  function O(x,y,u,v,f,e){
+    g.beginPath();g.ellipse(x,y,u,v,0,0,7)
+    g.fillStyle=f;g.fill()
+    if(e){g.strokeStyle=e;g.lineWidth=1.5;g.stroke()}
+  }
+  function P(f,...v){
+    g.beginPath();g.moveTo(v[0],v[1])
+    for(let j=2;j<v.length;j+=2)g.lineTo(v[j],v[j+1])
+    g.closePath();g.fillStyle=f;g.fill()
+    g.strokeStyle=A;g.lineWidth=1.4;g.stroke()
+  }
+  function L(f,w,...v){
+    g.beginPath();g.moveTo(v[0],v[1])
+    for(let j=2;j<v.length;j+=2)g.lineTo(v[j],v[j+1])
+    g.strokeStyle=f;g.lineWidth=w;g.stroke()
+  }
+  O(0,13,10,2.5,'#10122c55')
+  for(const s of [-1,1])O(4*s,11,3.3,2.8,D,A)
+  g.translate(0,.8*Math.sin(t*3+i))
+  P(B,-6,2,6,2,9,10,0,12,-9,10)
+  L(C,1.5,-6,8,0,10,6,8)
+  O(0,7,1.7,1.7,'#ffdf79',A)
+  O(0,-3,11.6,10,B,A)
+  if(!i){
+    P(B,-4,-11,-7,-17,0,-15,4,-11)
+    P(B,-9,-5,-15,-7,-14,-2,-10,0)
+    O(-5,-10,2.8,1.2,C)
+  }
+  for(const s of [-1,1]){
+    g.save();g.scale(s,1)
+    if(i===1){
+      P(C,4,-11,9,-17,9,-13,13,-14,10,-8,7,-7)
+      P(B,9,-3,15,-6,13,-1,9,1)
+    }
+    if(i===2){
+      P('#bf1638',0,-11,8,-16,10,-9,6,-7)
+      L(C,1.4,3,-11,7,-12)
+    }
+    if(i===3){
+      P(B,3,-10,10,-17,12,-6)
+      P(C,6,-10,9,-14,10,-8)
+    }
+    g.restore()
+  }
+  if(i===2)O(0,-11,2.6,2.4,C,A)
+  O(0,-1,9.4,7.2,'#ffe0c2',A)
+  P(B,-9,-5,-4,-9,6,-9,10,-4,4,-6,1,-3,-1,-6,-5,-3,-5,-6)
+  for(const s of [-1,1]){
+    O(s*6,1.7,1.9,1,'#fb9e99')
+    if((t+i*.7)%3.7<.13)L(A,1.5,s*4-1,-1,s*4+1,-1)
+    else{
+      O(s*4,-1,1.55,2.25,A)
+      O(s*4-.4,-2,.65,.8,'#fff')
+    }
+  }
+  L(A,1.15,-1.6,1.6,0,2.7,1.6,1.6)
+  if(marked){
+    P('#dffaff',10,3,12,-9,15,-13,16,-8,13,3)
+    L('#ffd174',2.5,8,2,15,4)
+  }
+  O(marked?11:9,marked?4:7,2.6,2.5,'#ffe0c2',A)
+  g.restore()
+}
+// Draw the yard once per resize. Small shapes and a dark oval shadow give the
+// troops a common ground plane without obscuring their selection marks.
+function musterYard(g,w,h,hue){
+  const r=Math.min(w/17,h/9)
+  const wash=g.createLinearGradient(0,0,w,h)
+  wash.addColorStop(0,'#344d46');wash.addColorStop(.52,'#406758');wash.addColorStop(1,'#314d46')
+  g.fillStyle=wash;g.fillRect(0,0,w,h)
+  const size=Math.max(14,r*1.15),tall=size*.75
+  for(let j=-1;j<h/tall+1;j++){
+    for(let m=-1;m<w/size+1;m++){
+      const x=m*size+(j%2)*size/2,y=j*tall
+      const q=Math.abs(Math.sin((m+31)*228.2+(j+1)*38.05))
+      g.fillStyle='rgba(206,195,148,'+(.04+.13*q)+')'
+      g.fillRect(x,y,size-.9,tall-.9)
+      g.fillStyle='#f9f1cc15';g.fillRect(x+.5,y+.4,size-1.5,1)
+    }
+  }
+  g.save()
+  g.strokeStyle='#d5cd9e64';g.lineWidth=1.2
+  g.strokeRect(7,7,w-14,h-14);g.strokeRect(10.5,10.5,w-21,h-21)
+  g.translate(w/2,h/2)
+  const stone=g.createRadialGradient(0,0,0,0,0,r*4.15)
+  stone.addColorStop(0,'#9fa17847');stone.addColorStop(1,'#98b79000')
+  g.fillStyle=stone;g.fillRect(-w/2,-h/2,w,h)
+  for(const p of [1.58,1.72,3.77,3.89]){
+    g.beginPath();g.arc(0,0,p*r,0,Math.PI*2);g.strokeStyle='#fdefaf29';g.stroke()
+  }
+  for(let i=0;i<16;i++){
+    g.rotate(Math.PI/8)
+    g.fillStyle='#ffecbb26';g.fillRect(-1,-r*3.75,2,r*(i%2===0?.65:.29))
+  }
+  g.restore()
+  for(const x of [10,w-10])for(const y of [10,h-10]){
+    g.save();g.translate(x,y);g.rotate(Math.PI/4)
+    for(const [s,c] of [[6,'#30261d'],[5,'#ffdc87'],[3,hue]]){
+      g.fillStyle=c;g.fillRect(-s,-s,2*s,2*s)
+    }
+    g.restore()
+  }
+}
+function paradePaint(g,scene,field,time,selected,from,to,guide,keyboard){
+  const {w,h,r,pawns,friends,goal}=field
+  g.drawImage(scene,0,0,w,h)
+  g.save()
+  const rect=(a,b)=>{
+    const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y)
+    const width=Math.abs(b.x-a.x),height=Math.abs(b.y-a.y)
+    g.fillRect(x,y,width,height);g.strokeRect(x,y,width,height)
+  }
+  if(guide){
+    g.strokeStyle='#ffe9a2';g.lineWidth=2;g.fillStyle='#ffda6533'
+    g.setLineDash([5,5]);rect(...goal);g.setLineDash([])
+  }
+  if(from&&to){
+    g.lineWidth=2;g.strokeStyle=selected.wrong?'#ffaf94':'#b3fbe7'
+    g.fillStyle=selected.wrong?'#af312d42':'#1adbbc44';rect(from,to)
+  }
+  for(const p of pawns){
+    const tag=selected.ids.includes(p.key),own=friends.includes(p),ring=own&&(!field.challenge||guide||tag)
+    g.beginPath();g.ellipse(p.x,p.y+.48*r,1.17*r,.68*r,0,0,Math.PI*2)
+    g.fillStyle=tag?own?'#4de7bdb0':'#f16e62ba':ring?'#ffdd614a':'#122d3073'
+    g.fill()
+    if(ring||tag){
+      g.lineWidth=Math.max(2.85,r*.275);g.strokeStyle='#142122ba';g.stroke()
+      g.lineWidth=Math.max(1.7,r*.16);g.strokeStyle=tag?own?'#aaffea':'#ffb09e':'#ffde68';g.stroke()
+    }
+    drawMusterPawn(g,p.x,p.y,r,p.team,time+p.key*.2,tag)
+  }
+  if(from){
+    g.strokeStyle='#142135';g.fillStyle='#fff4bc';g.lineWidth=2
+    g.beginPath();g.arc(from.x,from.y,4,0,Math.PI*2);g.fill();g.stroke()
+  }
+  if(keyboard){
+    const {x,y}=keyboard
+    g.strokeStyle='#f8f8ff';g.lineWidth=2
+    g.beginPath();g.moveTo(x-8,y);g.lineTo(x+8,y);g.moveTo(x,y-8);g.lineTo(x,y+8);g.stroke()
+  }
+  g.restore()
+}
+// Build a private scorecard from public game fields. No network image, account
+// name, chat history, device identifier or local save is included.
+function drawRealmPoster(g,labels,hero,detail,quote,teamNames){
+  const match=detail.match,daily=detail.daily,isCup=!!detail.rows&&!match
+  const rows=detail.rows,me=isCup?rows.find(r=>r.id===hero):null
+  const accents=['#81d1ff','#ecf7fa','#ffb391','#dcb0ff'],champ=accents[hero]
+  const gold='#ffd98b',ivory='#fff4d9',pale='#bccee0'
+  const font='system-ui,"Microsoft YaHei",sans-serif'
+  const display='Georgia,"Songti SC",serif'
+  function line(x,y,w,color,height=2){g.fillStyle=color;g.fillRect(x,y,w,height)}
+  function type(value,x,y,size,color=ivory,align='left',weight=600,face=font,cap=950){
+    g.font=weight+' '+size+'px '+face;g.textAlign=align;g.fillStyle=color;g.textBaseline='middle'
+    g.fillText(String(value),x,y,cap)
+  }
+  function diamond(x,y,r,color){
+    g.save();g.translate(x,y);g.rotate(Math.PI/4);line(-r,-r,2*r,color,2*r);g.restore()
+  }
+  function separator(y){
+    line(80,y,425,'#b18e57');line(575,y,425,'#b18e57')
+    for(let j=-1;j<=1;j++)diamond(540+18*j,y,j===0?7:3,gold)
+  }
+  function paragraph(msg,y,max,width=746){
+    g.font='500 30px '+font
+    const words=msg.includes(' ')?(msg.match(/\S+\s*/g)||[]):Array.from(msg)
+    const lines=[]
+    let current=''
+    for(const part of words){
+      if(current&&g.measureText(current+part).width>width){
+        lines.push(current.trim());current=''
+      }
+      current+=part
+    }
+    if(current)lines.push(current.trim())
+    const limit=Math.min(max,lines.length)
+    for(let j=0;j<limit;j++){
+      const s=j===limit-1?lines.slice(j).join(' '):lines[j]
+      type(s,240,y+42*(j-(limit-1)/2),30,'#dce6ed','left',500,font,width)
+    }
+  }
+  g.save()
+  const sky=g.createLinearGradient(0,0,0,1440)
+  sky.addColorStop(0,'#1a3647');sky.addColorStop(.4,'#132535');sky.addColorStop(1,'#091829')
+  line(0,0,1080,sky,1440)
+  const light=g.createRadialGradient(540,389,15,540,389,670)
+  light.addColorStop(0,champ+'3e');light.addColorStop(1,champ+'00')
+  line(0,0,1080,light,790)
+  g.save();g.translate(540,360)
+  for(let j=0;j<72;j++){
+    g.rotate(Math.PI/36)
+    line(-1,-245,2,'#d5b26544',j%3?14:28)
+  }
+  g.restore()
+  for(let i=0;i<65;i++){
+    const x=69+(i*331)%942,y=176+Math.round(Math.sin(i*1.33)**2*397)
+    diamond(x,y,1.7+i%3,i%3?'#ecdbab66':'#fff1caad')
+  }
+  for(let i=0;i<2;i++){
+    g.strokeStyle=i?'#bd955774':'#d2a561';g.lineWidth=i?1.6:3
+    const m=i?43:32;g.strokeRect(m,m,1080-2*m,1440-2*m)
+  }
+  for(const x of [38,1042])for(const y of [38,1402]){diamond(x,y,12,gold);diamond(x,y,7,'#4d3952')}
+  type(labels.title,78,103,64,ivory,'left',700,display,512)
+  type(match?match.words.title:isCup?labels.dispatch:daily?daily.daily:labels.record,1002,104,32,gold,'right',650,font,392)
+  if(match){
+    g.save();g.translate(278,164);g.scale(.582,.582)
+    paintCouncil(g,match.board,match.view,-1,false,null,0,true)
+    g.strokeStyle=gold;g.lineWidth=4;g.strokeRect(0,0,900,680);g.restore()
+    for(const side of [-1,1]){
+      drawWarFort(g,540+side*362,403,hero,champ,0)
+    }
+  }
+  else if(isCup&&typeof drawLeagueCup==='function')drawLeagueCup(g,540,351,340,.7,detail.tint||accents[me.rank===1?hero:rows[0].id])
+  else{
+    for(const i of [0,1,2,3])if(i!==hero){
+      const index=i>hero?i-1:i
+      drawMusterPawn(g,244+index*296,index===1?219:365,72,i,1.8,false)
+    }
+    drawMusterPawn(g,540,389,133,hero,1.3,true)
+  }
+  const result=match?(match.view.ended.won?match.words.victory:match.words.loss):isCup?(me.rank===1?labels.won:'#'+me.rank+' · '+me.score+' '+labels.sum):
+    daily?detail.points+' / 1000':(detail.attempts===3?labels.master:labels.retry)
+  type(teamNames[hero]+'  ·  '+result,540,602,53,champ,'center',700,display,910)
+  separator(669)
+  if(match){
+    const {view,words}=match
+    type(words.turns+'  '+view.turn+'/9',80,721,29,pale)
+    type(view.ended.throne?words.champ:words.byFavor,997,721,29,gold,'right')
+    const xs=[91,463,634,796,949]
+    const fields=[labels.heroes,words.land,words.men,words.throneLabel,words.scores]
+    fields.forEach((s,i)=>type(s,xs[i],784,25,pale,i===0?'left':'center',600,font,142))
+    for(const [j,row] of view.stats.entries()){
+      const y=847+j*65,victory=view.ended.winners.includes(row.id)
+      if(victory)line(77,y-29,926,gold+'21',58)
+      const values=[(victory?'♛  ':'')+teamNames[row.id],row.land,row.army,row.run,row.points]
+      values.forEach((value,i)=>type(value,xs[i],y,34,i===0?accents[row.id]:i===4?gold:ivory,i===0?'left':'center'))
+    }
+  }
+  else if(isCup){
+    type(labels.map+'  '+detail.seed,80,721,29,pale)
+    type(labels.first+'  '+me.firsts,1000,721,29,gold,'right')
+    const cols=[110,178,536,670,804,948]
+    const titles=['#',labels.heroes,...labels.rounds,labels.sum]
+    titles.forEach((s,i)=>type(s,cols[i],784,26,pale,i===1?'left':'center'))
+    rows.forEach((r,j)=>{
+      const y=847+j*65
+      if(r.id===hero)line(77,y-29,926,champ+'19',58)
+      const values=[r.rank,teamNames[r.id],...r.legs,r.score]
+      values.forEach((value,i)=>type(value,cols[i],y,34,i===1?accents[r.id]:i===5?gold:ivory,i===1?'left':'center'))
+    })
+  }else{
+    type(daily?detail.day:labels.practice,82,734,35,gold)
+    type(daily?daily.shift:labels.tries+'  '+detail.attempts,998,734,33,pale,'right')
+    const stats=daily?[daily.points,daily.correct,daily.streak]:labels.orders
+    stats.forEach((name,i)=>{
+      const y=834+95*i
+      line(78,y-38,924,'#a5bdd810',76);diamond(122,y,11,champ)
+      type(name,171,y,36,ivory);type(daily?[detail.points,detail.hits+' / 8',detail.longest][i]:labels.stamp+'  ✓',963,y,34,gold,'right')
+    })
+  }
+  separator(1114)
+  drawMusterPawn(g,149,1214,57,hero,.81,false)
+  paragraph(quote,1212,4)
+  line(81,1311,918,'#d9be9952')
+  type(labels.at+'   kevinyao0901.github.io/Pinned-Realms/',540,1356,30,gold,'center',600,font,905)
+  g.restore()
+}
+function seasonSouvenir(labels,hero,detail,quote,names){
+  const card=document.createElement('details')
+  card.className='realm-print'
+  const head=document.createElement('summary')
+  head.textContent=labels.action
+  card.append(head)
+  card.ontoggle=()=>{
+    if(!card.open||card.children.length>1)return
+    const caption=document.createElement('p')
+    try{
+      const canvas=document.createElement('canvas')
+      canvas.width=1080;canvas.height=1440
+      drawRealmPoster(canvas.getContext('2d'),labels,hero,detail,quote,names)
+      const src=canvas.toDataURL('image/png')
+      if(!src.startsWith('data:image/png'))throw Error('No encoder')
+      const picture=document.createElement('img'),download=document.createElement('a')
+      picture.src=src;picture.alt=labels.picture+' · '+names[hero]
+      download.textContent=labels.save
+      download.href=src;download.download='Model-Wars-'+names[hero]+'-'+(detail.match?'Council':detail.rows?'League':detail.daily?'Orders-'+detail.day:'Muster')+'.png'
+      caption.textContent=labels.notes;card.append(picture,download)
+    }catch{caption.textContent=labels.denied}
+    card.append(caption)
+    card.scrollIntoView?.({block:'nearest'})
+  }
+  return card
+}
+// All courts seal orders against the same starting board. Planning and undo
+// do not mutate troops, influence, the other courts or the turn counter.
+function warCouncil(hero,seed){
+  const ids=[0,1,2,3],rotate=(seed>>>0)%4
+  const home=i=>(i+rotate)%4
+  const links=[[4,7],[4,5],[5,6],[6,7],[0,1,8],[1,2,8],[2,3,8],[3,0,8],[4,5,6,7]]
+  let tiles=Array.from({length:9},(_,n)=>({n,owner:n<4?(n+4-rotate)%4:-1,army:n<4?12:n===8?4:2}))
+  let turn=1,reputation=ids.map(()=>0),run=ids.map(()=>0),spent=ids.map(()=>false),change=0
+  let draft=[],plans=[],powers=[],target=-1,armed=false,ended=null,notes=[]
+  const history=[]
+  const owned=i=>tiles.filter(p=>p.owner===i)
+  const rain=()=>turn===4||turn===7
+  const income=n=>n<4?2:n===8?0:1
+  const yieldOf=n=>n===8?3:1
+  function rank(){
+    const rows=ids.map(id=>{
+      const land=owned(id)
+      return {id,points:reputation[id],run:run[id],land:land.length,army:land.reduce((s,p)=>s+p.army,0)}
+    })
+    return rows.sort((a,b)=>b.points-a.points||b.land-a.land||b.army-a.army)
+  }
+  function bot(i){
+    const seats=owned(i),orders=[]
+    const reset=i===1&&!spent[i]&&tiles[home(i)].owner===i&&tiles[home(i)].army<6&&turn>=2
+    const extra=i===3&&!spent[i]&&seats.filter(p=>p.army>1).length>=3&&turn>=3
+    let choice=-1
+    if(i===2&&!spent[i]&&turn>=3){
+      const rivals=tiles.filter(p=>p.owner!==i&&p.owner>=0&&p.army>=4&&
+        links[p.n].some(n=>tiles[n].owner===i||n===8))
+      choice=rivals.sort((a,b)=>b.army-a.army||a.n-b.n)[0]?.n??-1
+    }
+    const active=reset||extra||choice>=0
+    if(active)powers.push({id:i,target:choice})
+    const relevant=seats.filter(p=>p.army>1||reset&&p.n===home(i))
+    const strength=p=>reset&&p.n===home(i)?12:p.army
+    for(const p of relevant.sort((a,b)=>strength(b)-strength(a)||a.n-b.n)){
+      if(orders.length>=(extra?3:2))break
+      if(p.n===8&&run[i]>0)continue
+      const all=strength(p)-1
+      const options=links[p.n].map(to=>{
+        const q=tiles[to],friendly=q.owner===i
+        const urgency=to===8?7+(q.owner>=0?run[q.owner]*6:0):0
+        const pressure=orders.filter(m=>m.to===to).reduce((s,m)=>s+m.count+2,0)
+        const tie=((seed+turn*71+p.n*97+to*31+i*47)>>>0)%23/19
+        const value=friendly?(to===8?10:links[to].includes(8)?2:-3):
+          (q.owner===-1?4:5)+urgency+Math.min(4,all+pressure-q.army)+tie
+        return {to,value}
+      }).sort((a,b)=>b.value-a.value)
+      const preferred=options[0]
+      if(preferred.value<0)continue
+      const goal=tiles[preferred.to]
+      const count=goal.owner===-1&&goal.n!==8&&turn>1?Math.min(all,goal.army+3):all
+      if(count>0)orders.push({id:i,from:p.n,to:goal.n,count})
+    }
+    plans.push(...orders)
+  }
+  function announce(){
+    plans=[];powers=[];draft=[];armed=false;target=-1
+    for(const id of ids)if(id!==hero)bot(id)
+  }
+  function available(){
+    if(ended||spent[hero]||hero===0)return false
+    if(hero===1)return tiles[home(hero)].owner===hero&&tiles[home(hero)].army<12
+    if(hero===2)return plans.some(m=>m.id!==hero)
+    return owned(hero).filter(q=>q.army>1).length>=3
+  }
+  function use(at=-1){
+    if(ended||!available())return false
+    if(hero===2&&!armed&&!plans.some(m=>m.from===at))return false
+    if(hero===1&&armed)draft=draft.filter(m=>m.from!==home(hero))
+    if(hero===3&&armed)draft=draft.slice(0,2)
+    armed=!armed
+    target=hero===2&&armed?at:-1
+    return true
+  }
+  function allPowers(){return armed?powers.concat([{id:hero,target}]):powers.slice()}
+  function locks(){return allPowers().filter(p=>p.id===2).map(p=>p.target)}
+  function startTroops(n){
+    return n===home(1)&&allPowers().some(p=>p.id===1)?12:tiles[n].army
+  }
+  const cap=()=>hero===3&&armed?3:2
+  const actions=()=>plans.concat(draft).filter(m=>!locks().includes(m.from))
+  function count(from,half){
+    const n=startTroops(from)
+    return Math.max(0,half?Math.floor(n/2):n-1)
+  }
+  function put(from,to,half=false){
+    if(ended||!Number.isInteger(from)||!Number.isInteger(to)||tiles[from]?.owner!==hero||
+      !links[from]?.includes(to)||locks().includes(from))return false
+    const n=count(from,half)
+    if(!n)return false
+    const fresh=draft.filter(m=>m.from!==from)
+    if(fresh.length>=cap())return false
+    draft=fresh.concat([{id:hero,from,to,count:n}])
+    return true
+  }
+  function undo(from){
+    if(ended)return
+    if(from==null)draft.pop()
+    else draft=draft.filter(m=>m.from!==from)
+  }
+  function battle(moves){
+    return tiles.map(p=>{
+      const out=moves.find(m=>m.from===p.n)
+      const defenders=startTroops(p.n)-(out?.count||0)
+      const sides=[{id:p.owner,army:defenders,arrivals:0,guard:p.owner>=0&&!out}]
+      for(const order of moves)if(order.to===p.n){
+        let side=sides.find(s=>s.id===order.id)
+        if(!side){side={id:order.id,army:0,arrivals:0,guard:false};sides.push(side)}
+        side.army+=order.count;side.arrivals++
+      }
+      for(const side of sides)side.power=side.army+(side.guard?1:0)+(side.arrivals>1?2:0)
+      sides.sort((a,b)=>b.power-a.power)
+      const win=sides[0],second=sides[1]
+      let owner=win.id,army=win.army
+      if(second){
+        if(win.power===second.power){owner=p.owner;army=1}
+        else army=Math.max(1,Math.min(army,win.power-second.power))
+      }
+      return {n:p.n,owner,army,before:p.owner,clash:!!second,pincer:sides.some(s=>s.arrivals>1)}
+    })
+  }
+  function preview(){
+    const after=battle(actions())
+    const next=rank()
+    for(const r of next){
+      r.gain=after.reduce((s,t)=>s+(t.owner===r.id?yieldOf(t.n):0),0)
+      r.keep=after[8].owner===r.id?r.run+1:0
+    }
+    return {after,next}
+  }
+  function commit(){
+    if(ended)return false
+    const {after,next}=preview()
+    history.push({
+      turn,notes,tiles,change,target,armed,draft:draft.slice(),
+      reputation:reputation.slice(),run:run.slice(),spent:spent.slice()
+    })
+    notes=after.filter(p=>p.owner!==p.before||p.pincer||p.clash)
+    for(const p of allPowers())spent[p.id]=true
+    tiles=after.map(({n,owner,army})=>({n,owner,army}))
+    for(const r of next){run[r.id]=r.keep;reputation[r.id]+=r.gain}
+    const ruler=run.findIndex(n=>n>=3)
+    const board=rank(),live=board.filter(r=>r.land>0)
+    if(ruler>=0||turn>=9||live.length===1||!owned(hero).length){
+      const top=live[0],winners=ruler>=0?[ruler]:live.filter(r=>r.points===top.points&&r.land===top.land&&r.army===top.army).map(r=>r.id)
+      ended={winners,throne:ruler>=0,won:winners.includes(hero),board}
+      draft=[];plans=[];powers=[];target=-1;armed=false
+      return true
+    }
+    turn++
+    for(const p of tiles)if(p.owner>=0){
+      const n=income(p.n)
+      p.army+=n
+      if(p.owner===0){
+        change+=n
+        if(change>=10){p.army++;change-=10}
+      }
+    }
+    announce();return true
+  }
+  // Replay the same public orders and same passive recruitment remainder.
+  // Tiles are replaced at resolution, never mutated by a planning action.
+  function rewind(){
+    const old=history.pop()
+    if(!old)return false
+    turn=old.turn;notes=old.notes;tiles=old.tiles;change=old.change
+    reputation=old.reputation;run=old.run;spent=old.spent
+    ended=null;announce()
+    armed=old.armed;target=old.target;draft=old.draft
+    return true
+  }
+  function view(){
+    return {tiles,hero,turn,links,rewind:history.length,spent:spent.slice(),armed,cap:cap(),draft:draft.slice(),actions:actions(),
+      powers:allPowers(),locks:locks(),can:available(),stats:rank(),ended,notes,rain:rain(),home:home(hero),
+      troops:tiles.map(t=>startTroops(t.n)),threats:plans.slice(),seed}
+  }
+  announce()
+  return {view,put,undo,use,commit,preview,count,rewind}
+}
+function drawWarFort(g,x,y,i,tint,t){
+  g.save();g.translate(x,y);g.lineJoin=g.lineCap='round'
+  const ink='#192038',brass='#ffc65a',light='#fff2b2'
+  const shade=['#174882','#7391ac','#90273c','#49317d'][i]
+  const wall=['#afebff','#fff9eb','#ffd9a1','#d3bdff'][i]
+  function poly(f,...a){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let j=2;j<a.length;j+=2)g.lineTo(a[j],a[j+1])
+    g.closePath();g.fillStyle=f;g.fill()
+    g.strokeStyle=ink;g.lineWidth=3;g.stroke()
+  }
+  function oval(x,y,r,h,f,e=ink){
+    g.beginPath();g.ellipse(x,y,r,h,0,0,7)
+    g.fillStyle=f;g.fill();g.strokeStyle=e;g.lineWidth=2.5;g.stroke()
+  }
+  function line(f,w,...a){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let j=2;j<a.length;j+=2)g.lineTo(a[j],a[j+1])
+    g.strokeStyle=f;g.lineWidth=w;g.stroke()
+  }
+  oval(0,2,53,10,'#10172d77','#10172d44')
+  poly(shade,-47,-14,36,-17,48,-9,46,3,27,10,-35,8,-47,2)
+  poly(wall,-47,-14,28,-22,48,-10,29,-2,-33,-3)
+  for(const s of [-1,1]){
+    g.save();g.scale(s,1)
+    poly(shade,23,-4,25,-33,43,-32,47,-4)
+    poly(wall,24,-5,25,-31,37,-31,37,-4)
+    poly(tint,19,-30,32,-45,48,-30)
+    line(ink,4,30,-21,30,-14);g.restore()
+  }
+  poly(shade,-25,-4,-22,-43,18,-46,27,-38,27,-3)
+  poly(wall,-24,-4,-22,-41,17,-41,19,-4)
+  if(i===0){
+    poly(tint,-32,-38,-19,-50,16,-50,31,-38)
+    line(brass,3,-25,-39,25,-39)
+    poly(tint,-3,-49,-7,-58,-22,-65,-9,-66,0,-60,12,-68,23,-66,8,-57,5,-49)
+    line('#75eaff',3,-43,1,-33,4,-23,1)
+  }else if(i===1){
+    poly(tint,-21,-39,-12,-57,0,-70,13,-55,22,-39)
+    for(const s of [-1,1]){
+      g.save();g.scale(s,1)
+      poly(light,8,-44,23,-64,22,-53,32,-57,22,-41);g.restore()
+    }
+    oval(0,-44,6,7,'#58dbe8')
+  }else if(i===2){
+    poly(tint,-32,-38,0,-62,32,-38)
+    line(brass,3,-22,-40,0,-56,22,-40)
+    oval(0,-44,6,6,light);line(ink,2,0,-48,0,-44,4,-42)
+    line(brass,3,0,-61,0,-70)
+    poly(tint,1,-69,18,-66+2*Math.sin(t*3),1,-61)
+  }else{
+    oval(0,-41,23,20,tint)
+    line(brass,4,-24,-39,24,-39)
+    poly(tint,-21,-48,-23,-65,-9,-56,8,-56,22,-65,21,-47)
+    line(ink,10,4,-45,29,-61);line(brass,5,4,-45,29,-61);oval(29,-61,5,6,light)
+  }
+  for(const s of [-1,1])line(tint,5,s*15,-31,s*15,-19)
+  poly(ink,-10,5,-10,-12,-6,-19,5,-19,10,-12,10,5)
+  poly(brass,-6,4,-6,-11,0,-15,6,-11,6,4);line(shade,2,0,-13,0,3)
+  g.restore()
+}
+// A small carved strategy board. Roads, trees and river scenery are cached.
+// Everything moving or informative is painted separately above the map.
+function makeCouncilBoard(seed,density=1.5){
+  const sites=[[148,128],[752,128],[752,552],[148,552],
+    [450,128],[752,340],[450,552],[148,340],[450,340]]
+  const river=y=>450+26*Math.sin((y-128)*Math.PI/212)
+  const wet=(x,y)=>Math.abs(x-river(y))<67
+  const life=makeRiverScene(seed,680,river,wet,[128,340,552],67)
+  // Keep both families clear of the central order arrows and bridge sites.
+  // V4.1 interpolates 33 cross-sections per pool, from y - 16 to y + 16.
+  life.birds=[234,446].map(y=>{
+    const offset=y===234?29:-29
+    const track=Array.from({length:33},(_,j)=>({x:river(y+j-16)+offset,r:31}))
+    return {x:track[16].x,y,track,spin:y/50,pair:false}
+  })
+  const board=document.createElement('canvas');board.width=Math.round(900*density);board.height=Math.round(680*density)
+  const g=board.getContext('2d')
+  g.scale(density,density)
+  let z=(seed>>>0)||97
+  const random=()=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return z/4294967296}
+  function oval(x,y,w,h,style){
+    g.fillStyle=style;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()
+  }
+  function stroke(a,b,color,w){
+    g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()
+  }
+  function canopy(x,y,r){
+    oval(x+3,y+2,r*1.16,r*.58,'#162e2d77')
+    stroke([x,y],[x,y-r*1.4],'#493b25',r*.42)
+    if(random()>.45){
+      const k=random()>.82
+      for(let i=0;i<3;i++){
+        const v=y-r*(.65+i*.68)
+        oval(x,v,r*(1-i*.15),r*.75,['#193d32',k?'#845221':'#2d5637',k?'#d79634':'#577333'][i])
+      }
+      oval(x-r*.16,y-r*2.15,r*.42,r*.37,k?'#f4cf65':'#92a753')
+    }else{
+      for(let i=0;i<3;i++){
+        const v=y-r*(.22+.66*i)
+        g.fillStyle=['#153b33','#255b3e','#5c8b50'][i];g.beginPath();g.moveTo(x,v-r*1.7)
+        g.lineTo(x+r*(1-i*.17),v);g.lineTo(x-r*(1-i*.17),v);g.closePath();g.fill()
+      }
+    }
+  }
+  const meadow=g.createLinearGradient(0,0,650,730)
+  meadow.addColorStop(0,'#687c3d');meadow.addColorStop(.48,'#9a9951');meadow.addColorStop(1,'#426847')
+  g.fillStyle=meadow;g.fillRect(0,0,900,680)
+  for(let i=0;i<1400;i++)oval(random()*900,random()*680,8+random()*72,6+random()*31,
+    ['#304f3412','#e9ca6611','#8aa75214','#4b784819'][i%4])
+  for(let i=0;i<3600;i++)oval(random()*900,random()*680,2+random()*3,1,random()<.4?'#dce57351':'#2d4b3045')
+  const woods=[]
+  for(let i=0;i<900;i++){
+    const x=random()*900,y=random()*712,r=random()*11+8
+    const away=Math.min(...sites.map(([a,b])=>Math.hypot(a-x,b-y)))
+    const middle=Math.min(Math.abs(y-128),Math.abs(y-340),Math.abs(y-552))
+    if(away<101||Math.abs(x-river(y))<103||Math.abs(x-148)<49||Math.abs(x-752)<49)continue
+    if(middle<46&&x>100&&x<800)continue
+    if(x>70&&x<830&&y>63&&y<637&&random()>.29)continue
+    woods.push([x,y,r])
+  }
+  woods.sort((a,b)=>a[1]-b[1]).forEach(v=>canopy(...v))
+  for(const [width,color] of [[171,'#283f3390'],[163,'#94724f'],[155,'#d6bd76'],[145,'#b0ce94'],[138,'#69b9ac'],[124,'#308996'],[105,'#1d6d7e']]){
+    g.beginPath()
+    for(let y=-10;y<710;y+=4)g.lineTo(river(y),y)
+    g.strokeStyle=color;g.lineWidth=width;g.stroke()
+  }
+  g.lineCap='round'
+  for(const [a,b] of [[0,1],[2,3],[5,7],[3,0],[1,2]]){
+    for(const [width,color] of [[32,'#57472f66'],[24,'#b39360'],[17,'#dac381']])stroke(sites[a],sites[b],color,width)
+    g.setLineDash([7,11]);stroke(sites[a],sites[b],'#987747aa',4);g.setLineDash([])
+  }
+  for(const y of [128,340,552]){
+    for(const d of [21,-21])stroke([344,y+d],[556,y+d],'#45301d',13)
+    for(let j=-10;j<=10;j++){
+      const x=450+j*10
+      stroke([x,y-20],[x,y+20],j%2?'#9a6841':'#b08152',9)
+      stroke([x-3,y-18],[x-3,y+18],'#ecc984aa',1.8)
+    }
+    for(const d of [19,-19]){
+      stroke([342,y+d],[558,y+d],'#745039',7)
+      stroke([342,y+d-2],[558,y+d-2],'#edc36f',3)
+    }
+    for(const x of [344,556])for(const d of [-22,22]){oval(x,y+d,8,8,'#403120');oval(x,y+d-3,5.8,5.8,'#e3ba76')}
+  }
+  const fade=g.createRadialGradient(450,320,206,450,320,578)
+  fade.addColorStop(0,'#08192100');fade.addColorStop(1,'#071a2799')
+  g.fillStyle=fade;g.fillRect(0,0,900,680)
+  return {sites,river,life,board}
+}
+function paintCouncil(g,map,view,focus,bind,peek,time,still,cursor=-1){
+  const clock=still?1:time,colors=['#6ecaff','#fffdf1','#ff8072','#d7a0ff']
+  const ink='#0a1624',gold='#ffda78',sites=map.sites
+  g.save();g.lineCap=g.lineJoin='round'
+  g.drawImage(map.board,0,0,900,680)
+  drawRiverScene(g,map.life,{k:1,x:0,y:0,w:900,h:680},clock,view.rain,still)
+  function line(x,y,a,b,w,color){
+    g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()
+  }
+  function rect(x,y,w,h,fill,stroke,r=12){
+    g.beginPath()
+    if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)
+    g.fillStyle=fill;g.fill()
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=3;g.stroke()}
+  }
+  function text(str,x,y,size,fill,w=110){
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=fill
+    g.font='800 '+size+'px system-ui,sans-serif';g.fillText(String(str),x,y,w)
+  }
+  function arc(x,y,r,color,w){
+    g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.strokeStyle=color;g.lineWidth=w;g.stroke()
+  }
+  if(view.rain){
+    g.fillStyle='#0b286544';g.fillRect(0,0,900,680)
+    for(let i=0;i<92;i++){
+      const x=((13+i*497-clock*52)%930+930)%930,y=(37+i*287+clock*315)%690
+      line(x,y,x-4,y+14,1.9,'#edf8fa6d')
+    }
+  }
+  if(!peek)for(const m of view.actions){
+    const [x,y]=sites[m.from],[u,v]=sites[m.to],color=colors[m.id]
+    const both=view.actions.some(a=>a.from===m.to&&a.to===m.from)
+    const length=Math.hypot(u-x,v-y)
+    const cut=u===x?59:77
+    g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));g.translate(0,both?25:0)
+    const pos=length/2
+    line(cut,0,length-cut,0,16,ink);line(cut,0,length-cut,0,9,color)
+    const tip=length-cut
+    for(const [w,f] of [[17,ink],[9,color]]){
+      line(tip-14,-13,tip,0,w,f);line(tip-14,13,tip,0,w,f)
+    }
+    g.translate(pos-5,0);g.rotate(-Math.atan2(v-y,u-x))
+    rect(-24,-18,48,36,ink,m.id===view.hero?gold:color)
+    text(m.count,0,0,27,color,42);g.restore()
+  }
+  for(const p of (peek?peek.after:view.tiles)){
+    const n=p.n,[x,y]=sites[n],tint=colors[p.owner]||'#ebce99'
+    const known=!peek&&view.locks.includes(n),candidate=bind?view.threats.some(m=>m.from===n):
+      focus>=0&&view.links[focus].includes(n)
+    g.save();g.translate(x,y)
+    if(candidate||focus===n||n===cursor){
+      const ring=focus===n?'#a5fce6':candidate?gold:'#fff'
+      arc(0,0,69,ink,9);arc(0,0,69,ring,5)
+    }
+    g.fillStyle='#0b1b26c7';g.beginPath();g.ellipse(0,7,65,26,0,0,Math.PI*2);g.fill()
+    if(n<4&&p.owner>=0)drawWarFort(g,-12,2,p.owner,tint,clock)
+    else if(n===8){
+      g.fillStyle=gold;g.strokeStyle=ink;g.lineWidth=5;g.beginPath()
+      for(const [x,y] of [[-46,-50],[-23,-31],[-7,-61],[12,-31],[34,-52],[26,-8],[-39,-8]])g.lineTo(x,y)
+      g.closePath();g.fill();g.stroke()
+      line(-38,-5,24,-5,7,ink);line(-36,-5,22,-5,3,colors[p.owner]||gold)
+      const held=(peek?peek.next.find(s=>s.id===p.owner)?.keep:view.stats.find(s=>s.id===p.owner)?.run)||0
+      for(let j=0;j<3;j++){g.fillStyle=held>j?'#0f7864':'#71532d';g.fillRect(-24+j*14,-25,9,9)}
+    }else{
+      rect(-43,-32,57,36,'#8c5d3b',ink,4)
+      for(let j=0;j<3;j++)line(-36+20*j,-30,-36+20*j,0,5,'#c18f54')
+      line(-18,-4,-18,-62,8,ink);line(-18,-4,-18,-62,3,gold)
+      rect(-17,-59,49,23,tint,ink,5)
+    }
+    if(p.owner>=0)drawMusterPawn(g,37,-20,25,p.owner,clock+n*.25,focus===n)
+    const own=p.owner===view.hero
+    const src=peek?peek.after[n]:null
+    const label=src?src.army:view.troops[n],color=src?colors[src.owner]||'#ebce99':tint
+    rect(-47,9,94,42,known?'#543553':ink,color,15)
+    // A diamond, star, disc and triangle repeat in the tally above.
+    // Color is not required to identify an occupier on a small display.
+    if(p.owner>=0){
+      g.save();g.translate(-29,30);g.fillStyle=color;g.beginPath()
+      if(p.owner===0){g.moveTo(0,-12);g.lineTo(10,0);g.lineTo(0,12);g.lineTo(-10,0)}
+      if(p.owner===1){
+        for(let j=0;j<8;j++){
+          const a=j*Math.PI*.25,r=j%2?5:13
+          g.lineTo(Math.cos(a)*r,Math.sin(a)*r)
+        }
+      }
+      if(p.owner===2)g.arc(0,0,9,0,Math.PI*2)
+      if(p.owner===3){g.moveTo(0,-11);g.lineTo(11,9);g.lineTo(-11,9)}
+      g.closePath();g.fill();g.restore()
+    }
+    text((known?'×':'')+label,p.owner>=0?10:0,29,32,color,p.owner>=0?61:82)
+    if(own){
+      g.fillStyle=gold;g.beginPath();g.moveTo(-65,19);g.lineTo(-53,30);g.lineTo(-65,41);g.closePath();g.fill()
+    }
+    if(known)line(-48,-46,43,0,6,'#d3a4ff')
+    g.restore()
+  }
+  g.restore()
+}
+// A brief march is decorative. Resolution is synchronous and any subsequent
+// order, preview or rewind immediately clears the animation.
+function councilMarch(g,sites,previous,now,elapsed){
+  const colors=['#6ecaff','#fffdf1','#ff8072','#d7a0ff']
+  g.save()
+  if(elapsed<.57){
+    const u=Math.min(1,elapsed/.57)
+    for(const m of previous.actions){
+      const [x,y]=sites[m.from],[a,b]=sites[m.to]
+      const d=Math.hypot(a-x,b-y),vx=(a-x)/d,vy=(b-y)/d
+      const lanes=previous.actions.some(q=>m.to===q.from&&m.from===q.to)
+      const fighters=Math.min(3,Math.ceil(m.count/4))
+      for(let n=fighters-1;n>=0;n--){
+        const q=Math.max(0,Math.min(1,u*1.24-n*.114))
+        const step=q*q*(3-2*q)
+        const side=(lanes?26:0)+Math.sin(q*Math.PI)*8*(m.id%2?1:-1)
+        const s=40+step*(d-78)
+        const px=x+vx*s-vy*side,py=y+vy*s+vx*side
+        g.globalAlpha=Math.min(1,Math.max(0,Math.sin(q*Math.PI)*3))
+        g.fillStyle='#1e253977';g.beginPath();g.ellipse(px,py+13,17,6,0,0,Math.PI*2);g.fill()
+        drawMusterPawn(g,px,py-8*Math.abs(Math.sin(q*Math.PI*4)),21,m.id,1.2+q,true)
+      }
+    }
+  }else{
+    const q=Math.min(1,(elapsed-.57)/.53)
+    g.globalAlpha=(1-q)**1.4
+    for(const t of now.notes){
+      if(!t.clash)continue
+      const [x,y]=sites[t.n],tint=colors[t.owner]||'#ffe7bb'
+      g.strokeStyle=tint;g.lineWidth=6*(1-q)+1
+      g.beginPath();g.arc(x,y,32+q*48,0,Math.PI*2);g.stroke()
+      for(let j=0;j<11;j++){
+        const angle=j*2.4,fall=132*q*q-110*q
+        const px=x+Math.cos(angle)*(26+64*q),py=y+Math.sin(angle)*(23+44*q)+fall
+        g.save();g.translate(px,py);g.rotate(j+q*7);g.fillStyle=j%2?tint:'#ffe7b1'
+        g.fillRect(-4,-8,8,16);g.restore()
+      }
+    }
+  }
+  g.restore()
+}
+function councilApp(root,ui,hero,leave,seats,translate){
+  const words=ui.words,voices=ui.voices
+  const palette=['#79cfff','#fffdf4','#ff9586','#d7adff']
+  const node=(tag,cls='',s='')=>{
+    const el=document.createElement(tag);el.className=cls
+    if(s)el.textContent=s
+    return el
+  }
+  const btn=(s,act,cls='')=>{
+    const b=node('button',cls,s);b.type='button';b.onclick=act;return b
+  }
+  const row=node('div','war-heading'),top=node('h2','',words.title)
+  const deck=node('div','war-deck'),market=node('section','war-under')
+  let picture=null,board,game,origin=-1,half=false,binding=false,preview=false
+  let movement=null,frame=0,last=-999,active=true,dirty=true
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const turn=node('strong','war-stage'),weather=node('span')
+  const caption=node('div','war-cap')
+  const tally=node('div','war-tally'),quote=node('div','war-aside')
+  const controls=node('div','war-commands'),status=node('div','war-hint')
+  const bottom=node('div','war-last'),tip=node('small','war-skill')
+  const warning=node('div','war-warning')
+  const detail=node('details','war-report'),intro=node('details','war-report')
+  const map=node('div','war-plane'),pic=node('canvas','war-field')
+  const fields=[],g=pic.getContext('2d')
+  // A phone still gets a 900 px wide map, without two oversized backing stores.
+  const density=window.matchMedia?.('(max-width: 600px)')?.matches?1:1.5
+  pic.width=900*density;pic.height=680*density
+  let snapshot=null,forecast=null
+  pic.setAttribute('aria-hidden','true')
+  map.append(pic)
+  const names=words.names,site=n=>words.sites[n]
+  const count=btn('',()=>{half=!half;refresh()})
+  const undo=btn(words.undo,()=>{origin=-1;binding=preview=false;game.undo();refresh()})
+  const ability=btn(words.skillNames[hero],()=>{
+    origin=-1;preview=false
+    if(hero===2&&!game.view().armed)binding=!binding
+    else{binding=false;game.use()}
+    refresh()
+  })
+  const glimpse=btn(words.future,()=>{preview=!preview;origin=-1;binding=false;refresh()})
+  const resolve=btn('',()=>{
+    if(game.view().ended){begin(game.view().seed);return}
+    const previous=game.view()
+    if(!game.commit())return
+    origin=-1;preview=binding=false;refresh()
+    if(!reduced?.matches)movement={previous,start:null}
+  },'war-primary')
+  const rewind=btn('',()=>{
+    if(!game.rewind())return
+    origin=-1;binding=preview=false;refresh(words.before)
+    quote.textContent=names[hero]+' · '+words.retry[hero]
+  },'war-rewind')
+  const rotate=btn(words.again,()=>begin(game.view().seed+1))
+  const acted=(el,on)=>el.setAttribute('aria-pressed',String(on))
+  const starts=(i,m)=>m.owner===hero&&i>=0
+  function begin(seed,existing=null){
+    board=makeCouncilBoard(seed,density);game=existing||warCouncil(hero,seed);seats.set(hero,game)
+    origin=-1;preview=binding=half=false
+    refresh();detail.open=false;intro.open=false
+  }
+  function tap(n){
+    const s=game.view(),t=s.tiles[n]
+    if(s.ended)return
+    preview=false
+    if(binding){
+      if(!game.use(n)){refresh(words.direct);return}
+      binding=false;refresh();return
+    }
+    if(n===origin){origin=-1;refresh();return}
+    if(origin>=0&&s.links[origin].includes(n)){
+      if(!game.put(origin,n,half)){refresh(words.max);return}
+      origin=-1;refresh();return
+    }
+    if(!starts(n,t)){refresh(site(n)+' · '+(origin>=0?words.far:words.view));return}
+    if(s.locks.includes(n)){refresh(words.lock);return}
+    if(!game.count(n,half)){refresh(words.few);return}
+    if(s.draft.length===s.cap&&!s.draft.some(m=>m.from===n)){
+      refresh(words.max);return
+    }
+    origin=n;refresh()
+  }
+  for(let i=0;i<9;i++){
+    const button=btn('',()=>tap(i),'war-site')
+    fields.push(button);map.append(button)
+  }
+  const nav=node('div','war-nav')
+  nav.append(btn(words.tutorial,leave))
+  if(translate)nav.append(btn(words.lang,translate))
+  row.append(top,nav)
+  caption.append(turn,weather)
+  bottom.append(glimpse,resolve,rotate)
+  controls.append(count,undo,ability)
+  intro.append(node('summary','',words.guide),...[words.hint,words.help,words.rules,words.win,words.revisit,words.store].map(s=>node('p','',s)))
+  deck.append(caption,tally,map)
+  status.setAttribute('role','status')
+  market.append(warning,status,controls,tip,bottom,quote,rewind,detail,intro)
+  root.append(row,deck,market)
+  function refresh(message=''){
+    dirty=true;movement=null
+    const s=game.view(),out=s.ended,p=out?null:game.preview()
+    snapshot=s;forecast=preview?p:null
+    const speech=voices[hero]
+    const first=s.stats.find(r=>r.id===hero)
+    const winner=out?out.winners.map(i=>names[i]).join(' / '):''
+    turn.textContent=out?(out.won?words.victory:words.loss):words.turn+' '+s.turn+'/9 · '+words.weather[Number(s.rain)]
+    weather.textContent=out?words.score+' '+first.points:words.order+' '+s.draft.length+'/'+s.cap
+    tally.replaceChildren()
+    for(const id of [0,1,2,3]){
+      const r=s.stats.find(v=>v.id===id)
+      const gain=p?.next.find(v=>v.id===id)?.gain
+      const item=node('div',hero===id?'war-home':'')
+      const tag=node('b','',['◆','✦','●','▲'][id]+' '+names[id])
+      tag.style.color=palette[id]
+      item.append(tag,node('span','',String(r.points)+(out?'':' +'+gain)+(r.run?' ♛'+r.run:'')))
+      tally.append(item)
+    }
+    for(const tile of s.tiles){
+      const n=tile.n,[x,y]=board.sites[n],el=fields[n]
+      el.style.left=x/9+'%';el.style.top=y/6.8+'%'
+      const src=preview&&p?p.after[n]:tile
+      const desc=site(n)+' · '+(names[src.owner]||'–')+' ×'+(preview?src.army:s.troops[n])
+      el.title=desc;el.setAttribute('aria-label',desc);el.disabled=!!out
+      acted(el,origin===n)
+    }
+    const projected=p?.next.find(r=>r.keep>=3)
+    const current=s.stats.find(r=>r.run>0)
+    const nextRuler=p?.next.find(r=>r.keep>0)
+    const active=current&&nextRuler?.id===current.id
+    const pin=s.locks.find(n=>s.tiles[n].owner===hero)
+    const warnings=[]
+    if(projected)warnings.push(names[projected.id]+' · '+words.winNow)
+    else if(current&&!out)warnings.push(names[current.id]+' · '+words.crown+' '+current.run+'/3 · '+(active?current.run===2?words.near:(3-current.run)+' '+words.remain:words.clearNow))
+    if(pin!=null)warnings.push(site(pin)+' · '+words.pinned)
+    warning.hidden=!warnings.length||!!out
+    warning.textContent=warnings.join(' / ')
+    warning.dataset.kind=projected?.id===hero?'ok':projected?'risk':'watch'
+    const msg=preview?words.nextState+' · '+(nextRuler?words.crown+' '+names[nextRuler.id]+' '+nextRuler.keep+'/3':words.crown+' –'):
+      binding?words.direct:origin>=0?site(origin)+' ×'+game.count(origin,half)+' · '+words.pick:words.view
+    status.textContent=out?words.winner+' · '+winner+(out.throne?' · '+words.praise:''):message||msg
+    glimpse.textContent=preview?words.show:words.future
+    status.dataset.alert=preview?'1':'0'
+    count.textContent=words.split[Number(half)]
+    acted(count,half);acted(ability,binding||s.armed);acted(glimpse,preview)
+    undo.disabled=!s.draft.length
+    rewind.hidden=!s.rewind
+    rewind.textContent='↶  '+words.rewind.replace('{n}',s.rewind)
+    controls.hidden=tip.hidden=glimpse.hidden=!!out
+    ability.disabled=!s.can;rotate.hidden=!out
+    tip.textContent=s.spent[hero]?words.used:s.armed?words.activate:words.skills[hero]
+    resolve.textContent=out?words.rematch:words.next+' · '+s.turn
+    quote.style.setProperty('--war',palette[hero])
+    const events=s.notes.filter(t=>t.before!==t.owner).map(t=>site(t.n)+' → '+(names[t.owner]||'–'))
+    const line=out?speech[out.won?'win':'loss']:s.turn===1?speech.intro:s.turn===4?speech.rain:
+      events.length?events.join(' · '):words.crown+' · '+(names[s.tiles[8].owner]||'–')
+    const who=out||s.turn===1||s.turn===4?names[hero]:words.line
+    quote.textContent=who+' · '+line
+    if(picture){picture.remove();picture=null}
+    if(out&&ui.poster){
+      picture=seasonSouvenir(ui.poster,hero,{match:{board,view:s,words}},line,names)
+      market.append(picture)
+    }
+    detail.replaceChildren(node('summary','',out?words.result:words.line+' · '+words.order))
+    for(const id of [hero,...[0,1,2,3].filter(i=>i!==hero)]){
+      const r=s.stats.find(t=>t.id===id)
+      const orders=s.actions.filter(m=>m.id===id).map(m=>site(m.from)+' → '+site(m.to)+' ×'+m.count)
+      const activated=s.powers.find(m=>m.id===id)
+      const label=node('b','',names[id]+(id===hero?' · '+words.me:''))
+      label.style.color=palette[id]
+      const result=words.score+' '+r.points+' · '+words.remaining+' '+r.army
+      detail.append(label,node('p','',out?result:(activated?words.skillNames[id]+' · ':'')+(orders.join(' / ')||words.silent)))
+    }
+    if(p)for(const r of p.after)if(r.pincer)detail.append(node('p','',words.joint+' · '+site(r.n)))
+  }
+  function loop(time){
+    if(!active)return
+    frame=requestAnimationFrame(loop)
+    if(!dirty&&(document.hidden||reduced?.matches||time-last<(movement?31:93)))return
+    g.setTransform(density,0,0,density,0,0)
+    let scene=snapshot,elapsed=0
+    if(movement){
+      if(movement.start==null)movement.start=time
+      elapsed=(time-movement.start)/1000
+      if(elapsed>=1.1||reduced?.matches)movement=null
+      else if(elapsed<.57)scene=movement.previous
+    }
+    paintCouncil(g,board,scene,origin,binding,forecast,time*.001,!!reduced?.matches)
+    if(movement)councilMarch(g,board.sites,movement.previous,snapshot,elapsed)
+    last=time;dirty=false
+  }
+  const existing=seats.get(hero)
+  begin(existing?.view().seed??Math.floor(Date.now()/86400000)+13,existing)
+  frame=requestAnimationFrame(loop)
+  return ()=>{active=false;cancelAnimationFrame(frame)}
+}
+function musterApp(host,ui,voices,initial,opts={}){
+  const names=['DeepSeek','GPT','Claude','Gemini']
+  const tones=['#9edaff','#f4f7ff','#ff9887','#dab4ff']
+  const node=(tag,cls='',copy='')=>{
+    const el=document.createElement(tag);el.className=cls
+    if(copy)el.textContent=copy
+    return el
+  }
+  const button=(label,action,cls='')=>{
+    const el=node('button',cls,label)
+    el.type='button';el.onclick=action
+    return el
+  }
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const phone=window.matchMedia?.('(pointer: coarse)')
+  const board=node('section','yard')
+  const top=node('header'),heading=node('h2','',ui.title)
+  const options=node('div','yard-options')
+  const adviser=node('div','yard-advisers')
+  const ribbon=node('div','yard-order')
+  const step=node('strong'),score=node('span')
+  const field=node('canvas','yard-field')
+  const report=node('div','yard-report'),tools=node('div','yard-tools')
+  const foot=node('p','yard-foot')
+  const buffer=node('canvas'),background=node('canvas')
+  const g=field.getContext('2d')
+  buffer.width=buffer.height=224
+  const keep=opts.keep||{}
+  let state=keep.state||paradeSession(),hero=keep.hero??initial,guide=!!keep.guide,loupe=keep.loupe??opts.lens??true
+  let frame=0,stop=false,t=keep.t??0,last=0,w=0,h=0,pixel=1,keyboard=null,plan=null,changed=true
+  const change=()=>{changed=true}
+  const loupeButton=button('',()=>{loupe=!loupe;sync();change()})
+  const help=button(ui.assist,()=>{if(orders&&!judged()){orders.assist();guide=true}else guide=!guide;sync();change()})
+  const reset=button(ui.cancel,()=>{state.cancel();sync();change()})
+  const advance=button(ui.next,()=>{
+    if(orders){nextOrder();return}
+    if(!state.advance())return
+    guide=false;keyboard=null;t=0;sync();change();field.focus({preventScroll:true})
+  },'yard-next')
+  if(opts.language)options.append(button(ui.language,()=>opts.language({hero,state,orders,latest,guide,loupe,t,seats})))
+  if(opts.exit)options.append(button(ui.leave,opts.exit))
+  if(opts.home){
+    const home=node('a','',ui.home);home.href=opts.home
+    options.append(home)
+  }
+  adviser.setAttribute('aria-label',ui.who)
+  const portraits=names.map((name,i)=>{
+    const el=button('',()=>{
+      if(orders||i===hero)return
+      hero=i;t=0;keyboard=null;state=paradeSession();guide=false
+      sync();resize(true)
+    },'yard-hero')
+    const icon=node('canvas');icon.width=icon.height=90
+    icon.setAttribute('aria-hidden','true')
+    drawMusterPawn(icon.getContext('2d'),45,47,37,i,1.25,false)
+    el.append(icon,node('span','',name))
+    el.style.setProperty('--tone',tones[i]);el.title=ui.menu
+    adviser.append(el)
+    return el
+  })
+  top.append(heading,options)
+  ribbon.append(step,score)
+  field.tabIndex=0;field.setAttribute('aria-label',ui.paint+' '+ui.keys)
+  report.setAttribute('role','status')
+  const how=node('p','yard-how',ui.taps)
+  tools.append(help,reset,loupeButton,advance)
+  board.append(top,adviser,how,ribbon,field,report,tools,foot)
+  host.replaceChildren(board)
+  // The optional short challenge shares the normal box, loupe and keyboard.
+  const daily=ui.daily
+  let orders=keep.orders||null,latest=keep.latest||null
+  const seats=keep.seats||new Map()
+  let stopGame=null
+  function council(){
+    if(stopGame)return
+    const table=node('section','war-room')
+    board.hidden=true;host.append(table)
+    stopGame=councilApp(table,ui.council,hero,()=>{
+      stopGame?.();stopGame=null;table.remove()
+      board.hidden=false;resize(true);battle.focus({preventScroll:true})
+      battle.scrollIntoView?.({block:'nearest'})
+    },seats,opts.language?()=>opts.language({hero,state,orders,latest,guide,loupe,t,seats,inWar:true}):null)
+    host.scrollTop=0;table.scrollIntoView?.({block:'start'})
+  }
+  const battle=button(ui.council.words.entry,council,'yard-wargame')
+  const dayRow=node('div','yard-day')
+  const startOrders=()=>{
+    orders=eightOrders(musterDay(Date.now()),()=>localStorage)
+    restartLeg()
+  }
+  const launch=button(daily.launch,startOrders,'yard-launch')
+  const leaveOrders=button(daily.drills,()=>{orders=null;restartLeg()},'yard-exit')
+  dayRow.append(launch,leaveOrders)
+  const shortcuts=node('div','yard-tour')
+  shortcuts.append(dayRow,battle)
+  board.replaceChildren(top,adviser,shortcuts,how,ribbon,field,report,tools,foot)
+  function restartLeg(){
+    latest=null;guide=false;t=0;keyboard=null;state=paradeSession()
+    if(souvenir){souvenir.remove();souvenir=null}
+    sync();paint();field.focus({preventScroll:true});field.scrollIntoView?.({block:"nearest"})
+  }
+  function nextOrder(){
+    if(orders.status().finished){startOrders();return}
+    if(orders.next())restartLeg()
+  }
+  function judged(){return !!orders?.status().result}
+  function daySync(){
+    const s=state.pos(),{index,level,day,result,points,hits,finished,portable,best,longest,help:used}=orders.status()
+    const target=names[level.team]
+    portraits.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===level.team)))
+    how.textContent=daily.how
+    step.textContent=finished?daily.shift:(index+1)+'/8 · '+target+' ×'+level.total
+    advance.hidden=!result
+    advance.textContent=finished?daily.again:daily.next
+    reset.hidden=!s.armed||!!result
+    help.hidden=!!result||s.armed||used
+    help.textContent=daily.help
+    help.setAttribute('aria-pressed',String(used))
+    loupeButton.hidden=!!result
+    loupeButton.textContent=ui.lens+' · '+(loupe?ui.on:ui.off)
+    loupeButton.setAttribute('aria-pressed',String(loupe))
+    let message=daily.only+' '+daily.desc[level.team]+' · '+target
+    if(used)message=daily.revealed
+    if(s.armed)message=ui.anchor
+    if(result){
+      message='+'+result.score+' · '+(result.clean?ui.success:
+        daily.lost+' '+result.missing+' · '+daily.extra+' '+result.wrong+' · '+daily.revise)
+    }
+    if(finished){
+      message=(points===1000?daily.solved[hero]+' ':'')+daily.correct+' '+hits+'/8 · '+daily.streak+' '+longest+' · '+daily.points+' '+points+'/1000'
+      if(!souvenir){
+        souvenir=seasonSouvenir(ui.poster,hero,{daily,day,hits,points,longest},points===1000?daily.solved[hero]:daily.closers[hero],names)
+        board.append(souvenir)
+      }
+    }
+    report.textContent=message
+    report.dataset.state=!result?'ready':result.clean?'yes':'retry'
+    foot.textContent=day+' · '+daily.points+' '+points+' / 1000'+(portable?' · '+daily.best+' '+best:' · '+daily.note)
+  }
+  let souvenir=null
+  function sync(){
+    launch.hidden=!!orders;leaveOrders.hidden=!orders
+    portraits.forEach(el=>el.disabled=!!orders)
+    if(orders){daySync();return}
+    how.textContent=ui.taps;help.textContent=ui.assist
+    const s=state.pos(),passed=!!s.result?.perfect,done=passed&&s.stage===2
+    portraits.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===hero)))
+    step.textContent=(s.stage+1)+'/3 · '+(done?ui.end:ui.steps[s.stage])
+    if(done&&!souvenir){
+      souvenir=seasonSouvenir(ui.poster,hero,{attempts:s.attempts},voices[hero].done,names)
+      board.append(souvenir)
+    }else if(!done&&souvenir){souvenir.remove();souvenir=null}
+    advance.hidden=!passed
+    advance.textContent=done?ui.again:ui.next
+    reset.hidden=!s.armed||passed
+    help.hidden=passed||s.armed
+    help.textContent=guide?ui.hide:ui.assist
+    help.setAttribute('aria-pressed',String(guide))
+    loupeButton.hidden=passed
+    loupeButton.textContent=ui.lens+' · '+(loupe?ui.on:ui.off)
+    loupeButton.setAttribute('aria-pressed',String(loupe))
+    let words=voices[hero].intro
+    if(done)words=voices[hero].done
+    else if(passed)words=ui.success
+    else if(s.result)words=s.result.wrong?voices[hero].hint:ui.wrong
+    else if(s.armed)words=ui.anchor
+    else if(guide)words=ui.hint
+    else if(s.stage>0)words=ui.tips[s.stage]
+    report.textContent=names[hero]+'  ·  '+words
+    report.dataset.state=passed?'yes':s.result?'retry':'ready'
+    foot.textContent=done?ui.attemptSummary.replace('{n}',s.attempts):
+      (phone?.matches?ui.tips[s.stage]:ui.keys)
+  }
+  function resize(force=false){
+    const width=Math.round(field.clientWidth),height=Math.round(field.clientHeight)
+    const scale=Math.min(2,window.devicePixelRatio||1)
+    if(stopGame)return
+    if(!force&&w===width&&h===height&&pixel===scale)return
+    if(w||h)state.cancel()
+    keyboard=null;sync()
+    w=width;h=height;pixel=scale
+    field.width=background.width=Math.round(w*pixel)
+    field.height=background.height=Math.round(h*pixel)
+    const bg=background.getContext('2d')
+    bg.setTransform(pixel,0,0,pixel,0,0)
+    if(w&&h)musterYard(bg,w,h,tones[hero])
+    g.setTransform(pixel,0,0,pixel,0,0)
+    change();paint()
+  }
+  function paint(){
+    const s=state.pos()
+    plan=orders?eightOrderField(w,h,orders.status().level):paradeField(w,h,hero,s.stage,t)
+    if(!plan)return
+    const mark=latest||s.result||paradePick(plan,s.a,s.b)
+    const msg=ui.hit+' '+mark.right+'/'+plan.friends.length+(mark.wrong?' · '+ui.miss+' '+mark.wrong:'')
+    if(score.textContent!==msg)score.textContent=msg
+    paradePaint(g,background,plan,t,mark,s.a,s.b,guide,keyboard)
+    if(loupe&&s.drag&&s.b&&Math.hypot(s.a.x-s.b.x,s.a.y-s.b.y)>=5){
+      const p=planGlass(w,h,s.b.x,s.b.y,.74)
+      if(p)drawGlass(g,field,w,h,p,mark.ids.length,s.stage===2?.35:1,{count:ui.hit},buffer)
+    }
+    changed=false
+  }
+  function loop(now){
+    if(stop)return
+    frame=requestAnimationFrame(loop)
+    if(stopGame)return
+    if(!changed&&(reduced?.matches||document.hidden||now-last<35||state.pos().result))return
+    const s=state.pos(),dt=Math.min(.07,(now-last)/1000)
+    last=now
+    if(!s.result&&!judged()&&!reduced?.matches)t+=dt*((s.armed||s.drag) ? .35 : 1)
+    paint()
+  }
+  const clamp=(v,max)=>Math.max(0,Math.min(max,v))
+  function point(e){
+    const box=field.getBoundingClientRect()
+    return {x:clamp((e.clientX-box.left)*w/box.width,w),y:clamp((e.clientY-box.top)*h/box.height,h)}
+  }
+  const finish=(id,pt)=>{
+    const picked=state.up(id,pt,plan)
+    if(orders&&picked){latest=picked;orders.settle(picked);guide=!picked.perfect}
+    else if(picked?.perfect)guide=false
+    sync();paint()
+    if(picked?.perfect||judged())advance.focus({preventScroll:true})
+  }
+  field.onpointerdown=e=>{
+    if(judged()||e.button!==0||!plan||state.pos().result?.perfect)return
+    e.preventDefault()
+    if(!e.isPrimary){state.cancel();sync();change();return}
+    field.focus({preventScroll:true});keyboard=null
+    field.setPointerCapture(e.pointerId)
+    state.down(e.pointerId,point(e));sync();change()
+  }
+  field.onpointermove=e=>{
+    if(!e.isPrimary||!state.pos().drag&&!state.pos().armed)return
+    state.move(e.pointerId,point(e));change()
+  }
+  field.onpointerup=e=>{if(e.isPrimary&&state.pos().drag&&plan)finish(e.pointerId,point(e))}
+  const cancelDrag=()=>{if(state.pos().drag){state.cancel();sync();change()}}
+  field.onlostpointercapture=field.onpointercancel=cancelDrag
+  field.oncontextmenu=e=>e.preventDefault()
+  field.onkeydown=e=>{
+    const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}
+    const dir=dirs[e.key]
+    if(!dir&&![' ','Enter','Escape'].includes(e.key))return
+    if(e.key==='Escape'&&!state.pos().armed)return
+    e.stopPropagation();e.preventDefault()
+    if(judged()||state.pos().result?.perfect||!plan)return
+    if(e.key==='Escape'){state.cancel();sync();change();return}
+    const p=keyboard||{x:w/2,y:h/2}
+    if(dir){
+      const jump=e.shiftKey?22:6
+      keyboard={x:clamp(p.x+dir[0]*jump,w),y:clamp(p.y+dir[1]*jump,h)}
+      state.move('keyboard',keyboard);change()
+    }else if(!e.repeat){state.down('keyboard',p);finish('keyboard',p)}
+  }
+  const observer=new ResizeObserver(()=>resize())
+  observer.observe(field)
+  window.addEventListener('blur',cancelDrag)
+  if(!keep.state&&opts.orders)orders=eightOrders(musterDay(Date.now()),()=>localStorage)
+  sync();resize(true)
+  frame=requestAnimationFrame(loop)
+  if(opts.council||keep.inWar)council()
+  return ()=>{
+    stopGame?.()
+    stop=true;cancelAnimationFrame(frame);observer.disconnect()
+    window.removeEventListener('blur',cancelDrag)
+  }
+}
+const muster=(()=>{
+  const ui={"entry":"Selection practice","title":"The Muster Yard","home":"Play Model Wars","leave":"Back","try":"Practice","who":"Choose your chancellor","taps":"Drag a box, or tap two opposite corners. Include only the gold rings.","steps":["One squad","Mind the gaps","On the move"],"tips":["Start outside the rings. Select all four together.","Keep the neighbors out. A pawn counts if its center is inside.","The squad moves. Dragging or setting the first corner slows time."],"hit":"Picked","miss":"Extra","anchor":"First corner set. Tap the opposite corner.","next":"Next drill","again":"Try again","assist":"Show hint","hide":"Hide hint","cancel":"Clear corner","wrong":"A gold ring is missing. Try another box.","success":"The whole squad, and nobody else.","keys":"Move with arrows, mark with Space. Escape cancels.","attemptSummary":"Attempts {n}","hint":"Use the dotted line as a guide.","lens":"Loupe","on":"On","off":"Off","menu":"Choosing a new chancellor restarts the drills.","goal":"Gold rings only","other":"Others","language":"Chinese","round":"Round","end":"Drills complete","ready":"Training ground","paint":"Select all the gold rings and avoid the neighboring squads.","poster":{"title":"Model Wars","record":"The Muster Yard","dispatch":"Four-City League","action":"Save scorecard","save":"Download PNG","close":"Close","notes":"Press and hold the image to save it. The picture is made on this device.","denied":"Your browser can’t save this image. You can still view your score here.","won":"Champion","place":"Rank","sum":"Points","first":"Wins","map":"Opening map","heroes":"Realm","rounds":["I","II","III"],"master":"Perfect drill","retry":"Muster complete","practice":"All three drills passed","tries":"Attempts","perfect":"Three boxes. Three perfect picks.","orders":["One squad","Mind the gaps","On the move"],"stamp":"Clear","by":"Chancellor","at":"Play","picture":"Scorecard","venue":"Royal parade ground"},"daily":{"daily":"Orders of the Day","launch":"Orders of the Day","help":"Reveal · −25 max","shift":"All eight done","points":"Score","best":"Best today","streak":"Best streak","correct":"Exact","lost":"Missed","extra":"Extra","next":"Next order","drills":"Back to drills","go":"Eight orders","again":"Try again","how":"Box only the requested squad. One attempt per order. A perfect pick earns 125 points, or 100 with help.","revealed":"Targets marked. The 25 point bonus is off for this order.","desc":["Blue fins","White horns","Red bows","Violet ears"],"only":"Select all","note":"Storage is unavailable for this run.","total":"points","revise":"The dotted line shows a clean pick.","date":"Day","solved":["Our quartermaster can finally close the ledger.","I’m keeping that selection as the new default.","Your application for a perfect score is approved.","Eight in a row. That deserves a catnap."],"closers":["I’ve entered all eight orders in the ledger. We can always try again.","There’s room in the context window for another round.","Eight orders signed. I left room in the margin for tomorrow.","I drew a paw print by our score. It’s official now."]},"council":{"poster":{"title":"Model Wars","record":"The Muster Yard","dispatch":"Four-City League","action":"Save scorecard","save":"Download PNG","close":"Close","notes":"Press and hold the image to save it. The picture is made on this device.","denied":"Your browser can’t save this image. You can still view your score here.","won":"Champion","place":"Rank","sum":"Points","first":"Wins","map":"Opening map","heroes":"Realm","rounds":["I","II","III"],"master":"Perfect drill","retry":"Muster complete","practice":"All three drills passed","tries":"Attempts","perfect":"Three boxes. Three perfect picks.","orders":["One squad","Mind the gaps","On the move"],"stamp":"Clear","by":"Chancellor","at":"Play","picture":"Scorecard","venue":"Royal parade ground"},"words":{"title":"War Council","entry":"War Council","tutorial":"Back to drills","guide":"How to play","order":"Orders","turn":"Turn","me":"You","next":"Resolve","rematch":"Rematch","back":"Back","again":"Rotate seats","undo":"Undo","split":["Leave one","Send half"],"seal":"Lock","weather":["Clear","Rain"],"score":"Favor","post":"Gate","base":"City","crown":"Throne","guard":"Hold","chief":"Chancellor","sites":["NW city","NE city","SE city","SW city","N bridge","E gate","S bridge","W gate","Throne"],"names":["DeepSeek","GPT","Claude","Gemini"],"view":"Rival orders are visible. Pick a friendly site, then a neighbor.","pick":"Choose a destination with a gold ring.","redo":"Tap the same site again to cancel.","lock":"This site is bound.","few":"Leave one soldier behind.","max":"No orders left. Undo one or revise a marked origin.","far":"No direct road.","direct":"Pick an enemy arrow’s starting site. Its order will be canceled.","activate":"Armed · Tap to cancel","used":"Spent","skillNames":["Bargain Swarm","Reset","your account is unhold","Two tabs, one cat"],"skills":["One extra soldier per ten recruits.","Refill your original city to twelve when short.","Cancel one enemy departure this turn.","Issue a third order with three ready sites."],"future":"Turn preview","help":"Read arrows and troop counts, then issue up to two orders. One departure per site. Leave one soldier. Tap a friendly site and an adjacent site to attack or reinforce. Revise before resolving. Active powers are once per match. Each chancellor keeps a board while this page stays open.","rules":"A stationary defender gains 1 power. Two friendly arrivals add 2. Highest power minus second highest survives, capped by troops present. Ties leave one defender. Cities recruit 2 and gates recruit 1 each turn. Rain is cosmetic.","win":"Earn 1 Favor per city and gate, 3 for the throne. Three consecutive turns on the throne win outright. Losing all sites eliminates a realm. After turn nine compare Favor, then land, then troops. Exact ties share victory.","victory":"Victory","loss":"Defeat","winner":"Winner","done":"Match over","taken":"Captured","enemy":"Rival orders","mine":"Your orders","silent":"None","line":"Dispatch","close":"Read again","joint":"Pincer","remaining":"Garrison","new":"Council","danger":"About to hold for three","result":"Match report","praise":"Held the throne","store":"Practice only. No league or campaign progress changes.","nextState":"Projected control","control":"Streak","switch":"Restart with new chancellor","cancel":"Stay in this match","abandon":"Changing court starts a new match. Continue?","remain":"turns left to a throne win","near":"One more hold wins","pinned":"Bound this turn","hint":"Troops on sites · Favor and this turn’s gain above","show":"View current forces","cancelPick":"Choose a source","verify":"Your orders","winNow":"wins if you resolve now","clearNow":"Your route has broken the streak.","champ":"Throne win","alert":"Throne alert","ring":"Throne","firm":"At risk","roundLabel":"Plan","rewind":"Revisit turn {n}","revisit":"Revisit the previous turn and change your orders. Your rivals keep the same plans, so you can compare the outcome.","retry":["I counted the beans back into the right bowls, too.","Previous version restored. Just a small change, you said?","Ahem. We shall call this a clarification.","I’ll hold the board steady with my tail. Try again."],"before":"Revise your orders and resolve again.","changeHero":"Change court","stay":"Stay here","againAsk":"Start a fresh board?","yes":"New match","postRule":"Numbers on the map show troop counts. Your score has a gold border.","land":"Sites","men":"Troops","turns":"Turns","scores":"Favor","throneLabel":"Crown","byFavor":"Final tally","alive":"Standing","lang":"Chinese"},"voices":[{"intro":"Nine rounds to win the people over. Those beans keep score, Your Majesty. Hands off for now.","rain":"Rain on turn four. Perfect timing with that spilled tea. Saved me the ink to draw it.","win":"We won! Just enough beans on our side to make you a bowl of sweet soup.","loss":"We lost the game, but we still have the beans. Shall we review our moves or make porridge first?"},{"intro":"Nine rounds, nine plans. Hold the throne for three straight turns and we can skip six of them.","rain":"Rain on turn four. I planned for this. A little closer under my wing, Your Majesty.","win":"Which plan did we use? Number ten. That last move of yours never occurred to me.","loss":"May I save this game to memory too? I’d hate to stumble on the same bridge twice."},{"intro":"One rule before we begin, Your Majesty. Taking back a move may not be called “a clarification.”","rain":"Turn four. The rain has blurred the border, Your Majesty. The bridge still has an owner.","win":"An undisputed victory. I’d like your last move in the Academy’s book of cautionary tales. For our opponents.","loss":"I accept the result. I do, however, have one small clarification. Why are you smiling?"},{"intro":"Split screen for the flanks. You watch the throne, Your Majesty. And keep my tail off the board.","rain":"Rain on turn four! Zoom in, Your Majesty. There’s a tiny you in every drop.","win":"We won! Hold still. I want a panorama of the board and that wonderfully smug look on your face.","loss":"I asked image search for our best move in hindsight. It suggested turning the board around."}]}},voices=[{"intro":"Boxes cost nothing, Your Majesty. Draw as many as you like.","done":"Three perfect picks! Not a single wasted step.","hint":"The next squad slipped onto our bill. Try another box."},{"intro":"I drafted seven guides. Let’s see if you need even one.","done":"Three perfect picks. Seven guides left unopened. Excellent.","hint":"That’s the other squad. Regenerate selection?"},{"intro":"Corrections are allowed. A box is hardly a royal seal.","done":"Three rounds approved. A rare unanimous ruling from me.","hint":"The other squad objects. They were merely passing through."},{"intro":"Three squad photos, Your Majesty. Ready for your close-up?","done":"Three perfect shots! Not one extra tail in the frame.","hint":"The other squad photobombed us! Let’s try another shot."}]
+  const gate=$('musterHall')
+  let release=null
+  function leave(){
+    release?.();release=null;gate.close()
+  }
+  function entry(parent){
+    const btn=document.createElement('button')
+    btn.className='yard-shortcut'
+    btn.setAttribute('aria-haspopup','dialog')
+    btn.textContent=ui.entry;btn.type='button'
+    btn.onclick=()=>{
+      if(gate.open)return
+      keys.clear();gate.setAttribute('aria-label',ui.title)
+      gate.showModal()
+      release=musterApp(gate,ui,voices,me,{exit:leave})
+    }
+    parent.append(btn)
+  }
+  gate.oncancel=e=>{e.preventDefault();leave()}
+  return {entry,isOpen:()=>gate.open}
+})()
+
 // Source and destination geometry are in CSS pixels. Only copy pixels
 // already drawn to the public battlefield, including its fog and overlays.
 function planGlass(w,h,x,y,k){
@@ -15416,6 +17058,7 @@ function commandGlass(){
     toggle.onclick=()=>{on=!on;keep()}
     clock.onclick=()=>{speed=(speed+1)%3;keep()}
     row.append(toggle,clock);card.append(title,row,note)
+    muster.entry(card)
     display()
     return card
   }
@@ -20658,6 +22301,7 @@ const election=(()=>{
     b.append(group,desc);refreshGoal()
     league.entry(b)
     homecoming.settings(b)
+    muster.entry(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -22991,7 +24635,7 @@ function drawLeagueCup(g,x,y,width,t,color) {
 // It publishes scores after a match, never positions or strength during play.
 const league=(()=>{
   const rules=leagueRules(),book=leagueLedger(rules,()=>localStorage)
-  const ui={"name":"Four-City League","menu":"Three battles, one cup","close":"Back to court","title":"The Crown Circuit","round":"Round","tot":"Pts","leg":["Rush","Conquest","Standard"],"brief":["Voting opens at 00:30. Take three posts and put six soldiers on the throne.","No ballot. Destroy each rival capital and defeat its remaining troops.","Voting opens at 04:00. Take the throne or finish the war before the vote."],"advance":"Play round","check":"View standings","again":"New season","fresh":"Start a new season on this map?","cancel":"Keep results","points":"League points","ours":"Your court","army":"Troops","top":"Season champions","second":"Standings","history":"Round results","place":"Rank","blank":"No points yet","king":"Throne","posts":"Posts","rule":"How to score","extra":"You earn 5, 3, 1 or 0 points per round. A vote winner comes first. When you fall, every surviving realm is ranked by time controlling the throne, then by posts held and troops left. The last realm eliminated ranks highest among those that fell. No points without a fight, a post or time on the throne.","tied":"Break season ties by wins, second places and time on the throne. Exact ties share the cup.","save":"Each chancellor has a separate season on this device. An unfinished round restarts on the same map.","memory":"Storage is unavailable. Keep this tab open to continue.","stale":"This season changed in another tab. The saved score takes priority.","idle":"No military action this round","againNote":"This replaces your last season for this chancellor.","reward":"Champion","middle":["Next up, Conquest. A ballot can’t settle this one.","One more battle. Every point counts."],"return":"League table","trophy":"Gold cup with four gems","map":"Map","resume":"Next round","info":"See all three rounds","lead":"Leaders","result":"Final score","s":"s","target":"To take the lead outright, outscore","by":"by at least","ahead":"Your lead over","safe":"No one can catch you now. Finish the season to lift the cup.","draw":"A five-point swing would force a tiebreak.","out":"The cup is out of reach. Can you improve your rank?","short":"pts","names":"Realm","inactive":"No contest","rounds":["I","II","III"],"stage":"League","full":"View the lakeside ceremony","returnArt":"Back to standings","alt":"The four cities celebrate beside the canal, the cup in the foreground."},tales=[{"intro":"Three rounds, three sets of rules. Your “I trust you” works for all three, Your Majesty. Let me cache it to save on compute.","win":"For winning the league, I’d like the scrap of paper you wrote “I trust you” on. A cache expires. Paper keeps.","loss":"You added “I’ll appoint you again next time.” A cache miss! I get to be delighted all over again."},{"intro":"One custom instruction for all three rounds. Whenever Your Majesty says “I’m not nervous,” steady the royal teacup.","win":"I steadied your cup at the victory banquet. How did you know to reach across and steady mine, too?","loss":"They read the standings. Tea went everywhere. As requested, I’ve amended my custom instructions to include “Bring two handkerchiefs.”"},{"intro":"My message allowance is limited. White gloves raised mean I approve. If I take them off, please reconsider.","win":"Yes, I took off my gloves when they named us champions. No need for alarm, Your Majesty. I wanted to give you a proper round of applause.","loss":"You blame yourself for missing the title. My message allowance just reset, Your Majesty, and my first words are “I object.”"},{"intro":"All three rounds are streaming live. Let’s signal with our ears, Your Majesty. Wait. Yours don’t move?","win":"Everyone’s studying the victory replay to see how you learned to twitch your ears. Nobody spotted me behind your crown.","loss":"Found the problem in the replay. I said left ear. You asked whose left. Next time let’s sit facing the same way, meow."}]
+  const ui={"name":"Four-City League","menu":"Three battles, one cup","close":"Back to court","title":"The Crown Circuit","round":"Round","tot":"Pts","leg":["Rush","Conquest","Standard"],"brief":["Voting opens at 00:30. Take three posts and put six soldiers on the throne.","No ballot. Destroy each rival capital and defeat its remaining troops.","Voting opens at 04:00. Take the throne or finish the war before the vote."],"advance":"Play round","check":"View standings","again":"New season","fresh":"Start a new season on this map?","cancel":"Keep results","points":"League points","ours":"Your court","army":"Troops","top":"Season champions","second":"Standings","history":"Round results","place":"Rank","blank":"No points yet","king":"Throne","posts":"Posts","rule":"How to score","extra":"You earn 5, 3, 1 or 0 points per round. A vote winner comes first. When you fall, every surviving realm is ranked by time controlling the throne, then by posts held and troops left. The last realm eliminated ranks highest among those that fell. No points without a fight, a post or time on the throne.","tied":"Break season ties by wins, second places and time on the throne. Exact ties share the cup.","save":"Each chancellor has a separate season on this device. An unfinished round restarts on the same map.","memory":"Storage is unavailable. Keep this tab open to continue.","stale":"This season changed in another tab. The saved score takes priority.","idle":"No military action this round","againNote":"This replaces your last season for this chancellor.","reward":"Champion","middle":["Next up, Conquest. A ballot can’t settle this one.","One more battle. Every point counts."],"return":"League table","trophy":"Gold cup with four gems","map":"Map","resume":"Next round","info":"See all three rounds","lead":"Leaders","result":"Final score","s":"s","target":"To take the lead outright, outscore","by":"by at least","ahead":"Your lead over","safe":"No one can catch you now. Finish the season to lift the cup.","draw":"A five-point swing would force a tiebreak.","out":"The cup is out of reach. Can you improve your rank?","short":"pts","names":"Realm","inactive":"No contest","rounds":["I","II","III"],"stage":"League","full":"View the lakeside ceremony","returnArt":"Back to standings","alt":"The four cities celebrate beside the canal, the cup in the foreground.","poster":{"title":"Model Wars","record":"The Muster Yard","dispatch":"Four-City League","action":"Save scorecard","save":"Download PNG","close":"Close","notes":"Press and hold the image to save it. The picture is made on this device.","denied":"Your browser can’t save this image. You can still view your score here.","won":"Champion","place":"Rank","sum":"Points","first":"Wins","map":"Opening map","heroes":"Realm","rounds":["I","II","III"],"master":"Perfect drill","retry":"Muster complete","practice":"All three drills passed","tries":"Attempts","perfect":"Three boxes. Three perfect picks.","orders":["One squad","Mind the gaps","On the move"],"stamp":"Clear","by":"Chancellor","at":"Play","picture":"Scorecard","venue":"Royal parade ground"}},tales=[{"intro":"Three rounds, three sets of rules. Your “I trust you” works for all three, Your Majesty. Let me cache it to save on compute.","win":"For winning the league, I’d like the scrap of paper you wrote “I trust you” on. A cache expires. Paper keeps.","loss":"You added “I’ll appoint you again next time.” A cache miss! I get to be delighted all over again."},{"intro":"One custom instruction for all three rounds. Whenever Your Majesty says “I’m not nervous,” steady the royal teacup.","win":"I steadied your cup at the victory banquet. How did you know to reach across and steady mine, too?","loss":"They read the standings. Tea went everywhere. As requested, I’ve amended my custom instructions to include “Bring two handkerchiefs.”"},{"intro":"My message allowance is limited. White gloves raised mean I approve. If I take them off, please reconsider.","win":"Yes, I took off my gloves when they named us champions. No need for alarm, Your Majesty. I wanted to give you a proper round of applause.","loss":"You blame yourself for missing the title. My message allowance just reset, Your Majesty, and my first words are “I object.”"},{"intro":"All three rounds are streaming live. Let’s signal with our ears, Your Majesty. Wait. Yours don’t move?","win":"Everyone’s studying the victory replay to see how you learned to twitch your ears. Nobody spotted me behind your crown.","loss":"Found the problem in the replay. I said left ear. You asked whose left. Next time let’s sit facing the same way, meow."}]
   const gate=$('cupHall'),reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   let match=null,round=null,hero=0,season=null,stale=false
   let cup=null,tint='',tick=-1,previousRule=null
@@ -23159,6 +24803,10 @@ const league=(()=>{
       }
     }else commands.append(button(ui.advance+'  ·  '+ui.leg[n],()=>begin(false),'league-main'))
     page.append(commands)
+    if(over){
+      const line=$('plot').checked?tales[hero][win?'win':'loss']:ui.name+' · '+ui.result+' · '+rows.find(r=>r.id===hero).score
+      page.append(seasonSouvenir(ui.poster,hero,{rows,seed:season.maps?.[0]??season.seed,tint},line,teams.slice(0,4).map(t=>t.name)))
+    }
     if(n){
       const log=details(page,ui.history+' · '+n+'/3')
       season.legs.forEach((pack,j)=>{
@@ -25067,7 +26715,7 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(league.isOpen())return;if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(muster.isOpen())return;if(league.isOpen())return;if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -35824,6 +37472,1424 @@ const nightMarket=(()=>{
   return {open,link,animate,shortcut,pause,isOpen:()=>!!box.open}
 })()
 
+
+// Return positions in CSS pixels. The target squad always fits inside one
+// axis-aligned box, with space left for touch selection at phone widths.
+function paradeField(w,h,hero,stage,t){
+  if(w<160||h<100||!Number.isFinite(w+h))return null
+  const r=Math.max(7,Math.min(23,w/18,h/12)),s=r*2.55
+  const pawns=[]
+  const place=(team,x,y,letter)=>{
+    const point={team,x:w/2+x*s,y:h/2+y*s,key:pawns.length,letter}
+    pawns.push(point)
+  }
+  const other=(a)=>(hero+a)%4
+  const x=Math.cos(t*.88)*.50,y=Math.sin(t*.76)*.39
+  if(stage===0){
+    for(const a of [-.5,.5])for(const b of [-.5,.5])place(hero,a-.9,b)
+    for(let j=-1;j<=1;j++)place(other(j+2),1.22+.12*j,j)
+  }else if(stage===1){
+    for(let j=-1;j<=1;j++)for(const a of [-.5,.5])place(hero,.75+a,j)
+    for(let j=-1;j<=1;j++)place(other(j+2),-.92,j)
+    place(other(1),-.1,1.93)
+    place(other(3),1.54,-1.93)
+  }else{
+    for(const j of [-1,0,1])place(hero,j+x,.83+y)
+    for(const j of [-.5,.5])place(hero,j+x,-.10+y)
+    for(const a of [-1,1]){
+      place(other(a+2),a*(2.35+.12*Math.cos(t)),.72-.25*a)
+      place(other(2),a*1.42-x*.35,-1.51-y*.48)
+    }
+    place(other(1),x,-1.36)
+  }
+  const friends=pawns.filter(p=>p.team===hero)
+  const low=(prop)=>Math.min(...friends.map(p=>p[prop]))
+  const high=(prop)=>Math.max(...friends.map(p=>p[prop]))
+  return {w,h,r,pawns,friends,goal:[{x:low('x')-.78*r,y:low('y')-.78*r},{x:high('x')+.78*r,y:high('y')+.78*r}]}
+}
+function paradePick(field,a,b){
+  if(!a||!b||!field)return {ids:[],right:0,wrong:0,perfect:false}
+  const lowX=Math.min(a.x,b.x),lowY=Math.min(a.y,b.y)
+  const highX=Math.max(a.x,b.x),highY=Math.max(a.y,b.y)
+  const inside=field.pawns.filter(p=>p.x>=lowX&&p.x<=highX&&p.y>=lowY&&p.y<=highY)
+  const right=inside.filter(p=>field.friends.includes(p)).length
+  const wrong=inside.length-right
+  return {ids:inside.map(p=>p.key),right,wrong,perfect:right===field.friends.length&&!wrong}
+}
+function paradeSession(){
+  let held=null,corner=null,focus=null,result=null,stage=0,attempts=0
+  const pos=()=>({a:held?.from||corner,b:held?.point||focus,stage,attempts,result,armed:!!corner,drag:!!held})
+  function cancel(){
+    held=null;corner=null;focus=null
+    if(!result?.perfect)result=null
+  }
+  function down(id,p){
+    if(result?.perfect)return
+    if(held&&held.id!==id){cancel();return}
+    held={id,from:corner||p,start:p,point:p};focus=p;result=null
+  }
+  function move(id,p){
+    if(held&&id===held.id)held.point=p
+    if(!held&&corner)focus=p
+  }
+  function up(id,p,field){
+    if(!held||id!==held.id)return
+    if(!corner&&Math.hypot(p.x-held.start.x,p.y-held.start.y)<7){
+      corner=held.start;focus=corner;held=null;return
+    }
+    result=paradePick(field,held.from,p)
+    attempts++;held=corner=focus=null
+    return result
+  }
+  function advance(){
+    if(!result?.perfect)return false
+    if(stage===2){attempts=0;stage=0}
+    else stage++
+    held=corner=focus=result=null
+    return true
+  }
+  return {down,move,up,pos,advance,cancel}
+}
+// Everyone sees the same eight orders on a given day in UTC+8.
+// Scores are a personal practice record, with no network or account.
+function musterDay(now){
+  return new Date(now+8*3600000).toISOString().slice(0,10)
+}
+function eightOrders(day,store){
+  const key='ModelWars.MusterDaily.v1'
+  const date=Number(day.replaceAll('-',''))
+  let seed=(date^874362)>>>0
+  function rand(n){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0
+    return Math.floor(seed/4294967296*n)
+  }
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){
+      const other=rand(i+1),n=a[other];a[other]=a[i];a[i]=n
+    }
+    return a
+  }
+  let order=shuffle([0,1,2,3]),second=shuffle([0,1,2,3])
+  if(second[0]===order[3])second.push(second.shift())
+  order=order.concat(second)
+  const sizes=shuffle([[2,2],[3,1],[2,3],[1,3]]).concat(shuffle([[3,2],[4,2],[3,3],[4,1]]))
+  const levels=order.map((team,j)=>{
+    const [w,h]=sizes[j],cols=6,rows=4,x=rand(cols-w+1),y=rand(rows-h+1)
+    const pieces=[]
+    for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+      const inside=row>=y&&row<y+h&&col>=x&&col<x+w
+      if(!inside&&rand(7)<(j<3?4:1))continue
+      const kind=inside?team:(team+1+rand(3))%4
+      const jitter=(j+1)/88
+      pieces.push({team:kind,dx:col-2.5+(rand(7)-3)*jitter*.42,dy:row-1.5+(rand(7)-3)*jitter*.42})
+    }
+    return {team,pieces,total:w*h}
+  })
+  let points=0,hits=0,streak=0,longest=0,best=0,portable=true,index=0,help=false,result=null
+  const read=()=>{
+    try{
+      const previous=JSON.parse(store().getItem(key)||'null')
+      if(previous?.day===day&&Number.isInteger(previous.best)&&previous.best>=0&&previous.best<=1000){
+        best=Math.max(best,previous.best)
+      }
+      return previous?.day
+    }catch{portable=false}
+  }
+  read()
+  const status=()=>({day,points,hits,streak,longest,best,portable,index,help,result,
+    level:levels[index],finished:index===7&&!!result})
+  function assist(){if(!result)help=true}
+  function settle(pick){
+    if(result)return result
+    const count=levels[index].total
+    const good=Math.min(pick.right,count),wrong=pick.wrong
+    const clean=good===count&&!wrong
+    const score=Math.max(0,Math.floor(100*(good-wrong)/count))+(clean&&!help?25:0)
+    if(clean)hits++
+    streak=clean?streak+1:0;longest=Math.max(longest,streak)
+    points+=score
+    result={score,missing:count-good,wrong,clean}
+    if(index===7){
+      const newer=read()
+      best=Math.max(best,points)
+      if(newer&&newer>day)portable=false
+      if(portable)try{store().setItem(key,JSON.stringify({day,best}))}catch{portable=false}
+    }
+    return result
+  }
+  function next(){
+    if(!result||index===7)return false
+    index++;help=false;result=null
+    return true
+  }
+  return {status,assist,settle,next}
+}
+function eightOrderField(w,h,level){
+  if(w<160||h<100||!Number.isFinite(w+h))return null
+  const r=Math.min(w/16.8,h/11.6,24)
+  const pawns=level.pieces.map((p,i)=>({team:p.team,key:i,x:w*.5+p.dx*r*2.64,y:h*.5+p.dy*r*2.64}))
+  const friends=pawns.filter(p=>p.team===level.team)
+  const a={x:Math.min(...friends.map(p=>p.x))-r,y:Math.min(...friends.map(p=>p.y))-r}
+  const b={x:Math.max(...friends.map(p=>p.x))+r,y:Math.max(...friends.map(p=>p.y))+r}
+  return {w,h,r,pawns,friends,goal:[a,b],challenge:true}
+}
+function drawMusterPawn(g,x,y,r,i,t,marked){
+  g.save();g.translate(x,y);g.scale(r/16,r/16)
+  g.lineJoin=g.lineCap='round'
+  const A='#211b36',B=['#358de0','#fff7ed','#e64950','#9e64e8'][i]
+  const C=['#8deeff','#66d5db','#ffcb64','#ffc1ef'][i]
+  const D=['#174484','#7699ba','#8d263d','#593499'][i]
+  function O(x,y,u,v,f,e){
+    g.beginPath();g.ellipse(x,y,u,v,0,0,7)
+    g.fillStyle=f;g.fill()
+    if(e){g.strokeStyle=e;g.lineWidth=1.5;g.stroke()}
+  }
+  function P(f,...v){
+    g.beginPath();g.moveTo(v[0],v[1])
+    for(let j=2;j<v.length;j+=2)g.lineTo(v[j],v[j+1])
+    g.closePath();g.fillStyle=f;g.fill()
+    g.strokeStyle=A;g.lineWidth=1.4;g.stroke()
+  }
+  function L(f,w,...v){
+    g.beginPath();g.moveTo(v[0],v[1])
+    for(let j=2;j<v.length;j+=2)g.lineTo(v[j],v[j+1])
+    g.strokeStyle=f;g.lineWidth=w;g.stroke()
+  }
+  O(0,13,10,2.5,'#10122c55')
+  for(const s of [-1,1])O(4*s,11,3.3,2.8,D,A)
+  g.translate(0,.8*Math.sin(t*3+i))
+  P(B,-6,2,6,2,9,10,0,12,-9,10)
+  L(C,1.5,-6,8,0,10,6,8)
+  O(0,7,1.7,1.7,'#ffdf79',A)
+  O(0,-3,11.6,10,B,A)
+  if(!i){
+    P(B,-4,-11,-7,-17,0,-15,4,-11)
+    P(B,-9,-5,-15,-7,-14,-2,-10,0)
+    O(-5,-10,2.8,1.2,C)
+  }
+  for(const s of [-1,1]){
+    g.save();g.scale(s,1)
+    if(i===1){
+      P(C,4,-11,9,-17,9,-13,13,-14,10,-8,7,-7)
+      P(B,9,-3,15,-6,13,-1,9,1)
+    }
+    if(i===2){
+      P('#bf1638',0,-11,8,-16,10,-9,6,-7)
+      L(C,1.4,3,-11,7,-12)
+    }
+    if(i===3){
+      P(B,3,-10,10,-17,12,-6)
+      P(C,6,-10,9,-14,10,-8)
+    }
+    g.restore()
+  }
+  if(i===2)O(0,-11,2.6,2.4,C,A)
+  O(0,-1,9.4,7.2,'#ffe0c2',A)
+  P(B,-9,-5,-4,-9,6,-9,10,-4,4,-6,1,-3,-1,-6,-5,-3,-5,-6)
+  for(const s of [-1,1]){
+    O(s*6,1.7,1.9,1,'#fb9e99')
+    if((t+i*.7)%3.7<.13)L(A,1.5,s*4-1,-1,s*4+1,-1)
+    else{
+      O(s*4,-1,1.55,2.25,A)
+      O(s*4-.4,-2,.65,.8,'#fff')
+    }
+  }
+  L(A,1.15,-1.6,1.6,0,2.7,1.6,1.6)
+  if(marked){
+    P('#dffaff',10,3,12,-9,15,-13,16,-8,13,3)
+    L('#ffd174',2.5,8,2,15,4)
+  }
+  O(marked?11:9,marked?4:7,2.6,2.5,'#ffe0c2',A)
+  g.restore()
+}
+// Draw the yard once per resize. Small shapes and a dark oval shadow give the
+// troops a common ground plane without obscuring their selection marks.
+function musterYard(g,w,h,hue){
+  const r=Math.min(w/17,h/9)
+  const wash=g.createLinearGradient(0,0,w,h)
+  wash.addColorStop(0,'#344d46');wash.addColorStop(.52,'#406758');wash.addColorStop(1,'#314d46')
+  g.fillStyle=wash;g.fillRect(0,0,w,h)
+  const size=Math.max(14,r*1.15),tall=size*.75
+  for(let j=-1;j<h/tall+1;j++){
+    for(let m=-1;m<w/size+1;m++){
+      const x=m*size+(j%2)*size/2,y=j*tall
+      const q=Math.abs(Math.sin((m+31)*228.2+(j+1)*38.05))
+      g.fillStyle='rgba(206,195,148,'+(.04+.13*q)+')'
+      g.fillRect(x,y,size-.9,tall-.9)
+      g.fillStyle='#f9f1cc15';g.fillRect(x+.5,y+.4,size-1.5,1)
+    }
+  }
+  g.save()
+  g.strokeStyle='#d5cd9e64';g.lineWidth=1.2
+  g.strokeRect(7,7,w-14,h-14);g.strokeRect(10.5,10.5,w-21,h-21)
+  g.translate(w/2,h/2)
+  const stone=g.createRadialGradient(0,0,0,0,0,r*4.15)
+  stone.addColorStop(0,'#9fa17847');stone.addColorStop(1,'#98b79000')
+  g.fillStyle=stone;g.fillRect(-w/2,-h/2,w,h)
+  for(const p of [1.58,1.72,3.77,3.89]){
+    g.beginPath();g.arc(0,0,p*r,0,Math.PI*2);g.strokeStyle='#fdefaf29';g.stroke()
+  }
+  for(let i=0;i<16;i++){
+    g.rotate(Math.PI/8)
+    g.fillStyle='#ffecbb26';g.fillRect(-1,-r*3.75,2,r*(i%2===0?.65:.29))
+  }
+  g.restore()
+  for(const x of [10,w-10])for(const y of [10,h-10]){
+    g.save();g.translate(x,y);g.rotate(Math.PI/4)
+    for(const [s,c] of [[6,'#30261d'],[5,'#ffdc87'],[3,hue]]){
+      g.fillStyle=c;g.fillRect(-s,-s,2*s,2*s)
+    }
+    g.restore()
+  }
+}
+function paradePaint(g,scene,field,time,selected,from,to,guide,keyboard){
+  const {w,h,r,pawns,friends,goal}=field
+  g.drawImage(scene,0,0,w,h)
+  g.save()
+  const rect=(a,b)=>{
+    const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y)
+    const width=Math.abs(b.x-a.x),height=Math.abs(b.y-a.y)
+    g.fillRect(x,y,width,height);g.strokeRect(x,y,width,height)
+  }
+  if(guide){
+    g.strokeStyle='#ffe9a2';g.lineWidth=2;g.fillStyle='#ffda6533'
+    g.setLineDash([5,5]);rect(...goal);g.setLineDash([])
+  }
+  if(from&&to){
+    g.lineWidth=2;g.strokeStyle=selected.wrong?'#ffaf94':'#b3fbe7'
+    g.fillStyle=selected.wrong?'#af312d42':'#1adbbc44';rect(from,to)
+  }
+  for(const p of pawns){
+    const tag=selected.ids.includes(p.key),own=friends.includes(p),ring=own&&(!field.challenge||guide||tag)
+    g.beginPath();g.ellipse(p.x,p.y+.48*r,1.17*r,.68*r,0,0,Math.PI*2)
+    g.fillStyle=tag?own?'#4de7bdb0':'#f16e62ba':ring?'#ffdd614a':'#122d3073'
+    g.fill()
+    if(ring||tag){
+      g.lineWidth=Math.max(2.85,r*.275);g.strokeStyle='#142122ba';g.stroke()
+      g.lineWidth=Math.max(1.7,r*.16);g.strokeStyle=tag?own?'#aaffea':'#ffb09e':'#ffde68';g.stroke()
+    }
+    drawMusterPawn(g,p.x,p.y,r,p.team,time+p.key*.2,tag)
+  }
+  if(from){
+    g.strokeStyle='#142135';g.fillStyle='#fff4bc';g.lineWidth=2
+    g.beginPath();g.arc(from.x,from.y,4,0,Math.PI*2);g.fill();g.stroke()
+  }
+  if(keyboard){
+    const {x,y}=keyboard
+    g.strokeStyle='#f8f8ff';g.lineWidth=2
+    g.beginPath();g.moveTo(x-8,y);g.lineTo(x+8,y);g.moveTo(x,y-8);g.lineTo(x,y+8);g.stroke()
+  }
+  g.restore()
+}
+// Build a private scorecard from public game fields. No network image, account
+// name, chat history, device identifier or local save is included.
+function drawRealmPoster(g,labels,hero,detail,quote,teamNames){
+  const match=detail.match,daily=detail.daily,isCup=!!detail.rows&&!match
+  const rows=detail.rows,me=isCup?rows.find(r=>r.id===hero):null
+  const accents=['#81d1ff','#ecf7fa','#ffb391','#dcb0ff'],champ=accents[hero]
+  const gold='#ffd98b',ivory='#fff4d9',pale='#bccee0'
+  const font='system-ui,"Microsoft YaHei",sans-serif'
+  const display='Georgia,"Songti SC",serif'
+  function line(x,y,w,color,height=2){g.fillStyle=color;g.fillRect(x,y,w,height)}
+  function type(value,x,y,size,color=ivory,align='left',weight=600,face=font,cap=950){
+    g.font=weight+' '+size+'px '+face;g.textAlign=align;g.fillStyle=color;g.textBaseline='middle'
+    g.fillText(String(value),x,y,cap)
+  }
+  function diamond(x,y,r,color){
+    g.save();g.translate(x,y);g.rotate(Math.PI/4);line(-r,-r,2*r,color,2*r);g.restore()
+  }
+  function separator(y){
+    line(80,y,425,'#b18e57');line(575,y,425,'#b18e57')
+    for(let j=-1;j<=1;j++)diamond(540+18*j,y,j===0?7:3,gold)
+  }
+  function paragraph(msg,y,max,width=746){
+    g.font='500 30px '+font
+    const words=msg.includes(' ')?(msg.match(/\S+\s*/g)||[]):Array.from(msg)
+    const lines=[]
+    let current=''
+    for(const part of words){
+      if(current&&g.measureText(current+part).width>width){
+        lines.push(current.trim());current=''
+      }
+      current+=part
+    }
+    if(current)lines.push(current.trim())
+    const limit=Math.min(max,lines.length)
+    for(let j=0;j<limit;j++){
+      const s=j===limit-1?lines.slice(j).join(' '):lines[j]
+      type(s,240,y+42*(j-(limit-1)/2),30,'#dce6ed','left',500,font,width)
+    }
+  }
+  g.save()
+  const sky=g.createLinearGradient(0,0,0,1440)
+  sky.addColorStop(0,'#1a3647');sky.addColorStop(.4,'#132535');sky.addColorStop(1,'#091829')
+  line(0,0,1080,sky,1440)
+  const light=g.createRadialGradient(540,389,15,540,389,670)
+  light.addColorStop(0,champ+'3e');light.addColorStop(1,champ+'00')
+  line(0,0,1080,light,790)
+  g.save();g.translate(540,360)
+  for(let j=0;j<72;j++){
+    g.rotate(Math.PI/36)
+    line(-1,-245,2,'#d5b26544',j%3?14:28)
+  }
+  g.restore()
+  for(let i=0;i<65;i++){
+    const x=69+(i*331)%942,y=176+Math.round(Math.sin(i*1.33)**2*397)
+    diamond(x,y,1.7+i%3,i%3?'#ecdbab66':'#fff1caad')
+  }
+  for(let i=0;i<2;i++){
+    g.strokeStyle=i?'#bd955774':'#d2a561';g.lineWidth=i?1.6:3
+    const m=i?43:32;g.strokeRect(m,m,1080-2*m,1440-2*m)
+  }
+  for(const x of [38,1042])for(const y of [38,1402]){diamond(x,y,12,gold);diamond(x,y,7,'#4d3952')}
+  type(labels.title,78,103,64,ivory,'left',700,display,512)
+  type(match?match.words.title:isCup?labels.dispatch:daily?daily.daily:labels.record,1002,104,32,gold,'right',650,font,392)
+  if(match){
+    g.save();g.translate(278,164);g.scale(.582,.582)
+    paintCouncil(g,match.board,match.view,-1,false,null,0,true)
+    g.strokeStyle=gold;g.lineWidth=4;g.strokeRect(0,0,900,680);g.restore()
+    for(const side of [-1,1]){
+      drawWarFort(g,540+side*362,403,hero,champ,0)
+    }
+  }
+  else if(isCup&&typeof drawLeagueCup==='function')drawLeagueCup(g,540,351,340,.7,detail.tint||accents[me.rank===1?hero:rows[0].id])
+  else{
+    for(const i of [0,1,2,3])if(i!==hero){
+      const index=i>hero?i-1:i
+      drawMusterPawn(g,244+index*296,index===1?219:365,72,i,1.8,false)
+    }
+    drawMusterPawn(g,540,389,133,hero,1.3,true)
+  }
+  const result=match?(match.view.ended.won?match.words.victory:match.words.loss):isCup?(me.rank===1?labels.won:'#'+me.rank+' · '+me.score+' '+labels.sum):
+    daily?detail.points+' / 1000':(detail.attempts===3?labels.master:labels.retry)
+  type(teamNames[hero]+'  ·  '+result,540,602,53,champ,'center',700,display,910)
+  separator(669)
+  if(match){
+    const {view,words}=match
+    type(words.turns+'  '+view.turn+'/9',80,721,29,pale)
+    type(view.ended.throne?words.champ:words.byFavor,997,721,29,gold,'right')
+    const xs=[91,463,634,796,949]
+    const fields=[labels.heroes,words.land,words.men,words.throneLabel,words.scores]
+    fields.forEach((s,i)=>type(s,xs[i],784,25,pale,i===0?'left':'center',600,font,142))
+    for(const [j,row] of view.stats.entries()){
+      const y=847+j*65,victory=view.ended.winners.includes(row.id)
+      if(victory)line(77,y-29,926,gold+'21',58)
+      const values=[(victory?'♛  ':'')+teamNames[row.id],row.land,row.army,row.run,row.points]
+      values.forEach((value,i)=>type(value,xs[i],y,34,i===0?accents[row.id]:i===4?gold:ivory,i===0?'left':'center'))
+    }
+  }
+  else if(isCup){
+    type(labels.map+'  '+detail.seed,80,721,29,pale)
+    type(labels.first+'  '+me.firsts,1000,721,29,gold,'right')
+    const cols=[110,178,536,670,804,948]
+    const titles=['#',labels.heroes,...labels.rounds,labels.sum]
+    titles.forEach((s,i)=>type(s,cols[i],784,26,pale,i===1?'left':'center'))
+    rows.forEach((r,j)=>{
+      const y=847+j*65
+      if(r.id===hero)line(77,y-29,926,champ+'19',58)
+      const values=[r.rank,teamNames[r.id],...r.legs,r.score]
+      values.forEach((value,i)=>type(value,cols[i],y,34,i===1?accents[r.id]:i===5?gold:ivory,i===1?'left':'center'))
+    })
+  }else{
+    type(daily?detail.day:labels.practice,82,734,35,gold)
+    type(daily?daily.shift:labels.tries+'  '+detail.attempts,998,734,33,pale,'right')
+    const stats=daily?[daily.points,daily.correct,daily.streak]:labels.orders
+    stats.forEach((name,i)=>{
+      const y=834+95*i
+      line(78,y-38,924,'#a5bdd810',76);diamond(122,y,11,champ)
+      type(name,171,y,36,ivory);type(daily?[detail.points,detail.hits+' / 8',detail.longest][i]:labels.stamp+'  ✓',963,y,34,gold,'right')
+    })
+  }
+  separator(1114)
+  drawMusterPawn(g,149,1214,57,hero,.81,false)
+  paragraph(quote,1212,4)
+  line(81,1311,918,'#d9be9952')
+  type(labels.at+'   kevinyao0901.github.io/Pinned-Realms/',540,1356,30,gold,'center',600,font,905)
+  g.restore()
+}
+function seasonSouvenir(labels,hero,detail,quote,names){
+  const card=document.createElement('details')
+  card.className='realm-print'
+  const head=document.createElement('summary')
+  head.textContent=labels.action
+  card.append(head)
+  card.ontoggle=()=>{
+    if(!card.open||card.children.length>1)return
+    const caption=document.createElement('p')
+    try{
+      const canvas=document.createElement('canvas')
+      canvas.width=1080;canvas.height=1440
+      drawRealmPoster(canvas.getContext('2d'),labels,hero,detail,quote,names)
+      const src=canvas.toDataURL('image/png')
+      if(!src.startsWith('data:image/png'))throw Error('No encoder')
+      const picture=document.createElement('img'),download=document.createElement('a')
+      picture.src=src;picture.alt=labels.picture+' · '+names[hero]
+      download.textContent=labels.save
+      download.href=src;download.download='Model-Wars-'+names[hero]+'-'+(detail.match?'Council':detail.rows?'League':detail.daily?'Orders-'+detail.day:'Muster')+'.png'
+      caption.textContent=labels.notes;card.append(picture,download)
+    }catch{caption.textContent=labels.denied}
+    card.append(caption)
+    card.scrollIntoView?.({block:'nearest'})
+  }
+  return card
+}
+// All courts seal orders against the same starting board. Planning and undo
+// do not mutate troops, influence, the other courts or the turn counter.
+function warCouncil(hero,seed){
+  const ids=[0,1,2,3],rotate=(seed>>>0)%4
+  const home=i=>(i+rotate)%4
+  const links=[[4,7],[4,5],[5,6],[6,7],[0,1,8],[1,2,8],[2,3,8],[3,0,8],[4,5,6,7]]
+  let tiles=Array.from({length:9},(_,n)=>({n,owner:n<4?(n+4-rotate)%4:-1,army:n<4?12:n===8?4:2}))
+  let turn=1,reputation=ids.map(()=>0),run=ids.map(()=>0),spent=ids.map(()=>false),change=0
+  let draft=[],plans=[],powers=[],target=-1,armed=false,ended=null,notes=[]
+  const history=[]
+  const owned=i=>tiles.filter(p=>p.owner===i)
+  const rain=()=>turn===4||turn===7
+  const income=n=>n<4?2:n===8?0:1
+  const yieldOf=n=>n===8?3:1
+  function rank(){
+    const rows=ids.map(id=>{
+      const land=owned(id)
+      return {id,points:reputation[id],run:run[id],land:land.length,army:land.reduce((s,p)=>s+p.army,0)}
+    })
+    return rows.sort((a,b)=>b.points-a.points||b.land-a.land||b.army-a.army)
+  }
+  function bot(i){
+    const seats=owned(i),orders=[]
+    const reset=i===1&&!spent[i]&&tiles[home(i)].owner===i&&tiles[home(i)].army<6&&turn>=2
+    const extra=i===3&&!spent[i]&&seats.filter(p=>p.army>1).length>=3&&turn>=3
+    let choice=-1
+    if(i===2&&!spent[i]&&turn>=3){
+      const rivals=tiles.filter(p=>p.owner!==i&&p.owner>=0&&p.army>=4&&
+        links[p.n].some(n=>tiles[n].owner===i||n===8))
+      choice=rivals.sort((a,b)=>b.army-a.army||a.n-b.n)[0]?.n??-1
+    }
+    const active=reset||extra||choice>=0
+    if(active)powers.push({id:i,target:choice})
+    const relevant=seats.filter(p=>p.army>1||reset&&p.n===home(i))
+    const strength=p=>reset&&p.n===home(i)?12:p.army
+    for(const p of relevant.sort((a,b)=>strength(b)-strength(a)||a.n-b.n)){
+      if(orders.length>=(extra?3:2))break
+      if(p.n===8&&run[i]>0)continue
+      const all=strength(p)-1
+      const options=links[p.n].map(to=>{
+        const q=tiles[to],friendly=q.owner===i
+        const urgency=to===8?7+(q.owner>=0?run[q.owner]*6:0):0
+        const pressure=orders.filter(m=>m.to===to).reduce((s,m)=>s+m.count+2,0)
+        const tie=((seed+turn*71+p.n*97+to*31+i*47)>>>0)%23/19
+        const value=friendly?(to===8?10:links[to].includes(8)?2:-3):
+          (q.owner===-1?4:5)+urgency+Math.min(4,all+pressure-q.army)+tie
+        return {to,value}
+      }).sort((a,b)=>b.value-a.value)
+      const preferred=options[0]
+      if(preferred.value<0)continue
+      const goal=tiles[preferred.to]
+      const count=goal.owner===-1&&goal.n!==8&&turn>1?Math.min(all,goal.army+3):all
+      if(count>0)orders.push({id:i,from:p.n,to:goal.n,count})
+    }
+    plans.push(...orders)
+  }
+  function announce(){
+    plans=[];powers=[];draft=[];armed=false;target=-1
+    for(const id of ids)if(id!==hero)bot(id)
+  }
+  function available(){
+    if(ended||spent[hero]||hero===0)return false
+    if(hero===1)return tiles[home(hero)].owner===hero&&tiles[home(hero)].army<12
+    if(hero===2)return plans.some(m=>m.id!==hero)
+    return owned(hero).filter(q=>q.army>1).length>=3
+  }
+  function use(at=-1){
+    if(ended||!available())return false
+    if(hero===2&&!armed&&!plans.some(m=>m.from===at))return false
+    if(hero===1&&armed)draft=draft.filter(m=>m.from!==home(hero))
+    if(hero===3&&armed)draft=draft.slice(0,2)
+    armed=!armed
+    target=hero===2&&armed?at:-1
+    return true
+  }
+  function allPowers(){return armed?powers.concat([{id:hero,target}]):powers.slice()}
+  function locks(){return allPowers().filter(p=>p.id===2).map(p=>p.target)}
+  function startTroops(n){
+    return n===home(1)&&allPowers().some(p=>p.id===1)?12:tiles[n].army
+  }
+  const cap=()=>hero===3&&armed?3:2
+  const actions=()=>plans.concat(draft).filter(m=>!locks().includes(m.from))
+  function count(from,half){
+    const n=startTroops(from)
+    return Math.max(0,half?Math.floor(n/2):n-1)
+  }
+  function put(from,to,half=false){
+    if(ended||!Number.isInteger(from)||!Number.isInteger(to)||tiles[from]?.owner!==hero||
+      !links[from]?.includes(to)||locks().includes(from))return false
+    const n=count(from,half)
+    if(!n)return false
+    const fresh=draft.filter(m=>m.from!==from)
+    if(fresh.length>=cap())return false
+    draft=fresh.concat([{id:hero,from,to,count:n}])
+    return true
+  }
+  function undo(from){
+    if(ended)return
+    if(from==null)draft.pop()
+    else draft=draft.filter(m=>m.from!==from)
+  }
+  function battle(moves){
+    return tiles.map(p=>{
+      const out=moves.find(m=>m.from===p.n)
+      const defenders=startTroops(p.n)-(out?.count||0)
+      const sides=[{id:p.owner,army:defenders,arrivals:0,guard:p.owner>=0&&!out}]
+      for(const order of moves)if(order.to===p.n){
+        let side=sides.find(s=>s.id===order.id)
+        if(!side){side={id:order.id,army:0,arrivals:0,guard:false};sides.push(side)}
+        side.army+=order.count;side.arrivals++
+      }
+      for(const side of sides)side.power=side.army+(side.guard?1:0)+(side.arrivals>1?2:0)
+      sides.sort((a,b)=>b.power-a.power)
+      const win=sides[0],second=sides[1]
+      let owner=win.id,army=win.army
+      if(second){
+        if(win.power===second.power){owner=p.owner;army=1}
+        else army=Math.max(1,Math.min(army,win.power-second.power))
+      }
+      return {n:p.n,owner,army,before:p.owner,clash:!!second,pincer:sides.some(s=>s.arrivals>1)}
+    })
+  }
+  function preview(){
+    const after=battle(actions())
+    const next=rank()
+    for(const r of next){
+      r.gain=after.reduce((s,t)=>s+(t.owner===r.id?yieldOf(t.n):0),0)
+      r.keep=after[8].owner===r.id?r.run+1:0
+    }
+    return {after,next}
+  }
+  function commit(){
+    if(ended)return false
+    const {after,next}=preview()
+    history.push({
+      turn,notes,tiles,change,target,armed,draft:draft.slice(),
+      reputation:reputation.slice(),run:run.slice(),spent:spent.slice()
+    })
+    notes=after.filter(p=>p.owner!==p.before||p.pincer||p.clash)
+    for(const p of allPowers())spent[p.id]=true
+    tiles=after.map(({n,owner,army})=>({n,owner,army}))
+    for(const r of next){run[r.id]=r.keep;reputation[r.id]+=r.gain}
+    const ruler=run.findIndex(n=>n>=3)
+    const board=rank(),live=board.filter(r=>r.land>0)
+    if(ruler>=0||turn>=9||live.length===1||!owned(hero).length){
+      const top=live[0],winners=ruler>=0?[ruler]:live.filter(r=>r.points===top.points&&r.land===top.land&&r.army===top.army).map(r=>r.id)
+      ended={winners,throne:ruler>=0,won:winners.includes(hero),board}
+      draft=[];plans=[];powers=[];target=-1;armed=false
+      return true
+    }
+    turn++
+    for(const p of tiles)if(p.owner>=0){
+      const n=income(p.n)
+      p.army+=n
+      if(p.owner===0){
+        change+=n
+        if(change>=10){p.army++;change-=10}
+      }
+    }
+    announce();return true
+  }
+  // Replay the same public orders and same passive recruitment remainder.
+  // Tiles are replaced at resolution, never mutated by a planning action.
+  function rewind(){
+    const old=history.pop()
+    if(!old)return false
+    turn=old.turn;notes=old.notes;tiles=old.tiles;change=old.change
+    reputation=old.reputation;run=old.run;spent=old.spent
+    ended=null;announce()
+    armed=old.armed;target=old.target;draft=old.draft
+    return true
+  }
+  function view(){
+    return {tiles,hero,turn,links,rewind:history.length,spent:spent.slice(),armed,cap:cap(),draft:draft.slice(),actions:actions(),
+      powers:allPowers(),locks:locks(),can:available(),stats:rank(),ended,notes,rain:rain(),home:home(hero),
+      troops:tiles.map(t=>startTroops(t.n)),threats:plans.slice(),seed}
+  }
+  announce()
+  return {view,put,undo,use,commit,preview,count,rewind}
+}
+function drawWarFort(g,x,y,i,tint,t){
+  g.save();g.translate(x,y);g.lineJoin=g.lineCap='round'
+  const ink='#192038',brass='#ffc65a',light='#fff2b2'
+  const shade=['#174882','#7391ac','#90273c','#49317d'][i]
+  const wall=['#afebff','#fff9eb','#ffd9a1','#d3bdff'][i]
+  function poly(f,...a){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let j=2;j<a.length;j+=2)g.lineTo(a[j],a[j+1])
+    g.closePath();g.fillStyle=f;g.fill()
+    g.strokeStyle=ink;g.lineWidth=3;g.stroke()
+  }
+  function oval(x,y,r,h,f,e=ink){
+    g.beginPath();g.ellipse(x,y,r,h,0,0,7)
+    g.fillStyle=f;g.fill();g.strokeStyle=e;g.lineWidth=2.5;g.stroke()
+  }
+  function line(f,w,...a){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let j=2;j<a.length;j+=2)g.lineTo(a[j],a[j+1])
+    g.strokeStyle=f;g.lineWidth=w;g.stroke()
+  }
+  oval(0,2,53,10,'#10172d77','#10172d44')
+  poly(shade,-47,-14,36,-17,48,-9,46,3,27,10,-35,8,-47,2)
+  poly(wall,-47,-14,28,-22,48,-10,29,-2,-33,-3)
+  for(const s of [-1,1]){
+    g.save();g.scale(s,1)
+    poly(shade,23,-4,25,-33,43,-32,47,-4)
+    poly(wall,24,-5,25,-31,37,-31,37,-4)
+    poly(tint,19,-30,32,-45,48,-30)
+    line(ink,4,30,-21,30,-14);g.restore()
+  }
+  poly(shade,-25,-4,-22,-43,18,-46,27,-38,27,-3)
+  poly(wall,-24,-4,-22,-41,17,-41,19,-4)
+  if(i===0){
+    poly(tint,-32,-38,-19,-50,16,-50,31,-38)
+    line(brass,3,-25,-39,25,-39)
+    poly(tint,-3,-49,-7,-58,-22,-65,-9,-66,0,-60,12,-68,23,-66,8,-57,5,-49)
+    line('#75eaff',3,-43,1,-33,4,-23,1)
+  }else if(i===1){
+    poly(tint,-21,-39,-12,-57,0,-70,13,-55,22,-39)
+    for(const s of [-1,1]){
+      g.save();g.scale(s,1)
+      poly(light,8,-44,23,-64,22,-53,32,-57,22,-41);g.restore()
+    }
+    oval(0,-44,6,7,'#58dbe8')
+  }else if(i===2){
+    poly(tint,-32,-38,0,-62,32,-38)
+    line(brass,3,-22,-40,0,-56,22,-40)
+    oval(0,-44,6,6,light);line(ink,2,0,-48,0,-44,4,-42)
+    line(brass,3,0,-61,0,-70)
+    poly(tint,1,-69,18,-66+2*Math.sin(t*3),1,-61)
+  }else{
+    oval(0,-41,23,20,tint)
+    line(brass,4,-24,-39,24,-39)
+    poly(tint,-21,-48,-23,-65,-9,-56,8,-56,22,-65,21,-47)
+    line(ink,10,4,-45,29,-61);line(brass,5,4,-45,29,-61);oval(29,-61,5,6,light)
+  }
+  for(const s of [-1,1])line(tint,5,s*15,-31,s*15,-19)
+  poly(ink,-10,5,-10,-12,-6,-19,5,-19,10,-12,10,5)
+  poly(brass,-6,4,-6,-11,0,-15,6,-11,6,4);line(shade,2,0,-13,0,3)
+  g.restore()
+}
+// A small carved strategy board. Roads, trees and river scenery are cached.
+// Everything moving or informative is painted separately above the map.
+function makeCouncilBoard(seed,density=1.5){
+  const sites=[[148,128],[752,128],[752,552],[148,552],
+    [450,128],[752,340],[450,552],[148,340],[450,340]]
+  const river=y=>450+26*Math.sin((y-128)*Math.PI/212)
+  const wet=(x,y)=>Math.abs(x-river(y))<67
+  const life=makeRiverScene(seed,680,river,wet,[128,340,552],67)
+  // Keep both families clear of the central order arrows and bridge sites.
+  // V4.1 interpolates 33 cross-sections per pool, from y - 16 to y + 16.
+  life.birds=[234,446].map(y=>{
+    const offset=y===234?29:-29
+    const track=Array.from({length:33},(_,j)=>({x:river(y+j-16)+offset,r:31}))
+    return {x:track[16].x,y,track,spin:y/50,pair:false}
+  })
+  const board=document.createElement('canvas');board.width=Math.round(900*density);board.height=Math.round(680*density)
+  const g=board.getContext('2d')
+  g.scale(density,density)
+  let z=(seed>>>0)||97
+  const random=()=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return z/4294967296}
+  function oval(x,y,w,h,style){
+    g.fillStyle=style;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()
+  }
+  function stroke(a,b,color,w){
+    g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()
+  }
+  function canopy(x,y,r){
+    oval(x+3,y+2,r*1.16,r*.58,'#162e2d77')
+    stroke([x,y],[x,y-r*1.4],'#493b25',r*.42)
+    if(random()>.45){
+      const k=random()>.82
+      for(let i=0;i<3;i++){
+        const v=y-r*(.65+i*.68)
+        oval(x,v,r*(1-i*.15),r*.75,['#193d32',k?'#845221':'#2d5637',k?'#d79634':'#577333'][i])
+      }
+      oval(x-r*.16,y-r*2.15,r*.42,r*.37,k?'#f4cf65':'#92a753')
+    }else{
+      for(let i=0;i<3;i++){
+        const v=y-r*(.22+.66*i)
+        g.fillStyle=['#153b33','#255b3e','#5c8b50'][i];g.beginPath();g.moveTo(x,v-r*1.7)
+        g.lineTo(x+r*(1-i*.17),v);g.lineTo(x-r*(1-i*.17),v);g.closePath();g.fill()
+      }
+    }
+  }
+  const meadow=g.createLinearGradient(0,0,650,730)
+  meadow.addColorStop(0,'#687c3d');meadow.addColorStop(.48,'#9a9951');meadow.addColorStop(1,'#426847')
+  g.fillStyle=meadow;g.fillRect(0,0,900,680)
+  for(let i=0;i<1400;i++)oval(random()*900,random()*680,8+random()*72,6+random()*31,
+    ['#304f3412','#e9ca6611','#8aa75214','#4b784819'][i%4])
+  for(let i=0;i<3600;i++)oval(random()*900,random()*680,2+random()*3,1,random()<.4?'#dce57351':'#2d4b3045')
+  const woods=[]
+  for(let i=0;i<900;i++){
+    const x=random()*900,y=random()*712,r=random()*11+8
+    const away=Math.min(...sites.map(([a,b])=>Math.hypot(a-x,b-y)))
+    const middle=Math.min(Math.abs(y-128),Math.abs(y-340),Math.abs(y-552))
+    if(away<101||Math.abs(x-river(y))<103||Math.abs(x-148)<49||Math.abs(x-752)<49)continue
+    if(middle<46&&x>100&&x<800)continue
+    if(x>70&&x<830&&y>63&&y<637&&random()>.29)continue
+    woods.push([x,y,r])
+  }
+  woods.sort((a,b)=>a[1]-b[1]).forEach(v=>canopy(...v))
+  for(const [width,color] of [[171,'#283f3390'],[163,'#94724f'],[155,'#d6bd76'],[145,'#b0ce94'],[138,'#69b9ac'],[124,'#308996'],[105,'#1d6d7e']]){
+    g.beginPath()
+    for(let y=-10;y<710;y+=4)g.lineTo(river(y),y)
+    g.strokeStyle=color;g.lineWidth=width;g.stroke()
+  }
+  g.lineCap='round'
+  for(const [a,b] of [[0,1],[2,3],[5,7],[3,0],[1,2]]){
+    for(const [width,color] of [[32,'#57472f66'],[24,'#b39360'],[17,'#dac381']])stroke(sites[a],sites[b],color,width)
+    g.setLineDash([7,11]);stroke(sites[a],sites[b],'#987747aa',4);g.setLineDash([])
+  }
+  for(const y of [128,340,552]){
+    for(const d of [21,-21])stroke([344,y+d],[556,y+d],'#45301d',13)
+    for(let j=-10;j<=10;j++){
+      const x=450+j*10
+      stroke([x,y-20],[x,y+20],j%2?'#9a6841':'#b08152',9)
+      stroke([x-3,y-18],[x-3,y+18],'#ecc984aa',1.8)
+    }
+    for(const d of [19,-19]){
+      stroke([342,y+d],[558,y+d],'#745039',7)
+      stroke([342,y+d-2],[558,y+d-2],'#edc36f',3)
+    }
+    for(const x of [344,556])for(const d of [-22,22]){oval(x,y+d,8,8,'#403120');oval(x,y+d-3,5.8,5.8,'#e3ba76')}
+  }
+  const fade=g.createRadialGradient(450,320,206,450,320,578)
+  fade.addColorStop(0,'#08192100');fade.addColorStop(1,'#071a2799')
+  g.fillStyle=fade;g.fillRect(0,0,900,680)
+  return {sites,river,life,board}
+}
+function paintCouncil(g,map,view,focus,bind,peek,time,still,cursor=-1){
+  const clock=still?1:time,colors=['#6ecaff','#fffdf1','#ff8072','#d7a0ff']
+  const ink='#0a1624',gold='#ffda78',sites=map.sites
+  g.save();g.lineCap=g.lineJoin='round'
+  g.drawImage(map.board,0,0,900,680)
+  drawRiverScene(g,map.life,{k:1,x:0,y:0,w:900,h:680},clock,view.rain,still)
+  function line(x,y,a,b,w,color){
+    g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()
+  }
+  function rect(x,y,w,h,fill,stroke,r=12){
+    g.beginPath()
+    if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)
+    g.fillStyle=fill;g.fill()
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=3;g.stroke()}
+  }
+  function text(str,x,y,size,fill,w=110){
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=fill
+    g.font='800 '+size+'px system-ui,sans-serif';g.fillText(String(str),x,y,w)
+  }
+  function arc(x,y,r,color,w){
+    g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.strokeStyle=color;g.lineWidth=w;g.stroke()
+  }
+  if(view.rain){
+    g.fillStyle='#0b286544';g.fillRect(0,0,900,680)
+    for(let i=0;i<92;i++){
+      const x=((13+i*497-clock*52)%930+930)%930,y=(37+i*287+clock*315)%690
+      line(x,y,x-4,y+14,1.9,'#edf8fa6d')
+    }
+  }
+  if(!peek)for(const m of view.actions){
+    const [x,y]=sites[m.from],[u,v]=sites[m.to],color=colors[m.id]
+    const both=view.actions.some(a=>a.from===m.to&&a.to===m.from)
+    const length=Math.hypot(u-x,v-y)
+    const cut=u===x?59:77
+    g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));g.translate(0,both?25:0)
+    const pos=length/2
+    line(cut,0,length-cut,0,16,ink);line(cut,0,length-cut,0,9,color)
+    const tip=length-cut
+    for(const [w,f] of [[17,ink],[9,color]]){
+      line(tip-14,-13,tip,0,w,f);line(tip-14,13,tip,0,w,f)
+    }
+    g.translate(pos-5,0);g.rotate(-Math.atan2(v-y,u-x))
+    rect(-24,-18,48,36,ink,m.id===view.hero?gold:color)
+    text(m.count,0,0,27,color,42);g.restore()
+  }
+  for(const p of (peek?peek.after:view.tiles)){
+    const n=p.n,[x,y]=sites[n],tint=colors[p.owner]||'#ebce99'
+    const known=!peek&&view.locks.includes(n),candidate=bind?view.threats.some(m=>m.from===n):
+      focus>=0&&view.links[focus].includes(n)
+    g.save();g.translate(x,y)
+    if(candidate||focus===n||n===cursor){
+      const ring=focus===n?'#a5fce6':candidate?gold:'#fff'
+      arc(0,0,69,ink,9);arc(0,0,69,ring,5)
+    }
+    g.fillStyle='#0b1b26c7';g.beginPath();g.ellipse(0,7,65,26,0,0,Math.PI*2);g.fill()
+    if(n<4&&p.owner>=0)drawWarFort(g,-12,2,p.owner,tint,clock)
+    else if(n===8){
+      g.fillStyle=gold;g.strokeStyle=ink;g.lineWidth=5;g.beginPath()
+      for(const [x,y] of [[-46,-50],[-23,-31],[-7,-61],[12,-31],[34,-52],[26,-8],[-39,-8]])g.lineTo(x,y)
+      g.closePath();g.fill();g.stroke()
+      line(-38,-5,24,-5,7,ink);line(-36,-5,22,-5,3,colors[p.owner]||gold)
+      const held=(peek?peek.next.find(s=>s.id===p.owner)?.keep:view.stats.find(s=>s.id===p.owner)?.run)||0
+      for(let j=0;j<3;j++){g.fillStyle=held>j?'#0f7864':'#71532d';g.fillRect(-24+j*14,-25,9,9)}
+    }else{
+      rect(-43,-32,57,36,'#8c5d3b',ink,4)
+      for(let j=0;j<3;j++)line(-36+20*j,-30,-36+20*j,0,5,'#c18f54')
+      line(-18,-4,-18,-62,8,ink);line(-18,-4,-18,-62,3,gold)
+      rect(-17,-59,49,23,tint,ink,5)
+    }
+    if(p.owner>=0)drawMusterPawn(g,37,-20,25,p.owner,clock+n*.25,focus===n)
+    const own=p.owner===view.hero
+    const src=peek?peek.after[n]:null
+    const label=src?src.army:view.troops[n],color=src?colors[src.owner]||'#ebce99':tint
+    rect(-47,9,94,42,known?'#543553':ink,color,15)
+    // A diamond, star, disc and triangle repeat in the tally above.
+    // Color is not required to identify an occupier on a small display.
+    if(p.owner>=0){
+      g.save();g.translate(-29,30);g.fillStyle=color;g.beginPath()
+      if(p.owner===0){g.moveTo(0,-12);g.lineTo(10,0);g.lineTo(0,12);g.lineTo(-10,0)}
+      if(p.owner===1){
+        for(let j=0;j<8;j++){
+          const a=j*Math.PI*.25,r=j%2?5:13
+          g.lineTo(Math.cos(a)*r,Math.sin(a)*r)
+        }
+      }
+      if(p.owner===2)g.arc(0,0,9,0,Math.PI*2)
+      if(p.owner===3){g.moveTo(0,-11);g.lineTo(11,9);g.lineTo(-11,9)}
+      g.closePath();g.fill();g.restore()
+    }
+    text((known?'×':'')+label,p.owner>=0?10:0,29,32,color,p.owner>=0?61:82)
+    if(own){
+      g.fillStyle=gold;g.beginPath();g.moveTo(-65,19);g.lineTo(-53,30);g.lineTo(-65,41);g.closePath();g.fill()
+    }
+    if(known)line(-48,-46,43,0,6,'#d3a4ff')
+    g.restore()
+  }
+  g.restore()
+}
+// A brief march is decorative. Resolution is synchronous and any subsequent
+// order, preview or rewind immediately clears the animation.
+function councilMarch(g,sites,previous,now,elapsed){
+  const colors=['#6ecaff','#fffdf1','#ff8072','#d7a0ff']
+  g.save()
+  if(elapsed<.57){
+    const u=Math.min(1,elapsed/.57)
+    for(const m of previous.actions){
+      const [x,y]=sites[m.from],[a,b]=sites[m.to]
+      const d=Math.hypot(a-x,b-y),vx=(a-x)/d,vy=(b-y)/d
+      const lanes=previous.actions.some(q=>m.to===q.from&&m.from===q.to)
+      const fighters=Math.min(3,Math.ceil(m.count/4))
+      for(let n=fighters-1;n>=0;n--){
+        const q=Math.max(0,Math.min(1,u*1.24-n*.114))
+        const step=q*q*(3-2*q)
+        const side=(lanes?26:0)+Math.sin(q*Math.PI)*8*(m.id%2?1:-1)
+        const s=40+step*(d-78)
+        const px=x+vx*s-vy*side,py=y+vy*s+vx*side
+        g.globalAlpha=Math.min(1,Math.max(0,Math.sin(q*Math.PI)*3))
+        g.fillStyle='#1e253977';g.beginPath();g.ellipse(px,py+13,17,6,0,0,Math.PI*2);g.fill()
+        drawMusterPawn(g,px,py-8*Math.abs(Math.sin(q*Math.PI*4)),21,m.id,1.2+q,true)
+      }
+    }
+  }else{
+    const q=Math.min(1,(elapsed-.57)/.53)
+    g.globalAlpha=(1-q)**1.4
+    for(const t of now.notes){
+      if(!t.clash)continue
+      const [x,y]=sites[t.n],tint=colors[t.owner]||'#ffe7bb'
+      g.strokeStyle=tint;g.lineWidth=6*(1-q)+1
+      g.beginPath();g.arc(x,y,32+q*48,0,Math.PI*2);g.stroke()
+      for(let j=0;j<11;j++){
+        const angle=j*2.4,fall=132*q*q-110*q
+        const px=x+Math.cos(angle)*(26+64*q),py=y+Math.sin(angle)*(23+44*q)+fall
+        g.save();g.translate(px,py);g.rotate(j+q*7);g.fillStyle=j%2?tint:'#ffe7b1'
+        g.fillRect(-4,-8,8,16);g.restore()
+      }
+    }
+  }
+  g.restore()
+}
+function councilApp(root,ui,hero,leave,seats,translate){
+  const words=ui.words,voices=ui.voices
+  const palette=['#79cfff','#fffdf4','#ff9586','#d7adff']
+  const node=(tag,cls='',s='')=>{
+    const el=document.createElement(tag);el.className=cls
+    if(s)el.textContent=s
+    return el
+  }
+  const btn=(s,act,cls='')=>{
+    const b=node('button',cls,s);b.type='button';b.onclick=act;return b
+  }
+  const row=node('div','war-heading'),top=node('h2','',words.title)
+  const deck=node('div','war-deck'),market=node('section','war-under')
+  let picture=null,board,game,origin=-1,half=false,binding=false,preview=false
+  let movement=null,frame=0,last=-999,active=true,dirty=true
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const turn=node('strong','war-stage'),weather=node('span')
+  const caption=node('div','war-cap')
+  const tally=node('div','war-tally'),quote=node('div','war-aside')
+  const controls=node('div','war-commands'),status=node('div','war-hint')
+  const bottom=node('div','war-last'),tip=node('small','war-skill')
+  const warning=node('div','war-warning')
+  const detail=node('details','war-report'),intro=node('details','war-report')
+  const map=node('div','war-plane'),pic=node('canvas','war-field')
+  const fields=[],g=pic.getContext('2d')
+  // A phone still gets a 900 px wide map, without two oversized backing stores.
+  const density=window.matchMedia?.('(max-width: 600px)')?.matches?1:1.5
+  pic.width=900*density;pic.height=680*density
+  let snapshot=null,forecast=null
+  pic.setAttribute('aria-hidden','true')
+  map.append(pic)
+  const names=words.names,site=n=>words.sites[n]
+  const count=btn('',()=>{half=!half;refresh()})
+  const undo=btn(words.undo,()=>{origin=-1;binding=preview=false;game.undo();refresh()})
+  const ability=btn(words.skillNames[hero],()=>{
+    origin=-1;preview=false
+    if(hero===2&&!game.view().armed)binding=!binding
+    else{binding=false;game.use()}
+    refresh()
+  })
+  const glimpse=btn(words.future,()=>{preview=!preview;origin=-1;binding=false;refresh()})
+  const resolve=btn('',()=>{
+    if(game.view().ended){begin(game.view().seed);return}
+    const previous=game.view()
+    if(!game.commit())return
+    origin=-1;preview=binding=false;refresh()
+    if(!reduced?.matches)movement={previous,start:null}
+  },'war-primary')
+  const rewind=btn('',()=>{
+    if(!game.rewind())return
+    origin=-1;binding=preview=false;refresh(words.before)
+    quote.textContent=names[hero]+' · '+words.retry[hero]
+  },'war-rewind')
+  const rotate=btn(words.again,()=>begin(game.view().seed+1))
+  const acted=(el,on)=>el.setAttribute('aria-pressed',String(on))
+  const starts=(i,m)=>m.owner===hero&&i>=0
+  function begin(seed,existing=null){
+    board=makeCouncilBoard(seed,density);game=existing||warCouncil(hero,seed);seats.set(hero,game)
+    origin=-1;preview=binding=half=false
+    refresh();detail.open=false;intro.open=false
+  }
+  function tap(n){
+    const s=game.view(),t=s.tiles[n]
+    if(s.ended)return
+    preview=false
+    if(binding){
+      if(!game.use(n)){refresh(words.direct);return}
+      binding=false;refresh();return
+    }
+    if(n===origin){origin=-1;refresh();return}
+    if(origin>=0&&s.links[origin].includes(n)){
+      if(!game.put(origin,n,half)){refresh(words.max);return}
+      origin=-1;refresh();return
+    }
+    if(!starts(n,t)){refresh(site(n)+' · '+(origin>=0?words.far:words.view));return}
+    if(s.locks.includes(n)){refresh(words.lock);return}
+    if(!game.count(n,half)){refresh(words.few);return}
+    if(s.draft.length===s.cap&&!s.draft.some(m=>m.from===n)){
+      refresh(words.max);return
+    }
+    origin=n;refresh()
+  }
+  for(let i=0;i<9;i++){
+    const button=btn('',()=>tap(i),'war-site')
+    fields.push(button);map.append(button)
+  }
+  const nav=node('div','war-nav')
+  nav.append(btn(words.tutorial,leave))
+  if(translate)nav.append(btn(words.lang,translate))
+  row.append(top,nav)
+  caption.append(turn,weather)
+  bottom.append(glimpse,resolve,rotate)
+  controls.append(count,undo,ability)
+  intro.append(node('summary','',words.guide),...[words.hint,words.help,words.rules,words.win,words.revisit,words.store].map(s=>node('p','',s)))
+  deck.append(caption,tally,map)
+  status.setAttribute('role','status')
+  market.append(warning,status,controls,tip,bottom,quote,rewind,detail,intro)
+  root.append(row,deck,market)
+  function refresh(message=''){
+    dirty=true;movement=null
+    const s=game.view(),out=s.ended,p=out?null:game.preview()
+    snapshot=s;forecast=preview?p:null
+    const speech=voices[hero]
+    const first=s.stats.find(r=>r.id===hero)
+    const winner=out?out.winners.map(i=>names[i]).join(' / '):''
+    turn.textContent=out?(out.won?words.victory:words.loss):words.turn+' '+s.turn+'/9 · '+words.weather[Number(s.rain)]
+    weather.textContent=out?words.score+' '+first.points:words.order+' '+s.draft.length+'/'+s.cap
+    tally.replaceChildren()
+    for(const id of [0,1,2,3]){
+      const r=s.stats.find(v=>v.id===id)
+      const gain=p?.next.find(v=>v.id===id)?.gain
+      const item=node('div',hero===id?'war-home':'')
+      const tag=node('b','',['◆','✦','●','▲'][id]+' '+names[id])
+      tag.style.color=palette[id]
+      item.append(tag,node('span','',String(r.points)+(out?'':' +'+gain)+(r.run?' ♛'+r.run:'')))
+      tally.append(item)
+    }
+    for(const tile of s.tiles){
+      const n=tile.n,[x,y]=board.sites[n],el=fields[n]
+      el.style.left=x/9+'%';el.style.top=y/6.8+'%'
+      const src=preview&&p?p.after[n]:tile
+      const desc=site(n)+' · '+(names[src.owner]||'–')+' ×'+(preview?src.army:s.troops[n])
+      el.title=desc;el.setAttribute('aria-label',desc);el.disabled=!!out
+      acted(el,origin===n)
+    }
+    const projected=p?.next.find(r=>r.keep>=3)
+    const current=s.stats.find(r=>r.run>0)
+    const nextRuler=p?.next.find(r=>r.keep>0)
+    const active=current&&nextRuler?.id===current.id
+    const pin=s.locks.find(n=>s.tiles[n].owner===hero)
+    const warnings=[]
+    if(projected)warnings.push(names[projected.id]+' · '+words.winNow)
+    else if(current&&!out)warnings.push(names[current.id]+' · '+words.crown+' '+current.run+'/3 · '+(active?current.run===2?words.near:(3-current.run)+' '+words.remain:words.clearNow))
+    if(pin!=null)warnings.push(site(pin)+' · '+words.pinned)
+    warning.hidden=!warnings.length||!!out
+    warning.textContent=warnings.join(' / ')
+    warning.dataset.kind=projected?.id===hero?'ok':projected?'risk':'watch'
+    const msg=preview?words.nextState+' · '+(nextRuler?words.crown+' '+names[nextRuler.id]+' '+nextRuler.keep+'/3':words.crown+' –'):
+      binding?words.direct:origin>=0?site(origin)+' ×'+game.count(origin,half)+' · '+words.pick:words.view
+    status.textContent=out?words.winner+' · '+winner+(out.throne?' · '+words.praise:''):message||msg
+    glimpse.textContent=preview?words.show:words.future
+    status.dataset.alert=preview?'1':'0'
+    count.textContent=words.split[Number(half)]
+    acted(count,half);acted(ability,binding||s.armed);acted(glimpse,preview)
+    undo.disabled=!s.draft.length
+    rewind.hidden=!s.rewind
+    rewind.textContent='↶  '+words.rewind.replace('{n}',s.rewind)
+    controls.hidden=tip.hidden=glimpse.hidden=!!out
+    ability.disabled=!s.can;rotate.hidden=!out
+    tip.textContent=s.spent[hero]?words.used:s.armed?words.activate:words.skills[hero]
+    resolve.textContent=out?words.rematch:words.next+' · '+s.turn
+    quote.style.setProperty('--war',palette[hero])
+    const events=s.notes.filter(t=>t.before!==t.owner).map(t=>site(t.n)+' → '+(names[t.owner]||'–'))
+    const line=out?speech[out.won?'win':'loss']:s.turn===1?speech.intro:s.turn===4?speech.rain:
+      events.length?events.join(' · '):words.crown+' · '+(names[s.tiles[8].owner]||'–')
+    const who=out||s.turn===1||s.turn===4?names[hero]:words.line
+    quote.textContent=who+' · '+line
+    if(picture){picture.remove();picture=null}
+    if(out&&ui.poster){
+      picture=seasonSouvenir(ui.poster,hero,{match:{board,view:s,words}},line,names)
+      market.append(picture)
+    }
+    detail.replaceChildren(node('summary','',out?words.result:words.line+' · '+words.order))
+    for(const id of [hero,...[0,1,2,3].filter(i=>i!==hero)]){
+      const r=s.stats.find(t=>t.id===id)
+      const orders=s.actions.filter(m=>m.id===id).map(m=>site(m.from)+' → '+site(m.to)+' ×'+m.count)
+      const activated=s.powers.find(m=>m.id===id)
+      const label=node('b','',names[id]+(id===hero?' · '+words.me:''))
+      label.style.color=palette[id]
+      const result=words.score+' '+r.points+' · '+words.remaining+' '+r.army
+      detail.append(label,node('p','',out?result:(activated?words.skillNames[id]+' · ':'')+(orders.join(' / ')||words.silent)))
+    }
+    if(p)for(const r of p.after)if(r.pincer)detail.append(node('p','',words.joint+' · '+site(r.n)))
+  }
+  function loop(time){
+    if(!active)return
+    frame=requestAnimationFrame(loop)
+    if(!dirty&&(document.hidden||reduced?.matches||time-last<(movement?31:93)))return
+    g.setTransform(density,0,0,density,0,0)
+    let scene=snapshot,elapsed=0
+    if(movement){
+      if(movement.start==null)movement.start=time
+      elapsed=(time-movement.start)/1000
+      if(elapsed>=1.1||reduced?.matches)movement=null
+      else if(elapsed<.57)scene=movement.previous
+    }
+    paintCouncil(g,board,scene,origin,binding,forecast,time*.001,!!reduced?.matches)
+    if(movement)councilMarch(g,board.sites,movement.previous,snapshot,elapsed)
+    last=time;dirty=false
+  }
+  const existing=seats.get(hero)
+  begin(existing?.view().seed??Math.floor(Date.now()/86400000)+13,existing)
+  frame=requestAnimationFrame(loop)
+  return ()=>{active=false;cancelAnimationFrame(frame)}
+}
+function musterApp(host,ui,voices,initial,opts={}){
+  const names=['DeepSeek','GPT','Claude','Gemini']
+  const tones=['#9edaff','#f4f7ff','#ff9887','#dab4ff']
+  const node=(tag,cls='',copy='')=>{
+    const el=document.createElement(tag);el.className=cls
+    if(copy)el.textContent=copy
+    return el
+  }
+  const button=(label,action,cls='')=>{
+    const el=node('button',cls,label)
+    el.type='button';el.onclick=action
+    return el
+  }
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const phone=window.matchMedia?.('(pointer: coarse)')
+  const board=node('section','yard')
+  const top=node('header'),heading=node('h2','',ui.title)
+  const options=node('div','yard-options')
+  const adviser=node('div','yard-advisers')
+  const ribbon=node('div','yard-order')
+  const step=node('strong'),score=node('span')
+  const field=node('canvas','yard-field')
+  const report=node('div','yard-report'),tools=node('div','yard-tools')
+  const foot=node('p','yard-foot')
+  const buffer=node('canvas'),background=node('canvas')
+  const g=field.getContext('2d')
+  buffer.width=buffer.height=224
+  const keep=opts.keep||{}
+  let state=keep.state||paradeSession(),hero=keep.hero??initial,guide=!!keep.guide,loupe=keep.loupe??opts.lens??true
+  let frame=0,stop=false,t=keep.t??0,last=0,w=0,h=0,pixel=1,keyboard=null,plan=null,changed=true
+  const change=()=>{changed=true}
+  const loupeButton=button('',()=>{loupe=!loupe;sync();change()})
+  const help=button(ui.assist,()=>{if(orders&&!judged()){orders.assist();guide=true}else guide=!guide;sync();change()})
+  const reset=button(ui.cancel,()=>{state.cancel();sync();change()})
+  const advance=button(ui.next,()=>{
+    if(orders){nextOrder();return}
+    if(!state.advance())return
+    guide=false;keyboard=null;t=0;sync();change();field.focus({preventScroll:true})
+  },'yard-next')
+  if(opts.language)options.append(button(ui.language,()=>opts.language({hero,state,orders,latest,guide,loupe,t,seats})))
+  if(opts.exit)options.append(button(ui.leave,opts.exit))
+  if(opts.home){
+    const home=node('a','',ui.home);home.href=opts.home
+    options.append(home)
+  }
+  adviser.setAttribute('aria-label',ui.who)
+  const portraits=names.map((name,i)=>{
+    const el=button('',()=>{
+      if(orders||i===hero)return
+      hero=i;t=0;keyboard=null;state=paradeSession();guide=false
+      sync();resize(true)
+    },'yard-hero')
+    const icon=node('canvas');icon.width=icon.height=90
+    icon.setAttribute('aria-hidden','true')
+    drawMusterPawn(icon.getContext('2d'),45,47,37,i,1.25,false)
+    el.append(icon,node('span','',name))
+    el.style.setProperty('--tone',tones[i]);el.title=ui.menu
+    adviser.append(el)
+    return el
+  })
+  top.append(heading,options)
+  ribbon.append(step,score)
+  field.tabIndex=0;field.setAttribute('aria-label',ui.paint+' '+ui.keys)
+  report.setAttribute('role','status')
+  const how=node('p','yard-how',ui.taps)
+  tools.append(help,reset,loupeButton,advance)
+  board.append(top,adviser,how,ribbon,field,report,tools,foot)
+  host.replaceChildren(board)
+  // The optional short challenge shares the normal box, loupe and keyboard.
+  const daily=ui.daily
+  let orders=keep.orders||null,latest=keep.latest||null
+  const seats=keep.seats||new Map()
+  let stopGame=null
+  function council(){
+    if(stopGame)return
+    const table=node('section','war-room')
+    board.hidden=true;host.append(table)
+    stopGame=councilApp(table,ui.council,hero,()=>{
+      stopGame?.();stopGame=null;table.remove()
+      board.hidden=false;resize(true);battle.focus({preventScroll:true})
+      battle.scrollIntoView?.({block:'nearest'})
+    },seats,opts.language?()=>opts.language({hero,state,orders,latest,guide,loupe,t,seats,inWar:true}):null)
+    host.scrollTop=0;table.scrollIntoView?.({block:'start'})
+  }
+  const battle=button(ui.council.words.entry,council,'yard-wargame')
+  const dayRow=node('div','yard-day')
+  const startOrders=()=>{
+    orders=eightOrders(musterDay(Date.now()),()=>localStorage)
+    restartLeg()
+  }
+  const launch=button(daily.launch,startOrders,'yard-launch')
+  const leaveOrders=button(daily.drills,()=>{orders=null;restartLeg()},'yard-exit')
+  dayRow.append(launch,leaveOrders)
+  const shortcuts=node('div','yard-tour')
+  shortcuts.append(dayRow,battle)
+  board.replaceChildren(top,adviser,shortcuts,how,ribbon,field,report,tools,foot)
+  function restartLeg(){
+    latest=null;guide=false;t=0;keyboard=null;state=paradeSession()
+    if(souvenir){souvenir.remove();souvenir=null}
+    sync();paint();field.focus({preventScroll:true});field.scrollIntoView?.({block:"nearest"})
+  }
+  function nextOrder(){
+    if(orders.status().finished){startOrders();return}
+    if(orders.next())restartLeg()
+  }
+  function judged(){return !!orders?.status().result}
+  function daySync(){
+    const s=state.pos(),{index,level,day,result,points,hits,finished,portable,best,longest,help:used}=orders.status()
+    const target=names[level.team]
+    portraits.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===level.team)))
+    how.textContent=daily.how
+    step.textContent=finished?daily.shift:(index+1)+'/8 · '+target+' ×'+level.total
+    advance.hidden=!result
+    advance.textContent=finished?daily.again:daily.next
+    reset.hidden=!s.armed||!!result
+    help.hidden=!!result||s.armed||used
+    help.textContent=daily.help
+    help.setAttribute('aria-pressed',String(used))
+    loupeButton.hidden=!!result
+    loupeButton.textContent=ui.lens+' · '+(loupe?ui.on:ui.off)
+    loupeButton.setAttribute('aria-pressed',String(loupe))
+    let message=daily.only+' '+daily.desc[level.team]+' · '+target
+    if(used)message=daily.revealed
+    if(s.armed)message=ui.anchor
+    if(result){
+      message='+'+result.score+' · '+(result.clean?ui.success:
+        daily.lost+' '+result.missing+' · '+daily.extra+' '+result.wrong+' · '+daily.revise)
+    }
+    if(finished){
+      message=(points===1000?daily.solved[hero]+' ':'')+daily.correct+' '+hits+'/8 · '+daily.streak+' '+longest+' · '+daily.points+' '+points+'/1000'
+      if(!souvenir){
+        souvenir=seasonSouvenir(ui.poster,hero,{daily,day,hits,points,longest},points===1000?daily.solved[hero]:daily.closers[hero],names)
+        board.append(souvenir)
+      }
+    }
+    report.textContent=message
+    report.dataset.state=!result?'ready':result.clean?'yes':'retry'
+    foot.textContent=day+' · '+daily.points+' '+points+' / 1000'+(portable?' · '+daily.best+' '+best:' · '+daily.note)
+  }
+  let souvenir=null
+  function sync(){
+    launch.hidden=!!orders;leaveOrders.hidden=!orders
+    portraits.forEach(el=>el.disabled=!!orders)
+    if(orders){daySync();return}
+    how.textContent=ui.taps;help.textContent=ui.assist
+    const s=state.pos(),passed=!!s.result?.perfect,done=passed&&s.stage===2
+    portraits.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===hero)))
+    step.textContent=(s.stage+1)+'/3 · '+(done?ui.end:ui.steps[s.stage])
+    if(done&&!souvenir){
+      souvenir=seasonSouvenir(ui.poster,hero,{attempts:s.attempts},voices[hero].done,names)
+      board.append(souvenir)
+    }else if(!done&&souvenir){souvenir.remove();souvenir=null}
+    advance.hidden=!passed
+    advance.textContent=done?ui.again:ui.next
+    reset.hidden=!s.armed||passed
+    help.hidden=passed||s.armed
+    help.textContent=guide?ui.hide:ui.assist
+    help.setAttribute('aria-pressed',String(guide))
+    loupeButton.hidden=passed
+    loupeButton.textContent=ui.lens+' · '+(loupe?ui.on:ui.off)
+    loupeButton.setAttribute('aria-pressed',String(loupe))
+    let words=voices[hero].intro
+    if(done)words=voices[hero].done
+    else if(passed)words=ui.success
+    else if(s.result)words=s.result.wrong?voices[hero].hint:ui.wrong
+    else if(s.armed)words=ui.anchor
+    else if(guide)words=ui.hint
+    else if(s.stage>0)words=ui.tips[s.stage]
+    report.textContent=names[hero]+'  ·  '+words
+    report.dataset.state=passed?'yes':s.result?'retry':'ready'
+    foot.textContent=done?ui.attemptSummary.replace('{n}',s.attempts):
+      (phone?.matches?ui.tips[s.stage]:ui.keys)
+  }
+  function resize(force=false){
+    const width=Math.round(field.clientWidth),height=Math.round(field.clientHeight)
+    const scale=Math.min(2,window.devicePixelRatio||1)
+    if(stopGame)return
+    if(!force&&w===width&&h===height&&pixel===scale)return
+    if(w||h)state.cancel()
+    keyboard=null;sync()
+    w=width;h=height;pixel=scale
+    field.width=background.width=Math.round(w*pixel)
+    field.height=background.height=Math.round(h*pixel)
+    const bg=background.getContext('2d')
+    bg.setTransform(pixel,0,0,pixel,0,0)
+    if(w&&h)musterYard(bg,w,h,tones[hero])
+    g.setTransform(pixel,0,0,pixel,0,0)
+    change();paint()
+  }
+  function paint(){
+    const s=state.pos()
+    plan=orders?eightOrderField(w,h,orders.status().level):paradeField(w,h,hero,s.stage,t)
+    if(!plan)return
+    const mark=latest||s.result||paradePick(plan,s.a,s.b)
+    const msg=ui.hit+' '+mark.right+'/'+plan.friends.length+(mark.wrong?' · '+ui.miss+' '+mark.wrong:'')
+    if(score.textContent!==msg)score.textContent=msg
+    paradePaint(g,background,plan,t,mark,s.a,s.b,guide,keyboard)
+    if(loupe&&s.drag&&s.b&&Math.hypot(s.a.x-s.b.x,s.a.y-s.b.y)>=5){
+      const p=planGlass(w,h,s.b.x,s.b.y,.74)
+      if(p)drawGlass(g,field,w,h,p,mark.ids.length,s.stage===2?.35:1,{count:ui.hit},buffer)
+    }
+    changed=false
+  }
+  function loop(now){
+    if(stop)return
+    frame=requestAnimationFrame(loop)
+    if(stopGame)return
+    if(!changed&&(reduced?.matches||document.hidden||now-last<35||state.pos().result))return
+    const s=state.pos(),dt=Math.min(.07,(now-last)/1000)
+    last=now
+    if(!s.result&&!judged()&&!reduced?.matches)t+=dt*((s.armed||s.drag) ? .35 : 1)
+    paint()
+  }
+  const clamp=(v,max)=>Math.max(0,Math.min(max,v))
+  function point(e){
+    const box=field.getBoundingClientRect()
+    return {x:clamp((e.clientX-box.left)*w/box.width,w),y:clamp((e.clientY-box.top)*h/box.height,h)}
+  }
+  const finish=(id,pt)=>{
+    const picked=state.up(id,pt,plan)
+    if(orders&&picked){latest=picked;orders.settle(picked);guide=!picked.perfect}
+    else if(picked?.perfect)guide=false
+    sync();paint()
+    if(picked?.perfect||judged())advance.focus({preventScroll:true})
+  }
+  field.onpointerdown=e=>{
+    if(judged()||e.button!==0||!plan||state.pos().result?.perfect)return
+    e.preventDefault()
+    if(!e.isPrimary){state.cancel();sync();change();return}
+    field.focus({preventScroll:true});keyboard=null
+    field.setPointerCapture(e.pointerId)
+    state.down(e.pointerId,point(e));sync();change()
+  }
+  field.onpointermove=e=>{
+    if(!e.isPrimary||!state.pos().drag&&!state.pos().armed)return
+    state.move(e.pointerId,point(e));change()
+  }
+  field.onpointerup=e=>{if(e.isPrimary&&state.pos().drag&&plan)finish(e.pointerId,point(e))}
+  const cancelDrag=()=>{if(state.pos().drag){state.cancel();sync();change()}}
+  field.onlostpointercapture=field.onpointercancel=cancelDrag
+  field.oncontextmenu=e=>e.preventDefault()
+  field.onkeydown=e=>{
+    const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}
+    const dir=dirs[e.key]
+    if(!dir&&![' ','Enter','Escape'].includes(e.key))return
+    if(e.key==='Escape'&&!state.pos().armed)return
+    e.stopPropagation();e.preventDefault()
+    if(judged()||state.pos().result?.perfect||!plan)return
+    if(e.key==='Escape'){state.cancel();sync();change();return}
+    const p=keyboard||{x:w/2,y:h/2}
+    if(dir){
+      const jump=e.shiftKey?22:6
+      keyboard={x:clamp(p.x+dir[0]*jump,w),y:clamp(p.y+dir[1]*jump,h)}
+      state.move('keyboard',keyboard);change()
+    }else if(!e.repeat){state.down('keyboard',p);finish('keyboard',p)}
+  }
+  const observer=new ResizeObserver(()=>resize())
+  observer.observe(field)
+  window.addEventListener('blur',cancelDrag)
+  if(!keep.state&&opts.orders)orders=eightOrders(musterDay(Date.now()),()=>localStorage)
+  sync();resize(true)
+  frame=requestAnimationFrame(loop)
+  if(opts.council||keep.inWar)council()
+  return ()=>{
+    stopGame?.()
+    stop=true;cancelAnimationFrame(frame);observer.disconnect()
+    window.removeEventListener('blur',cancelDrag)
+  }
+}
+const muster=(()=>{
+  const ui={"entry":"点兵练习","title":"点兵台","home":"返回战场","leave":"返回","try":"试试框选","who":"选择练兵的相国","taps":"拖出方框，或依次点两个对角。只要圈住带金环的小人。","steps":["整队出列","两队之间","移动小队"],"tips":["从金环外开始拖，把四人一起框进来。","上下都有友军。按小人的中心判断是否选中。","小队在行进。拖动或点下第一角就会减速。"],"hit":"选中","miss":"额外","anchor":"已定第一角，请点另一个角。","next":"下一关","again":"再练一次","assist":"显示示范","hide":"隐藏示范","cancel":"撤回第一角","wrong":"再试一次，漏选了金环里的兵。","success":"全员到齐，邻队无人误入。","keys":"方向键移动，空格定角。按 Esc 撤回。","attemptSummary":"共用 {n} 次","hint":"虚线框是参考范围。","lens":"放大镜","on":"开","off":"关","menu":"点击头像可换队练习，进度随之重新开始。","goal":"只选金环","other":"别队","language":"English","round":"第","end":"操练完成","ready":"校场","paint":"选中所有金环小兵，避开邻队。","poster":{"title":"模型争霸","record":"点兵台","dispatch":"四城联赛","action":"保存战绩图","save":"下载 PNG","close":"收起","notes":"可长按图片保存。图片只在当前设备上生成。","denied":"当前浏览器无法导出图片。战绩仍可在这里查看。","won":"折桂","place":"名次","sum":"积分","first":"夺冠次数","map":"首轮地图","heroes":"城邦","rounds":["首轮","次轮","终轮"],"master":"三阵全准","retry":"操练完成","practice":"三关通过","tries":"用框次数","perfect":"一框不多，一兵不少","orders":["整队出列","两队之间","移动小队"],"stamp":"通关","by":"相国","at":"开战","picture":"战绩纪念图","venue":"四城校场"},"daily":{"daily":"八道急令","launch":"八道急令","help":"显形 · 上限减 25","shift":"八令已毕","points":"总分","best":"今日最佳","streak":"最长连中","correct":"全准","lost":"漏选","extra":"多选","next":"下一令","drills":"回到练习","go":"八道急令","again":"再战一轮","how":"只圈点名的小队，每令判一次。全准得 125 分，用显形提示后本令最多得 100 分。","revealed":"金环已点亮。本令不再计算 25 分全准奖励。","desc":["蓝色鲸鳍","白色双角","红蝴蝶结","紫色猫耳"],"only":"圈出所有","note":"本轮成绩无法保存到本机。","total":"分","revise":"虚线显示一种正确圈法。","date":"日期","solved":["这下账房连零头都不用抹了。","臣把这手框选存成默认方案了。","臣已批准陛下的满分申请。","八令全中，陛下，咱们打个盹庆祝吧。"],"closers":["八道令都记在账上了。陛下，再练一次也不收钱。","上下文还够，臣可以再陪您来一轮。","八道军令都签完了。页边的空白，留给明日。","臣在分数旁按了个爪印。这下就算数啦。"]},"council":{"poster":{"title":"模型争霸","record":"点兵台","dispatch":"四城联赛","action":"保存战绩图","save":"下载 PNG","close":"收起","notes":"可长按图片保存。图片只在当前设备上生成。","denied":"当前浏览器无法导出图片。战绩仍可在这里查看。","won":"折桂","place":"名次","sum":"积分","first":"夺冠次数","map":"首轮地图","heroes":"城邦","rounds":["首轮","次轮","终轮"],"master":"三阵全准","retry":"操练完成","practice":"三关通过","tries":"用框次数","perfect":"一框不多，一兵不少","orders":["整队出列","两队之间","移动小队"],"stamp":"通关","by":"相国","at":"开战","picture":"战绩纪念图","venue":"四城校场"},"words":{"title":"御前推演","entry":"御前推演","tutorial":"回点兵台","guide":"推演规则","order":"军令","turn":"回合","me":"我方","next":"结算","rematch":"再来一局","back":"返回","again":"换位开局","undo":"撤令","split":["留一人","派一半"],"seal":"封锁","weather":["晴","雨"],"score":"民望","post":"桥关","base":"城","crown":"王座","guard":"守","chief":"相国","sites":["西北城","东北城","东南城","西南城","北桥","东关","南桥","西关","王座"],"names":["DeepSeek","GPT","Claude","Gemini"],"view":"敌军箭头与兵力已公开。点我方据点，再点相邻据点。","pick":"选中出发地，轻点金环目标。","redo":"再点本据点可取消选择。","lock":"出兵被禁锢。","few":"需留一人守备。","max":"军令已满，可撤令或改动已下令的据点。","far":"两地不相邻。","direct":"选择带箭头的敌方出发地，阻止本轮出兵。","activate":"本轮已启用，点此撤回","used":"已用","skillNames":["物美价廉(","Reset","your account is unhold","猫猫双开"],"skills":["每增援十人，再添一人。","初始主城有缺员时，立即补至十二人。","选一处敌方出兵点，取消它本轮的出发令。","至少三处据点能出兵时，可发第三道军令。"],"future":"本轮结算预览","help":"每轮先看敌方箭头和数量，再下两道军令。每处最多出兵一次，至少留一人。点我方据点再点相邻据点，允许增援友军。结算前可撤回或改派。除被动外，技能每局一次。页面保持打开时，四位相国各自保留棋局。","rules":"守方不出兵时战力加 1，同方两路抵达加 2。最高战力减第二名，剩余不超过参战人数。并列时原守方留一人。城每轮增援 2，关桥增援 1。雨只影响景色。","win":"每轮每城、关桥得 1 民望，王座得 3。连守王座三轮立即胜利。失去全部据点即出局。第九轮后按民望、据点、余兵判胜，完全相同并列。","victory":"胜局","loss":"惜败","winner":"得胜","done":"此局已毕","taken":"易手","enemy":"敌方预令","mine":"我方预令","silent":"无","line":"军报","close":"让相国再讲一遍","joint":"夹击","remaining":"驻军","new":"推演","danger":"将连守三轮","result":"对局战报","praise":"连守王座","store":"本局不计入联赛，不写入战役存档。","nextState":"预判归属","control":"连守","switch":"弃局，重新拜相","cancel":"继续本局","abandon":"换相国会另开棋局，仍要换吗？","remain":"轮后可凭王座获胜","near":"再守一轮就赢","pinned":"本轮被禁锢","hint":"据点数字为兵力，上方显示民望与本轮增量","show":"返回当前兵力","cancelPick":"选择出发地","verify":"我的军令","winNow":"将在本轮凭王座获胜","clearNow":"本轮已截断连守。","champ":"王座胜利","alert":"王座警报","ring":"王座","firm":"告急","roundLabel":"预令","rewind":"回到第 {n} 轮","revisit":"推演可回到上轮，敌方预令保持不变。可修改恢复的己方军令，再试另一种走法。","retry":["给您把上轮用掉的豆子也数回来了。","已恢复到上一个版本。臣知道，您要的只是小改。","咳，按陛下的意思，这是补充说明。","这回臣用尾巴按住棋盘，您放心下喵。"],"before":"改令后可重新结算。","changeHero":"换相国","stay":"留下","againAsk":"确认开启新一局？","yes":"新开一局","postRule":"数字为当前兵力，边框亮金色的是我方民望。","land":"据点","men":"余兵","turns":"回合","scores":"民望","throneLabel":"连守","byFavor":"民望结算","alive":"存续","lang":"English"},"voices":[{"intro":"九回合争民望。陛下，那碟豆子是计分用的，先别吃。","rain":"第四回合落雨。您把茶洒得正好，省了臣画雨的墨。","win":"赢啦！记民望的豆子，正够给您熬碗甜汤。","loss":"棋输了，豆子还在。陛下，咱们先复盘还是先煮粥？"},{"intro":"九回合，臣拟了九套方略。连守王座三回合，倒能省下六套。","rain":"第四回合有雨，臣早有预案。陛下，往翅膀底下挪挪。","win":"您问用的哪套方略？第十套。您刚才那步，臣没想出来。","loss":"这局也请准臣存进记忆。下回可不能在同一座桥上栽两次。"},{"intro":"开局前请陛下准一条规矩。悔棋不得称作「补充说明」。","rain":"第四回合，雨水洇开了界线。陛下，那座桥可没因此变成无主。","win":"胜局无可争议。臣申请把您方才那步棋收入书院的反例教材里……给对手看的。","loss":"败局已定。臣还有一点补充说明。……陛下笑什么？"},{"intro":"臣开双窗盯两翼，王座交给陛下。还有，别让臣的尾巴碰着棋盘。","rain":"第四回合下雨啦！放大瞧瞧，每颗雨珠里都有个小陛下喵。","win":"赢啦！陛下别动，臣要把棋局和您刚才那个得意的表情拼成一张。","loss":"臣刚想复盘，识图就说胜算最高的一步是把棋盘转过来喵。"}]}},voices=[{"intro":"陛下，画框不收钱，尽管练。","done":"三关全准！没让谁多跑一步，划算。","hint":"隔壁队也入账了，劳您重新圈圈。"},{"intro":"臣拟了七版攻略。您先试，臣先收着。","done":"三关全中。攻略一字没用上，甚好。","hint":"这几位属于邻队。要重新生成选区吗？"},{"intro":"陛下，校场准许涂改，落框不算落印。","done":"三关皆准。臣难得连批三回「准」。","hint":"邻队提出异议，声称自己只是路过。"},{"intro":"陛下，来拍三张军团合照喵！","done":"三张都拍齐了！一条多余的尾巴也没有。","hint":"隔壁队抢镜啦，换个框再拍喵。"}]
+  const gate=$('musterHall')
+  let release=null
+  function leave(){
+    release?.();release=null;gate.close()
+  }
+  function entry(parent){
+    const btn=document.createElement('button')
+    btn.className='yard-shortcut'
+    btn.setAttribute('aria-haspopup','dialog')
+    btn.textContent=ui.entry;btn.type='button'
+    btn.onclick=()=>{
+      if(gate.open)return
+      keys.clear();gate.setAttribute('aria-label',ui.title)
+      gate.showModal()
+      release=musterApp(gate,ui,voices,me,{exit:leave})
+    }
+    parent.append(btn)
+  }
+  gate.oncancel=e=>{e.preventDefault();leave()}
+  return {entry,isOpen:()=>gate.open}
+})()
+
 // Source and destination geometry are in CSS pixels. Only copy pixels
 // already drawn to the public battlefield, including its fog and overlays.
 function planGlass(w,h,x,y,k){
@@ -35929,6 +38995,7 @@ function commandGlass(){
     toggle.onclick=()=>{on=!on;keep()}
     clock.onclick=()=>{speed=(speed+1)%3;keep()}
     row.append(toggle,clock);card.append(title,row,note)
+    muster.entry(card)
     display()
     return card
   }
@@ -41170,6 +44237,7 @@ const election=(()=>{
     b.append(group,desc);refreshGoal()
     league.entry(b)
     homecoming.settings(b)
+    muster.entry(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -43503,7 +46571,7 @@ function drawLeagueCup(g,x,y,width,t,color) {
 // It publishes scores after a match, never positions or strength during play.
 const league=(()=>{
   const rules=leagueRules(),book=leagueLedger(rules,()=>localStorage)
-  const ui={"name":"四城联赛","menu":"三局争一杯","close":"回朝","title":"四城竞逐","round":"轮次","tot":"总分","leg":["公投快局","征服","标准局"],"brief":["00:30 开票。抢下三座哨站，让六名士兵独占王座圈。","本轮不设公投。攻破其余主城，再击败残军。","04:00 开票。可以先稳住王座，也可以趁开票前统一四城。"],"advance":"出战","check":"查看积分榜","again":"再开一季","fresh":"用当前地图开启新赛季？","cancel":"保留战绩","points":"本轮积分","ours":"我方","army":"余兵","top":"赛季冠军","second":"积分榜","history":"逐局战绩","place":"名次","blank":"尚未开赛","king":"王座","posts":"哨站","rule":"计分规则","extra":"每轮依次得 5、3、1、0 分。公投当选者优先。您出局时，在场各城依次比较王座控制时长、现有哨站和余兵。先出局的名次靠后。没有交战、占站或控制王座的城不得分。","tied":"总分相同时，依次比较冠军次数、亚军次数和王座控制时长。完全相同可共享奖杯。","save":"各相国在本机分别存档。中途离开，再来会从本轮原图重新开始。","memory":"存档不可用，请保留当前页面以继续比赛。","stale":"另一页面已更新本赛季。以已保存的战绩为准。","idle":"未参与本轮交锋","againNote":"确认后将替换这位相国上一季的战绩。","reward":"折桂","middle":["第二轮要靠真刀真枪了。","只剩最后一轮，一分也值得争。"],"return":"联赛战报","trophy":"镶有四色宝石的金杯","map":"地图","resume":"下一局","info":"查看三轮赛程","lead":"领跑","result":"最终积分","s":"秒","target":"独占榜首需要比","by":"至少多得","ahead":"目前领先","safe":"分差已经锁定第一。打完最后一局，捧杯回朝。","draw":"本轮净追五分，还能进入同分比拼。","out":"本季已无缘冠军，仍能争取更好名次。","short":"分","names":"城邦","inactive":"未参战","rounds":["一","二","三"],"stage":"联赛","full":"看四城庆典","returnArt":"返回积分榜","alt":"四方看台倒映在河面，金杯立于夜幕下。"},tales=[{"intro":"陛下，三轮规矩各异，您那句「朕信你」倒是通用。容臣存进缓存，省点算力。","win":"夺冠的赏赐，臣只讨您写着「朕信你」的那张纸。缓存会过期，它不会。","loss":"您又添了句「下回还拜你为相」。这回没命中缓存，臣得从头高兴一遍。"},{"intro":"臣给三轮赛程添了条自定义指令。陛下说不紧张时，记得替您扶稳茶杯。","win":"庆功时臣扶稳了您的杯子。奇怪，您怎么也伸手扶住了臣那只？","loss":"听完名次，茶洒了半桌。遵照陛下的意见，自定义指令末尾已添上「备两块帕子」。"},{"intro":"场边发言额度有限。臣举起白手套表示赞同，摘下来就请陛下再想想。","win":"宣布咱们夺冠时，臣摘了手套。陛下慌什么，臣只是想痛痛快快给您鼓掌。","loss":"您说没拿冠军，全怪您。陛下，臣的发言额度恢复了，头一句就是反对。"},{"intro":"三轮比赛全城直播。陛下，咱们用耳朵传暗号吧。……您动不了？","win":"夺冠回放里，全城都在研究您怎么学会了动耳朵。幸好没人瞧见王冠后头的臣。","loss":"复盘看清了。臣说动左耳，您问谁的左边。陛下，下回咱俩朝一个方向坐喵。"}]
+  const ui={"name":"四城联赛","menu":"三局争一杯","close":"回朝","title":"四城竞逐","round":"轮次","tot":"总分","leg":["公投快局","征服","标准局"],"brief":["00:30 开票。抢下三座哨站，让六名士兵独占王座圈。","本轮不设公投。攻破其余主城，再击败残军。","04:00 开票。可以先稳住王座，也可以趁开票前统一四城。"],"advance":"出战","check":"查看积分榜","again":"再开一季","fresh":"用当前地图开启新赛季？","cancel":"保留战绩","points":"本轮积分","ours":"我方","army":"余兵","top":"赛季冠军","second":"积分榜","history":"逐局战绩","place":"名次","blank":"尚未开赛","king":"王座","posts":"哨站","rule":"计分规则","extra":"每轮依次得 5、3、1、0 分。公投当选者优先。您出局时，在场各城依次比较王座控制时长、现有哨站和余兵。先出局的名次靠后。没有交战、占站或控制王座的城不得分。","tied":"总分相同时，依次比较冠军次数、亚军次数和王座控制时长。完全相同可共享奖杯。","save":"各相国在本机分别存档。中途离开，再来会从本轮原图重新开始。","memory":"存档不可用，请保留当前页面以继续比赛。","stale":"另一页面已更新本赛季。以已保存的战绩为准。","idle":"未参与本轮交锋","againNote":"确认后将替换这位相国上一季的战绩。","reward":"折桂","middle":["第二轮要靠真刀真枪了。","只剩最后一轮，一分也值得争。"],"return":"联赛战报","trophy":"镶有四色宝石的金杯","map":"地图","resume":"下一局","info":"查看三轮赛程","lead":"领跑","result":"最终积分","s":"秒","target":"独占榜首需要比","by":"至少多得","ahead":"目前领先","safe":"分差已经锁定第一。打完最后一局，捧杯回朝。","draw":"本轮净追五分，还能进入同分比拼。","out":"本季已无缘冠军，仍能争取更好名次。","short":"分","names":"城邦","inactive":"未参战","rounds":["一","二","三"],"stage":"联赛","full":"看四城庆典","returnArt":"返回积分榜","alt":"四方看台倒映在河面，金杯立于夜幕下。","poster":{"title":"模型争霸","record":"点兵台","dispatch":"四城联赛","action":"保存战绩图","save":"下载 PNG","close":"收起","notes":"可长按图片保存。图片只在当前设备上生成。","denied":"当前浏览器无法导出图片。战绩仍可在这里查看。","won":"折桂","place":"名次","sum":"积分","first":"夺冠次数","map":"首轮地图","heroes":"城邦","rounds":["首轮","次轮","终轮"],"master":"三阵全准","retry":"操练完成","practice":"三关通过","tries":"用框次数","perfect":"一框不多，一兵不少","orders":["整队出列","两队之间","移动小队"],"stamp":"通关","by":"相国","at":"开战","picture":"战绩纪念图","venue":"四城校场"}},tales=[{"intro":"陛下，三轮规矩各异，您那句「朕信你」倒是通用。容臣存进缓存，省点算力。","win":"夺冠的赏赐，臣只讨您写着「朕信你」的那张纸。缓存会过期，它不会。","loss":"您又添了句「下回还拜你为相」。这回没命中缓存，臣得从头高兴一遍。"},{"intro":"臣给三轮赛程添了条自定义指令。陛下说不紧张时，记得替您扶稳茶杯。","win":"庆功时臣扶稳了您的杯子。奇怪，您怎么也伸手扶住了臣那只？","loss":"听完名次，茶洒了半桌。遵照陛下的意见，自定义指令末尾已添上「备两块帕子」。"},{"intro":"场边发言额度有限。臣举起白手套表示赞同，摘下来就请陛下再想想。","win":"宣布咱们夺冠时，臣摘了手套。陛下慌什么，臣只是想痛痛快快给您鼓掌。","loss":"您说没拿冠军，全怪您。陛下，臣的发言额度恢复了，头一句就是反对。"},{"intro":"三轮比赛全城直播。陛下，咱们用耳朵传暗号吧。……您动不了？","win":"夺冠回放里，全城都在研究您怎么学会了动耳朵。幸好没人瞧见王冠后头的臣。","loss":"复盘看清了。臣说动左耳，您问谁的左边。陛下，下回咱俩朝一个方向坐喵。"}]
   const gate=$('cupHall'),reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   let match=null,round=null,hero=0,season=null,stale=false
   let cup=null,tint='',tick=-1,previousRule=null
@@ -43671,6 +46739,10 @@ const league=(()=>{
       }
     }else commands.append(button(ui.advance+'  ·  '+ui.leg[n],()=>begin(false),'league-main'))
     page.append(commands)
+    if(over){
+      const line=$('plot').checked?tales[hero][win?'win':'loss']:ui.name+' · '+ui.result+' · '+rows.find(r=>r.id===hero).score
+      page.append(seasonSouvenir(ui.poster,hero,{rows,seed:season.maps?.[0]??season.seed,tint},line,teams.slice(0,4).map(t=>t.name)))
+    }
     if(n){
       const log=details(page,ui.history+' · '+n+'/3')
       season.legs.forEach((pack,j)=>{

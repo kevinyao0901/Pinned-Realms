@@ -1,7 +1,9 @@
+import {practiceParts,practicePage} from './src/muster-build.mjs'
 import {printFrames} from './src/print-build.mjs'
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
+fs.writeFileSync('muster.html', practicePage())
 const read = name => fs.readFileSync('src/' + name, 'utf8').replace(/^\uFEFF/, '').replaceAll('\r', '')
 const assets = fs.readdirSync('assets').filter(t => /^(asset|ending)\d\.webp$/.test(t)).sort()
 if (assets.length !== 13) throw Error('13 assets required')
@@ -93,6 +95,9 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* PRINTS */', () => ['print-index.js','prints.js'].map(read).join('\n')
       .replace('/* TEXT */', () => localizedData('prints-ui',lang))
       .replace('/* STORY */', () => localizedData('prints-tales',lang)))
+    .replace('/* MUSTER */', () => [mobile?'':[read('glass-plan.js'),read('glass-draw.js')].join('\n'),practiceParts(),read('muster.js')].join('\n')
+      .replace('/* YARD TEXT */', () => localizedData('muster-ui',lang))
+      .replace('/* YARD VOICES */', () => localizedData('muster-voices',lang)))
     .replace('/* SELECTION LENS */', () => mobile ? ['glass-plan.js','glass-draw.js','glass.js'].map(read).join('\n')
       .replace('/* GLASS TEXT */', () => localizedData('glass-ui',lang)) : '')
     .replace('/* RIVER SCENE */', () => ['river-scene.js','river-life.js'].map(read).join('\n'))
@@ -149,7 +154,7 @@ function buildLanguage(english, mobile, offline) {
   markup = markup.replace('<article>', '<article><button id="edictOpen" hidden aria-haspopup="dialog" aria-controls="panel"></button>')
   markup = markup.replace('</nav>','<button id="ballotRules" hidden aria-haspopup="dialog"></button><button id="hearOpen" aria-haspopup="dialog" aria-controls="hearing"></button></nav>')
     .replace('<article>','<article><button id="ballotBadge" hidden aria-haspopup="dialog"></button>')
-  markup += read('night.html')+read('march.html')+read('report.html')+read('embers.html')+'<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog>'
+  markup += read('night.html')+read('march.html')+read('report.html')+read('embers.html')+'<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog><dialog id="musterHall"></dialog>'
   markup = markup.replace('</main>', () => read('court.html')+'</main>')
     .replace('<button id="pan">','<button id="courtRoll"></button><button id="pan">')
   if (english) {
@@ -166,7 +171,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css'),read('lamps.css'),read('hearing.css'),read('league.css'),read('restore.css'),mobile ? read('glass.css') : ''].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css'),read('lamps.css'),read('hearing.css'),read('league.css'),read('restore.css'),read('muster.css'),read('poster.css'),read('council.css'),mobile ? read('glass.css') : ''].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)
