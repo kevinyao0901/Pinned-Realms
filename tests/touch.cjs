@@ -44,6 +44,15 @@ w0=543;h0=262;listeners.resize();draw(90);assert.equal(map.width,543);assert.equ
 $('home').click();$('pan').click();let oldX=cam.x,s=cam.x>W/2?1:0
 down(w0/2,h0/2);move(s?0:w0,h0/2);draw(150);assert(Math.abs(cam.x-oldX)>0);up(s?0:w0,h0/2)
 $('help').click();assert(panel.open);panel.close()
-console.log('mobile controls tested')
+go.click()
+let before=[...selected];$('ferry').click();let landing=ferry.next()
+assert.equal(selected.length,before.length);assert.deepEqual(selected,before)
+let [px,py]=toScreen(landing);assert(px>0&&py>0&&px<w0&&py<h0)
+for(const u of units)if(u.team!==me&&!u.post)u.x=100
+time=landing.arrival+3
+for(let u of mine().slice(0,3))Object.assign(u,{x:landing.x,y:landing.y})
+ferry.update(3);draw(200);$('ferry').click();assert(panel.open)
+$('detail').children.at(-1).click();assert(!panel.open);assert.equal(sights.filter(s=>s.r===180).length,3)
+console.log('mobile controls and ferry interaction tested')
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')

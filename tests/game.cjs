@@ -109,6 +109,51 @@ let pass=passes[0];pass.hp=1;a.cd=0;strike(a,pass,[]);assert(met.has('pass0'));a
 $('bonds').click();assert(panel.open);panel.close()
 mode='end';affinity=[22,25,25,21];endStory(false,'tie');assert.equal($('options').children.length,2);press(1);assert.equal($('still').src,art(6));panel.close()
 init();me=1;go.click();assert.equal(affinity[1],24)
+// Both rewards, all chancellors, two directions, interruption, capped
+// reinforcements and the no-dialogue path on the exact release engine.
+const clearBanks=()=>{for(const u of units)if(u.team!==me&&!u.post)u.x=100}
+const journeys=new Set()
+for(let i=0;i<4;i++)for(let kind=0;kind<2;kind++){
+ init();me=i;$('plot').checked=true;go.click();press(0)
+ clearBanks()
+ const start=affinity[me],army=mine(),enemy=mine((me+1)%4)[0]
+ let s=ferry.next();journeys.add(s.id);time=s.arrival
+ const set=(n,spot)=>army.slice(0,n).forEach((u,j)=>Object.assign(u,{x:spot.x+18*(j-1),y:spot.y,hp:1}))
+ const advance=n=>{for(let j=0;j<n;j++){time+=.025;ferry.update(.025)}}
+ assert.equal(ferry.boat().y,s.y-54)
+ set(2,s);advance(125);assert.equal(s.progress,0)
+ set(3,s);advance(119);assert.equal(s.owner,-1)
+ enemy.x=s.x;enemy.y=s.y;advance(1);assert(s.contested);assert.equal(s.progress,0)
+ enemy.x=100;advance(120);assert.equal(s.owner,me);assert.equal(affinity[me],start+4)
+ advance(8);assert.equal(affinity[me],start+4);$('ferry').click()
+ assert(story.open);assert.equal($('options').children.length,2)
+ press(kind);assert(!story.open);assert.equal(army[0].hp,kind?1:3)
+ let lights=sights.filter(a=>a.team===me&&a.r===180)
+ assert.equal(lights.length,kind?3:0)
+ assert(lights.every(a=>a.end===time+20))
+ const solo=ferry.epilogue();assert(solo.includes('1/3'))
+ time=45;s=ferry.next();assert.equal(s.id,1);set(3,s)
+ const old=mine().length;advance(120);assert.equal(mine().length,old+3)
+ assert(mine().slice(-3).every(u=>!blocked(u.x,u.y)&&dist(u,s)<50))
+ assert(ferry.epilogue().includes('2/3'))
+ while(mine().length<49)spawn(teams[me])
+ time=72;s=ferry.next();set(3,s);advance(120);assert.equal(mine().length,50)
+ assert(ferry.epilogue().includes('3/3'))
+ time=100;hud();assert($('ferry').hidden);assert(!ferry.boat())
+}
+assert.deepEqual(journeys,new Set([0,2]))
+init();$('plot').checked=false;go.click();assert.equal(ferry.epilogue(),'');clearBanks()
+const landing=ferry.next();time=landing.arrival+3
+for(let u of mine().slice(0,3))Object.assign(u,{x:landing.x,y:landing.y,hp:1})
+ferry.update(3);$('ferry').click();assert(panel.open);assert(!story.open)
+$('detail').children.at(-2).click();assert(!panel.open);assert.equal(mine()[0].hp,3)
+assert.equal(broadcasts.length,0)
+init();go.click();clearBanks();for(const u of mine())u.x=80;const enemyBridge=ferry.next(),rival=(me+2)%4
+time=enemyBridge.arrival+3
+for(let u of mine(rival).slice(0,3))Object.assign(u,{x:enemyBridge.x,y:enemyBridge.y,hp:1})
+ferry.update(3);assert.equal(enemyBridge.owner,rival);assert.equal(mine(rival)[0].hp,3)
+assert.equal(ferry.epilogue(),'')
+console.log('Lantern Ferry routes, choice branches, rivals, contention, rewards and limits passed')
 }
 eval(code.split('go.disabled=true;')[0]+'paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
 for(const edition of ['desktop','mobile']){
