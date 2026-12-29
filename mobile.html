@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.5.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.6.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1159,6 +1159,8 @@ body.mobile[data-lesson] #lessonControls button{flex:1;min-height:38px;padding:5
  #panel .guide-tabs button{font-size:12px;padding:5px 2px}
  .guide-lead{gap:9px;padding:7px;margin:8px 0}
  .guide-lead canvas{width:46px;height:46px}
+ #panel .quick-guide .dispatch-choices{padding-inline:3px;gap:2px}
+ #panel .quick-guide .dispatch-choices button{white-space:nowrap;font-size:clamp(10px,3.1vw,13px);padding:2px;letter-spacing:-.16px}
  .guide-entry{display:block;padding:6px 4px}
 }
 @media(min-width:525px) and (max-height:455px){
@@ -1168,6 +1170,195 @@ body.mobile[data-lesson] #lessonControls button{flex:1;min-height:38px;padding:5
  #panel:has(.quick-guide) #actions button{min-height:34px}
  .guide-lead{margin:6px 0;padding:5px;gap:8px}
  .guide-lead canvas{width:40px;height:40px}
+}
+
+/* Pre-battle court. No court overrides survive the transition to play. */
+#courtProfile,#courtModes,#tools #courtRoll{display:none}
+body[data-court]{
+  --space:clamp(7px,1.4svh,15px);--rim:#95794e;--steel:#476277;
+  background:radial-gradient(ellipse at 14% 26%,#1a4350,transparent 61%),
+    radial-gradient(ellipse at 97% 96%,#322235,transparent 62%),#08131f;
+  display:grid;justify-items:center;align-content:safe center;
+  color:#f8f7ed
+}
+body[data-court][class] main{
+  margin:0;display:grid;grid-template-columns:minmax(0,29fr) minmax(0,71fr);
+  grid-template-rows:auto auto auto auto auto;
+  grid-template-areas:'head head' 'advisor map' 'army army' 'choices choices' 'nav note';
+  width:min(96vw,1230px,max(780px,calc((100svh - 355px)*2.98)));
+  height:auto;min-width:0;min-height:0;gap:var(--space);padding:8px 0;align-items:stretch
+}
+body[data-court][class] main header{grid-area:head;margin:0;flex-wrap:nowrap;gap:5px}
+body[data-court] header h1{font:700 clamp(21px,2.55vw,34px)/1.2 Georgia,"Songti SC",serif;letter-spacing:.035em;color:#ffe8af;text-shadow:0 2px #533828;display:block}
+body[data-court] header svg{width:32px;height:32px;filter:drop-shadow(1px 2px 3px #0007)}
+body[data-court] header .row,body[data-court] #headerbar{gap:7px}
+body[data-court] main :is(#dailyBadge,#campaign,#pause,#clock,#cast,#spell,#life,#reroll,#hud,#lessonStart,#go,#squadBar),
+body[data-court] #bar :is(em,i),body[data-court] main footer span{display:none!important}
+body[data-court] #headerbar button,body[data-court] #headerbar #bonds,body[data-court] nav button,body[data-court] #tools button{
+  border:1px solid #9dbed54a;box-shadow:none;border-radius:6px;background:linear-gradient(#3146568c,#132234d1);
+  width:auto;padding:4px 11px;min-height:34px;font:600 13px/1.15 system-ui;color:#e6f1f6;min-width:0;white-space:nowrap
+}
+body[data-court] #headerbar #language,body[data-court] #tools #courtRoll{color:#ffe8a9;border-color:#b39862}
+body[data-court] article{
+  grid-area:map;display:grid;grid-template-rows:1fr auto;background:#0c1927;position:relative;min-height:0;min-width:0;
+  border:1px solid var(--rim);box-shadow:0 7px 22px #03080f55;border-radius:12px
+}
+body[data-court] #map{display:block;width:100%;height:auto;aspect-ratio:1000/480;align-self:center;min-width:0;grid-row:1}
+body[data-court] #tools{position:static;grid-row:2;max-width:none;border-top:1px solid #826849;display:flex;flex-wrap:nowrap;align-items:center;justify-content:end;gap:4px;padding:4px;background:#101c29}
+body[data-court] #tools #courtRoll{display:flex;order:-1;margin-right:auto;background:#362e22}
+body[data-court] #tools :is(#minus,#plus){width:44px;font-size:18px;line-height:1}
+body[data-court] #tools #atlasOpen{padding:2px 8px}
+body[data-court] nav{grid-area:nav;display:flex!important;flex-wrap:nowrap;gap:14px;margin:0!important;align-items:center}
+body[data-court] nav #grid{min-width:65px;font-size:13px}
+body[data-court] #storyMode{display:flex!important;align-items:center;gap:6px;min-height:34px;white-space:nowrap}
+body[data-court] #plot{width:18px;height:18px;accent-color:#ebc479;margin:0}
+body[data-court] footer{grid-area:note;display:flex;align-self:center;justify-content:end;font-size:13px}
+body[data-court] #switchEdition{display:inline-flex;align-items:center;min-height:32px;color:#b7cada}
+body[data-court] #courtProfile{
+  grid-area:advisor;display:flex;position:relative;overflow:hidden;align-items:end;
+  isolation:isolate;background:radial-gradient(ellipse at 12% 16%,var(--deep),#0c1c2d 85%);
+  border:1px solid color-mix(in srgb,var(--ink) 74%,#413e2b);border-radius:12px;
+  box-shadow:0 7px 22px #03080f55;min-width:0
+}
+#courtPortrait{position:absolute;top:0;left:0;z-index:-2;object-fit:cover;object-position:50% 36%;width:100%;height:78%;pointer-events:none;image-rendering:auto}
+#courtCopy{
+  background:linear-gradient(transparent,#091625b8 15%,#0a1827f5 34%,#0a1827 78%,#101e30);
+  text-align:left;padding:28px 6% 5%;line-height:1.35;width:100%;font-size:clamp(12px,1.08vw,15px);text-shadow:0 1px 5px #02101d
+}
+#courtOffice{color:#ffe5a0;font-weight:600;font-size:.92em}
+#courtName{color:var(--ink);font:700 clamp(23px,2.3vw,34px)/1.18 Georgia,serif;margin:2px 0}
+#courtQuote{font:italic 1.04em/1.32 Georgia,"Songti SC",serif;color:#ffefdc}
+#courtTalent{margin-top:9px;padding-top:7px;border-top:1px solid #b7cddb42;display:grid;gap:3px;color:#dae6f3}
+#courtSkill{color:var(--ink);font-weight:700}
+body[data-court] main #bar{
+  grid-area:army;display:grid;margin:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:auto!important;gap:var(--space);min-width:0
+}
+body[data-court] main #bar button:not(#go){
+  height:clamp(62px,9svh,86px)!important;min-height:0!important;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;
+  gap:clamp(4px,1.2vw,16px);grid-row:auto!important;grid-column:auto!important;padding:2px 8px;position:relative;
+  border-radius:10px;background:linear-gradient(120deg,#26394b,#122236);
+  border:1px solid #496174;box-shadow:0 3px 8px #06091533;overflow:hidden!important
+}
+body[data-court] main #bar button:not(#go).active{
+  border-color:var(--c);box-shadow:inset 0 -3px 0 var(--c),0 4px 10px #06091544;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--c) 32%,#122238),#162337)
+}
+body[data-court] main #bar button.active:after{display:block;content:'';width:8px;height:8px;position:absolute;right:9px;top:9px;border-radius:1px;transform:rotate(45deg);padding:0;border:1px solid #fffe;box-shadow:0 0 8px var(--c)}
+body[data-court] main #bar button canvas{width:auto!important;height:100%!important;max-width:39%!important;max-height:none;object-fit:contain;image-rendering:auto}
+body[data-court] main #bar button span{font:500 13px/1.26 system-ui;text-align:left;color:#c6d8e4}
+body[data-court] main #bar button b{font:700 clamp(15px,1.45vw,21px)/1.1 Georgia,serif;letter-spacing:0;margin-bottom:4px;color:var(--c)}
+body[data-court] #courtModes{grid-area:choices;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space)}
+#courtModes button{
+  border:1px solid #7f704e;border-radius:10px;position:relative;min-width:0;
+  box-shadow:inset 0 0 0 3px #182131,0 3px 8px #01050d33;background:radial-gradient(ellipse at 45% 95%,#3f4551,transparent 83%),#192433;
+  font:700 clamp(15px,1.4vw,20px)/1.15 Georgia,"Songti SC",serif;letter-spacing:0;color:#fff1c4;gap:0;
+  min-height:clamp(72px,11svh,110px);padding:3px 6px;flex-direction:column
+}
+#courtModes button:first-child{background:linear-gradient(140deg,#fff0ad,#edb343);color:#3b200b;border-color:#fff6cf;box-shadow:inset 0 0 0 3px #ba803b,0 4px 18px #c58d2529}
+#courtModes canvas{width:clamp(78px,8vw,111px);height:auto;pointer-events:none;image-rendering:auto}
+#courtModes small{display:block;margin-top:5px;color:#c0d6e6;font:500 12px/1.15 system-ui;letter-spacing:0}
+#courtModes button:first-child small{color:#56340d}
+#courtModes button:focus-visible,body[data-court] main button:focus-visible{outline:2px solid #fff1b7;outline-offset:2px}
+@media(min-width:1070px){
+  #courtModes button{flex-direction:row;text-align:left;gap:1px}
+  #courtModes canvas{width:48%}
+  #courtModes span{min-width:0}
+  #courtModes small{font-size:clamp(11px,.92vw,13px)}
+}
+@media(max-width:1069px){
+  #courtModes small{display:none}
+}
+@media(min-width:781px) and (max-height:685px){
+  body[data-court]{--space:6px}
+  body[data-court][class] main{width:min(97vw,max(751px,calc((100svh - 278px)*2.93)));padding-block:4px}
+  body[data-court] main #bar button:not(#go){height:55px!important}
+  #courtModes button{min-height:64px;font-size:15px}
+  #courtModes small{display:none}
+  #courtCopy{font-size:12px;padding-inline:5%}
+  #courtQuote{display:none}
+  #courtTalent{margin-top:5px;padding-top:4px}
+}
+@media(max-width:780px),(orientation:portrait){
+  body[data-court]{--space:clamp(5px,1.25svh,12px)}
+  body[data-court][class] main{
+    width:min(100%,860px);padding:calc(env(safe-area-inset-top) + 5px) max(env(safe-area-inset-right),2vw) calc(env(safe-area-inset-bottom) + 5px) max(env(safe-area-inset-left),2vw);
+    grid-template-areas:'head head' 'advisor advisor' 'army army' 'map map' 'choices choices' 'nav note';
+    grid-template-columns:2fr 1fr;grid-template-rows:auto auto auto auto auto auto
+  }
+  body[data-court] header h1{font-size:clamp(15px,4.3vw,25px);letter-spacing:0;white-space:nowrap}
+  body[data-court] header svg{display:none}
+  body[data-court] #headerbar,body[data-court] header .row{gap:3px}
+  body[data-court] #headerbar button,body[data-court] #headerbar #bonds{font-size:clamp(11px,3vw,14px);padding:4px clamp(3px,1.15vw,9px);min-height:36px}
+  body[data-court] #courtProfile{align-items:center;min-height:clamp(145px,23svh,280px)}
+  #courtPortrait{width:46%;height:100%;object-position:center 33%;mask-image:linear-gradient(90deg,black 74%,transparent)}
+  #courtCopy{padding:10px 2% 10px 43%;font-size:clamp(12px,3.25vw,18px);background:none}
+  #courtOffice{font-size:.88em}
+  #courtName{font-size:clamp(22px,6vw,34px)}
+  #courtTalent{padding-top:5px;margin-top:5px;gap:2px}
+  body[data-court] main #bar,body[data-court] #courtModes{gap:clamp(3px,1.25vw,8px)}
+  body[data-court] main #bar button:not(#go){
+    height:clamp(66px,10svh,119px)!important;flex-direction:column;justify-content:center;
+    padding:1px 1px 4px;gap:1px;border-radius:8px
+  }
+  body[data-court] main #bar button canvas{height:calc(100% - 17px)!important;max-width:95%!important}
+  body[data-court] main #bar button.active:after{top:6px;right:6px;width:5px;height:5px}
+  body[data-court] main #bar button span{font-size:0;text-align:center}
+  body[data-court] main #bar button b{font-size:clamp(12px,3.5vw,18px);letter-spacing:-.2px;margin:0}
+  body[data-court] #tools{gap:3px;padding:3px;align-items:stretch}
+  body[data-court] #tools button,body[data-court] #tools #atlasOpen{padding:2px;min-height:37px;font-size:clamp(11.5px,3.1vw,14px);min-width:0;flex:1}
+  body[data-court] #tools #atlasOpen,body[data-court] #tools #courtRoll{flex:1.48}
+  body[data-court] #tools :is(#minus,#plus){flex:.79;width:auto}
+  body[data-court] #tools #pan{display:none}
+  #courtModes button{font-size:clamp(11.3px,3vw,18px);min-height:clamp(65px,10svh,106px);padding:4px 0;gap:5px;border-radius:8px;letter-spacing:-.25px;flex-direction:column;text-align:center}
+  #courtModes canvas{width:min(100%,132px)}
+  #courtModes small{display:none}
+  body[data-court] nav{gap:6px}
+  body[data-court] nav #grid,body[data-court] #storyMode{font-size:13px}
+}
+@media(max-width:365px),(max-height:670px) and (orientation:portrait){
+  body[data-court]{--space:5px}
+  body[data-court] #headerbar button,body[data-court] #headerbar #bonds{font-size:11px;padding-inline:3px;min-height:32px}
+  body[data-court] #courtProfile{min-height:clamp(115px,21svh,165px)}
+  #courtQuote{display:none}
+  #courtCopy{font-size:11.5px;padding-block:6px}
+  body[data-court] main #bar button:not(#go){height:58px!important}
+  #courtModes button{font-size:11px;letter-spacing:-.45px;min-height:57px}
+  body[data-court] #tools button,body[data-court] #tools #atlasOpen{min-height:33px}
+}
+@media(orientation:landscape) and (min-width:515px) and (max-height:540px){
+  body[data-court]{--space:4px}
+  body[data-court][class] main{
+    width:min(100%,calc(100svh * 2.23));padding:calc(env(safe-area-inset-top) + 3px) max(env(safe-area-inset-right),6px) calc(env(safe-area-inset-bottom) + 4px) max(env(safe-area-inset-left),6px);
+    grid-template-columns:minmax(0,55fr) minmax(0,45fr);
+    grid-template-areas:'head head' 'map advisor' 'map army' 'choices choices' 'nav note';
+    grid-template-rows:auto minmax(0,1fr) auto auto auto
+  }
+  body[data-court] header h1{font-size:18px}
+  body[data-court] header svg{display:none}
+  body[data-court] #headerbar button,body[data-court] #headerbar #bonds{min-height:29px;font-size:12px}
+  body[data-court] #courtProfile{min-height:0;align-items:center}
+  #courtPortrait{height:100%;width:40%;mask-image:linear-gradient(90deg,black 74%,transparent)}
+  #courtCopy{padding:4px 2% 4px 39%;font-size:clamp(10.5px,1.65vw,13px);background:none}
+  #courtQuote{display:none}
+  #courtName{font-size:18px}
+  #courtOffice{font-size:.95em}
+  #courtTalent{gap:1px;margin-top:3px;padding-top:3px}
+  body[data-court] main #bar{gap:3px}
+  body[data-court] main #bar button:not(#go){height:clamp(48px,15svh,82px)!important;flex-direction:column;justify-content:center;gap:0;padding:1px 0 4px}
+  body[data-court] main #bar button canvas{height:calc(100% - 13px)!important;max-width:90%!important}
+  body[data-court] main #bar button span{font-size:0}
+  body[data-court] main #bar button b{font-size:clamp(10px,1.8vw,14px);margin:0;letter-spacing:-.3px}
+  body[data-court] main #bar button.active:after{display:none}
+  body[data-court] #tools button,body[data-court] #tools #atlasOpen{min-height:29px;padding:1px 3px;font-size:11px;min-width:0}
+  body[data-court] #tools #atlasIcon{width:18px;height:18px}
+  body[data-court] #tools{gap:3px;padding:2px}
+  body[data-court] #tools :is(#minus,#plus){width:30px;font-size:16px}
+  body[data-court] #tools #pan{display:none}
+  #courtModes button{min-height:clamp(42px,13.6svh,69px);padding:1px;flex-direction:row;gap:0;font-size:clamp(11.5px,1.85vw,16px)}
+  #courtModes canvas{width:44%}
+  #courtModes small{display:none}
+  body[data-court] nav #grid,body[data-court] #storyMode,body[data-court] #switchEdition{font-size:12px;min-height:25px;padding-block:0}
 }
 
 </style></head><body class="mobile">
@@ -1361,7 +1552,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <canvas id="map" width="1000" height="480" aria-label="Battlefield"></canvas>
   <div id="msg">Preparing the battlefield…</div>
   <canvas id="mini" aria-label="Choose a location on the minimap to move the camera" width="400" height="192" hidden></canvas>
-  <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" title="Go to your capital">Base</button><button id="full" title="Show the whole map">Map</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">Pan</button></div>
+  <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" title="Go to your capital">Base</button><button id="full" title="Show the whole map">Map</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="courtRoll"></button><button id="pan">Pan</button></div>
 </article>
 <div id="hud" hidden><button id="hold">H · Hold</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>Chat</button><b id="weather"></b><span id="forecast"></span></div>
 <nav>
@@ -1384,7 +1575,17 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.5.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.6.0">Desktop</a></footer>
+<div id="courtProfile" aria-live="polite">
+  <canvas id="courtPortrait" width="420" height="420"></canvas>
+  <div id="courtCopy">
+    <div id="courtOffice"></div>
+    <h2 id="courtName"></h2>
+    <div id="courtQuote"></div>
+    <div id="courtTalent"><b id="courtSkill"></b><span id="courtDesc"></span></div>
+  </div>
+</div>
+<div id="courtModes" role="group"></div>
 </main>
 <dialog id="skins">
   <h2>Army skins</h2>
@@ -1599,7 +1800,7 @@ body[data-phase] #bar b{white-space:nowrap}
  </svg>
  <span><small id="musterTitle"></small><b id="musterText"></b></span>
 </button>
-<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
+<canvas id="map" width="1000" height="480"></canvas><div id="msg">请用 Edge 或 Chrome 打开下载后的 HTML 文件</div><canvas id="mini" aria-label="点击小地图移动视角" width="400" height="192" hidden></canvas><div id="tools"><button id="minus">−</button><button id="plus">＋</button><button id="home">主城</button><button id="full">全图</button><button id="atlasOpen" hidden><canvas id="atlasIcon" width="88" height="88" aria-hidden="true"></canvas><span id="atlasLabel"></span></button><button id="courtRoll"></button><button id="pan">拖动地图</button></div></article><div id="hud" hidden><button id="hold">H · 就地驻守</button><button id="formation" aria-haspopup="dialog" aria-controls="drillPanel"></button><div id="squadBar" hidden><button id="squad0"></button><button id="squad1"></button><button id="squad2"></button></div><button id="radio" hidden>群聊</button><b id="weather"></b><span id="forecast"></span></div><nav><button id="cast"></button><span id="spell"></span><span id="life"></span><label id="storyMode"><input type="checkbox" id="plot" checked> 四城纪事</label><button id="campaign" hidden></button><button id="grid">六角网格</button><button id="reroll">重绘地图</button></nav>
 <section id="bar"><button id="go">拜相出征</button><button id="lessonStart" hidden></button></section><aside id="classroom" hidden>
   <div id="lessonCoach"><canvas id="lessonFace" width="160" height="160" aria-hidden="true"></canvas>
     <div><strong id="lessonName"></strong><div id="lessonMessage" role="status"></div></div>
@@ -1615,7 +1816,17 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.5.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.6.0">电脑版</a></footer>
+<div id="courtProfile" aria-live="polite">
+  <canvas id="courtPortrait" width="420" height="420"></canvas>
+  <div id="courtCopy">
+    <div id="courtOffice"></div>
+    <h2 id="courtName"></h2>
+    <div id="courtQuote"></div>
+    <div id="courtTalent"><b id="courtSkill"></b><span id="courtDesc"></span></div>
+  </div>
+</div>
+<div id="courtModes" role="group"></div>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -2646,6 +2857,7 @@ go.textContent='Go to War';hud()}
 function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['“Cut costs, not rations, Your Majesty.”','“I’ll draft the orders. You decide.”','“If you’re wrong, I’ll tell you.”','“I watch both banks for you.”']
 function hud(){
+council.sync()
 academy.sync()
 if(academy.active()){
   $('hud').hidden=false
@@ -2671,7 +2883,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?selected.length+' · Select all':'Select all'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'Appointed chancellor','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H Hold · Q Skill · Space Pause · Wheel Zoom · WASD Pan';say(names[me]+' · Chancellor '+teams[me].name);if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();bond(me,4,'Appointed chancellor','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H Hold · Q Skill · Space Pause · Wheel Zoom · WASD Pan';say(names[me]+' · Chancellor '+teams[me].name);if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'Clear',icon:'☀',effect:'Full speed and sight',speed:1,sight:1},
 {label:'Rain',icon:'☂',effect:'Speed −20%',speed:.8,sight:1},
@@ -3179,7 +3391,7 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -3203,7 +3415,7 @@ let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.h
 if(mode==='pick'){
   const view=[cam.x,cam.y,cam.k,me,mapSeed,grid].join('/')
   if(!frozen&&view===lastPick&&ms-lastMap<83){requestAnimationFrame(frame);return}
-  lastMap=ms;lastPick=view
+  lastMap=ms;lastPick=view;council.animate(ms)
 }else lastPick=''
 frozen=false
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
@@ -14021,6 +14233,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     return boxMembers(drag.p,drag.q)
   }
   function deployment(w,h){
+    if(document.body.dataset.court)return
     const gap=(h-H*cam.k)/2
     if(mode!=='pick'||gap<57||w<270||cam.k>touchMap.fit+.002)return
     const t=teams[me],y=gap/2,portrait=t.custom||!t.vn?t.face:t.vn
@@ -14213,7 +14426,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Destroy all three rival capitals and defeat their remaining troops. Neutral guards don’t count."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Try Practice to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Open Campaign, then Night Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
+  const chapters=[{"name":"Win a match","lead":"Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.","items":[["First move","Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],["Victory","Destroy all three rival capitals and defeat their remaining troops. Neutral guards don’t count."],["Last stand","Losing your capital stops recruitment. You can still win until your last soldier falls."],["Free recruits","Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],["Repairs","Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],["Recall","On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]]},{"name":"Select, move and hold","lead":"Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.","items":[["Desktop","Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],["Phone","Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],["Camera","On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],["Squads","Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],["Hold","Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],["Flank","Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]]},{"name":"Map resources","lead":"Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.","items":[["Outposts","Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],["Beacon and forge","Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],["Throne","Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],["Routes","Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],["Weather","Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],["Ferry","Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]]},{"name":"Skills and diplomacy","lead":"Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.","items":[["DeepSeek","Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],["GPT","Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],["Claude","Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],["Gemini","Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],["Bridge truce","With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],["Terms","At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]]},{"name":"Story and modes","lead":"Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.","items":[["Free battle","Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],["Engineering","In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],["Trust","Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],["Campaign","In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],["Daily Gazette","Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],["Night Market","Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]]}],ui={"more":"Full rules and artwork credits","rivals":"Rival tactics","previous":"‹   Previous","next":"Next   ›","practice":"Try the controls in Field school"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -14279,6 +14492,432 @@ const handbook=(()=>{
   return {open}
 })()
 
+// Freestanding brass-edged vignettes, with the visual centre near (80,46).
+const drawModeArt=(()=>{
+  const ink='#171526',deep='#0e2434',wood='#642a1c',bronze='#9a501f',gilt='#e8a337',gold='#ffcc5c'
+  const ivory='#fff2ba',light='#fffae0',rust='#b92b1f',aqua='#79ecdb',teal='#156568'
+  const brass=['#92451b','#ef982d','#ffef92','#ffcf55','#ab4b1f']
+  const timber=['#673122','#f7ad55','#ac5b2a','#5e241b']
+  const red=['#80142b','#f45930','#ff9036','#dd2e15','#8c1226']
+  const blue=['#192059','#235ac4','#6dc8ff','#2b66ce','#172961']
+  const stone=['#303646','#9eafb9','#e8d2a7','#888496','#3d4359']
+  const cache=[]
+  function brushes(g){
+    function end(f,e,w){
+      if(f){g.closePath();g.fillStyle=f;g.fill()}
+      if(e){g.strokeStyle=e;g.lineWidth=w;g.stroke()}
+    }
+    function shape(a,f,e,w=1){
+      g.beginPath();g.moveTo(a[0],a[1])
+      for(let j=2;j<a.length;j+=2)g.lineTo(a[j],a[j+1])
+      end(f,e,w)
+    }
+    function curve(a,f,e,w=1){
+      g.beginPath();g.moveTo(...a[0])
+      for(let j=1;j<a.length;j++){
+        const v=a[j]
+        if(v.length===2)g.lineTo(...v)
+        else if(v.length===4)g.quadraticCurveTo(...v)
+        else g.bezierCurveTo(...v)
+      }
+      end(f,e,w)
+    }
+    function stroke(a,c,w=1){shape(a,null,c,w)}
+    function oval(x,y,w,h,f,e,d=1,t=0){
+      g.beginPath();g.ellipse(x,y,w,h,t,0,2*Math.PI);end(f,e,d)
+    }
+    function grad(x,y,X,Y,colors){
+      const v=g.createLinearGradient(x,y,X,Y)
+      colors.forEach((c,i)=>v.addColorStop(i/(colors.length-1),c))
+      return v
+    }
+    function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+    function glow(x,y,r,c){
+      const v=g.createRadialGradient(x,y,0,x,y,r)
+      v.addColorStop(0,c);v.addColorStop(1,c.slice(0,7)+'00')
+      oval(x,y,r,r,v)
+    }
+    function flare(x,y,r,c){
+      shape([x-r,y,x-.2*r,y-r*.2,x,y-r*1.2,x+.2*r,y-r*.2,x+r,y,
+        x+.2*r,y+r*.2,x,y+r*1.2,x-r*.2,y+r*.2],c)
+    }
+    function gem(x,y,w,h,a,b){
+      shape([x-w,y,x,y-h,x+w,y,x,y+h],b,ink,.97)
+      shape([x-w+.49,y,x,y-h+.6,x,y+h-.67],a)
+      shape([x-w+.46,y,x,y-h+.53,x,y-h*.19],light)
+    }
+    function pole(x,y,h,w){
+      stroke([x,y,x,y+h],ink,w+2)
+      stroke([x,y,x,y+h],grad(x-w*.5,y,x+w*.5,y,brass),w)
+      gem(x,y-1,w*.84,w*1.36,ivory,gilt)
+    }
+    function pin(x,y,r){
+      oval(x,y,r,r,gilt,ink,.82)
+      oval(x-r*.31,y-r*.29,r*.42,r*.42,ivory)
+    }
+    function stamp(x,y,k,banner,angle){
+      g.save();g.translate(x,y);g.scale(k,k);g.rotate(angle)
+      if(banner){
+        for(let s of [-1,1]){
+          g.save();g.scale(s,1)
+          shape([0,5,12,4,18,23,10,20,6,26,-1,12],grad(0,10,12,24,red),ink,1.57)
+          stroke([11,5,16,21,10,18,6,23],gold,.92)
+          g.restore()
+        }
+      }
+      const ring=[],star=[]
+      for(let j=0;j<36;j++){
+        const a=Math.PI*j/18,r=j%2?14:15.6
+        ring.push(Math.sin(a)*r,-Math.cos(a)*r)
+      }
+      for(let j=0;j<10;j++){
+        const a=Math.PI*j/5,r=j%2?4.19:9.23
+        star.push(Math.sin(a)*r,-Math.cos(a)*r)
+      }
+      shape(ring,grad(-9,-14,8,13,red),ink,1.57)
+      oval(0,0,12.05,12.05,'#80182a',ivory,1.12)
+      oval(0,0,10.59,10.59,grad(0,-9,0,10,['#8b1022','#dc361e','#fb6433']))
+      if(banner){
+        flare(0,.2,9.81,gold);flare(0,.2,6.54,ivory)
+        for(let j of [-1,1])flare(5.71*j,5.03*j,2.42,ivory)
+      }else shape(star,gold,ivory,.83)
+      g.restore()
+    }
+    return {shape,curve,stroke,oval,grad,rect,glow,flare,gem,pole,pin,stamp}
+  }
+
+  function battle(g){
+    const {shape,stroke,oval,grad,rect,glow,gem,pole,pin}=brushes(g)
+    for(let s of [-1,1]){
+      g.save();g.translate(80,0);g.scale(s,1)
+      // Deep blue and vermilion field colours behind the city gate.
+      const banner=[33,21,45,18,59,24,72,20,64,36,72,45,60,53,48,49,35,53]
+      shape(banner,grad(34,29,70,39,s===1?red:blue),ink,2.11)
+      stroke([34,22,45,19,59,25,70,21],ivory,1.24)
+      stroke([37,49,49,46,60,50,68,45],gold,1.53)
+      shape([51,23,61,25,55,32,60,49,49,45],'#240d344d')
+      gem(48,34,6.34,9.15,light,gold)
+      pole(34,17,52,3.7)
+      g.restore()
+    }
+    function swords(s){
+      g.save();g.translate(80,0);g.scale(s,1)
+      // Swords use separate light and dark bevels to survive a small menu.
+      g.save();g.translate(0,53.6);g.rotate(.925)
+      shape([-5.3,27,-4.64,-40,0,-55,4.64,-40,5.3,27],grad(-5,0,5,0,stone),ink,2.02)
+      shape([0,-52,-4,-39,-4,23,0,24],light)
+      stroke([0,-47,0,23],gold,.91)
+      rect(-3.7,28,7.41,20,ink)
+      rect(-2.72,28,5.44,20,wood)
+      for(let y=30;y<48;y+=4)stroke([-2.4,y+2,2.4,y],gilt,1.14)
+      shape([-13,31,-15,25,-7,27,0,22,7,27,15,25,13,31,0,30],
+        grad(-12,28,13,26,brass),ink,1.51)
+      pin(0,47,4.32);gem(0,27,4.43,4.4,aqua,teal)
+      g.restore();g.restore()
+    }
+    shape([51,65,56,39,67,36,67,29,74,29,74,35,86,35,86,29,93,29,93,36,104,39,109,65,80,70],
+      grad(55,52,105,52,stone),ink,2)
+    for(let y of [43,50,57,63])stroke([57,y,80,y+1,103,y],deep,.81)
+    for(let x of [53,107]){
+      shape([x-8,67,x-7,40,x+7,40,x+8,67,x,70],grad(x-8,0,x+8,0,stone),ink,1.58)
+      shape([x-9,30,x-5,30,x-5,34,x-2,34,x-2,30,x+2,30,x+2,34,x+5,34,x+5,30,
+        x+9,30,x+9,39,x+6,42,x-6,42,x-9,39],grad(x-8,0,x+8,0,brass),ink,1.46)
+      rect(x-2.37,46,4.74,10,ink);rect(x-.89,47,1.78,7.43,gold)
+      stroke([x-6,62,x+6,62],bronze,1.59)
+    }
+    shape([61,73,61,67,99,67,99,73],grad(0,67,0,73,brass),ink,1.62)
+    for(let [r,c] of [[15,ink],[12.9,gilt],[10,wood],[8.4,'#ff5518']]){
+      oval(80,55,r,r,c);rect(80-r,54,r*2,14,c)
+    }
+    shape([74,67,76,55,79,61,83,50,86,63,85,67],ivory)
+    for(let j of [-1,0,1])stroke([80+j*4.41,47,80+j*4.41,68],wood,1.51)
+    gem(80,40,5.26,6.71,ivory,gilt)
+    glow(80,63,21,'#ff73256b')
+    swords(-1);swords(1)
+  }
+  function letter(g){
+    const {shape,curve,stroke,oval,grad,gem,stamp}=brushes(g)
+    g.save();g.translate(72,44);g.rotate(-.147)
+    // A hand rolled invitation with an embossed star and folded corners.
+    const scroll=[-45,-23,-32,-29,36,-30,44,-23,44,20,39,26,-38,26,-46,20]
+    shape(scroll,grad(0,-29,0,25,['#bf7640','#ffeca8','#fff8cf','#f4c875','#a46431']),ink,2.31)
+    shape([-40,-21,0,10,42,-20,42,20,-40,20],grad(-32,-14,8,23,[gold,ivory,'#dea750']),bronze,1.13)
+    shape([-42,-20,0,9.87,43,-22,0,15],'#aa5b2a')
+    stroke([-39,18,-9,-1,0,3,9,-1,40,18],bronze,1.36)
+    stroke([-36,-23,0,1.9,36,-23],gilt,1.14)
+    for(let y of [-24,21]){
+      stroke([-45,y,46,y],ink,10.3)
+      stroke([-45,y,46,y],grad(0,y-4,0,y+4,['#a75324','#ffcd6a','#fff4bb','#b36829']),8.34)
+      for(let s of [-1,1]){
+        oval(44*s,y,4.21,4.5,gilt,wood,1.13)
+        oval(44*s,y,2.18,2.38,wood)
+        stroke([38*s,y-4,38*s,y+4],wood,2.2)
+        stroke([35*s,y-4,35*s,y+4],gilt,1.63)
+      }
+    }
+    for(let s of [-1,1])gem(26*s,-10,4.2,2.8,gilt,bronze)
+    stamp(-1,7,1.27,true,-.12)
+    g.restore()
+    // One long kingfisher feather and a sharp gold nib.
+    curve([[97,65],[99,42,104,23,118,14],[127,8,140,9,148,5],
+      [143,19,141,26,135,30],[123,33],[137,32],[132,41,125,45,116,45],
+      [109,44],[118,49],[105,52,98,64,97,65]],grad(105,18,136,53,['#89eec4','#28b4ab','#17627a','#162f47']),ink,2.27)
+    for(let j=0;j<7;j++){
+      const x=104+j*4.55,y=47-j*5
+      stroke([x-1,y-9,x,y,x+8,y-2.41],j%2?'#71ebce':'#12616e',.82)
+    }
+    curve([[89,75],[99,55,117,25,145,8]],null,wood,3.8)
+    curve([[89,75],[99,55,117,25,145,8]],null,gold,2)
+    shape([87,80,90,65,96,60,101,64,95,75],grad(88,68,99,71,brass),ink,1.41)
+    stroke([88,78,94,69],ink,1.04);oval(94,69,1.55,1.55,ink)
+  }
+  function gazette(g){
+    const {shape,stroke,oval,grad,rect,stamp}=brushes(g)
+    // Bronze rays extend above the folded broadsheet, with no background.
+    for(let j=-8;j<=8;j++){
+      const a=j*.175,r=j%2?34:41
+      g.save();g.translate(80,43);g.rotate(a)
+      shape([-3.8,-20,0,-r,3.8,-20],j%2?gold:'#ff8727',wood,.95)
+      g.restore()
+    }
+    oval(80,43,26.12,26.12,grad(0,16,0,49,[ivory,gold,'#fc6518']),ink,1.68)
+    oval(80,43,22,22,'#ffb631',light,1.35)
+    for(let s of [-1,1]){
+      g.save();g.translate(80,0);g.scale(s,1)
+      shape([0,39,27,29,56,34,68,70,38,65,0,75],grad(0,55,65,45,[wood,gilt,ivory,gilt]),ink,2.21)
+      shape([0,37,29,27,54,31,62,65,32,63,0,71],ivory,wood,1.12)
+      shape([0,36,17,27,34,24,53,27,58,61,37,59,18,62,0,70],
+        grad(0,28,58,31,['#a66a37','#ffefae','#fffae0','#f4d68e']),ink,1.63)
+      stroke([4,38,19,30,34,27,50,29],wood,1.79)
+      stroke([6,41,20,34,34,31,48,33],ink,1)
+      if(s<0){
+        shape([9,44,26,37,47,36,49,52,24,53,9,57],teal,ink,.94)
+        oval(30,43,5.15,5.15,gold)
+        shape([9,55,20,45,27,47,38,42,48,46,49,52,24,53,9,57],deep)
+        stroke([14,51,21,45,28,47,38,42,47,46],aqua,.71)
+      }else{
+        shape([9,45,19,40,19,54,9,58],rust,wood,.65)
+        for(let j=0;j<5;j++){
+          const y=j*3.52
+          stroke([23,39+y,32,36+y,49,38+y],j===0?ink:'#72523c',j===0?2.1:1.01)
+        }
+      }
+      g.restore()
+    }
+    for(let j=-1;j<=1;j++)stamp(80+j*28,72-5*Math.abs(j),j?.88:1,false,j*.17-.14)
+  }
+  function moonStage(g){
+    const {shape,curve,stroke,oval,rect,grad,gem,flare,pin}=brushes(g)
+    // Moon silhouette rises behind the swept eaves.
+    curve([[65,7],[36,0,14,32,35,53],[51,68,73,60,78,46],
+      [39,58,25,17,65,7]],grad(34,6,67,58,[light,gold,'#ef7f28']),ink,1.31)
+    flare(26,16,4.45,ivory);flare(89,10,4.1,gold);flare(102,19,2.78,ivory)
+    shape([28,70,34,35,99,35,108,73],grad(0,39,0,73,[deep,teal,'#0d303b']),ink,1.88)
+    oval(66,56,17.6,15.33,grad(0,46,0,71,['#ffee9b','#fb9b35','#bd2e1e']),ink,2)
+    for(let x of [34,45,88,99]){
+      rect(x-3.62,43,7.21,28,ink)
+      rect(x-2.72,44,5.44,27,grad(x-3,44,x+3,44,red))
+      for(let y of [48,65])rect(x-4.1,y,8.31,2.21,gold)
+    }
+    shape([24,69,106,69,113,74,111,80,20,80,18,75],grad(0,69,0,80,timber),ink,1.91)
+    stroke([20,74,111,74],gold,1.45)
+    for(let s of [0,1]){
+      const x=22+s*66
+      for(let i=0;i<4;i++){
+        const a=x+i*6.4
+        stroke([a,73,a,62],ink,4.13)
+        stroke([a,73,a,62],rust,2.17)
+        pin(a,62,1.85)
+      }
+      stroke([x,65,x+20,65],gold,1.58)
+    }
+    // The storyteller's folded fan serves as a second crest.
+    shape([67,69,53,55,56,50,67,47,77,50,81,55],rust,ink,1.6)
+    for(let j=-2;j<=2;j++)stroke([67,67,67+j*5.3,49+1.12*j*j],gold,.99)
+    pin(67,66,2.78)
+    rect(51,65,32,6.24,ink);rect(52,66,30,3.44,rust)
+    const roof=[12,29,25,33,35,32,48,20,55,15,78,15,85,20,99,32,109,33,120,29,113,41,
+      102,45,83,47,66,48,36,46,20,41]
+    shape(roof,grad(0,16,0,46,['#419ca0','#112f42','#166175','#0a263d']),ink,2.33)
+    for(let j=-6;j<=6;j++){
+      const a=66+j*7.1
+      stroke([66+j*2.9,20+Math.abs(j)*1.36,a,44-Math.abs(j)*.75],j%2?'#62aba2':ink,1.27)
+    }
+    stroke([14,30,20,38,38,43,66,45,96,43,112,39,119,31],gold,2.57)
+    stroke([46,11,51,16,66,17,82,16,87,11],ink,5)
+    stroke([46,11,51,16,66,17,82,16,87,11],gold,2.41)
+    gem(66,15,5.53,8.44,ivory,gilt)
+  }
+  function hangingLamp(g,x,y,k,a){
+    const {shape,stroke,oval,grad,glow,gem,curve}=brushes(g)
+    g.save();g.translate(x,y);g.rotate(a);g.scale(k,k)
+    stroke([0,-7,0,10],ink,3.11)
+    stroke([0,-7,0,10],gilt,1.42)
+    stroke([0,43,0,64],wood,4.74)
+    stroke([0,43,0,62],gold,2.41)
+    shape([0,57,6,68,0,67,-6,68],grad(-6,0,6,0,red),ink,1.09)
+    gem(0,56,3.9,5.33,ivory,gilt)
+    oval(0,27,20.31,22.11,grad(-19,0,20,0,red),ink,2.06)
+    for(let j of [-2,-1,1,2]){
+      curve([[5.71*j,10],[10*j,18,10*j,37,5.71*j,45]],null,wood,1.27)
+      curve([[5.71*j+.93,10],[10*j+.93,18,10*j+.93,37,5.71*j+.93,45]],null,'#ffad3d',.78)
+    }
+    for(let y of [7.1,46.7]){
+      stroke([-12,y,12,y],ink,6.69)
+      stroke([-12,y,12,y],grad(-12,0,12,0,brass),4.46)
+    }
+    glow(0,27,15,'#ffd637ac')
+    gem(0,27,8.64,11.74,light,gold)
+    gem(0,27,4.73,6.18,rust,wood)
+    g.restore()
+  }
+  function drill(g){
+    const {shape,stroke,oval,grad,rect,pin,pole,gem}=brushes(g)
+    // A straw-topped training post, bound in leather with a round target.
+    g.save();g.translate(119,42);g.rotate(.11)
+    stroke([-12,36,0,21,14,36],ink,8);stroke([-12,36,0,21,14,36],wood,4.86)
+    rect(-5,-26,10,65,ink);rect(-4,-24,8,62,grad(-4,0,4,0,timber))
+    for(let j=-3;j<=3;j++)stroke([j,-20,j*3.6,-25-Math.abs(j)],gold,1.44)
+    oval(0,-17,10.41,9.2,grad(-10,0,10,0,timber),ink,1.68)
+    for(let y of [-22,-20,-13])stroke([-8,y,7,y+.72],ivory,1.24)
+    stroke([-24,-6,24,-6],ink,9.11)
+    stroke([-24,-6,24,-6],grad(0,-10,0,-2,timber),6.42)
+    for(let x of [-21,21])pin(x,-6,5.21)
+    for(let [r,c] of [[18,ink],[16.2,gilt],[14.85,wood],[13.41,ivory],[10.04,rust],[6.11,ivory],[3.56,rust]])oval(0,2,r,r,c)
+    g.restore()
+    pole(48,12,67,4)
+    shape([46,15,32,12,21,17,7,15,15,29,8,41,23,44,31,40,46,42],
+      grad(10,14,46,30,brass),ink,2.2)
+    stroke([44,17,32,15,21,20,12,19,18,28,13,39,21,41,33,37,44,40],ivory,1.37)
+    shape([19,24,25,28,29,21,33,28,40,23,37,34,22,34],deep,wood,.88)
+    gem(29,31,2.62,3.77,ivory,gold)
+    // Scalloped enamel shield and graduated brass rim.
+    g.save();g.translate(75,50);g.rotate(-.08)
+    const outline=[0,-34,18,-26,33,-24,32,-6,27,10,18,22,0,36,-18,22,-27,10,-32,-6,-33,-24,-18,-26]
+    for(let [k,c,e,w] of [[1,grad(-25,-22,26,24,brass),ink,2.3],
+      [.91,wood,ivory,1.11],[.84,grad(-24,-25,20,26,[teal,aqua,teal,deep]),ink,1.63],
+      [.73,grad(-16,-20,14,15,['#235682','#102b56','#101a3b']),gold,1.29]]){
+      g.save();g.scale(k,k);shape(outline,c,e,w);g.restore()
+    }
+    for(let s of [-1,1]){
+      g.save();g.scale(s,1)
+      shape([0,-7,20,-13,16,-6,11,-4,18,-3,12,2,6,3,11,5,3,9,0,10],
+        grad(0,-11,0,9,[light,gold,wood]),ink,1.1)
+      for(let [x,y] of [[28,-20],[26,-3],[20,12],[9,24]])pin(x,y,1.71)
+      g.restore()
+    }
+    gem(0,-1,8.57,17.31,ivory,gilt);gem(0,-1,4.25,9.59,aqua,teal)
+    g.restore()
+  }
+  const scenes=[battle,letter,gazette,moonStage,drill]
+  return function drawModeArt(g,index,clock=0){
+    if(!scenes[index])return
+    g.save();g.lineJoin=g.lineCap='round';g.imageSmoothingEnabled=true
+    if(!cache[index]){
+      const page=g.canvas?.ownerDocument||(typeof document!=='undefined'&&document)
+      const tile=typeof OffscreenCanvas==='function'?new OffscreenCanvas(480,276)
+        :page?page.createElement('canvas'):null
+      if(tile){
+        tile.width=480;tile.height=276
+        const q=tile.getContext('2d');q.scale(3,3);q.lineJoin=q.lineCap='round'
+        scenes[index](q);cache[index]=tile
+      }
+    }
+    if(cache[index])g.drawImage(cache[index],0,0,160,92)
+    else scenes[index](g)
+    const {oval,glow,flare}=brushes(g)
+    if(index===0){
+      glow(80,59,13+Math.sin(clock*3.5)*2,'#ff992a8e')
+      for(let j=0;j<14;j++){
+        const t=(clock*.43+j*.211)%1,x=80+(j%2?-1:1)*(38+j*2.33)+Math.sin(clock+j)*2.62
+        const y=79-t*29,r=Math.sin(Math.PI*t)*1.38
+        oval(x,y,r*.78,r*1.56,j%3?gold:'#ff641f',null,0,.28)
+      }
+    }else if(index===3){
+      hangingLamp(g,128,15,1.04,.068*Math.sin(clock*1.62))
+      hangingLamp(g,22,46,.47,.092*Math.sin(clock*1.62+1.27))
+    }
+    const points=[
+      [[80,53],[37,17],[119,27]],
+      [[70,52],[113,35],[125,20]],
+      [[81,14],[57,60],[113,57]],
+      [[42,10],[67,16],[127,44]],
+      [[74,48],[44,15],[100,25]]
+    ][index]
+    points.forEach(([x,y],j)=>{
+      const r=1.68+Math.max(0,Math.sin(clock*1.81+j*2.18))**3*4.43
+      glow(x,y,r*1.45,'#ffed8e76');flare(x,y,r,light)
+    })
+    g.restore()
+  }
+})()
+
+// Five doors into the same game. Keep the original action handlers as
+// the source of truth for quick starts, practice exits and rematches.
+const council=(()=>{
+  const ui={"choose":"Choose a chancellor","select":"Choose a mode","shuffle":"New map","modes":[["Battle","Last army standing"],["Campaign","Letter Zero"],["Daily","90s challenge"],["Market","Story defense"],["Train","Field school"]]}
+  const stage=$('courtModes'),portrait=$('courtPortrait'),profile=$('courtProfile')
+  if(!document.body?.dataset||!stage?.setAttribute||!portrait?.getContext||!profile?.querySelector)
+    return {sync(){},animate(){}}
+  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const actions=[()=>go.click(),()=>$('campaign').click(),()=>daily.open(),()=>nightMarket.open(),()=>academy.open()]
+  let icon=null,visible=false,stamp=-1
+  stage.setAttribute('aria-label',ui.select)
+  const buttons=ui.modes.map(([name,hint],i)=>{
+    const b=document.createElement('button'),label=document.createElement('span')
+    const tile=surface(320,184),title=document.createElement('b'),copy=document.createElement('small')
+    title.textContent=name;copy.textContent=hint
+    label.append(title,copy);tile.setAttribute('aria-hidden','true')
+    b.append(tile,label);b.title=name+' · '+hint
+    b.onclick=()=>{if(mode==='pick'&&!go.disabled)actions[i]()}
+    const g=tile.getContext('2d')
+    g.scale(2,2);stage.append(b)
+    return {b,g}
+  })
+  $('courtRoll').textContent=ui.shuffle
+  $('courtRoll').onclick=()=>$('reroll').click()
+  function animate(ms){
+    if(!visible||stamp>=0&&(reduce?.matches||ms-stamp<116))return
+    stamp=ms
+    buttons.forEach(({g},i)=>{
+      g.clearRect(0,0,160,92)
+      drawModeArt(g,i,ms*.001)
+    })
+  }
+  function sync(){
+    if(mode!=='pick'){
+      if(!visible)return
+      visible=false;delete document.body.dataset.court
+      $('bar').removeAttribute('aria-label')
+      for(const t of teams)t.el.removeAttribute('aria-pressed')
+      return
+    }
+    if(!visible){
+      visible=true;document.body.dataset.court='yes'
+      $('bar').setAttribute('aria-label',ui.choose)
+      icon=null
+    }
+    const t=teams[me]
+    if(t.icon!==icon){
+      icon=t.icon
+      for(const hero of teams)hero.el.setAttribute('aria-pressed',String(hero.i===me))
+      profile.style.setProperty('--ink',t.light)
+      profile.style.setProperty('--deep',t.dark)
+      avatar(me,portrait)
+      $('courtOffice').textContent=names[me]+'  ·  '+portfolios[me]
+      $('courtName').textContent=t.name
+      $('courtTalent').title=desc[me]
+      $('courtQuote').textContent=castProfiles[me]
+      $('courtSkill').textContent=skills[me]
+      $('courtDesc').textContent=desc[me]
+      if(!reduce?.matches)portrait.animate?.([{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:240})
+    }
+    for(const {b} of buttons)if(b.disabled!==go.disabled)b.disabled=go.disabled
+    animate(stamp<0?0:stamp)
+  }
+  return {sync,animate}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -14286,7 +14925,7 @@ try{prepare()}catch(error){console.warn(error);for(let t of teams){
 for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
 t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
 if(modelWars.hero>=0)me=modelWars.hero
-init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;council.sync();draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
 if(modelWars.daily)daily.open()
 if(modelWars.practice)academy.open()
@@ -15077,6 +15716,7 @@ go.textContent='拜相出征';hud()}
 function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
 function hud(){
+council.sync()
 academy.sync()
 if(academy.active()){
   $('hud').hidden=false
@@ -15102,7 +15742,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'晴空',icon:'☀',effect:'视野与行军正常',speed:1,sight:1},
 {label:'阵雨',icon:'☂',effect:'移速 −20%',speed:.8,sight:1},
@@ -15610,7 +16250,7 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -15634,7 +16274,7 @@ let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.h
 if(mode==='pick'){
   const view=[cam.x,cam.y,cam.k,me,mapSeed,grid].join('/')
   if(!frozen&&view===lastPick&&ms-lastMap<83){requestAnimationFrame(frame);return}
-  lastMap=ms;lastPick=view
+  lastMap=ms;lastPick=view;council.animate(ms)
 }else lastPick=''
 frozen=false
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
@@ -26451,6 +27091,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     return boxMembers(drag.p,drag.q)
   }
   function deployment(w,h){
+    if(document.body.dataset.court)return
     const gap=(h-H*cam.k)/2
     if(mode!=='pick'||gap<57||w<270||cam.k>touchMap.fit+.002)return
     const t=teams[me],y=gap/2,portrait=t.custom||!t.vn?t.face:t.vn
@@ -26643,7 +27284,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
 // Give each topic a short page. Detailed module notes stay
 // available in their own disclosure, including links to art credits.
 const handbook=(()=>{
-  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城，消灭各方残兵。中立守卫不影响胜负。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵」学会调兵，再从自由战、战役和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「战役」进入「夜市番外」。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
+  const chapters=[{"name":"赢一局","lead":"拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。","items":[["第一步","派一队人去抢最近的粮仓，主城门口留几人驻守。"],["怎样获胜","攻破其余三座主城，消灭各方残兵。中立守卫不影响胜负。"],["城破之后","主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],["免费出兵","开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],["攻城与修复","主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],["紧急回防","警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]]},{"name":"选兵移动和驻守","lead":"点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。","items":[["电脑框选","按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],["手机框选","点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],["移动视角","手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],["编队","点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],["就地驻守","点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],["两面夹击","两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]]},{"name":"地图资源","lead":"战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。","items":[["夺哨站","击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],["烽火台与铁工坊","烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],["中央王座","独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],["开近路","点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],["天气","每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],["接驿船","点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]]},{"name":"技能与外交","lead":"点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。","items":[["DeepSeek","「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],["GPT","主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],["Claude","选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],["Gemini","连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],["桥上停战","至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],["信守约定","信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]]},{"name":"剧情与玩法模式","lead":"先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。","items":[["自由战","出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],["工程营","自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],["信任","对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],["战役","《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],["每日邸报","完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],["夜市番外","从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]]}],ui={"more":"完整规则与美术署名","rivals":"四城兵书","previous":"‹  上一章","next":"下一章  ›","practice":"去校场试试操作"}
   const original=$('help').onclick,detail=$('detail')
   function el(tag,cls,label){
     const element=document.createElement(tag)
@@ -26709,6 +27350,432 @@ const handbook=(()=>{
   return {open}
 })()
 
+// Freestanding brass-edged vignettes, with the visual centre near (80,46).
+const drawModeArt=(()=>{
+  const ink='#171526',deep='#0e2434',wood='#642a1c',bronze='#9a501f',gilt='#e8a337',gold='#ffcc5c'
+  const ivory='#fff2ba',light='#fffae0',rust='#b92b1f',aqua='#79ecdb',teal='#156568'
+  const brass=['#92451b','#ef982d','#ffef92','#ffcf55','#ab4b1f']
+  const timber=['#673122','#f7ad55','#ac5b2a','#5e241b']
+  const red=['#80142b','#f45930','#ff9036','#dd2e15','#8c1226']
+  const blue=['#192059','#235ac4','#6dc8ff','#2b66ce','#172961']
+  const stone=['#303646','#9eafb9','#e8d2a7','#888496','#3d4359']
+  const cache=[]
+  function brushes(g){
+    function end(f,e,w){
+      if(f){g.closePath();g.fillStyle=f;g.fill()}
+      if(e){g.strokeStyle=e;g.lineWidth=w;g.stroke()}
+    }
+    function shape(a,f,e,w=1){
+      g.beginPath();g.moveTo(a[0],a[1])
+      for(let j=2;j<a.length;j+=2)g.lineTo(a[j],a[j+1])
+      end(f,e,w)
+    }
+    function curve(a,f,e,w=1){
+      g.beginPath();g.moveTo(...a[0])
+      for(let j=1;j<a.length;j++){
+        const v=a[j]
+        if(v.length===2)g.lineTo(...v)
+        else if(v.length===4)g.quadraticCurveTo(...v)
+        else g.bezierCurveTo(...v)
+      }
+      end(f,e,w)
+    }
+    function stroke(a,c,w=1){shape(a,null,c,w)}
+    function oval(x,y,w,h,f,e,d=1,t=0){
+      g.beginPath();g.ellipse(x,y,w,h,t,0,2*Math.PI);end(f,e,d)
+    }
+    function grad(x,y,X,Y,colors){
+      const v=g.createLinearGradient(x,y,X,Y)
+      colors.forEach((c,i)=>v.addColorStop(i/(colors.length-1),c))
+      return v
+    }
+    function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+    function glow(x,y,r,c){
+      const v=g.createRadialGradient(x,y,0,x,y,r)
+      v.addColorStop(0,c);v.addColorStop(1,c.slice(0,7)+'00')
+      oval(x,y,r,r,v)
+    }
+    function flare(x,y,r,c){
+      shape([x-r,y,x-.2*r,y-r*.2,x,y-r*1.2,x+.2*r,y-r*.2,x+r,y,
+        x+.2*r,y+r*.2,x,y+r*1.2,x-r*.2,y+r*.2],c)
+    }
+    function gem(x,y,w,h,a,b){
+      shape([x-w,y,x,y-h,x+w,y,x,y+h],b,ink,.97)
+      shape([x-w+.49,y,x,y-h+.6,x,y+h-.67],a)
+      shape([x-w+.46,y,x,y-h+.53,x,y-h*.19],light)
+    }
+    function pole(x,y,h,w){
+      stroke([x,y,x,y+h],ink,w+2)
+      stroke([x,y,x,y+h],grad(x-w*.5,y,x+w*.5,y,brass),w)
+      gem(x,y-1,w*.84,w*1.36,ivory,gilt)
+    }
+    function pin(x,y,r){
+      oval(x,y,r,r,gilt,ink,.82)
+      oval(x-r*.31,y-r*.29,r*.42,r*.42,ivory)
+    }
+    function stamp(x,y,k,banner,angle){
+      g.save();g.translate(x,y);g.scale(k,k);g.rotate(angle)
+      if(banner){
+        for(let s of [-1,1]){
+          g.save();g.scale(s,1)
+          shape([0,5,12,4,18,23,10,20,6,26,-1,12],grad(0,10,12,24,red),ink,1.57)
+          stroke([11,5,16,21,10,18,6,23],gold,.92)
+          g.restore()
+        }
+      }
+      const ring=[],star=[]
+      for(let j=0;j<36;j++){
+        const a=Math.PI*j/18,r=j%2?14:15.6
+        ring.push(Math.sin(a)*r,-Math.cos(a)*r)
+      }
+      for(let j=0;j<10;j++){
+        const a=Math.PI*j/5,r=j%2?4.19:9.23
+        star.push(Math.sin(a)*r,-Math.cos(a)*r)
+      }
+      shape(ring,grad(-9,-14,8,13,red),ink,1.57)
+      oval(0,0,12.05,12.05,'#80182a',ivory,1.12)
+      oval(0,0,10.59,10.59,grad(0,-9,0,10,['#8b1022','#dc361e','#fb6433']))
+      if(banner){
+        flare(0,.2,9.81,gold);flare(0,.2,6.54,ivory)
+        for(let j of [-1,1])flare(5.71*j,5.03*j,2.42,ivory)
+      }else shape(star,gold,ivory,.83)
+      g.restore()
+    }
+    return {shape,curve,stroke,oval,grad,rect,glow,flare,gem,pole,pin,stamp}
+  }
+
+  function battle(g){
+    const {shape,stroke,oval,grad,rect,glow,gem,pole,pin}=brushes(g)
+    for(let s of [-1,1]){
+      g.save();g.translate(80,0);g.scale(s,1)
+      // Deep blue and vermilion field colours behind the city gate.
+      const banner=[33,21,45,18,59,24,72,20,64,36,72,45,60,53,48,49,35,53]
+      shape(banner,grad(34,29,70,39,s===1?red:blue),ink,2.11)
+      stroke([34,22,45,19,59,25,70,21],ivory,1.24)
+      stroke([37,49,49,46,60,50,68,45],gold,1.53)
+      shape([51,23,61,25,55,32,60,49,49,45],'#240d344d')
+      gem(48,34,6.34,9.15,light,gold)
+      pole(34,17,52,3.7)
+      g.restore()
+    }
+    function swords(s){
+      g.save();g.translate(80,0);g.scale(s,1)
+      // Swords use separate light and dark bevels to survive a small menu.
+      g.save();g.translate(0,53.6);g.rotate(.925)
+      shape([-5.3,27,-4.64,-40,0,-55,4.64,-40,5.3,27],grad(-5,0,5,0,stone),ink,2.02)
+      shape([0,-52,-4,-39,-4,23,0,24],light)
+      stroke([0,-47,0,23],gold,.91)
+      rect(-3.7,28,7.41,20,ink)
+      rect(-2.72,28,5.44,20,wood)
+      for(let y=30;y<48;y+=4)stroke([-2.4,y+2,2.4,y],gilt,1.14)
+      shape([-13,31,-15,25,-7,27,0,22,7,27,15,25,13,31,0,30],
+        grad(-12,28,13,26,brass),ink,1.51)
+      pin(0,47,4.32);gem(0,27,4.43,4.4,aqua,teal)
+      g.restore();g.restore()
+    }
+    shape([51,65,56,39,67,36,67,29,74,29,74,35,86,35,86,29,93,29,93,36,104,39,109,65,80,70],
+      grad(55,52,105,52,stone),ink,2)
+    for(let y of [43,50,57,63])stroke([57,y,80,y+1,103,y],deep,.81)
+    for(let x of [53,107]){
+      shape([x-8,67,x-7,40,x+7,40,x+8,67,x,70],grad(x-8,0,x+8,0,stone),ink,1.58)
+      shape([x-9,30,x-5,30,x-5,34,x-2,34,x-2,30,x+2,30,x+2,34,x+5,34,x+5,30,
+        x+9,30,x+9,39,x+6,42,x-6,42,x-9,39],grad(x-8,0,x+8,0,brass),ink,1.46)
+      rect(x-2.37,46,4.74,10,ink);rect(x-.89,47,1.78,7.43,gold)
+      stroke([x-6,62,x+6,62],bronze,1.59)
+    }
+    shape([61,73,61,67,99,67,99,73],grad(0,67,0,73,brass),ink,1.62)
+    for(let [r,c] of [[15,ink],[12.9,gilt],[10,wood],[8.4,'#ff5518']]){
+      oval(80,55,r,r,c);rect(80-r,54,r*2,14,c)
+    }
+    shape([74,67,76,55,79,61,83,50,86,63,85,67],ivory)
+    for(let j of [-1,0,1])stroke([80+j*4.41,47,80+j*4.41,68],wood,1.51)
+    gem(80,40,5.26,6.71,ivory,gilt)
+    glow(80,63,21,'#ff73256b')
+    swords(-1);swords(1)
+  }
+  function letter(g){
+    const {shape,curve,stroke,oval,grad,gem,stamp}=brushes(g)
+    g.save();g.translate(72,44);g.rotate(-.147)
+    // A hand rolled invitation with an embossed star and folded corners.
+    const scroll=[-45,-23,-32,-29,36,-30,44,-23,44,20,39,26,-38,26,-46,20]
+    shape(scroll,grad(0,-29,0,25,['#bf7640','#ffeca8','#fff8cf','#f4c875','#a46431']),ink,2.31)
+    shape([-40,-21,0,10,42,-20,42,20,-40,20],grad(-32,-14,8,23,[gold,ivory,'#dea750']),bronze,1.13)
+    shape([-42,-20,0,9.87,43,-22,0,15],'#aa5b2a')
+    stroke([-39,18,-9,-1,0,3,9,-1,40,18],bronze,1.36)
+    stroke([-36,-23,0,1.9,36,-23],gilt,1.14)
+    for(let y of [-24,21]){
+      stroke([-45,y,46,y],ink,10.3)
+      stroke([-45,y,46,y],grad(0,y-4,0,y+4,['#a75324','#ffcd6a','#fff4bb','#b36829']),8.34)
+      for(let s of [-1,1]){
+        oval(44*s,y,4.21,4.5,gilt,wood,1.13)
+        oval(44*s,y,2.18,2.38,wood)
+        stroke([38*s,y-4,38*s,y+4],wood,2.2)
+        stroke([35*s,y-4,35*s,y+4],gilt,1.63)
+      }
+    }
+    for(let s of [-1,1])gem(26*s,-10,4.2,2.8,gilt,bronze)
+    stamp(-1,7,1.27,true,-.12)
+    g.restore()
+    // One long kingfisher feather and a sharp gold nib.
+    curve([[97,65],[99,42,104,23,118,14],[127,8,140,9,148,5],
+      [143,19,141,26,135,30],[123,33],[137,32],[132,41,125,45,116,45],
+      [109,44],[118,49],[105,52,98,64,97,65]],grad(105,18,136,53,['#89eec4','#28b4ab','#17627a','#162f47']),ink,2.27)
+    for(let j=0;j<7;j++){
+      const x=104+j*4.55,y=47-j*5
+      stroke([x-1,y-9,x,y,x+8,y-2.41],j%2?'#71ebce':'#12616e',.82)
+    }
+    curve([[89,75],[99,55,117,25,145,8]],null,wood,3.8)
+    curve([[89,75],[99,55,117,25,145,8]],null,gold,2)
+    shape([87,80,90,65,96,60,101,64,95,75],grad(88,68,99,71,brass),ink,1.41)
+    stroke([88,78,94,69],ink,1.04);oval(94,69,1.55,1.55,ink)
+  }
+  function gazette(g){
+    const {shape,stroke,oval,grad,rect,stamp}=brushes(g)
+    // Bronze rays extend above the folded broadsheet, with no background.
+    for(let j=-8;j<=8;j++){
+      const a=j*.175,r=j%2?34:41
+      g.save();g.translate(80,43);g.rotate(a)
+      shape([-3.8,-20,0,-r,3.8,-20],j%2?gold:'#ff8727',wood,.95)
+      g.restore()
+    }
+    oval(80,43,26.12,26.12,grad(0,16,0,49,[ivory,gold,'#fc6518']),ink,1.68)
+    oval(80,43,22,22,'#ffb631',light,1.35)
+    for(let s of [-1,1]){
+      g.save();g.translate(80,0);g.scale(s,1)
+      shape([0,39,27,29,56,34,68,70,38,65,0,75],grad(0,55,65,45,[wood,gilt,ivory,gilt]),ink,2.21)
+      shape([0,37,29,27,54,31,62,65,32,63,0,71],ivory,wood,1.12)
+      shape([0,36,17,27,34,24,53,27,58,61,37,59,18,62,0,70],
+        grad(0,28,58,31,['#a66a37','#ffefae','#fffae0','#f4d68e']),ink,1.63)
+      stroke([4,38,19,30,34,27,50,29],wood,1.79)
+      stroke([6,41,20,34,34,31,48,33],ink,1)
+      if(s<0){
+        shape([9,44,26,37,47,36,49,52,24,53,9,57],teal,ink,.94)
+        oval(30,43,5.15,5.15,gold)
+        shape([9,55,20,45,27,47,38,42,48,46,49,52,24,53,9,57],deep)
+        stroke([14,51,21,45,28,47,38,42,47,46],aqua,.71)
+      }else{
+        shape([9,45,19,40,19,54,9,58],rust,wood,.65)
+        for(let j=0;j<5;j++){
+          const y=j*3.52
+          stroke([23,39+y,32,36+y,49,38+y],j===0?ink:'#72523c',j===0?2.1:1.01)
+        }
+      }
+      g.restore()
+    }
+    for(let j=-1;j<=1;j++)stamp(80+j*28,72-5*Math.abs(j),j?.88:1,false,j*.17-.14)
+  }
+  function moonStage(g){
+    const {shape,curve,stroke,oval,rect,grad,gem,flare,pin}=brushes(g)
+    // Moon silhouette rises behind the swept eaves.
+    curve([[65,7],[36,0,14,32,35,53],[51,68,73,60,78,46],
+      [39,58,25,17,65,7]],grad(34,6,67,58,[light,gold,'#ef7f28']),ink,1.31)
+    flare(26,16,4.45,ivory);flare(89,10,4.1,gold);flare(102,19,2.78,ivory)
+    shape([28,70,34,35,99,35,108,73],grad(0,39,0,73,[deep,teal,'#0d303b']),ink,1.88)
+    oval(66,56,17.6,15.33,grad(0,46,0,71,['#ffee9b','#fb9b35','#bd2e1e']),ink,2)
+    for(let x of [34,45,88,99]){
+      rect(x-3.62,43,7.21,28,ink)
+      rect(x-2.72,44,5.44,27,grad(x-3,44,x+3,44,red))
+      for(let y of [48,65])rect(x-4.1,y,8.31,2.21,gold)
+    }
+    shape([24,69,106,69,113,74,111,80,20,80,18,75],grad(0,69,0,80,timber),ink,1.91)
+    stroke([20,74,111,74],gold,1.45)
+    for(let s of [0,1]){
+      const x=22+s*66
+      for(let i=0;i<4;i++){
+        const a=x+i*6.4
+        stroke([a,73,a,62],ink,4.13)
+        stroke([a,73,a,62],rust,2.17)
+        pin(a,62,1.85)
+      }
+      stroke([x,65,x+20,65],gold,1.58)
+    }
+    // The storyteller's folded fan serves as a second crest.
+    shape([67,69,53,55,56,50,67,47,77,50,81,55],rust,ink,1.6)
+    for(let j=-2;j<=2;j++)stroke([67,67,67+j*5.3,49+1.12*j*j],gold,.99)
+    pin(67,66,2.78)
+    rect(51,65,32,6.24,ink);rect(52,66,30,3.44,rust)
+    const roof=[12,29,25,33,35,32,48,20,55,15,78,15,85,20,99,32,109,33,120,29,113,41,
+      102,45,83,47,66,48,36,46,20,41]
+    shape(roof,grad(0,16,0,46,['#419ca0','#112f42','#166175','#0a263d']),ink,2.33)
+    for(let j=-6;j<=6;j++){
+      const a=66+j*7.1
+      stroke([66+j*2.9,20+Math.abs(j)*1.36,a,44-Math.abs(j)*.75],j%2?'#62aba2':ink,1.27)
+    }
+    stroke([14,30,20,38,38,43,66,45,96,43,112,39,119,31],gold,2.57)
+    stroke([46,11,51,16,66,17,82,16,87,11],ink,5)
+    stroke([46,11,51,16,66,17,82,16,87,11],gold,2.41)
+    gem(66,15,5.53,8.44,ivory,gilt)
+  }
+  function hangingLamp(g,x,y,k,a){
+    const {shape,stroke,oval,grad,glow,gem,curve}=brushes(g)
+    g.save();g.translate(x,y);g.rotate(a);g.scale(k,k)
+    stroke([0,-7,0,10],ink,3.11)
+    stroke([0,-7,0,10],gilt,1.42)
+    stroke([0,43,0,64],wood,4.74)
+    stroke([0,43,0,62],gold,2.41)
+    shape([0,57,6,68,0,67,-6,68],grad(-6,0,6,0,red),ink,1.09)
+    gem(0,56,3.9,5.33,ivory,gilt)
+    oval(0,27,20.31,22.11,grad(-19,0,20,0,red),ink,2.06)
+    for(let j of [-2,-1,1,2]){
+      curve([[5.71*j,10],[10*j,18,10*j,37,5.71*j,45]],null,wood,1.27)
+      curve([[5.71*j+.93,10],[10*j+.93,18,10*j+.93,37,5.71*j+.93,45]],null,'#ffad3d',.78)
+    }
+    for(let y of [7.1,46.7]){
+      stroke([-12,y,12,y],ink,6.69)
+      stroke([-12,y,12,y],grad(-12,0,12,0,brass),4.46)
+    }
+    glow(0,27,15,'#ffd637ac')
+    gem(0,27,8.64,11.74,light,gold)
+    gem(0,27,4.73,6.18,rust,wood)
+    g.restore()
+  }
+  function drill(g){
+    const {shape,stroke,oval,grad,rect,pin,pole,gem}=brushes(g)
+    // A straw-topped training post, bound in leather with a round target.
+    g.save();g.translate(119,42);g.rotate(.11)
+    stroke([-12,36,0,21,14,36],ink,8);stroke([-12,36,0,21,14,36],wood,4.86)
+    rect(-5,-26,10,65,ink);rect(-4,-24,8,62,grad(-4,0,4,0,timber))
+    for(let j=-3;j<=3;j++)stroke([j,-20,j*3.6,-25-Math.abs(j)],gold,1.44)
+    oval(0,-17,10.41,9.2,grad(-10,0,10,0,timber),ink,1.68)
+    for(let y of [-22,-20,-13])stroke([-8,y,7,y+.72],ivory,1.24)
+    stroke([-24,-6,24,-6],ink,9.11)
+    stroke([-24,-6,24,-6],grad(0,-10,0,-2,timber),6.42)
+    for(let x of [-21,21])pin(x,-6,5.21)
+    for(let [r,c] of [[18,ink],[16.2,gilt],[14.85,wood],[13.41,ivory],[10.04,rust],[6.11,ivory],[3.56,rust]])oval(0,2,r,r,c)
+    g.restore()
+    pole(48,12,67,4)
+    shape([46,15,32,12,21,17,7,15,15,29,8,41,23,44,31,40,46,42],
+      grad(10,14,46,30,brass),ink,2.2)
+    stroke([44,17,32,15,21,20,12,19,18,28,13,39,21,41,33,37,44,40],ivory,1.37)
+    shape([19,24,25,28,29,21,33,28,40,23,37,34,22,34],deep,wood,.88)
+    gem(29,31,2.62,3.77,ivory,gold)
+    // Scalloped enamel shield and graduated brass rim.
+    g.save();g.translate(75,50);g.rotate(-.08)
+    const outline=[0,-34,18,-26,33,-24,32,-6,27,10,18,22,0,36,-18,22,-27,10,-32,-6,-33,-24,-18,-26]
+    for(let [k,c,e,w] of [[1,grad(-25,-22,26,24,brass),ink,2.3],
+      [.91,wood,ivory,1.11],[.84,grad(-24,-25,20,26,[teal,aqua,teal,deep]),ink,1.63],
+      [.73,grad(-16,-20,14,15,['#235682','#102b56','#101a3b']),gold,1.29]]){
+      g.save();g.scale(k,k);shape(outline,c,e,w);g.restore()
+    }
+    for(let s of [-1,1]){
+      g.save();g.scale(s,1)
+      shape([0,-7,20,-13,16,-6,11,-4,18,-3,12,2,6,3,11,5,3,9,0,10],
+        grad(0,-11,0,9,[light,gold,wood]),ink,1.1)
+      for(let [x,y] of [[28,-20],[26,-3],[20,12],[9,24]])pin(x,y,1.71)
+      g.restore()
+    }
+    gem(0,-1,8.57,17.31,ivory,gilt);gem(0,-1,4.25,9.59,aqua,teal)
+    g.restore()
+  }
+  const scenes=[battle,letter,gazette,moonStage,drill]
+  return function drawModeArt(g,index,clock=0){
+    if(!scenes[index])return
+    g.save();g.lineJoin=g.lineCap='round';g.imageSmoothingEnabled=true
+    if(!cache[index]){
+      const page=g.canvas?.ownerDocument||(typeof document!=='undefined'&&document)
+      const tile=typeof OffscreenCanvas==='function'?new OffscreenCanvas(480,276)
+        :page?page.createElement('canvas'):null
+      if(tile){
+        tile.width=480;tile.height=276
+        const q=tile.getContext('2d');q.scale(3,3);q.lineJoin=q.lineCap='round'
+        scenes[index](q);cache[index]=tile
+      }
+    }
+    if(cache[index])g.drawImage(cache[index],0,0,160,92)
+    else scenes[index](g)
+    const {oval,glow,flare}=brushes(g)
+    if(index===0){
+      glow(80,59,13+Math.sin(clock*3.5)*2,'#ff992a8e')
+      for(let j=0;j<14;j++){
+        const t=(clock*.43+j*.211)%1,x=80+(j%2?-1:1)*(38+j*2.33)+Math.sin(clock+j)*2.62
+        const y=79-t*29,r=Math.sin(Math.PI*t)*1.38
+        oval(x,y,r*.78,r*1.56,j%3?gold:'#ff641f',null,0,.28)
+      }
+    }else if(index===3){
+      hangingLamp(g,128,15,1.04,.068*Math.sin(clock*1.62))
+      hangingLamp(g,22,46,.47,.092*Math.sin(clock*1.62+1.27))
+    }
+    const points=[
+      [[80,53],[37,17],[119,27]],
+      [[70,52],[113,35],[125,20]],
+      [[81,14],[57,60],[113,57]],
+      [[42,10],[67,16],[127,44]],
+      [[74,48],[44,15],[100,25]]
+    ][index]
+    points.forEach(([x,y],j)=>{
+      const r=1.68+Math.max(0,Math.sin(clock*1.81+j*2.18))**3*4.43
+      glow(x,y,r*1.45,'#ffed8e76');flare(x,y,r,light)
+    })
+    g.restore()
+  }
+})()
+
+// Five doors into the same game. Keep the original action handlers as
+// the source of truth for quick starts, practice exits and rematches.
+const council=(()=>{
+  const ui={"choose":"请选择相国","select":"选择玩法","shuffle":"换张图","modes":[["拜相出征","四城自由战"],["零号信","三幕战役"],["每日邸报","限时 90 秒"],["灯火夜市","守住说书摊"],["练兵场","指挥教学"]]}
+  const stage=$('courtModes'),portrait=$('courtPortrait'),profile=$('courtProfile')
+  if(!document.body?.dataset||!stage?.setAttribute||!portrait?.getContext||!profile?.querySelector)
+    return {sync(){},animate(){}}
+  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const actions=[()=>go.click(),()=>$('campaign').click(),()=>daily.open(),()=>nightMarket.open(),()=>academy.open()]
+  let icon=null,visible=false,stamp=-1
+  stage.setAttribute('aria-label',ui.select)
+  const buttons=ui.modes.map(([name,hint],i)=>{
+    const b=document.createElement('button'),label=document.createElement('span')
+    const tile=surface(320,184),title=document.createElement('b'),copy=document.createElement('small')
+    title.textContent=name;copy.textContent=hint
+    label.append(title,copy);tile.setAttribute('aria-hidden','true')
+    b.append(tile,label);b.title=name+' · '+hint
+    b.onclick=()=>{if(mode==='pick'&&!go.disabled)actions[i]()}
+    const g=tile.getContext('2d')
+    g.scale(2,2);stage.append(b)
+    return {b,g}
+  })
+  $('courtRoll').textContent=ui.shuffle
+  $('courtRoll').onclick=()=>$('reroll').click()
+  function animate(ms){
+    if(!visible||stamp>=0&&(reduce?.matches||ms-stamp<116))return
+    stamp=ms
+    buttons.forEach(({g},i)=>{
+      g.clearRect(0,0,160,92)
+      drawModeArt(g,i,ms*.001)
+    })
+  }
+  function sync(){
+    if(mode!=='pick'){
+      if(!visible)return
+      visible=false;delete document.body.dataset.court
+      $('bar').removeAttribute('aria-label')
+      for(const t of teams)t.el.removeAttribute('aria-pressed')
+      return
+    }
+    if(!visible){
+      visible=true;document.body.dataset.court='yes'
+      $('bar').setAttribute('aria-label',ui.choose)
+      icon=null
+    }
+    const t=teams[me]
+    if(t.icon!==icon){
+      icon=t.icon
+      for(const hero of teams)hero.el.setAttribute('aria-pressed',String(hero.i===me))
+      profile.style.setProperty('--ink',t.light)
+      profile.style.setProperty('--deep',t.dark)
+      avatar(me,portrait)
+      $('courtOffice').textContent=names[me]+'  ·  '+portfolios[me]
+      $('courtName').textContent=t.name
+      $('courtTalent').title=desc[me]
+      $('courtQuote').textContent=castProfiles[me]
+      $('courtSkill').textContent=skills[me]
+      $('courtDesc').textContent=desc[me]
+      if(!reduce?.matches)portrait.animate?.([{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:240})
+    }
+    for(const {b} of buttons)if(b.disabled!==go.disabled)b.disabled=go.disabled
+    animate(stamp<0?0:stamp)
+  }
+  return {sync,animate}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
@@ -26716,7 +27783,7 @@ try{prepare()}catch(error){console.warn(error);for(let t of teams){
 for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
 t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
 if(modelWars.hero>=0)me=modelWars.hero
-init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;council.sync();draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
 if(modelWars.daily)daily.open()
 if(modelWars.practice)academy.open()

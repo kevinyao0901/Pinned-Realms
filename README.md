@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.6 · The court
+
+Your chancellor, map and five illustrated modes now share one screen. Choose a portrait or capital, then press **Battle** to take command. **Campaign**, **Daily**, **Market** and **Train** open their own events. The map stays interactive. **New map** rerolls the terrain and **Atlas** opens map tools.
+
+**拜相台**　点选相国或地图上的主城，查看立绘、职掌和技能。选择「拜相出征」开始自由战，也可以直接读零号信、挑战邸报、守护夜市或前往练兵场。
+
 ### 2.5 · Field guide
 
 **Help** opens five quick chapters and an illustrated rival guide. Use the detailed rules below the chapters for the full reference and artwork credits. In the school, a single recruit reaching the flag is enough to start practicing Hold. Idle maps now draw at a lower rate. The radar reuses its terrain layer and keeps live troop visibility separate.
