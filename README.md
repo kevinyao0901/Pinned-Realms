@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.5 · Field guide
+
+**Help** opens five quick chapters and an illustrated rival guide. Use the detailed rules below the chapters for the full reference and artwork credits. In the school, a single recruit reaching the flag is enough to start practicing Hold. Idle maps now draw at a lower rate. The radar reuses its terrain layer and keeps live troop visibility separate.
+
+**指挥手册**　五章速查加四城兵书，可从手册直达校场。首名士兵到旗后即可练习驻守。暂停和对话时停止重复绘制底图，小地图只缓存地形，视野和军情仍实时更新。
+
 ### 2.4 · The Chancellor’s Midnight Climb
 
 [**Visit the night market**](https://kevinyao0901.github.io/Pinned-Realms/?mode=market&lang=en) · [**去夜市听书**](https://kevinyao0901.github.io/Pinned-Realms/?mode=market&lang=zh)

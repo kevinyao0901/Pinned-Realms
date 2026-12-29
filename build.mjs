@@ -79,6 +79,9 @@ function buildLanguage(english, mobile, offline) {
       .replace('/* TEXT */', () => localizedData('stage-text',lang))
       .replace('/* STORY */', () => localizedData('stage-story',lang)))
     .replace('/* MOBILE */', () => mobile ? translate(read('mobile8.js')) : '')
+    .replace('/* GUIDE */', () => read('guide.js')
+      .replace('/* BOOK */', () => localizedData('guide',lang))
+      .replace('/* TEXT */', () => localizedData('guide-ui',lang)))
     .replace('go.disabled=true;', () =>
       "$('language').onclick=()=>modelWars.switchLanguage(mode==='play')\ngo.disabled=true;")
   new Function(js)
@@ -112,7 +115,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css')].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)
