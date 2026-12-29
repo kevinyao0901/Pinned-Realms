@@ -24,13 +24,31 @@ function enter(html,href,storage=new Map(),allow=false) {
 for(const type of ['Desktop','Mobile']) {
  const online=fs.readFileSync(type.toLowerCase()+'.html','utf8')
  const offline=fs.readFileSync('dist/Pinned-'+type+'.html','utf8')
- assert.equal((offline.match(/src="data:image\/webp;base64,/g)||[]).length,13)
+ assert.equal((offline.match(/\ssrc="data:image\/webp;base64,/g)||[]).length,13)
+ const artwork=Array.from(online.matchAll(/data-src="(assets\/[a-z]+\d+\.webp)"/g),m=>m[1])
+ assert(artwork.includes('assets/cup0.webp')&&artwork.includes('assets/hall0.webp'))
+ assert.equal(new Set(artwork).size,artwork.length)
+ assert.equal((offline.match(/data-src="data:image\/webp;base64,/g)||[]).length,artwork.length)
  for(const en of [true,false]) {
    assert.equal(variant(online,en),variant(offline,en))
    new Function(variant(online,en))
  }
  for(const html of [online,offline]){
    const url=(html===online?origin:'file:///D:/Games/')+type.toLowerCase()+'.html?v=1.2.0'
+   const cup=enter(html,url+'&mode=league&hero=claude&seed=147&rule=conquest')
+   assert(cup.api.league&&!cup.api.campaign&&!cup.api.daily&&!cup.api.market&&!cup.api.appeal)
+   assert.equal(cup.api.hero,2)
+   cup.api.switchLanguage(false)
+   for(const dest of [cup.data.changed,cup.link?.href].filter(Boolean)){
+     const query=new URL(dest).searchParams
+     assert.equal(query.get('mode'),'league')
+     assert.equal(query.get('hero'),'claude')
+     assert.equal(query.get('seed'),'147')
+     assert.equal(query.get('rule'),'conquest')
+   }
+   cup.api.setRoute('')
+   cup.api.switchLanguage(false)
+   assert(!new URL(cup.data.changed).searchParams.has('mode'))
    const fair=enter(html,url+'&mode=market&hero=claude')
    assert(fair.api.market&&!fair.api.practice&&!fair.api.campaign&&!fair.api.daily)
    fair.api.switchLanguage(false)
