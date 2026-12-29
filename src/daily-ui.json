@@ -50,7 +50,7 @@
     "hour": "s",
     "map": "Map",
     "unclaimed": "No seals yet",
-    "desc": "A 90-second battle. Choose your chancellor in the Gazette. Story bonuses are set aside for this challenge."
+    "desc": "Same map for everyone. Story bonuses off. Resets at midnight UTC+8."
   },
   "zh": {
     "name": "每日邸报",
@@ -103,6 +103,6 @@
     "hour": "秒",
     "map": "舆图",
     "unclaimed": "尚未得印",
-    "desc": "限时 90 秒，自选一位相国完成当日委托。邸报挑战中不触发常规剧情增益。"
+    "desc": "今日同图，常规剧情加成关闭。北京时间零点换报。"
   }
 }

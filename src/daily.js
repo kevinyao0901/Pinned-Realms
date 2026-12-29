@@ -25,7 +25,7 @@ const daily=(()=>{
     const pick=mode==='pick'
     badge.classList.toggle('daily-live',!pick)
     badge.classList.toggle('daily-safe',!pick&&done())
-    const label=pick?ui.name:clockText(limit-time)
+    const label=pick?(document.body?.classList?.contains('mobile')?ui.short:ui.name):clockText(limit-time)
     const hint=pick?ui.time:progress()
     if($('dailyLabel').textContent!==label)bind('dailyLabel',label)
     if($('dailyMeter').textContent!==hint)bind('dailyMeter',hint)
@@ -45,7 +45,7 @@ const daily=(()=>{
     menu.style.setProperty('--daily-ink',t.dark)
     menu.style.setProperty('--daily-tint',t.light)
     bind('dailyName',ui.name);bind('dailyDate',date)
-    bind('dailyExit',end?ui.desk:run?ui.resume:ui.close)
+    bind('dailyExit',end?ui.desk:ui.close)
     bind('dailyBy',t.name+'   /   '+names[i]);bind('dailyTitle',story.title)
     bind('dailyLetter',end?(done()?story.success:story.miss):story.brief)
     avatar(i,$('dailyPortrait'))
