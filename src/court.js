@@ -7,7 +7,7 @@ const council=(()=>{
     return {sync(){},animate(){}}
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const actions=[()=>go.click(),()=>$('campaign').click(),()=>daily.open(),()=>nightMarket.open(),()=>academy.open()]
-  let icon=null,visible=false,stamp=-1
+  let icon=null,visible=false,stamp=-1,refresh=true
   stage.setAttribute('aria-label',ui.select)
   const buttons=ui.modes.map(([name,hint],i)=>{
     const b=document.createElement('button'),label=document.createElement('span')
@@ -22,7 +22,21 @@ const council=(()=>{
   })
   $('courtRoll').textContent=ui.shuffle
   $('courtRoll').onclick=()=>$('reroll').click()
+  // Some webviews discard the first bitmap when a hidden canvas enters the layout.
+  // Redraw from the resident sprites on the first visible frame and tab restore.
+  document.addEventListener?.('visibilitychange',()=>{refresh=true})
+  function refreshArt(){
+    if(!visible||!refresh||document.hidden||go.disabled)return
+    refresh=false;stamp=-1
+    avatar(me,portrait)
+    for(const t of teams){
+      const g=t.face.getContext('2d')
+      g.clearRect(0,0,t.face.width,t.face.height)
+      g.drawImage(t.icon,0,0,t.face.width,t.face.height)
+    }
+  }
   function animate(ms){
+    refreshArt()
     if(!visible||stamp>=0&&(reduce?.matches||ms-stamp<116))return
     stamp=ms
     buttons.forEach(({g},i)=>{
@@ -41,7 +55,7 @@ const council=(()=>{
     if(!visible){
       visible=true;document.body.dataset.court='yes'
       $('bar').setAttribute('aria-label',ui.choose)
-      icon=null
+      icon=null;refresh=true
     }
     const t=teams[me]
     if(t.icon!==icon){
@@ -59,7 +73,7 @@ const council=(()=>{
       if(!reduce?.matches)portrait.animate?.([{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:240})
     }
     for(const {b} of buttons)if(b.disabled!==go.disabled)b.disabled=go.disabled
-    animate(stamp<0?0:stamp)
+    if(stamp<0)animate(0)
   }
   return {sync,animate}
 })()
