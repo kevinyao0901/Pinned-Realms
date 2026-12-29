@@ -1627,6 +1627,36 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     drag.q={x:cam.x+dx/cam.k,y:cam.y+dy/cam.k}
     return boxMembers(drag.p,drag.q)
   }
+  function deployment(w,h){
+    const gap=(h-H*cam.k)/2
+    if(mode!=='pick'||gap<57||w<270||cam.k>touchMap.fit+.002)return
+    const t=teams[me],y=gap/2,portrait=t.custom||!t.vn?t.face:t.vn
+    const size=Math.min(gap*.85,w*.34,152)
+    const band=c.createLinearGradient(0,0,w,0)
+    band.addColorStop(0,'#111b2c');band.addColorStop(1,t.dark+'77')
+    c.save();c.fillStyle=band;c.fillRect(0,0,w,gap)
+    c.fillStyle=t.light;c.fillRect(0,gap-2,w,2)
+    c.fillRect(0,h-gap,w,2)
+    c.save();c.beginPath();c.arc(w-size*.6-7,y,size/2,0,Math.PI*2)
+    c.clip();c.drawImage(portrait,w-size*1.1-7,y-size/2,size,size);c.restore()
+    const font=' system-ui, sans-serif',pad=Math.max(14,w*.05),room=w-2*pad-size
+    c.textBaseline='middle';c.textAlign='left';c.fillStyle=t.light
+    c.font='600 12px'+font
+    c.fillText('出战搭档　/　'+names[me],pad,y-(gap>=93?29:12),room)
+    c.fillStyle='#fff1d4';c.font='bold '+Math.min(25,Math.round(w/17))+'px'+font
+    c.fillText(t.name+'  '+t.role,pad,y+(gap>=93?0:10),room)
+    if(gap>=93){
+      c.font='13px'+font;c.fillStyle='#cfdaea'
+      c.fillText(['「说好啦，打完一起吃饭！」','「你尽管飞，姐姐接得住。」','「这次，允许你牵我的手。」','「这张合照只许留我们俩！」'][me],pad,y+29,room)
+    }
+    c.textAlign='center';c.font='600 14px'+font;c.fillStyle='#ffe9b8'
+    c.fillText('拖动移图　·　双指缩放',w/2,h-gap/2-(gap>84?17:0),w-12)
+    if(gap>84){
+      c.fillStyle='#d2d9e5';c.font='13px'+font
+      c.fillText('开战后，长按拖框选兵，轻点目标出发',w/2,h-gap/2+12,w-16)
+    }
+    c.restore()
+  }
   draw=function(ms){
     resizeMap()
     if(!touchMap.w)return
@@ -1634,6 +1664,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     let w=touchMap.w,h=touchMap.h,group=advanceBox(ms)
     c.save();c.setTransform(map.width/w,0,0,map.height/h,0,0)
     c.clearRect(0,0,w,h)
+    deployment(w,h)
     c.beginPath();c.rect(-cam.x*cam.k,-cam.y*cam.k,W*cam.k,H*cam.k);c.clip()
     originalDraw(ms)
     if(group){
