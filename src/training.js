@@ -73,7 +73,11 @@ const academy=(()=>{
   }
   function inside(u){return detail.includes(u)&&dist(u,flag)<57}
   function march(p){
-    if(stage>=2)return false
+    if(stage===2){
+      if(dist(p,flag)<65)order(detail,{...flag,team:me})
+      return false
+    }
+    if(stage>=3)return false
     if(!selected.length){hint(ui.missing);return false}
     if(dist(p,flag)>58&&!(Math.abs(p.x-flag.x)<44&&p.y>flag.y-68&&p.y<flag.y)){
       hint(ui.wrong);return false
@@ -102,7 +106,7 @@ const academy=(()=>{
     time+=dt;groupUnits()
     for(const u of units)act(u,dt)
     fx=fx.filter(f=>(f.life-=dt)>0)
-    if(stage===2&&detail.every(inside)){stage=3;bad='';selected=[];hud()}
+    if(stage===2&&detail.some(inside)){stage=3;bad='';selected=[];hud()}
     if(stage===4&&posted.every(dug))finish()
   }
   function sync(){
@@ -144,7 +148,11 @@ const academy=(()=>{
     drawTrainingFlag(c,flag.x,flag.y,time,progress,me)
     if(drag)return
     if(stage===0)boxGuide(units.slice(0,4))
-    if(stage===3&&!selected.some(inside))boxGuide(detail)
+    if(stage===3&&!selected.some(inside)){
+      const arrived=detail.filter(inside)
+      if(arrived.length)boxGuide(arrived)
+      else stage=2
+    }
     if(stage===1){
       const p=squadCenter(selected)
       c.save();c.setLineDash([6,6]);c.lineDashOffset=-time*36

@@ -251,6 +251,7 @@ function breachOrder(q){
 
 
 function paint(){
+radarTerrain=null
 c=land.getContext('2d');c.setTransform(1.25,0,0,1.25,0,0);c.save()
 if(rand()<.5){c.translate(W,0);c.scale(-1,1)}
 c.drawImage(ground,0,0,W,H);c.restore()
@@ -1040,11 +1041,20 @@ cam.x=(e.clientX-b.left)/b.width*W-500/cam.k
 cam.y=(e.clientY-b.top)/b.height*H-240/cam.k;clampCam()}
 mini.onpointerdown=e=>{mini.setPointerCapture(e.pointerId);miniCamera(e)}
 mini.onpointermove=e=>{if(e.buttons)miniCamera(e)}
-function radar(seen){
+// The radar texture tracks painted terrain, never troop or fog state.
+let radarTerrain=null
+function miniBase(){
+  if(!radarTerrain){
+    radarTerrain=surface(mini.width,mini.height)
+    radarTerrain.getContext('2d').drawImage(land,0,0,mini.width,mini.height)
+  }
+  return radarTerrain
+}
+function radar(seen,visibleTroops=units.filter(seen)){
 if(mode!='play')return
 let scale=mini.width/W
-mc.setTransform(scale,0,0,scale,0,0);mc.drawImage(land,0,0,W,H);mc.fillStyle='#0e182c8f';mc.fillRect(0,0,W,H)
-for(let u of units)if(!u.post&&seen(u)){mc.fillStyle=teams[u.team].light;mc.fillRect(u.x-9,u.y-9,18,18)}
+mc.setTransform(scale,0,0,scale,0,0);mc.drawImage(miniBase(),0,0,W,H);mc.fillStyle='#0e182c8f';mc.fillRect(0,0,W,H)
+for(let u of visibleTroops)if(!u.post){mc.fillStyle=teams[u.team].light;mc.fillRect(u.x-9,u.y-9,18,18)}
 for(let p of camps){mc.fillStyle=seen(p)&&p.owner>=0?teams[p.owner].light:'#d5ac67';mc.fillRect(p.x-16,p.y-16,32,32)}
 for(let t of teams){
 if(seen(t)&&!t.hp)continue
@@ -1121,7 +1131,7 @@ function guard(){
 poly([-12,8,-10,-6,0,-15,10,-6,12,8,0,13],'#575268',ink,2)
 oval(0,-5,11,9,'#bdc7cc');r(-10,-6,20,5,ink);r(-6,-5,4,3,'#ffee72');r(2,-5,4,3,'#ffee72')
 poly([-8,1,8,1,7,9,0,14,-7,9],'#916339','#ffe499',2);gem(0,6,3,4,white,'#ffcc4f')}
-function draw(ms){
+function draw(ms,width=1000,height=480){
 c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
 
 let z=ms/500;c.drawImage(land,0,0,W,H);if(grid){hexes();causeways.overlay(c)}let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
@@ -1140,11 +1150,13 @@ let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
 
 
-for(let u of units)if(u.walk&&watch.sprint(u)&&seen(u))drawReturnTrail(u)
-for(let u of units.slice().sort((a,b)=>a.y-b.y)){if(!seen(u))continue
-// The opening atlas labels must remain legible at the full-world zoom.
-// Muster outside the selected gate once the player gives the opening order.
-if(mode==='pick'&&!u.post)continue
+// The radar still needs off-camera contacts. Filter fog once and sort
+// only the troops inside the current view, with room for a sprite trail.
+const visibleTroops=mode==='pick'?units.filter(u=>u.post):units.filter(seen)
+const xmax=cam.x+width/cam.k+66,ymax=cam.y+height/cam.k+66
+const inFrame=visibleTroops.filter(u=>u.x>cam.x-66&&u.x<xmax&&u.y>cam.y-66&&u.y<ymax)
+for(let u of inFrame)if(u.walk&&watch.sprint(u))drawReturnTrail(u)
+for(let u of inFrame.sort((a,b)=>a.y-b.y)){
 let x=Math.round(u.x),y=Math.round(u.y)
 causeways.dust(c,u)
 oval(x,y+10,14,5,'#17212b77')
@@ -1162,18 +1174,19 @@ if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?
 drawSquads();engineers.mark();academy.draw()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
-else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
+else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
 }
 function show(title,html,id=-1){applyEnd(id);drag=null;$('title').textContent=title;$('detail').innerHTML=html;$('reset').hidden=mode=='pick';$('reset').style.display=mode=='pick'?'none':'flex';$('back').textContent=mode=='end'?'再战一局':mode=='pick'?'知道了':'继续战斗';panel.showModal();panel.scrollTop=0}
-$('help').onclick=()=>show('指挥手册','<p>你是一城之君。选择一位相国，也就选定了她所在的城邦与技能。另三人代表各自的城邦，在战场上是对手，在驿路上可以互助。夺取哨站，守住主城，消灭其他军团，争得全服首页。前两次对话提供战场支援。剧情可关闭或跳过，对话时交战暂停。</p><p><strong>四城通信</strong>　群聊里有四幕小剧场，天气、技能和战况也会触发新消息。点「信任」可查阅往来记录。战后，最信任你的人会送来公函或手书。来信不会改变相国的任命。隐藏邀请的线索在结局相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。六座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人，粮仓只需 10 秒。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城连续 8 秒未受伤后开始修复，每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p><strong>驿道</strong>　打开网格查看金色驿道，普通行军时速度提高 15%，敌我均可使用。回援冲刺不叠加。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
+$('help').onclick=()=>show('指挥手册','<p>你是一城之君。选择一位相国，也就选定了她所在的城邦与技能。另三人代表各自的城邦，在战场上是对手，在驿路上可以互助。夺取哨站，守住主城，消灭其他军团，争得全服首页。前两次对话提供战场支援。剧情可关闭或跳过，对话时交战暂停。</p><p><strong>四城通信</strong>　群聊里有四幕小剧场，天气、技能和战况也会触发新消息。点「信任」可查阅往来记录。战后，最信任你的人会送来公函或手书。来信不会改变相国的任命。隐藏邀请的线索在结局相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。六座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人，粮仓只需 10 秒。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城脱战 8 秒开始修复，第 10 秒恢复 1 点，此后每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p><strong>驿道</strong>　打开网格查看金色驿道，普通行军时速度提高 15%，敌我均可使用。回援冲刺不叠加。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
 $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
-let prev=0,last=0
+let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(document.hidden){requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
 if(academy.isOpen()){academy.animate(ms);requestAnimationFrame(frame);return}
 if(panel.open)doctrines.animate(ms)
@@ -1183,10 +1196,21 @@ if(charts.isOpen()){charts.animate(ms);requestAnimationFrame(frame);return}
 if(parley.isOpen()){parley.animate(ms);requestAnimationFrame(frame);return}
 if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
-if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!feed.open){
-let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
+// Keep overlay animation independent from the world clock. The first
+// covered frame still shows the latest order, then the scene stays still.
+if(story.open||panel.open||skinPanel.open||viewer.open||collection.open||feed.open){
+  if(!frozen)draw(ms)
+  frozen=true;requestAnimationFrame(frame);return
+}
+let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()
+if(mode==='pick'){
+  const view=[cam.x,cam.y,cam.k,me,mapSeed,grid].join('/')
+  if(!frozen&&view===lastPick&&ms-lastMap<83){requestAnimationFrame(frame);return}
+  lastMap=ms;lastPick=view
+}else lastPick=''
+frozen=false
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
-if(ms-last>150){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
+if(ms-last>(mode==='pick'?650:150)){hud();last=ms}draw(ms);requestAnimationFrame(frame)}
 let focusField=p=>{cam.k=1.25;cam.x=p.x-500/cam.k;cam.y=p.y-240/cam.k;clampCam()}
 /* FERRY */
 /* WATCH */
@@ -1202,6 +1226,7 @@ let consumeSplit=()=>false
 /* ACADEMY */
 /* NIGHT MARKET */
 /* MOBILE */
+/* GUIDE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){

@@ -25,7 +25,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     document.body.dataset.box=pan||startTouch?.box?'on':'off'
     selection.setAttribute('aria-pressed',String(pan||aim||!!selected.length))
     half.setAttribute('aria-pressed',String(splitNext))
-    mini.hidden=mode!=='play'||cam.k<=(touchMap.fit+.002)
+    mini.hidden=academy.active()||mode!=='play'||cam.k<=(touchMap.fit+.002)
   }
   function setPhase(){
     if(document.body.dataset.phase===mode)return
@@ -178,7 +178,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     c.clearRect(0,0,w,h)
     deployment(w,h)
     c.beginPath();c.rect(-cam.x*cam.k,-cam.y*cam.k,W*cam.k,H*cam.k);c.clip()
-    originalDraw(ms)
+    originalDraw(ms,w,h)
     if(group){
       const {p,q}=drag
       c.strokeStyle='#84ffe2';c.lineWidth=2
@@ -195,12 +195,12 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     let r=mini.getBoundingClientRect()
     if(r.width>0&&r.height>0)centerView((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)
   }
-  radar=function(seen){
+  radar=function(seen,visibleTroops=units.filter(seen)){
     if(mode!=='play')return
     let scale=mini.width/W
-    mc.setTransform(scale,0,0,scale,0,0);mc.drawImage(land,0,0,W,H)
+    mc.setTransform(scale,0,0,scale,0,0);mc.drawImage(miniBase(),0,0,W,H)
     mc.fillStyle='#0e182c92';mc.fillRect(0,0,W,H)
-    for(let u of units)if(!u.post&&seen(u)){
+    for(let u of visibleTroops)if(!u.post){
       mc.fillStyle=teams[u.team].light;mc.fillRect(u.x-11,u.y-11,22,22)
     }
     for(let p of camps){

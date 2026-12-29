@@ -1,0 +1,126 @@
+{
+  "en": [
+    {
+      "name": "Win a match",
+      "lead": "Choose a chancellor to pick your city and skill. The gold battle button starts a free battle.",
+      "items": [
+        ["First move", "Send a squad to the nearest granary. Leave a few troops at home to guard the gate."],
+        ["Victory", "Destroy all three rival capitals and defeat their remaining troops. Neutral guards don’t count."],
+        ["Last stand", "Losing your capital stops recruitment. You can still win until your last soldier falls."],
+        ["Free recruits", "Start with 20 troops. Your capital adds one for free every 1.85s by default. The cap is 50."],
+        ["Repairs", "Capitals lose at most 4 HP per second. Repairs start at 8s, restore 1 HP at 10s and repeat every 2s."],
+        ["Recall", "On alert, tap Recall or press R. Up to 8 mobile troops rush home at 1.5× for up to 8s. Cooldown 24s."]
+      ]
+    },
+    {
+      "name": "Select, move and hold",
+      "lead": "Tap ground to march or a rival capital to attack. With nothing selected, all mobile troops move.",
+      "items": [
+        ["Desktop", "Drag a box with the left mouse button, then click a target. Shift-click sends half. Right-click cancels."],
+        ["Phone", "Tap Select and drag a box, or hold and drag. Lift, then tap a target. Tap Half first to split the group."],
+        ["Camera", "On a phone, drag to pan and pinch to zoom. On desktop, use WASD to pan and the wheel to zoom."],
+        ["Squads", "Open Squads or press F to save 3 groups and formations. Tap a number to select, again to locate."],
+        ["Hold", "Tap Hold or press H. No selection means all. After 2s, take ⅓ less normal damage. Move guards to release."],
+        ["Flank", "Get two troops within 32 of one enemy, at least 120° apart. Deal 50% more damage and bypass Hold."]
+      ]
+    },
+    {
+      "name": "Map resources",
+      "lead": "Fog of war hides enemies. Rival cards count only visible troops. Pause to find landmarks on the war table.",
+      "items": [
+        ["Outposts", "Beat 4 guards. Hold alone for 2s. While your capital stands, gain 1 troop per 14s, or 10s at granaries."],
+        ["Beacon and forge", "Beacons extend sight. Each forge blocks 6 hits on your capital. Recharge after 20s without a hit."],
+        ["Throne", "Hold the center alone to cut your capital’s base recruitment interval from 1.85s to 0.85s."],
+        ["Routes", "Break rocks marked with a gold pickaxe (24 HP) for a shortcut. Grid shows roads that speed marches by 15%."],
+        ["Weather", "Changes every 30s. Rain slows troops by 20%. Fog cuts normal sight by 30%. Scout skills keep full range."],
+        ["Ferry", "Tap the lantern to locate the boat. At a 12s stop, be first to hold the ring alone with 3+ troops for 2s."]
+      ]
+    },
+    {
+      "name": "Skills and diplomacy",
+      "lead": "Tap the skill button or press Q. To cancel targeting, tap the skill again or right-click.",
+      "items": [
+        ["DeepSeek", "Budget Brigade is passive. Capital recruitment runs at 1.1× speed, even while you hold the throne."],
+        ["GPT", "Reset instantly brings your army back up to 20 while your capital stands. Cooldown 75s."],
+        ["Claude", "Target visible enemies. Those within 76 are rooted for 4s but can still fight in melee. Cooldown 22s."],
+        ["Gemini", "Pick two spots. Each reveals a radius of 157 for 12s, even in fog. Cooldown 24s."],
+        ["Bridge truce", "With 3+ sides, tap a rival’s envelope. One pact per match. Share sight and protect posts for 30s."],
+        ["Terms", "At 30 trust, both capitals heal 4 HP on signing. Keep the pact for +8 trust. Last two sides? 5s or less."]
+      ]
+    },
+    {
+      "name": "Story and modes",
+      "lead": "Try Practice to learn the controls, then choose a free battle, Campaign or the Daily Gazette.",
+      "items": [
+        ["Free battle", "Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],
+        ["Engineering", "In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],
+        ["Trust", "Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],
+        ["Campaign", "In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],
+        ["Daily Gazette", "Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],
+        ["Night Market", "Open Campaign, then Night Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]
+      ]
+    }
+  ],
+  "zh": [
+    {
+      "name": "赢一局",
+      "lead": "拜哪位相国，就用哪座城和哪项技能。点金色出征键，开始自由战。",
+      "items": [
+        ["第一步", "派一队人去抢最近的粮仓，主城门口留几人驻守。"],
+        ["怎样获胜", "攻破其余三座主城，消灭各方残兵。中立守卫不影响胜负。"],
+        ["城破之后", "主城失守会停止产兵。只要还有一名士兵，就有机会翻盘。"],
+        ["免费出兵", "开局 20 人。主城默认每 1.85 秒免费增援 1 人。每方上限 50 人。"],
+        ["攻城与修复", "主城每秒最多受 4 点伤害。脱战 8 秒开修，第 10 秒回 1 点，之后每 2 秒回 1 点。"],
+        ["紧急回防", "警报时点回防或按 R。最多 8 人以 1.5 倍速回援至多 8 秒，冷却 24 秒。"]
+      ]
+    },
+    {
+      "name": "选兵移动和驻守",
+      "lead": "点地面行军，点敌城围攻。没选兵就下令，所有未驻守的士兵都会出发。",
+      "items": [
+        ["电脑框选", "按住鼠标左键拖框，再点目标。按住 Shift 点目标可派一半，右键取消。"],
+        ["手机框选", "点「框选部队」后拖框，或长按后拖动。抬手选中，再点目标。想分兵可先点「半数」。"],
+        ["移动视角", "手机单指移图，双指缩放。电脑用 WASD 移图，滚轮缩放。"],
+        ["编队", "点「编队」或按 F，最多保存三队及各自阵型。点队号选中，再点一次定位。"],
+        ["就地驻守", "点驻守或按 H，未选则全军驻守。2 秒后普通伤害减 ⅓。选中并移动可解除。"],
+        ["两面夹击", "两人距同一敌兵不超过 32，夹角至少 120°，伤害加 50%，无视驻守减伤。"]
+      ]
+    },
+    {
+      "name": "地图资源",
+      "lead": "战争迷雾会藏住敌军，对手卡片只显示看得见的人数。暂停可打开军情舆图定位地标。",
+      "items": [
+        ["夺哨站", "击退 4 名守卫后独占 2 秒。主城尚在，哨站每 14 秒补 1 人，粮仓每 10 秒。"],
+        ["烽火台与铁工坊", "烽火台扩大视野。每座铁工坊可替主城挡 6 次攻击，主城连续 20 秒未受击后充满。"],
+        ["中央王座", "独占王座，主城出兵的基础间隔从 1.85 秒缩短至 0.85 秒。"],
+        ["开近路", "点金镐标记的石障，打掉 24 点耐久就能通行。开网格可见金色驿道，行军快 15%。"],
+        ["天气", "每 30 秒变化。雨天移速减 20%，浓雾使常规视野减 30%，侦察技能照常。"],
+        ["接驿船", "点河灯定位。每站停 12 秒，先派至少 3 人独守金圈 2 秒的一方接到船。"]
+      ]
+    },
+    {
+      "name": "技能与外交",
+      "lead": "点技能键或按 Q 施放。瞄准时再点技能键或按鼠标右键取消。",
+      "items": [
+        ["DeepSeek", "「物美价廉(」被动生效，主城出兵速度 ×1.1，可叠加王座加成。"],
+        ["GPT", "主城尚在且兵力不足 20 人时，Reset 立即补足至 20 人。冷却 75 秒。"],
+        ["Claude", "选可见敌群，禁锢半径 76 内的敌军 4 秒。敌军仍可近战。冷却 22 秒。"],
+        ["Gemini", "连选两处，各照亮半径 157 的区域 12 秒，浓雾中也有效。冷却 24 秒。"],
+        ["桥上停战", "至少三方在场时点对手信封。每局可签一次，最多停战 30 秒，共享视野，互不夺哨。"],
+        ["信守约定", "信任满 30，签约各修城 4 点。守约信任加 8。仅余双方时进入最后 5 秒。"]
+      ]
+    },
+    {
+      "name": "剧情与玩法模式",
+      "lead": "先点「练兵」学会调兵，再从自由战、战役和每日邸报中挑一项。",
+      "items": [
+        ["自由战", "出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],
+        ["工程营", "自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],
+        ["信任", "对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],
+        ["战役", "《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],
+        ["每日邸报", "完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],
+        ["夜市番外", "从「战役」进入「夜市番外」。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]
+      ]
+    }
+  ]
+}
