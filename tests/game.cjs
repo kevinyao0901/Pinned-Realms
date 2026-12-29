@@ -276,6 +276,91 @@ time=126;step(.025);assert(campaign.isOpen());assert.equal(mode,'end')
 $('campaignClose').click();assert(!campaign.active());assert.equal(mode,'pick')
 $('plot').checked=false;go.click();assert(!$('ferry').hidden)
 console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free escort navigation, timeouts and ending replay passed')
+{
+ // Assigning and selecting a control group must not issue movement orders.
+ const army=mine(),last=army.map(u=>[u.tx,u.ty])
+ selected=army.slice(0,8)
+ const at=time
+ window.onkeydown({code:'KeyF'})
+ assert(drillPanel.open)
+ frame(140);frame(220)
+ assert.equal(time,at)
+ $('drillLine').click();$('drillHold').click()
+ $('squadSave0').click()
+ assert.equal(squadMembers(0).length,8)
+ assert.equal(squadKinds[0],'line')
+ $('drillClose').click();assert(!drillPanel.open)
+ assert(!$('squadBar').hidden)
+ selected=army.slice(6,14)
+ window.onkeydown({code:'Digit2',shiftKey:true})
+ assert.equal(squadMembers(0).length,6)
+ assert.equal(squadMembers(1).length,8)
+ selected=[]
+ window.onkeydown({code:'Digit2',shiftKey:true})
+ assert.equal(squadMembers(1).length,8)
+ window.onkeydown({code:'Digit1',ctrlKey:true});assert.equal(selected.length,0)
+ window.onkeydown({code:'Digit1'})
+ assert.deepEqual(selected,army.slice(0,6))
+ assert.deepEqual(army.map(u=>[u.tx,u.ty]),last)
+ $('squad0').click()
+ assert.equal(cam.k,1.25)
+ army[0].hp=0;units=units.filter(u=>u.hp>0);spawn(teams[me])
+ $('squad0').click();assert.equal(selected.length,5)
+ assert.equal(squadMembers(0).length,5);assert(!selected.includes(units.at(-1)))
+ draw(330)
+ selected=[];openDrill();$('squadSave0').click();closeDrill()
+ assert.equal(squadMembers(0).length,0)
+ assert.equal(squadMembers(1).length,8)
+ // Every size faces in the direction of travel and leaves room to stand.
+ for(const kind of ['line','wedge','pincer'])for(let n=1;n<=50;n++){
+  const offsets=formationOffsets(kind,n,n*.71)
+  assert.equal(offsets.length,n)
+  assert(dist(squadCenter(offsets),{x:0,y:0})<.001)
+  offsets.forEach((p,i)=>assert(offsets.slice(i+1).every(q=>dist(p,q)>25.99)))
+ }
+ const small=[{x:-10,y:0},{x:-1,y:-1}],spots=[{x:1,y:0},{x:10,y:10}]
+ assert.deepEqual(formationAssignment(small,spots),[spots[1],spots[0]])
+ assert.deepEqual(formationAssignment([],[]),[])
+ assert.throws(()=>formationAssignment(small,[]),RangeError)
+ while(mine().length<50)spawn(teams[me])
+ const full=mine()
+ for(const point of [{x:river(980),y:980},mid,lakes[0]||mid,{x:0,y:0},passes[0]]){
+   for(const kind of drillKinds){
+     const slots=formationPositions(full,point,snap(point),kind)
+     assert.equal(slots.length,50)
+     slots.forEach((p,i)=>{
+       assert(!blocked(p.x,p.y)&&!cells[index(p.x,p.y)].wall)
+       assert(slots.slice(i+1).every(q=>dist(p,q)>23.99))
+     })
+   }
+ }
+ const group=full.slice(0,6)
+ const castle=teams[(me+1)%4]
+ order(group,castle,'wedge')
+ assert(group.every(u=>u.target===castle&&!u.fallIn))
+ order(group,passes[0],'pincer')
+ assert(group.every(u=>u.target===passes[0]&&!u.wing&&!u.fallIn))
+ order(group,mid,'pincer')
+ assert(group.every(u=>u.wing&&u.fallIn&&u.dest))
+ order(group,mid)
+ assert(group.every(u=>!u.wing&&!u.fallIn&&!u.breakAt))
+ units=group
+ const t=teams[me]
+ const side=t.x<W/2?1:-1
+ group.forEach((u,i)=>Object.assign(u,{x:t.x,y:t.y+(i-2.5)*26}))
+ const landing={x:t.x+side*86,y:t.y}
+ order(group,landing,'line')
+ assert(group.every(u=>u.fallIn&&!u.hold))
+ for(let i=0;i<170;i++){
+   time+=.025;groupUnits();for(const u of group)act(u,.025)
+ }
+ assert(group.every(u=>dug(u)&&Math.abs(u.x-landing.x)<8))
+ holdOnArrival=false;order(group,t,'wedge')
+ assert(group.every(u=>!u.fallIn&&!u.hold))
+ init()
+ assert($('squadBar').hidden&&drillKind==='mass'&&!holdOnArrival)
+ console.log('Squad shortcuts, order isolation, 150 deployment shapes, terrain, arrival and entrenchment passed')
+}
 }
 eval(code.split('go.disabled=true;')[0]+'paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
 for(const edition of ['desktop','mobile']){
