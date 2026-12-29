@@ -140,6 +140,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     return boxMembers(drag.p,drag.q)
   }
   function deployment(w,h){
+    if(document.body.dataset.court)return
     const gap=(h-H*cam.k)/2
     if(mode!=='pick'||gap<57||w<270||cam.k>touchMap.fit+.002)return
     const t=teams[me],y=gap/2,portrait=t.custom||!t.vn?t.face:t.vn

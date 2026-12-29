@@ -50,14 +50,14 @@
     },
     {
       "name": "Story and modes",
-      "lead": "Try Practice to learn the controls, then choose a free battle, Campaign or the Daily Gazette.",
+      "lead": "Select Train to learn the controls, then choose a free battle, Campaign or the Daily Gazette.",
       "items": [
         ["Free battle", "Turn on Story before marching. Dialogue pauses combat. Your first two choices can bring help."],
         ["Engineering", "In free battle, deselect troops and tap your post’s hammer. Build in 6s. Limit 1 per post, 2 in all."],
         ["Trust", "Choices and tactics affect trust. The highest score decides who writes. At 60, you get a personal letter."],
         ["Campaign", "In Letter Zero, defend your capital and finish 3 timed acts. Progress is separate for each chancellor."],
         ["Daily Gazette", "Finish the task for 1 seal. Earn another by finishing in 55s and one more if your capital lasts 90s."],
-        ["Night Market", "Open Campaign, then Night Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]
+        ["Night Market", "Choose Market. Tap flashing gates. Give each of 3 acts 10s of quiet within 75s."]
       ]
     }
   ],
@@ -112,14 +112,14 @@
     },
     {
       "name": "剧情与玩法模式",
-      "lead": "先点「练兵」学会调兵，再从自由战、战役和每日邸报中挑一项。",
+      "lead": "先点「练兵场」学会调兵，再从自由战、零号信和每日邸报中挑一项。",
       "items": [
         ["自由战", "出征前可开启「四城纪事」。对话时交战暂停，前两次选择能带来战场支援。"],
         ["工程营", "自由战中，取消选兵后点己方哨站的锤标。施工 6 秒，每站限一处，全军最多两处。"],
         ["信任", "对话和战术会影响信任。战后由信任最高者来信，满 60 改寄手书。"],
         ["战役", "《第零号来信》共三幕。每幕都要保住主城、按时完成任务，各相国进度分开记录。"],
         ["每日邸报", "完成委托得一印。55 秒内完成再得一印，完成且守城满 90 秒再得一印。"],
-        ["夜市番外", "从「战役」进入「夜市番外」。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]
+        ["夜市番外", "从「灯火夜市」进入。点亮起的路口拦人，75 秒内让三折各攒够 10 秒清静。"]
       ]
     }
   ]

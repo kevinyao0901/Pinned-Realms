@@ -649,6 +649,7 @@ go.textContent='拜相出征';hud()}
 function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
 function hud(){
+council.sync()
 academy.sync()
 if(academy.active()){
   $('hud').hidden=false
@@ -674,7 +675,7 @@ $('clock').textContent=[Math.floor(time/60),Math.floor(time%60)].map(v=>String(v
 $('pause').disabled=mode=='pick';if(mode=='play')go.textContent=selected.length?'已选 '+selected.length+' · 全选':'全选军团'}
 function say(s){$('msg').textContent=s;notice=time+2.4}
 function all(){selected=mine();hud()}
-go.onclick=()=>{if(mode=='pick'){mode='play';bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
+go.onclick=()=>{if(mode=='pick'){mode='play';council.sync();bond(me,4,'授予相印','partner');plot=!daily.active()&&$('plot').checked;$('home').click();if(plot&&!campaign.active())intro();$('hint').textContent='H 驻守 · Q 技能 · 空格暂停 · 滚轮缩放 · WASD 移图';say(names[me]+' · 拜 '+teams[me].name+' 为相');if(campaign.active())campaign.setup();hud()}else if(mode=='play')all()}
 const climates=[
 {label:'晴空',icon:'☀',effect:'视野与行军正常',speed:1,sight:1},
 {label:'阵雨',icon:'☂',effect:'移速 −20%',speed:.8,sight:1},
@@ -1182,7 +1183,7 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide'))return;if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
@@ -1206,7 +1207,7 @@ let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.h
 if(mode==='pick'){
   const view=[cam.x,cam.y,cam.k,me,mapSeed,grid].join('/')
   if(!frozen&&view===lastPick&&ms-lastMap<83){requestAnimationFrame(frame);return}
-  lastMap=ms;lastPick=view
+  lastMap=ms;lastPick=view;council.animate(ms)
 }else lastPick=''
 frozen=false
 while(dt>0&&!story.open&&!feed.open&&!viewer.open&&!collection.open&&mode=='play'&&!panel.open&&!skinPanel.open){step(Math.min(dt,.025));dt-=.025}
@@ -1227,13 +1228,14 @@ let consumeSplit=()=>false
 /* NIGHT MARKET */
 /* MOBILE */
 /* GUIDE */
+/* COURT */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){
 for(let b of [t.icon,t.face]){let g=b.getContext('2d');g.fillStyle=t.color;g.fillRect(0,0,b.width,b.height);g.fillStyle='#101a28';g.font='bold '+b.width*.54+'px sans-serif';g.textAlign='center';g.fillText(t.name[0],b.width/2,b.height*.7)}
 t.city=surface(160,160);let g=t.city.getContext('2d');g.fillStyle=t.color;g.font='120px serif';g.fillText('♜',12,130)}}
 if(modelWars.hero>=0)me=modelWars.hero
-init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;draw(0);requestAnimationFrame(frame)
+init(modelWars.daily?dayBook.issue().seed:modelWars.seed);go.disabled=false;$('reroll').disabled=false;council.sync();draw(0);requestAnimationFrame(frame)
 if(modelWars.campaign)$('campaign').click()
 if(modelWars.daily)daily.open()
 if(modelWars.practice)academy.open()

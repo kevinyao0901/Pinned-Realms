@@ -1,0 +1,26 @@
+{
+  "en":{
+    "choose":"Choose a chancellor",
+    "select":"Choose a mode",
+    "shuffle":"New map",
+    "modes":[
+      ["Battle","Last army standing"],
+      ["Campaign","Letter Zero"],
+      ["Daily","90s challenge"],
+      ["Market","Story defense"],
+      ["Train","Field school"]
+    ]
+  },
+  "zh":{
+    "choose":"请选择相国",
+    "select":"选择玩法",
+    "shuffle":"换张图",
+    "modes":[
+      ["拜相出征","四城自由战"],
+      ["零号信","三幕战役"],
+      ["每日邸报","限时 90 秒"],
+      ["灯火夜市","守住说书摊"],
+      ["练兵场","指挥教学"]
+    ]
+  }
+}
