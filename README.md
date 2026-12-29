@@ -8,7 +8,7 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
-### 3.0 · The Last Backup
+### 3.0.1 · The Last Backup
 
 [Play the escort](https://kevinyao0901.github.io/Pinned-Realms/?mode=backup) · [停服前夜](https://kevinyao0901.github.io/Pinned-Realms/?mode=backup&lang=zh)
 
@@ -16,6 +16,7 @@ The game opens in English. Use **中文** or **EN** in the header to switch lang
 
 Tideport goes offline at dawn. Which memories will make it to the lighthouse? Help a puppeteer save his six-fingered dragon, hear a blade grinder's street cry, preside over a carpenter’s appeal, or take a walk through the spice market after rain. Each chancellor has three endings, recorded locally under **Letters at dawn**.
 
+- The battle counter shows how many echoes got through. The map stays put when the cart departs, and opening a direct link redraws the poster after the first visible frame.
 - Pick a cart route. Tap a **+** on each road to move its guard, or use Q/W/E, A/S/D and Z/X/C from north to south.
 - The guards fire on their own. Start on the right near the red rifts, then fall back. Press 1, 2 or 3 to direct one pulse per wave. It damages and stuns all echoes on that road.
 - Get two boxes home in three waves and keep the core alive. Longbows, a shield or repairs can change the odds. Save all three boxes without a single breach for the hidden letter.
