@@ -245,6 +245,7 @@ const doctrines=(()=>{
     army=ferry.escort(t,army)
     army=reserves(t,army)
     if(!army.length)return
+    army=lamps.dispatch(t,r,army,view)
     army=campaignForVotes(t,army,view)
     if(!army.length)return
     if(time<55&&t.hp)opening(t,army,view)

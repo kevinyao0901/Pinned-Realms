@@ -1,0 +1,70 @@
+{
+  "zh": {
+    "name": "候风灯",
+    "on": "开",
+    "off": "关",
+    "short": "逢天气交替，守灯可得加成。战中点天气预报派兵。",
+    "rules": "每 30 秒换天时，守住任一标灯哨站即可。需占领哨站，灯圈内至少有 3 名未被禁锢的己方士兵，且没有敌军和中立守卫。两灯不叠加。",
+    "weather": [
+      "主城立刻修复至多 3 点，废墟无效",
+      "本轮雨中行军速度提高 16%",
+      "本轮雾中哨站视野增加 60"
+    ],
+    "banks": [
+      "西岸",
+      "东岸"
+    ],
+    "ready": "可以点灯",
+    "locked": "被禁锢",
+    "busy": "争夺中",
+    "capture": "待占领",
+    "need": "还差",
+    "send": "调派",
+    "watch": "定位",
+    "success": "点灯成功",
+    "away": "未赶上",
+    "current": "现有效果",
+    "shortcut": "点此查看候风灯",
+    "s": "秒",
+    "armies": "只调动附近至多 8 名机动士兵，保留驻军、押运和回援队。",
+    "units": " 人",
+    "goal": [
+      "歼灭敌军或赢得公投",
+      "歼灭敌军获胜"
+    ]
+  },
+  "en": {
+    "name": "Weather lamps",
+    "on": "On",
+    "off": "Off",
+    "short": "Guard a lamp at the turn of the weather for a bonus. Tap the forecast to send troops.",
+    "rules": "Weather turns every 30s. Own a marked post and keep 3 unpinned troops inside its ring with no enemies or neutral guards. One lamp is enough. Bonuses do not stack.",
+    "weather": [
+      "Instantly repair up to 3 HP at a standing capital",
+      "March 16% faster in this rain",
+      "Add 60 sight to each outpost in this fog"
+    ],
+    "banks": [
+      "West bank",
+      "East bank"
+    ],
+    "ready": "Ready to light",
+    "locked": "Pinned",
+    "busy": "Contested",
+    "capture": "Capture first",
+    "need": "Short by",
+    "send": "Send",
+    "watch": "Locate",
+    "success": "Lamp lit",
+    "away": "Missed",
+    "current": "Active",
+    "shortcut": "Open the weather lamp orders",
+    "s": "s",
+    "armies": "Send up to 8 nearby mobile troops. Guards, escorts and relief troops stay put.",
+    "units": " troops",
+    "goal": [
+      "Win by force or vote.",
+      "Win by force."
+    ]
+  }
+}

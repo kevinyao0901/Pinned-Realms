@@ -136,7 +136,7 @@ const election=(()=>{
       btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
       btn.setAttribute('aria-pressed',String(rule===key))
       btn.onclick=()=>{
-        rule=key;reset();updateLabel()
+        rule=key;reset();updateLabel();hud()
         if(typeof modelWars!=='undefined')modelWars.setRule(rule)
         buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
       }
@@ -144,6 +144,7 @@ const election=(()=>{
     })
     b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
     lookout.settings(b)
+    lamps.settings(b)
     ballotPrints.link(b)
     citadels.describe(b)
     $('back').textContent=ui.cancel

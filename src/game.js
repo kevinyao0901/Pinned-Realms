@@ -279,7 +279,10 @@ return other<0?ownEyes(i):ownEyes(i).concat(ownEyes(other))}
 function ownEyes(i){
 let t=teams[i],range=decrees.range(i),sources=mine(i).map(u=>({x:u.x,y:u.y,r:range}))
 if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
-for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:p.kind==='beacon'?246:144});for(let p of sources)p.r*=sky().sight;engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
+for(let p of sources)p.r*=sky().sight
+const bonus=lamps.sight(i)
+for(let p of camps)if(p.owner==i)sources.push({x:p.x,y:p.y,r:(p.kind==='beacon'?246:144)*sky().sight+bonus})
+engineers.vision(i,sources);return sources.concat(sights.filter(s=>s.team==i&&s.end>time))}
 function sees(p,s){return s.some(v=>(v.x-p.x)**2+(v.y-p.y)**2<v.r*v.r)}
 function available(t){return t.i&&time>=t.ready&&(t.i!=1||t.hp&&mine(1).length<20)}
 function cast(t,points){
@@ -638,7 +641,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -689,7 +692,8 @@ if(time<changeAt)return
 climate=forecast
 forecast=(climate+1+Math.floor(rand()*2))%climates.length
 changeAt+=30;if(climate)radioPush(climate===1?'rain':'fog')
-say(sky().icon+' '+sky().label+' · '+sky().effect)}
+const award=lamps.settle()
+say(award||sky().icon+' '+sky().label+' · '+sky().effect)}
 function drawWeather(){
 if(!climate||mode!='play')return
 c.save()
@@ -903,7 +907,7 @@ else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
 let q=near?target:via?route(u,via):pathTo(u,target)
-let f=Math.min(1,dt*sky().speed*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
+let f=Math.min(1,dt*sky().speed*lamps.speed(u.team)*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
 if(blocked(u.x,u.y)){
@@ -1089,7 +1093,7 @@ mc.fillStyle=t.light;mc.fillRect(t.x-41,t.y-41,82,82)
 mc.strokeStyle=t.i==me&&time-underFire<4?'#ff5638':'#132131';mc.lineWidth=13;mc.strokeRect(t.x-41,t.y-41,82,82)
 if(t.i==me){mc.strokeStyle='#fff';mc.lineWidth=9;mc.strokeRect(t.x-59,t.y-59,118,118)}
 }
-ferry.radar();campaign.radar();engineers.radar(seen)
+ferry.radar();campaign.radar();engineers.radar(seen);lamps.radar()
 mc.lineWidth=11;mc.strokeStyle='#ffedbc';mc.strokeRect(cam.x,cam.y,1000/cam.k,480/cam.k)
 }
 function avatar(i,elem){
@@ -1107,6 +1111,7 @@ $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · 解除驻守':'
 drillHud()
 $('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
 $('forecast').textContent=Math.max(1,Math.ceil(changeAt-time))+' 秒后 '+climates[forecast].label
+lamps.sync()
 $('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
 $('home').textContent=time-underFire<5&&teams[me].hp?'主城受袭':'主城'
 $('hud').hidden=mode!='play'
@@ -1171,7 +1176,7 @@ drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
 for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw()}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -1267,6 +1272,7 @@ let consumeSplit=()=>false
 /* HONORS */
 /* LOOKOUT */
 /* CITADELS */
+/* LAMPS */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
 try{prepare()}catch(error){console.warn(error);for(let t of teams){
