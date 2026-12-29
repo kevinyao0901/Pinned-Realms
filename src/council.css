@@ -1,0 +1,100 @@
+#musterHall .yard[hidden],#musterHall .war-room [hidden]{display:none!important}
+#musterHall .war-room{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:radial-gradient(ellipse at top left,#273d48,#101d2e 60%);
+  color:#e3edf6;padding:14px 16px;font:14px/1.38 system-ui,"Microsoft YaHei",sans-serif;text-align:left;letter-spacing:0
+}
+#musterHall .war-room :is(div,section,b,p,span){letter-spacing:0}
+#musterHall .war-heading,#musterHall .war-cap,#musterHall .war-last,#musterHall .war-commands{
+  display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+#musterHall .war-room button{
+  min-width:0;min-height:43px;width:auto;flex:1;display:flex;flex-direction:row;align-items:center;
+  white-space:normal;padding:8px 6px;cursor:pointer;background:#21374d;font:600 14px/1.22 system-ui;
+  border:1px solid #57768f;letter-spacing:0;border-radius:8px;color:#e5effe
+}
+#musterHall .war-heading button{flex:0 0 auto;padding-inline:12px}
+#musterHall .war-room button:disabled{opacity:.54;cursor:default}
+#musterHall .war-last button.war-primary{background:linear-gradient(115deg,#ffedb7,#efba62);border-color:#ffe29a;color:#31200e}
+#musterHall .war-room :is(.war-last,.war-commands) button[aria-pressed=true]{background:#27544e;border-color:#73efd1;color:#c2fff0}
+#musterHall .war-cap{padding:3px 0 8px;font-weight:600;color:#f4d294}
+#musterHall .war-tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#musterHall .war-tally>div{display:grid;gap:2px;justify-items:center;padding:6px 2px;border-radius:7px;border:1px solid #8199ac3d;background:#08162587;font:14px/1.25 system-ui}
+#musterHall .war-tally>div.war-home{border-color:#ebc474;background:#5b493259;box-shadow:inset 0 -2px #ddbd7b}
+#musterHall .war-tally span{font-variant-numeric:tabular-nums}
+#musterHall .war-plane{
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:900/680;width:100%;
+  border-radius:12px;margin-top:9px;box-shadow:0 0 0 1px #bc8e54
+}
+#musterHall canvas.war-field{width:100%;height:100%;display:block;position:static;pointer-events:none}
+#musterHall .war-room button.war-site{
+  position:absolute;transform:translate(-50%,-50%);width:19%;height:27%;min-height:38px;min-width:38px;
+  border:0;background:none;box-shadow:none;padding:0;display:block;margin:0;
+  border-radius:24%;opacity:1;color:transparent;outline-offset:-5px;touch-action:manipulation
+}
+#musterHall .war-room .war-site:hover{background:#ffeab11b}
+#musterHall .war-site:focus-visible{outline:4px solid #fff0a9}
+#musterHall .war-under{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+#musterHall .war-skill{font-size:13px;color:#cddceb}
+#musterHall .war-hint{color:#ffeab2;min-height:2.6em;display:flex;align-items:center;line-height:1.3}
+#musterHall .war-hint[data-alert="1"]{color:#ffb797}
+#musterHall .war-commands button:last-child{flex:1.45}
+#musterHall .war-aside{padding:9px 11px;background:#09182a9c;border-left:3px solid var(--war);border-radius:7px}
+#musterHall details.war-report{border:1px solid #8fa8bf52;border-radius:8px;padding:0 10px;background:#102031}
+#musterHall .war-report summary{min-height:42px;padding:10px 0;cursor:pointer;font-weight:600;color:#ffdda8}
+#musterHall .war-report p{margin:0 0 9px;font:inherit;color:#d1deea}
+#musterHall .yard-wargame{width:100%;grid-column:1/-1;background:linear-gradient(135deg,#263f49,#275345);color:#deffdd;border-color:#6b9e8f}
+@media(max-width:480px){
+  #musterHall .war-room{padding:10px;gap:7px;font-size:13px}
+  #musterHall .war-room button{font-size:13px;padding:6px 3px}
+  #musterHall .war-tally>div{font-size:12px}
+  #musterHall .war-under{gap:6px}
+  #musterHall .war-tally{gap:4px}
+  #musterHall .war-skill{font-size:12px}
+}
+@media(min-width:720px) and (orientation:landscape){
+  #musterHall:has(.war-room){width:min(96vw,1100px)}
+  #musterHall .war-room{grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px 18px}
+  #musterHall .war-heading{grid-column:1/-1}
+}
+@media(max-height:510px) and (min-width:549px){
+  #musterHall .war-room{grid-template-columns:minmax(0,1.36fr) minmax(191px,1fr);gap:6px 10px;padding:7px 10px;font-size:12px}
+  #musterHall .war-heading{grid-column:1/-1}
+  #musterHall .war-tally>div{font-size:11px}
+  #musterHall .war-under{gap:5px}
+  #musterHall .war-room :is(button,.war-skill){font-size:11px;padding:5px}
+  #musterHall .war-room .war-commands{gap:4px}
+  #musterHall .war-room .war-cap{padding-bottom:4px}
+}
+#musterHall .war-warning{border-radius:7px;padding:7px 10px;background:#132834;color:#bbe3f2;border-left:3px solid #749acd}
+#musterHall .war-warning[data-kind=ok]{background:#173b36;color:#bcffe3;border-color:#67dcb2}
+#musterHall .war-warning[data-kind=risk]{background:#482738;color:#ffd2a5;border-color:#ef9063}
+#musterHall .war-room button.war-rewind{min-height:41px;font-size:13px;background:#262739;color:#f8d493;border-color:#927855}
+#musterHall .yard-tour{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#musterHall .yard-tour .yard-day,#musterHall .yard-tour .yard-wargame{grid-column:auto}
+#musterHall .yard-tour .yard-day button,#musterHall .yard-tour .yard-wargame{font-size:13px;min-height:43px;padding:7px 4px}
+#musterHall .yard-field{height:clamp(163px,36dvh,365px)}
+@media(max-width:540px){
+  #musterHall .yard-tour .yard-day button,#musterHall .yard-tour .yard-wargame{font-size:12.5px}
+  #musterHall .yard{gap:7px}
+}
+@media (orientation:landscape) and (max-height:535px){
+  #musterHall .yard-tour{grid-row:2;grid-column:1;align-self:end}
+  #musterHall .yard-order{grid-row:3;grid-column:1;align-self:center}
+  #musterHall canvas.yard-field{grid-row:4/7;height:clamp(148px,49dvh,275px)}
+  #musterHall .yard{gap:5px 12px}
+}
+#musterHall .war-tally b{white-space:nowrap}
+@media(max-width:400px){
+  #musterHall .war-tally>div{font-size:11px}
+  #musterHall .war-tally b{font-size:10.5px;letter-spacing:-.35px}
+}
+@media(max-width:340px){
+  #musterHall .war-tally>div{font-size:10px}
+  #musterHall .war-tally b{font-size:9.5px}
+}
+#musterHall .war-nav{display:flex;gap:5px;flex:none}
+#musterHall .war-nav button{width:auto!important;flex:none}
+@media(max-width:410px){
+  #musterHall .war-heading h2{font-size:19px}
+  #musterHall .war-nav button{padding:6px 7px;font-size:12px}
+}

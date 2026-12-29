@@ -1,0 +1,46 @@
+{
+  "zh": [
+    {
+      "intro": "陛下，画框不收钱，尽管练。",
+      "done": "三关全准！没让谁多跑一步，划算。",
+      "hint": "隔壁队也入账了，劳您重新圈圈。"
+    },
+    {
+      "intro": "臣拟了七版攻略。您先试，臣先收着。",
+      "done": "三关全中。攻略一字没用上，甚好。",
+      "hint": "这几位属于邻队。要重新生成选区吗？"
+    },
+    {
+      "intro": "陛下，校场准许涂改，落框不算落印。",
+      "done": "三关皆准。臣难得连批三回「准」。",
+      "hint": "邻队提出异议，声称自己只是路过。"
+    },
+    {
+      "intro": "陛下，来拍三张军团合照喵！",
+      "done": "三张都拍齐了！一条多余的尾巴也没有。",
+      "hint": "隔壁队抢镜啦，换个框再拍喵。"
+    }
+  ],
+  "en": [
+    {
+      "intro": "Boxes cost nothing, Your Majesty. Draw as many as you like.",
+      "done": "Three perfect picks! Not a single wasted step.",
+      "hint": "The next squad slipped onto our bill. Try another box."
+    },
+    {
+      "intro": "I drafted seven guides. Let’s see if you need even one.",
+      "done": "Three perfect picks. Seven guides left unopened. Excellent.",
+      "hint": "That’s the other squad. Regenerate selection?"
+    },
+    {
+      "intro": "Corrections are allowed. A box is hardly a royal seal.",
+      "done": "Three rounds approved. A rare unanimous ruling from me.",
+      "hint": "The other squad objects. They were merely passing through."
+    },
+    {
+      "intro": "Three squad photos, Your Majesty. Ready for your close-up?",
+      "done": "Three perfect shots! Not one extra tail in the frame.",
+      "hint": "The other squad photobombed us! Let’s try another shot."
+    }
+  ]
+}

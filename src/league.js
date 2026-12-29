@@ -170,6 +170,10 @@ const league=(()=>{
       }
     }else commands.append(button(ui.advance+'  ·  '+ui.leg[n],()=>begin(false),'league-main'))
     page.append(commands)
+    if(over){
+      const line=$('plot').checked?tales[hero][win?'win':'loss']:ui.name+' · '+ui.result+' · '+rows.find(r=>r.id===hero).score
+      page.append(seasonSouvenir(ui.poster,hero,{rows,seed:season.maps?.[0]??season.seed,tint},line,teams.slice(0,4).map(t=>t.name)))
+    }
     if(n){
       const log=details(page,ui.history+' · '+n+'/3')
       season.legs.forEach((pack,j)=>{

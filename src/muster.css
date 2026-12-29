@@ -1,0 +1,104 @@
+#musterHall{
+  margin:auto;padding:0;border:1px solid #cbac6c;border-radius:18px;
+  background:#101e2a;color:#fff4d9;width:min(730px,96vw);max-width:96vw;max-height:96dvh;
+  overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 76px #070b1b99
+}
+#musterHall::backdrop{background:#030b17db;backdrop-filter:blur(7px)}
+/* The campaign's portrait row also styles sections and canvases. The board
+   must fill the same rectangle as its absolutely positioned city buttons. */
+#musterHall header{grid-area:auto}
+#musterHall section{margin:0;align-items:stretch}
+#musterHall section canvas{max-width:none;max-height:none;aspect-ratio:auto;object-fit:fill}
+#musterHall section button{height:auto}
+#musterHall .war-skill{display:block}
+#musterHall .yard{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:18px 22px;
+  background:radial-gradient(ellipse at 0% 0%,#243d49,transparent 66%),#101d2e;
+  font:15px/1.38 system-ui,"Microsoft YaHei",sans-serif;color:#e5eaf5;text-align:left;
+  overflow-wrap:anywhere;letter-spacing:0
+}
+#musterHall *{box-sizing:border-box}
+#musterHall header,#musterHall .yard-order,#musterHall .yard-options,#musterHall .yard-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;
+  position:static;height:auto;inset:auto;margin:0;padding:0;background:none;box-shadow:none;border:0
+}
+#musterHall h2{font:700 clamp(21px,4vw,30px)/1.15 Georgia,"Songti SC",serif;letter-spacing:0;color:#ffe5ac;margin:0}
+#musterHall button,#musterHall a,#panel .vote-board .yard-shortcut,#panel .glass-options .yard-shortcut{
+  position:static;display:flex;align-items:center;justify-content:center;
+  gap:6px;border-radius:9px;border:1px solid #6b8095;padding:7px 12px;
+  width:auto;max-width:100%;margin:0;min-height:43px;background:#20364b;color:#edf2fb;
+  font:650 14px/1.22 system-ui,sans-serif;text-decoration:none;letter-spacing:0;
+  white-space:normal;text-align:center;box-shadow:none;cursor:pointer;touch-action:manipulation
+}
+#musterHall button[hidden]{display:none!important}
+#musterHall .yard-options{flex:none}
+#musterHall .yard-options :is(button,a){width:auto!important}
+#musterHall .yard-options a,#musterHall .yard-tools .yard-next{color:#3b2311;background:linear-gradient(140deg,#ffebaf,#f7c768);border-color:#ffecac}
+#musterHall :is(.yard-options,.yard-tools) button:hover,#musterHall a:hover{filter:brightness(1.14)}
+#musterHall :is(a,button,.yard-field):focus-visible,#panel .yard-shortcut:focus-visible{outline:3px solid #fff1a5;outline-offset:2px}
+#musterHall .yard-advisers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#musterHall .yard-advisers button{padding:5px 4px;color:var(--tone);min-width:0}
+#musterHall .yard-advisers canvas{display:block;width:35px;height:35px;flex:none;position:static}
+#musterHall .yard-advisers button[aria-pressed=true]{border-color:var(--tone);background:#30495a;box-shadow:0 0 0 1px var(--tone) inset}
+#musterHall .yard-how,#musterHall .yard-foot{margin:0;font:inherit}
+#musterHall .yard-order{color:#fae0a2}
+#musterHall .yard-order span{font-size:14px;font-variant-numeric:tabular-nums;color:#b4f2e5}
+#musterHall canvas.yard-field{
+  display:block;width:100%;height:clamp(183px,40dvh,400px);max-height:none;
+  cursor:crosshair;touch-action:none;user-select:none;position:static;border:0;
+  border-radius:11px;box-shadow:0 0 0 1px #baa565;outline-offset:2px;
+  -webkit-touch-callout:none;-webkit-user-select:none
+}
+#musterHall .yard-report{color:#e7e8fa;padding:10px 13px;border-radius:6px;background:#0b16279c;border-left:3px solid #768fab}
+#musterHall .yard-report[data-state=yes]{color:#b9f6ea;border-color:#65c2a6}
+#musterHall .yard-report[data-state=retry]{color:#ffcdac;border-color:#e49564}
+#musterHall .yard-tools button{flex:1;padding:9px 4px}
+#musterHall .yard-tools button[aria-pressed=true]{color:#a7f3df;border-color:#4b9d94}
+#musterHall .yard-foot{font-size:13px;color:#b8cbde}
+#panel .vote-board button.yard-shortcut,#panel .glass-options button.yard-shortcut{width:100%;margin-top:8px;flex-direction:row;color:#f7dfaa;background:#263647}
+@media(max-width:539px),(max-height:620px){
+  #musterHall .yard{padding:12px 13px;font-size:14px;gap:9px}
+  #musterHall .yard-advisers{gap:6px}
+  #musterHall .yard-advisers button{flex-direction:column;font-size:12px;gap:2px;min-height:59px}
+  #musterHall .yard-advisers canvas{width:31px;height:31px}
+  #musterHall .yard-options :is(button,a){font-size:12px;padding:6px 8px}
+  #musterHall .yard-report{padding:7px 9px}
+  #musterHall .yard-order span{font-size:12px}
+  #musterHall .yard-options{gap:5px}
+}
+@media(max-width:360px){
+  #musterHall .yard{padding:10px;gap:8px;font-size:13px}
+  #musterHall h2{font-size:19px}
+  #musterHall .yard-options :is(button,a){font-size:11px;padding-inline:6px}
+  #musterHall .yard-advisers button{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:535px){
+  #musterHall{width:min(97vw,980px);max-height:96dvh}
+  #musterHall .yard{grid-template-columns:minmax(0,3fr) minmax(200px,2fr);gap:8px 13px;padding:9px 11px}
+  #musterHall header{grid-row:1;grid-column:1/-1}
+  #musterHall h2{font-size:21px}
+  #musterHall .yard-how{grid-column:2;grid-row:3;font-size:13px}
+  #musterHall .yard-advisers{grid-column:2;grid-row:2;gap:4px}
+  #musterHall .yard-advisers button{font-size:10px;padding:3px 1px;min-height:48px}
+  #musterHall .yard-advisers canvas{width:25px;height:25px}
+  #musterHall .yard-order{grid-column:1;grid-row:2;align-self:end}
+  #musterHall canvas.yard-field{grid-column:1;grid-row:3/7;height:clamp(163px,57dvh,313px)}
+  #musterHall .yard-report{grid-column:2;grid-row:4;font-size:13px}
+  #musterHall .yard-tools{grid-column:2;grid-row:5}
+  #musterHall .yard-foot{grid-column:2;grid-row:6;font-size:12px}
+  #musterHall .yard-tools button{font-size:12px;min-height:41px}
+}
+#musterHall .yard-day{display:flex;justify-content:center;grid-column:1/-1}
+#musterHall .yard-day button{width:100%;font-weight:600;color:#ffe0a4;background:linear-gradient(120deg,#4c3232,#604930);border-color:#c69159}
+#musterHall .yard-day .yard-exit{font-size:13px;background:#0e2034;color:#cce4f5;border-color:#53728a}
+#musterHall .yard-advisers button:disabled{cursor:default;opacity:.58}
+#musterHall .yard-advisers button[aria-pressed=true]:disabled{opacity:1}
+@media(max-width:340px){
+  #musterHall .yard-order{font-size:12px;gap:4px}
+  #musterHall .yard-order span{font-size:11px}
+}
+
+#musterHall .yard-report{min-height:3.9em;display:flex;align-items:center}
+#musterHall .yard-foot{min-height:2.8em}
+#musterHall .yard-field{scroll-margin-block:54px}
+@media(max-height:500px){#musterHall .yard-foot{min-height:0}#musterHall .yard-report{min-height:2em}}

@@ -158,6 +158,7 @@ const election=(()=>{
     b.append(group,desc);refreshGoal()
     league.entry(b)
     homecoming.settings(b)
+    muster.entry(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)

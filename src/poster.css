@@ -1,0 +1,17 @@
+#cupHall details.realm-print,#musterHall details.realm-print{
+  padding:0 12px;border:1px solid #cbac6c73;border-radius:9px;background:#0e1c2d;grid-column:1/-1
+}
+:is(#cupHall,#musterHall) .realm-print summary{
+  padding:12px 0;min-height:44px;color:#f7d593;font-weight:650;cursor:pointer
+}
+:is(#cupHall,#musterHall) .realm-print summary:focus-visible{outline:2px solid #fff0a6;outline-offset:2px}
+:is(#cupHall,#musterHall) .realm-print img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:56dvh;
+  margin:0 auto 10px;border-radius:8px;-webkit-user-select:auto;-webkit-touch-callout:default;
+  pointer-events:auto
+}
+:is(#cupHall,#musterHall) .realm-print a[download]{
+  display:flex;align-items:center;justify-content:center;background:#f3d490;border:1px solid #ffe6af;
+  min-height:43px;text-decoration:none;color:#3a2416;border-radius:9px;font-weight:700
+}
+:is(#cupHall,#musterHall) .realm-print p{font:13px/1.45 system-ui,sans-serif;color:#b2c7db;margin:10px 0}

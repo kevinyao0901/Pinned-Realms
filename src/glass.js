@@ -41,6 +41,7 @@ function commandGlass(){
     toggle.onclick=()=>{on=!on;keep()}
     clock.onclick=()=>{speed=(speed+1)%3;keep()}
     row.append(toggle,clock);card.append(title,row,note)
+    muster.entry(card)
     display()
     return card
   }
