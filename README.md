@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.9 · The command lens
+
+On touch screens, hold and drag to box-select. A loupe shows the field under your fingertip using the same fog as the main view. In free battles the world slows to 0.35× while dragging. Lift your finger to return to normal. Use **Pause → Box selection** to choose normal speed, slowdown or tactical pause, or to switch off the loupe. Campaigns and challenges keep normal time.
+
+**指尖放大镜**　手机版长按拖动或先点「框选部队」。放大镜避开手指，只显示已绘制的战场，不透视迷雾。自由战拖框时默认减速至 0.35 倍，松手恢复。「暂停 → 框选辅助」可切换原速、减速、暂停，也能单独关闭放大镜。战役及挑战计时保持原速。
+
 ### 3.8 · From home
 
 Petitioners remember your most recent completed term with each chancellor. Take that chancellor into free battle with Story on, and their letters will arrive in Chat as you march, scout, guard a post or cross the river. Look for the folded paper crane. The Appeal keeps all sixteen possible letters in a shared register, with a clue for each. Your rulings have no effect on military strength or the daily score.

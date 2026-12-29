@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.8.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.9.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -2160,6 +2160,17 @@ body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
  body[data-court] #hearOpen{min-height:26px;font-size:12px;padding-block:3px}
 }
 
+#panel .glass-options{
+ border:1px solid #5c7991;border-radius:9px;margin:8px 0;
+ background:#142339;color:#dbeaf9;font:13px/1.5 system-ui;white-space:normal;text-align:left
+}
+#panel .glass-options summary{padding:11px 12px;color:#ffdf97;font-weight:700;cursor:pointer}
+#panel .glass-options>div{padding:0 10px 10px}
+#panel .glass-options>div:first-of-type{display:flex;gap:7px}
+#panel .glass-options button{flex:1;white-space:normal;min-width:0;min-height:44px;justify-content:center;font:650 14px/1.24 system-ui;background:#243951;color:#e3eefd;box-shadow:none;border-radius:7px;padding:7px}
+#panel .glass-options button[aria-pressed=true]{color:#adffeb;background:#114347;border-color:#3e9592}
+#panel .glass-options button[hidden]{display:none!important}
+
 </style></head><body class="mobile">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
 <template id="layout-en">
@@ -2374,7 +2385,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="desktop.html?v=3.8.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="desktop.html?v=3.9.0">Desktop</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2711,7 +2722,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="desktop.html?v=3.8.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="desktop.html?v=3.9.0">电脑版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -15167,6 +15178,122 @@ const nightMarket=(()=>{
   return {open,link,animate,shortcut,pause,isOpen:()=>!!box.open}
 })()
 
+// Source and destination geometry are in CSS pixels. Only copy pixels
+// already drawn to the public battlefield, including its fog and overlays.
+function planGlass(w,h,x,y,k){
+  if(![w,h,x,y,k].every(Number.isFinite)||w<178||h<148||k<=0)return null
+  const r=Math.min(51,Math.floor(w*.144),Math.floor((h-83)/2))
+  if(r<26||x<-12||x>w+12||y<-12||y>h+12)return null
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
+  x=clamp(x,0,w);y=clamp(y,0,h)
+  const z=clamp(.98/k,1.85,3.6),s=r/z
+  const x1=clamp(x-s,0,w),x2=clamp(x+s,0,w)
+  const y1=clamp(y-s,0,h),y2=clamp(y+s,0,h)
+  // The loupe sits on the far side. Keep its center away from the
+  // ferry marker, the mini-map at lower left, and the row of map controls.
+  const left=x>=w/2
+  const px=left?r+10:w-r-10
+  const low=Math.max(r+10,Math.min(r+52,h-r-48))
+  const high=Math.min(h-r-36,Math.max(low,h-r-(left?99:67)))
+  const py=clamp(y-r*.65,low,high)
+  if(Math.hypot(x-px,y-py)<r+25)return null
+  return {px,py,r,z,sx:x1,sy:y1,sw:x2-x1,sh:y2-y1,
+    dx:(x1-x)*z,dy:(y1-y)*z,dw:(x2-x1)*z,dh:(y2-y1)*z}
+}
+function selectionPace(level,dragging,free){
+  if(!free||!dragging)return 1
+  return level===2?0:level===1?.35:1
+}
+
+function drawGlass(g,map,w,h,p,total,pace,copy,buffer){
+  const {px,py,r,sx,sy,sw,sh,dx,dy,dw,dh}=p
+  const ratioX=map.width/w,ratioY=map.height/h
+  if(!ratioX||!ratioY||sw<=0||sh<=0)return
+  const scale=buffer.width/(2*r)
+  const lens=buffer.getContext('2d')
+  lens.setTransform(scale,0,0,scale,buffer.width/2,buffer.height/2)
+  lens.fillStyle='#101c30';lens.fillRect(-r,-r,2*r,2*r)
+  lens.imageSmoothingEnabled=false
+  lens.drawImage(map,sx*ratioX,sy*ratioY,sw*ratioX,sh*ratioY,dx,dy,dw,dh)
+  g.save();g.translate(px,py)
+  function ring(size,tint,weight){
+    g.beginPath();g.arc(0,0,size,0,2*Math.PI);g.strokeStyle=tint;g.lineWidth=weight;g.stroke()
+  }
+  g.save()
+  g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.clip()
+  g.drawImage(buffer,-r,-r,2*r,2*r)
+  g.restore()
+  const color=total?'#92ffe1':'#ffda91'
+  ring(r+1,'#0c1425',5);ring(r,color,2)
+  for(let i=0;i<4;i++){
+    g.fillStyle='#0a1425';g.fillRect(-2,5,4,10)
+    g.fillStyle='#f1fff6';g.fillRect(-1,6,2,8)
+    g.rotate(Math.PI/2)
+  }
+  const badge=copy.count+' '+total+(pace===1?'':pace===0?'  Ⅱ':'  ×0.35')
+  g.font='bold 12px system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle'
+  const width=Math.min(Math.floor(w/2)-10,2*r+12,Math.ceil(g.measureText(badge).width)+14)
+  const bottom=r+13
+  g.fillStyle='#0e2034';g.fillRect(-width/2,bottom-10,width,21)
+  g.strokeStyle=color;g.lineWidth=1;g.strokeRect(-width/2,bottom-10,width,21)
+  g.fillStyle='#fff4cd';g.fillText(badge,0,bottom,width-6)
+  g.restore()
+}
+
+function commandGlass(){
+  const ui={"name":"Box selection","glass":"Loupe","on":"On","off":"Off","time":"Dragging","speeds":["1×","0.35×","Pause"],"count":"Units","hint":"Hold and drag or use Box select. The loupe shows the field under your finger. Drag to an edge to scroll.","free":"Tap Dragging to change the pace. Release to resume. Pinch zoom keeps normal speed.","lock":"Timed challenges and campaigns stay at normal speed."},key='PinnedRealms.selection.v1'
+  let on=true,speed=1,canvas=null
+  try{
+    const opt=JSON.parse(localStorage.getItem(key))
+    if(opt&&typeof opt.on==='boolean'&&[0,1,2].includes(opt.speed)){
+      on=opt.on;speed=opt.speed
+    }
+  }catch{}
+  const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
+  function pace(dragging){
+    return selectionPace(speed,dragging,free())
+  }
+  function paint(w,h,group,corner){
+    if(!on||mode!=='play'||!corner||!group)return
+    const p=planGlass(w,h,(corner.x-cam.x)*cam.k,(corner.y-cam.y)*cam.k,cam.k)
+    if(!p)return
+    canvas??=surface(224,224)
+    c.save()
+    c.setTransform(map.width/w,0,0,map.height/h,0,0)
+    drawGlass(c,map,w,h,p,group.length,pace(true),ui,canvas)
+    c.restore()
+  }
+  function controls(){
+    const card=document.createElement('details'),title=document.createElement('summary')
+    card.className='glass-options'
+    const row=document.createElement('div'),toggle=document.createElement('button')
+    const clock=document.createElement('button'),note=document.createElement('div')
+    function display(){
+      const state=on?ui.on:ui.off,rate=ui.speeds[speed]
+      toggle.textContent=ui.glass+' · '+state
+      toggle.setAttribute('aria-pressed',String(on))
+      clock.hidden=!free();clock.textContent=ui.time+' · '+rate
+      title.textContent=ui.name+' · '+state+(free()?' · '+rate:'')
+      note.textContent=ui.hint+' '+(free()?ui.free:ui.lock)
+    }
+    function keep(){
+      try{localStorage.setItem(key,JSON.stringify({on,speed}))}catch{}
+      display()
+    }
+    toggle.onclick=()=>{on=!on;keep()}
+    clock.onclick=()=>{speed=(speed+1)%3;keep()}
+    row.append(toggle,clock);card.append(title,row,note)
+    display()
+    return card
+  }
+  const previous=$('pause').onclick
+  $('pause').onclick=()=>{
+    previous()
+    if(mode==='play'&&panel.open&&!academy.active())$('detail').prepend(controls())
+  }
+  return {pace,paint}
+}
+
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
 // Keep the same world coordinates at every aspect ratio and after rotation.
 if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
@@ -15181,6 +15308,16 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   marchSplit=()=>splitNext
   const fingers=new Map()
   touchInUse=()=>fingers.size>0
+  const lens=commandGlass()
+  const normalStep=step
+  step=function(dt){
+    // Scale only world time. The camera, touch events and edge scrolling
+    // follow the browser's own clock, even with deliberate tactical pause.
+    const dragging=!!(drag&&startTouch?.box&&startTouch.moved&&fingers.size===1)
+    if(!dragging)return normalStep(dt)
+    const speed=lens.pace(true)
+    if(speed>0)return normalStep(dt*speed)
+  }
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
   drillTouchReset=(keepHalf=false)=>{
@@ -15365,6 +15502,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
       $('formation').textContent=group.length+' in box'
     }
     c.restore()
+    if(group&&drag)lens.paint(w,h,group,drag.q)
   }
   miniCamera=function(e){
     if(mode!=='play'||!cameraFree())return
@@ -34554,6 +34692,122 @@ const nightMarket=(()=>{
   return {open,link,animate,shortcut,pause,isOpen:()=>!!box.open}
 })()
 
+// Source and destination geometry are in CSS pixels. Only copy pixels
+// already drawn to the public battlefield, including its fog and overlays.
+function planGlass(w,h,x,y,k){
+  if(![w,h,x,y,k].every(Number.isFinite)||w<178||h<148||k<=0)return null
+  const r=Math.min(51,Math.floor(w*.144),Math.floor((h-83)/2))
+  if(r<26||x<-12||x>w+12||y<-12||y>h+12)return null
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
+  x=clamp(x,0,w);y=clamp(y,0,h)
+  const z=clamp(.98/k,1.85,3.6),s=r/z
+  const x1=clamp(x-s,0,w),x2=clamp(x+s,0,w)
+  const y1=clamp(y-s,0,h),y2=clamp(y+s,0,h)
+  // The loupe sits on the far side. Keep its center away from the
+  // ferry marker, the mini-map at lower left, and the row of map controls.
+  const left=x>=w/2
+  const px=left?r+10:w-r-10
+  const low=Math.max(r+10,Math.min(r+52,h-r-48))
+  const high=Math.min(h-r-36,Math.max(low,h-r-(left?99:67)))
+  const py=clamp(y-r*.65,low,high)
+  if(Math.hypot(x-px,y-py)<r+25)return null
+  return {px,py,r,z,sx:x1,sy:y1,sw:x2-x1,sh:y2-y1,
+    dx:(x1-x)*z,dy:(y1-y)*z,dw:(x2-x1)*z,dh:(y2-y1)*z}
+}
+function selectionPace(level,dragging,free){
+  if(!free||!dragging)return 1
+  return level===2?0:level===1?.35:1
+}
+
+function drawGlass(g,map,w,h,p,total,pace,copy,buffer){
+  const {px,py,r,sx,sy,sw,sh,dx,dy,dw,dh}=p
+  const ratioX=map.width/w,ratioY=map.height/h
+  if(!ratioX||!ratioY||sw<=0||sh<=0)return
+  const scale=buffer.width/(2*r)
+  const lens=buffer.getContext('2d')
+  lens.setTransform(scale,0,0,scale,buffer.width/2,buffer.height/2)
+  lens.fillStyle='#101c30';lens.fillRect(-r,-r,2*r,2*r)
+  lens.imageSmoothingEnabled=false
+  lens.drawImage(map,sx*ratioX,sy*ratioY,sw*ratioX,sh*ratioY,dx,dy,dw,dh)
+  g.save();g.translate(px,py)
+  function ring(size,tint,weight){
+    g.beginPath();g.arc(0,0,size,0,2*Math.PI);g.strokeStyle=tint;g.lineWidth=weight;g.stroke()
+  }
+  g.save()
+  g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.clip()
+  g.drawImage(buffer,-r,-r,2*r,2*r)
+  g.restore()
+  const color=total?'#92ffe1':'#ffda91'
+  ring(r+1,'#0c1425',5);ring(r,color,2)
+  for(let i=0;i<4;i++){
+    g.fillStyle='#0a1425';g.fillRect(-2,5,4,10)
+    g.fillStyle='#f1fff6';g.fillRect(-1,6,2,8)
+    g.rotate(Math.PI/2)
+  }
+  const badge=copy.count+' '+total+(pace===1?'':pace===0?'  Ⅱ':'  ×0.35')
+  g.font='bold 12px system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle'
+  const width=Math.min(Math.floor(w/2)-10,2*r+12,Math.ceil(g.measureText(badge).width)+14)
+  const bottom=r+13
+  g.fillStyle='#0e2034';g.fillRect(-width/2,bottom-10,width,21)
+  g.strokeStyle=color;g.lineWidth=1;g.strokeRect(-width/2,bottom-10,width,21)
+  g.fillStyle='#fff4cd';g.fillText(badge,0,bottom,width-6)
+  g.restore()
+}
+
+function commandGlass(){
+  const ui={"name":"框选辅助","glass":"放大镜","on":"已开","off":"已关","time":"拖框时","speeds":["原速","0.35 倍","暂停"],"count":"选中","hint":"按住再拖，或先点框选部队。放大镜显示指尖附近的战场，靠边拖动可滚屏。","free":"轻点「拖框时」切换时间流速。松手即恢复，双指缩放不减速。","lock":"战役和挑战保持计时原速。"},key='PinnedRealms.selection.v1'
+  let on=true,speed=1,canvas=null
+  try{
+    const opt=JSON.parse(localStorage.getItem(key))
+    if(opt&&typeof opt.on==='boolean'&&[0,1,2].includes(opt.speed)){
+      on=opt.on;speed=opt.speed
+    }
+  }catch{}
+  const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
+  function pace(dragging){
+    return selectionPace(speed,dragging,free())
+  }
+  function paint(w,h,group,corner){
+    if(!on||mode!=='play'||!corner||!group)return
+    const p=planGlass(w,h,(corner.x-cam.x)*cam.k,(corner.y-cam.y)*cam.k,cam.k)
+    if(!p)return
+    canvas??=surface(224,224)
+    c.save()
+    c.setTransform(map.width/w,0,0,map.height/h,0,0)
+    drawGlass(c,map,w,h,p,group.length,pace(true),ui,canvas)
+    c.restore()
+  }
+  function controls(){
+    const card=document.createElement('details'),title=document.createElement('summary')
+    card.className='glass-options'
+    const row=document.createElement('div'),toggle=document.createElement('button')
+    const clock=document.createElement('button'),note=document.createElement('div')
+    function display(){
+      const state=on?ui.on:ui.off,rate=ui.speeds[speed]
+      toggle.textContent=ui.glass+' · '+state
+      toggle.setAttribute('aria-pressed',String(on))
+      clock.hidden=!free();clock.textContent=ui.time+' · '+rate
+      title.textContent=ui.name+' · '+state+(free()?' · '+rate:'')
+      note.textContent=ui.hint+' '+(free()?ui.free:ui.lock)
+    }
+    function keep(){
+      try{localStorage.setItem(key,JSON.stringify({on,speed}))}catch{}
+      display()
+    }
+    toggle.onclick=()=>{on=!on;keep()}
+    clock.onclick=()=>{speed=(speed+1)%3;keep()}
+    row.append(toggle,clock);card.append(title,row,note)
+    display()
+    return card
+  }
+  const previous=$('pause').onclick
+  $('pause').onclick=()=>{
+    previous()
+    if(mode==='play'&&panel.open&&!academy.active())$('detail').prepend(controls())
+  }
+  return {pace,paint}
+}
+
 // Mobile release: render in CSS pixel coordinates with a DPR-aware backing store.
 // Keep the same world coordinates at every aspect ratio and after rotation.
 if(document.body && document.body.dataset && map.parentElement && typeof document.querySelector==='function'){
@@ -34568,6 +34822,16 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   marchSplit=()=>splitNext
   const fingers=new Map()
   touchInUse=()=>fingers.size>0
+  const lens=commandGlass()
+  const normalStep=step
+  step=function(dt){
+    // Scale only world time. The camera, touch events and edge scrolling
+    // follow the browser's own clock, even with deliberate tactical pause.
+    const dragging=!!(drag&&startTouch?.box&&startTouch.moved&&fingers.size===1)
+    if(!dragging)return normalStep(dt)
+    const speed=lens.pace(true)
+    if(speed>0)return normalStep(dt*speed)
+  }
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
   drillTouchReset=(keepHalf=false)=>{
@@ -34751,6 +35015,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
       $('formation').textContent='框选 '+group.length+' 人'
     }
     c.restore()
+    if(group&&drag)lens.paint(w,h,group,drag.q)
   }
   miniCamera=function(e){
     if(mode!=='play'||!cameraFree())return
