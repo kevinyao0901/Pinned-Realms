@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 3.6.1 · Field notes
+
+Conquest now shows its own objective and crossed swords. A sticky button keeps the way back to the map in reach. Lamp orders explain which troops will move on narrow screens and name each bank for screen readers.
+
+**战前简报**　征服战单独显示胜利目标和交叉双剑。手机调令显示选兵范围，读屏时会报出东西岸，长页面可随时用底部按钮返回。
+
 ### 3.6 · Weather lamps
 
 Turn on **Weather lamps** under Battle rules. In a free battle, tap the forecast or open Pause to locate a lamp or send up to eight mobile troops. At the weather change every 30 seconds, own a marked post and have three unpinned soldiers in the ring with no hostiles. Clear skies repair up to 3 capital HP. Rain grants a 16% marching bonus over normal rainy speed. Fog adds 60 sight to each post. A second lamp adds no extra bonus. Two new sites rotate into play. Read the chancellor's reports in Chat with Story enabled.

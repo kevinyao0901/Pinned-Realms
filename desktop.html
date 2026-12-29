@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.6.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.6.1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1544,6 +1544,9 @@ article:has(#msg:not(:empty)) #ballotBadge{display:none}
 #panel:has(.vote-board) #reset{display:none!important}
 #panel:has(.vote-board) #actions{display:block;margin:0}
 #panel:has(.vote-board) #back{width:100%;justify-content:center;margin-top:10px;padding:8px 5px;font-size:14px;min-height:39px;box-shadow:none}
+#panel:has(.vote-board) #actions,#panel:has(.lamp-pane) #actions{
+ position:sticky;bottom:-1px;background:linear-gradient(transparent,#122032 14%);padding-top:4px;z-index:3
+}
 #panel .vote-board{font:500 14px/1.45 system-ui;color:#d4e5fa;letter-spacing:0}
 #panel .vote-top,#panel .vote-row{display:flex;align-items:center;gap:12px;margin:10px 0}
 #panel .vote-top canvas{width:23%;height:auto;image-rendering:auto;flex:none}
@@ -1831,8 +1834,9 @@ body[data-court] main #openHonors{
 .lamp-orders{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,20%) minmax(88px,23%);gap:6px;align-items:center}
 .lamp-orders strong{color:#ffe3a4}
 #panel .lamp-orders button{box-shadow:none;justify-content:center;font:600 14px/1.2 system-ui;min-height:44px;margin:0;width:100%;padding:6px;white-space:normal}
+#panel .lamp-orders button:disabled{opacity:.55}
 #panel .lamp-orders button:last-child{color:#ffd985;background:#42301c;border:1px solid #b6935d}
-#panel .lamp-pane small{letter-spacing:0;color:#b7cde5;font-size:13px}
+#panel .lamp-limits{display:block;letter-spacing:0;color:#b7cde5;font-size:13px}
 @media(max-width:500px){
  #panel .lamp-pref{grid-template-columns:minmax(114px,39%) minmax(0,1fr)}
  .lamp-orders{grid-template-columns:1fr 1fr}
@@ -2056,7 +2060,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.6.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.6.1">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2393,7 +2397,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.6.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.6.1">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -19573,7 +19577,7 @@ function drawBallot(g, x, y, width, clock, teamColor, progress, contested) {
 // An alternate route to victory for free battles. The public tally never
 // reveals enemy headcounts, locations or which outposts they control.
 const election=(()=>{
-  const ui={"entry":"Battle rules","badge":"Vote","name":"Front Page Vote","names":["Standard","Rush","Conquest"],"times":["Vote opens at 04:00","Vote opens at 00:30","No vote"],"sub":"Free battle only. You can always win by defeating all three rival cities and their remaining troops.","goal":"Own 3 posts. Keep at least 6 troops alone in the throne circle. Reach 45 seconds of support to win the front page.","rule":"Contested or below six? Support pauses. Lose the last guard or drop below three posts and you lose one second of support every four seconds.","note":"Everyone can see the tally. Enemy positions stay hidden.","throne":"At the throne","sites":"Your posts","wait":"Opens in","open":"Polls open","leader":"Leading","busy":"Contested","building":"Counting","standby":"Waiting","stop":"On hold","fading":"Slipping","time":"s","now":"Spotlight","order":"Send to throne","find":"Find throne","units":"nearest mobile troops","cancel":"Done","warning":"Support is past halfway!","top":"Wins the front page","mine":"Ours","prompt":"Let the people choose the default AI.","letter":"On the morning after","vote":"Vote","secured":"The people chose us","count":"Support","after":"Election result","minute":"Time","behind":"Runner-up","conquest":"Win by destroying all three rival capitals and defeating the remaining soldiers.","hq":"Court","ballot":"Voting opens","first":"First vote","half":"Half the vote","win":"Wins the vote","end":"Elected","conquestHint":"Orders for Battle","seat":"Court dispatch","label":"Select rules for free battle","lock":"Applies to your next free battle, including a rematch."},quotes=[{"open":"Vote in 10s. Hold 3 posts and keep 6 troops alone on the throne for 45s total.","lead":"We’ve got votes! Mrs. Lin saves a bridge toll by asking me for onion prices.","warn":"They’re past halfway! Get someone into the throne circle. Stop that clock!","won":"My first day as the front page default. Mrs. Lin asked for onion prices. I listed four markets. You circled the cheapest. Back came her reply. “Could you pick up two bunches?”","lost":"The vote went to our rival. Mrs. Lin tapped the new default, checked the prices and spent her last copper crossing the bridge anyway. “What, I can’t come see you two?”"},{"open":"Polls open in 10s. Hold 3 posts. Six troops alone on the throne, 45s in all.","lead":"A vote from Qi the carpenter! Ten drafts of his cover letter paid off.","warn":"They’re past halfway! Skipping my first three tips. Contest the throne now!","won":"My first prompt on the front page was “How do I tell the person who helped me write my letter I got the job?” I drafted seven replies. You typed “Congratulations, Qi!”","lost":"Someone else got the front page. Qi tucked his job offer under a wood plane. “Wouldn’t want to hit Regenerate on this.” You said “Memory updated.” Your Majesty, that’s my line."},{"open":"Vote in 10s. The terms are 3 posts and 6 troops alone on the throne for 45s.","lead":"Our first vote! From the printer who objected to my ruling yesterday!","warn":"Our rival is past halfway. Send troops into the circle to suspend the count.","won":"The printer wanted a bigger “Disagree” button on my new front page. I said it would crowd out my name. You handed him the type. “She can spare a few letters.”","lost":"We lost the vote. The printer brought me a sign that read “Objections.” It came with a note from the winner. “Would you run this desk?” May I take a second post, Your Majesty?"},{"open":"Vote in 10s! Three posts, six of us alone on the throne, 45s in all. Meow!","lead":"We’re on the board! Even the photographer voted for me. I can see his hat!","warn":"They’re past halfway! Send a squad into the throne circle. Photobomb time!","won":"The photographer sent a group shot for my new front page. “Remove pigeons as usual.” I zoomed in. One had your ballot in its beak. Your Majesty, can I keep the original?","lost":"The photographer asked the new default to edit a smile onto my face. You sprinkled millet on your crown. By the third pigeon, I was begging him to take the picture again."}],rules=['standard','rush','conquest']
+  const ui={"entry":"Battle rules","badge":"Vote","name":"Front Page Vote","names":["Standard","Rush","Conquest"],"times":["Vote opens at 04:00","Vote opens at 00:30","No vote"],"march":"Hold the throne for faster reinforcements.","sub":"Free battle only. You can always win by defeating all three rival cities and their remaining troops.","goal":"Own 3 posts. Keep at least 6 troops alone in the throne circle. Reach 45 seconds of support to win the front page.","rule":"Contested or below six? Support pauses. Lose the last guard or drop below three posts and you lose one second of support every four seconds.","note":"Everyone can see the tally. Enemy positions stay hidden.","throne":"At the throne","sites":"Your posts","wait":"Opens in","open":"Polls open","leader":"Leading","busy":"Contested","building":"Counting","standby":"Waiting","stop":"On hold","fading":"Slipping","time":"s","now":"Spotlight","order":"Send to throne","find":"Find throne","units":"nearest mobile troops","cancel":"Done","warning":"Support is past halfway!","top":"Wins the front page","mine":"Ours","prompt":"Let the people choose the default AI.","letter":"On the morning after","vote":"Vote","secured":"The people chose us","count":"Support","after":"Election result","minute":"Time","behind":"Runner-up","conquest":"Win by destroying all three rival capitals and defeating the remaining soldiers.","hq":"Court","ballot":"Voting opens","first":"First vote","half":"Half the vote","win":"Wins the vote","end":"Elected","conquestHint":"Orders for Battle","seat":"Court dispatch","label":"Select rules for free battle","lock":"Applies to your next free battle, including a rematch."},quotes=[{"open":"Vote in 10s. Hold 3 posts and keep 6 troops alone on the throne for 45s total.","lead":"We’ve got votes! Mrs. Lin saves a bridge toll by asking me for onion prices.","warn":"They’re past halfway! Get someone into the throne circle. Stop that clock!","won":"My first day as the front page default. Mrs. Lin asked for onion prices. I listed four markets. You circled the cheapest. Back came her reply. “Could you pick up two bunches?”","lost":"The vote went to our rival. Mrs. Lin tapped the new default, checked the prices and spent her last copper crossing the bridge anyway. “What, I can’t come see you two?”"},{"open":"Polls open in 10s. Hold 3 posts. Six troops alone on the throne, 45s in all.","lead":"A vote from Qi the carpenter! Ten drafts of his cover letter paid off.","warn":"They’re past halfway! Skipping my first three tips. Contest the throne now!","won":"My first prompt on the front page was “How do I tell the person who helped me write my letter I got the job?” I drafted seven replies. You typed “Congratulations, Qi!”","lost":"Someone else got the front page. Qi tucked his job offer under a wood plane. “Wouldn’t want to hit Regenerate on this.” You said “Memory updated.” Your Majesty, that’s my line."},{"open":"Vote in 10s. The terms are 3 posts and 6 troops alone on the throne for 45s.","lead":"Our first vote! From the printer who objected to my ruling yesterday!","warn":"Our rival is past halfway. Send troops into the circle to suspend the count.","won":"The printer wanted a bigger “Disagree” button on my new front page. I said it would crowd out my name. You handed him the type. “She can spare a few letters.”","lost":"We lost the vote. The printer brought me a sign that read “Objections.” It came with a note from the winner. “Would you run this desk?” May I take a second post, Your Majesty?"},{"open":"Vote in 10s! Three posts, six of us alone on the throne, 45s in all. Meow!","lead":"We’re on the board! Even the photographer voted for me. I can see his hat!","warn":"They’re past halfway! Send a squad into the throne circle. Photobomb time!","won":"The photographer sent a group shot for my new front page. “Remove pigeons as usual.” I zoomed in. One had your ballot in its beak. Your Majesty, can I keep the original?","lost":"The photographer asked the new default to edit a smile onto my face. You sprinkled millet on your crown. By the third pigeon, I was begging him to take the picture again."}],rules=['standard','rush','conquest']
   const entry=$('ballotRules'),badge=$('ballotBadge'),detail=$('detail')
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
@@ -19690,6 +19694,10 @@ const election=(()=>{
     if(!force&&(reduced?.matches||ms-last<92))return
     const s=poll.s,g=illustration.getContext('2d'),i=current()
     last=ms;g.clearRect(0,0,228,242)
+    if(mode==='pick'&&rule==='conquest'){
+      g.save();g.translate(-14,48);g.scale(1.6,1.6);drawModeArt(g,0,ms*.001);g.restore()
+      return
+    }
     drawBallot(g,114,224,186,ms*.001,teams[i].light,mode==='pick'?.72:s.support[i]/s.goal,s.contested)
   }
   function board(){
@@ -19703,18 +19711,27 @@ const election=(()=>{
     if(mode!=='pick'||go.disabled)return
     clearFieldInput();show(ui.entry,'')
     const b=board(),group=node('div','vote-options')
+    const brief=b.querySelector('.vote-brief'),desc=node('div','vote-guide')
+    function refreshGoal(){
+      const military=rule==='conquest'
+      brief.replaceChildren(node('strong','',military?ui.names[2]+' · '+ui.times[2]:ui.prompt),
+        node('div','',military?ui.conquest:ui.goal))
+      desc.textContent=(military?ui.march:ui.sub)+' '+ui.lock
+      animate(0,true)
+    }
     const buttons=rules.map((key,i)=>{
       const btn=node('button','')
       btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
       btn.setAttribute('aria-pressed',String(rule===key))
       btn.onclick=()=>{
-        rule=key;reset();updateLabel();hud()
+        const image=illustration
+        rule=key;reset();illustration=image;updateLabel();refreshGoal();hud()
         if(typeof modelWars!=='undefined')modelWars.setRule(rule)
         buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
       }
       group.append(btn);return btn
     })
-    b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    b.append(group,desc);refreshGoal()
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -20829,7 +20846,7 @@ g.restore()
 
 // Optional free-battle objective. Site positions and weather are public.
 const lamps=(()=>{
-  const ui={"name":"Weather lamps","on":"On","off":"Off","short":"Guard a lamp at the turn of the weather for a bonus. Tap the forecast to send troops.","rules":"Weather turns every 30s. Own a marked post and keep 3 unpinned troops inside its ring with no enemies or neutral guards. One lamp is enough. Bonuses do not stack.","weather":["Instantly repair up to 3 HP at a standing capital","March 16% faster in this rain","Add 60 sight to each outpost in this fog"],"banks":["West bank","East bank"],"ready":"Ready to light","locked":"Pinned","busy":"Contested","capture":"Capture first","need":"Short by","send":"Send","watch":"Locate","success":"Lamp lit","away":"Missed","current":"Active","shortcut":"Open the weather lamp orders","s":"s","armies":"Send up to 8 nearby mobile troops. Guards, escorts and relief troops stay put.","units":" troops","goal":["Win by force or vote.","Win by force."]},letters=[["Clear skies! The old basket maker braced our gate with spare bamboo. Free of charge.","His straw capes are so light! Our troops march faster in rain. So does his bill collector.","The basket maker’s new shade lets the watch lamp reach farther. Same oil bill, too.","We missed the lighting. The old basket maker waived his travel fee. Now I owe him a favor."],["Clear skies brought Mo out to paint a white dragon on our patched gate. Right number of claws this time.","Mo painted wings on the rain capes. Our troops march so fast I might borrow one myself.","Mo’s watch lamp cuts right through the fog. Who does that dragon on it remind you of, Your Majesty?","We missed the lighting. Mo wants me to regenerate a sunny day. Would you explain, Your Majesty?"],["Our young clerk marked the gate repairs urgent at sunrise. The builders beat me to my signature.","Our clerk stamped the rain capes “Urgent.” The troops really do march faster in them.","The clerk went to measure our lamp’s reach in the fog. We’ll need a longer measuring tape.","We missed the lighting. The clerk proposed blaming the weather. Motion denied. I owe you a report."],["Sun’s out! Pip the magpie brought nails for the gate repairs. Image search says he’s a blacksmith.","We’re flying along in our rain capes! Pip the magpie is still chasing us to get his nest back.","With the watch lamp lit, I can see through the fog. Your silver button’s in Pip’s nest, Your Majesty!","We missed the lighting. Pip brought a shiny bead and wants to know if that’ll do. Meow?"]]
+  const ui={"name":"Weather lamps","boon":["Gates repaired","Wet march +16%","Post sight +60"],"on":"On","off":"Off","short":"Guard a lamp at the turn of the weather for a bonus. Tap the forecast to send troops.","rules":"Weather turns every 30s. Own a marked post and keep 3 unpinned troops inside its ring with no enemies or neutral guards. One lamp is enough. Bonuses do not stack.","weather":["Instantly repair up to 3 HP at a standing capital","March 16% faster in this rain","Add 60 sight to each outpost in this fog"],"banks":["West bank","East bank"],"ready":"Ready to light","locked":"Pinned","busy":"Contested","capture":"Capture first","need":"Short by","send":"Send","watch":"Locate","success":"Lamp lit","away":"Missed","current":"Active","shortcut":"Open the weather lamp orders","s":"s","armies":"Send up to 8 nearby mobile troops. Guards, escorts and relief troops stay put.","units":" troops","goal":["Win by force or vote.","Win by force."]},letters=[["Clear skies! The old basket maker braced our gate with spare bamboo. Free of charge.","His straw capes are so light! Our troops march faster in rain. So does his bill collector.","The basket maker’s new shade lets the watch lamp reach farther. Same oil bill, too.","We missed the lighting. The old basket maker waived his travel fee. Now I owe him a favor."],["Clear skies brought Mo out to paint a white dragon on our patched gate. Right number of claws this time.","Mo painted wings on the rain capes. Our troops march so fast I might borrow one myself.","Mo’s watch lamp cuts right through the fog. Who does that dragon on it remind you of, Your Majesty?","We missed the lighting. Mo wants me to regenerate a sunny day. Would you explain, Your Majesty?"],["Our young clerk marked the gate repairs urgent at sunrise. The builders beat me to my signature.","Our clerk stamped the rain capes “Urgent.” The troops really do march faster in them.","The clerk went to measure our lamp’s reach in the fog. We’ll need a longer measuring tape.","We missed the lighting. The clerk proposed blaming the weather. Motion denied. I owe you a report."],["Sun’s out! Pip the magpie brought nails for the gate repairs. Image search says he’s a blacksmith.","We’re flying along in our rain capes! Pip the magpie is still chasing us to get his nest back.","With the watch lamp lit, I can see through the fog. Your silver button’s in Pip’s nest, Your Majesty!","We missed the lighting. Pip brought a shiny bead and wants to know if that’ll do. Meow?"]]
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const forecastKey=$('forecast')
   const node=(tag,cls='',txt='')=>{
@@ -20968,11 +20985,14 @@ const lamps=(()=>{
         (s.locked?' · '+ui.locked+' '+s.locked:'')
       const row=node('div','lamp-orders'),size=mobile(p).length
       const look=node('button','',ui.watch),move=node('button','',ui.send+' ×'+size)
+      const bank=ui.banks[+(p.x>=mid.x)]
+      look.setAttribute('aria-label',bank+' · '+ui.watch)
+      move.setAttribute('aria-label',bank+' · '+move.textContent)
       look.onclick=()=>command(p,false)
       move.onclick=()=>command(p,true);move.disabled=!size
       row.append(node('strong','',title),look,move);root.append(row)
     }
-    root.append(node('small','',ui.armies))
+    root.append(node('div','lamp-limits',ui.armies))
     if(plot&&last){
       const chat=node('div','lamp-speech')
       chat.append(avatar(me),node('span','',last));root.append(chat)
@@ -20990,7 +21010,7 @@ const lamps=(()=>{
       if(on){forecastKey.setAttribute?.('role','button');forecastKey.title=ui.shortcut}
       else{forecastKey.removeAttribute?.('role');forecastKey.title=''}
     }
-    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.weather[climate]
+    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.boon[climate]
     const footer=$('matchGoal')
     const text=campaign.active()||daily.active()?'':ui.goal[election.rule()==='conquest'?1:0]
     if(footer&&footer.textContent!==text)footer.textContent=text
@@ -37843,7 +37863,7 @@ function drawBallot(g, x, y, width, clock, teamColor, progress, contested) {
 // An alternate route to victory for free battles. The public tally never
 // reveals enemy headcounts, locations or which outposts they control.
 const election=(()=>{
-  const ui={"entry":"战局规则","badge":"公投","name":"首页公投","names":["标准","快局","征服"],"times":["04:00 开票","00:30 开票","不设公投"],"sub":"仅影响自由战。任何规则下，攻破三座敌城并击败残兵都能获胜。","goal":"占有至少 3 座哨站，并让至少 6 人独占王座圈。支持累计满 45 秒，即可当选首页默认 AI。","rule":"圈内混战或己方不足 6 人时暂停计票。圈内无人留守或哨站少于 3 座，每 4 秒倒退 1 秒。","note":"计票进度全图公开。敌方兵力仍受迷雾保护。","throne":"在王座圈","sites":"我方哨站","wait":"距开票","open":"开始投票","leader":"暂时领先","busy":"争夺中","building":"计票中","standby":"等候投票","stop":"暂停计票","fading":"支持回落","time":"秒","now":"当前","order":"驰援王座","find":"定位王座","units":"名最近的机动兵","cancel":"确定","warning":"邻城支持已过半！","top":"当选首页","mine":"我方","prompt":"让百姓选出首页默认 AI。","letter":"次日晨报","vote":"公投","secured":"百姓推举","count":"支持","after":"公投结果","minute":"用时","behind":"第二名","conquest":"攻破其余三城，消灭残兵即可获胜。","hq":"拜相台","ballot":"开启公投","first":"赢得首票","half":"支持过半","win":"公投胜出","end":"公投当选","conquestHint":"出征规则","seat":"御前速报","label":"选择自由战规则","lock":"下一场自由战和再战均沿用所选规则。"},quotes=[{"open":"十秒后公投。占三哨，六人独守王座，攒满四十五秒。","lead":"有票啦！林婶说，问臣葱价能省一文过桥钱。","warn":"对面过半了！快派人进王座圈，先让那笔账停一停！","won":"林婶打开首页，头一回不用切换就能问臣葱价。臣列了四个菜场，您圈了最便宜的那家。她又发来一句，「能捎两把回来吗？」","lost":"公投是邻城赢了。林婶点开新首页查完葱价，还是花了最后一文钱过桥。「怎么，我就不能来看看你俩？」"},{"open":"公投还有十秒。守三哨，六人独占王座累计四十五秒。","lead":"小木匠阿齐投了臣一票！那十稿自荐信没白改。","warn":"对手过半！前三条建议略过，快派兵去争王座！","won":"白龙上首页，头一问是「怎么告诉帮我改信的人，我被录用了？」臣拟了七种答法，您敲了一句，「恭喜，阿齐！」","lost":"首页归了别人。阿齐把录用书压在木刨下，「这可不能碰着重新生成。」您说「已更新记忆」。陛下，您又抢臣的词。"},{"open":"十秒后表决。须占三哨，六人独守王座累计四十五秒。","lead":"首票入账！竟是昨天当堂驳过臣的印书匠投的。","warn":"对方支持已过半。请遣兵入王座圈，依法中止计票。","won":"臣当选后，印书匠想把首页的「不同意」印大些。臣说，再大可就挤着臣的名字了。您把印版递给他，「从她名字里借点地方。」","lost":"臣落选了。印书匠送来一块「受理异议」的牌子，附着当选者的字条，「这张桌子归你管，成吗？」陛下，臣能兼个差么？"},{"open":"十秒后开票喵！占三哨，六人独守王座攒四十五秒。","lead":"涨票啦！照相馆师傅也投了臣，认得他那顶帽子！","warn":"对家过半啦！快派一队进王座圈，抢个镜喵！","won":"照相馆送来臣当选的合影，附言「照旧去掉鸽子」。放大一看，有只鸽子嘴里叼着您的选票。陛下，这张臣想留原图。","lost":"照相馆请新首页替臣在落选照上补个笑脸。您往王冠上撒了把小米。落到第三只鸽子时，臣已经笑得直求师傅再拍一张。"}],rules=['standard','rush','conquest']
+  const ui={"entry":"战局规则","badge":"公投","name":"首页公投","names":["标准","快局","征服"],"times":["04:00 开票","00:30 开票","不设公投"],"march":"独占中央王座可加速增援。","sub":"仅影响自由战。任何规则下，攻破三座敌城并击败残兵都能获胜。","goal":"占有至少 3 座哨站，并让至少 6 人独占王座圈。支持累计满 45 秒，即可当选首页默认 AI。","rule":"圈内混战或己方不足 6 人时暂停计票。圈内无人留守或哨站少于 3 座，每 4 秒倒退 1 秒。","note":"计票进度全图公开。敌方兵力仍受迷雾保护。","throne":"在王座圈","sites":"我方哨站","wait":"距开票","open":"开始投票","leader":"暂时领先","busy":"争夺中","building":"计票中","standby":"等候投票","stop":"暂停计票","fading":"支持回落","time":"秒","now":"当前","order":"驰援王座","find":"定位王座","units":"名最近的机动兵","cancel":"确定","warning":"邻城支持已过半！","top":"当选首页","mine":"我方","prompt":"让百姓选出首页默认 AI。","letter":"次日晨报","vote":"公投","secured":"百姓推举","count":"支持","after":"公投结果","minute":"用时","behind":"第二名","conquest":"攻破其余三城，消灭残兵即可获胜。","hq":"拜相台","ballot":"开启公投","first":"赢得首票","half":"支持过半","win":"公投胜出","end":"公投当选","conquestHint":"出征规则","seat":"御前速报","label":"选择自由战规则","lock":"下一场自由战和再战均沿用所选规则。"},quotes=[{"open":"十秒后公投。占三哨，六人独守王座，攒满四十五秒。","lead":"有票啦！林婶说，问臣葱价能省一文过桥钱。","warn":"对面过半了！快派人进王座圈，先让那笔账停一停！","won":"林婶打开首页，头一回不用切换就能问臣葱价。臣列了四个菜场，您圈了最便宜的那家。她又发来一句，「能捎两把回来吗？」","lost":"公投是邻城赢了。林婶点开新首页查完葱价，还是花了最后一文钱过桥。「怎么，我就不能来看看你俩？」"},{"open":"公投还有十秒。守三哨，六人独占王座累计四十五秒。","lead":"小木匠阿齐投了臣一票！那十稿自荐信没白改。","warn":"对手过半！前三条建议略过，快派兵去争王座！","won":"白龙上首页，头一问是「怎么告诉帮我改信的人，我被录用了？」臣拟了七种答法，您敲了一句，「恭喜，阿齐！」","lost":"首页归了别人。阿齐把录用书压在木刨下，「这可不能碰着重新生成。」您说「已更新记忆」。陛下，您又抢臣的词。"},{"open":"十秒后表决。须占三哨，六人独守王座累计四十五秒。","lead":"首票入账！竟是昨天当堂驳过臣的印书匠投的。","warn":"对方支持已过半。请遣兵入王座圈，依法中止计票。","won":"臣当选后，印书匠想把首页的「不同意」印大些。臣说，再大可就挤着臣的名字了。您把印版递给他，「从她名字里借点地方。」","lost":"臣落选了。印书匠送来一块「受理异议」的牌子，附着当选者的字条，「这张桌子归你管，成吗？」陛下，臣能兼个差么？"},{"open":"十秒后开票喵！占三哨，六人独守王座攒四十五秒。","lead":"涨票啦！照相馆师傅也投了臣，认得他那顶帽子！","warn":"对家过半啦！快派一队进王座圈，抢个镜喵！","won":"照相馆送来臣当选的合影，附言「照旧去掉鸽子」。放大一看，有只鸽子嘴里叼着您的选票。陛下，这张臣想留原图。","lost":"照相馆请新首页替臣在落选照上补个笑脸。您往王冠上撒了把小米。落到第三只鸽子时，臣已经笑得直求师傅再拍一张。"}],rules=['standard','rush','conquest']
   const entry=$('ballotRules'),badge=$('ballotBadge'),detail=$('detail')
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const free=()=>mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()
@@ -37960,6 +37980,10 @@ const election=(()=>{
     if(!force&&(reduced?.matches||ms-last<92))return
     const s=poll.s,g=illustration.getContext('2d'),i=current()
     last=ms;g.clearRect(0,0,228,242)
+    if(mode==='pick'&&rule==='conquest'){
+      g.save();g.translate(-14,48);g.scale(1.6,1.6);drawModeArt(g,0,ms*.001);g.restore()
+      return
+    }
     drawBallot(g,114,224,186,ms*.001,teams[i].light,mode==='pick'?.72:s.support[i]/s.goal,s.contested)
   }
   function board(){
@@ -37973,18 +37997,27 @@ const election=(()=>{
     if(mode!=='pick'||go.disabled)return
     clearFieldInput();show(ui.entry,'')
     const b=board(),group=node('div','vote-options')
+    const brief=b.querySelector('.vote-brief'),desc=node('div','vote-guide')
+    function refreshGoal(){
+      const military=rule==='conquest'
+      brief.replaceChildren(node('strong','',military?ui.names[2]+' · '+ui.times[2]:ui.prompt),
+        node('div','',military?ui.conquest:ui.goal))
+      desc.textContent=(military?ui.march:ui.sub)+' '+ui.lock
+      animate(0,true)
+    }
     const buttons=rules.map((key,i)=>{
       const btn=node('button','')
       btn.append(node('b','',ui.names[i]),node('span','',ui.times[i]))
       btn.setAttribute('aria-pressed',String(rule===key))
       btn.onclick=()=>{
-        rule=key;reset();updateLabel();hud()
+        const image=illustration
+        rule=key;reset();illustration=image;updateLabel();refreshGoal();hud()
         if(typeof modelWars!=='undefined')modelWars.setRule(rule)
         buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)))
       }
       group.append(btn);return btn
     })
-    b.append(group,node('div','vote-guide',ui.sub+' '+ui.lock))
+    b.append(group,desc);refreshGoal()
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -39099,7 +39132,7 @@ g.restore()
 
 // Optional free-battle objective. Site positions and weather are public.
 const lamps=(()=>{
-  const ui={"name":"候风灯","on":"开","off":"关","short":"逢天气交替，守灯可得加成。战中点天气预报派兵。","rules":"每 30 秒换天时，守住任一标灯哨站即可。需占领哨站，灯圈内至少有 3 名未被禁锢的己方士兵，且没有敌军和中立守卫。两灯不叠加。","weather":["主城立刻修复至多 3 点，废墟无效","本轮雨中行军速度提高 16%","本轮雾中哨站视野增加 60"],"banks":["西岸","东岸"],"ready":"可以点灯","locked":"被禁锢","busy":"争夺中","capture":"待占领","need":"还差","send":"调派","watch":"定位","success":"点灯成功","away":"未赶上","current":"现有效果","shortcut":"点此查看候风灯","s":"秒","armies":"只调动附近至多 8 名机动士兵，保留驻军、押运和回援队。","units":" 人","goal":["歼灭敌军或赢得公投","歼灭敌军获胜"]},letters=[["天晴了，老篾匠拿余料给城门添了道竹箍。陛下，没花钱。","老篾匠的蓑衣真轻。雨里行军快了，送账单的也快了。","老篾匠给哨灯编了新罩子。一份灯油照两段路，划算。","没赶上点灯。老篾匠不肯收跑腿钱，臣倒欠了笔人情。"],["画匠阿墨趁晴给补过的城门画了条白龙。这回爪子数对了。","穿上阿墨画着翅膀的蓑衣，雨里走得真快。臣都想借一件。","阿墨点亮了哨灯，雾里看得远了。陛下，灯上那条龙像谁？","错过点灯，阿墨问臣能否重新生成个晴天。劳您替臣解释。"],["天一晴，小书记就把补城门列为急件。工匠比臣签字还快。","小书记给蓑衣盖了个「急」字。雨里行军果然快了。","小书记要登记雾中哨灯照多远。灯一亮，量尺不够长了。","错过点灯，小书记提议归咎天气。臣驳回了。该检讨的是臣。"],["天晴补城门，喜鹊小七衔来了钉子。识图说它是铁匠喵。","披上蓑衣赶路快多啦。喜鹊小七还在后头追它的窝！","哨灯一亮，隔着雾都看清了。陛下，您的银扣在小七窝里！","没赶上点灯。喜鹊小七叼来颗亮珠子，问能不能凑合用喵。"]]
+  const ui={"name":"候风灯","boon":["修复城门","守灯行军 +16%","哨站视野 +60"],"on":"开","off":"关","short":"逢天气交替，守灯可得加成。战中点天气预报派兵。","rules":"每 30 秒换天时，守住任一标灯哨站即可。需占领哨站，灯圈内至少有 3 名未被禁锢的己方士兵，且没有敌军和中立守卫。两灯不叠加。","weather":["主城立刻修复至多 3 点，废墟无效","本轮雨中行军速度提高 16%","本轮雾中哨站视野增加 60"],"banks":["西岸","东岸"],"ready":"可以点灯","locked":"被禁锢","busy":"争夺中","capture":"待占领","need":"还差","send":"调派","watch":"定位","success":"点灯成功","away":"未赶上","current":"现有效果","shortcut":"点此查看候风灯","s":"秒","armies":"只调动附近至多 8 名机动士兵，保留驻军、押运和回援队。","units":" 人","goal":["歼灭敌军或赢得公投","歼灭敌军获胜"]},letters=[["天晴了，老篾匠拿余料给城门添了道竹箍。陛下，没花钱。","老篾匠的蓑衣真轻。雨里行军快了，送账单的也快了。","老篾匠给哨灯编了新罩子。一份灯油照两段路，划算。","没赶上点灯。老篾匠不肯收跑腿钱，臣倒欠了笔人情。"],["画匠阿墨趁晴给补过的城门画了条白龙。这回爪子数对了。","穿上阿墨画着翅膀的蓑衣，雨里走得真快。臣都想借一件。","阿墨点亮了哨灯，雾里看得远了。陛下，灯上那条龙像谁？","错过点灯，阿墨问臣能否重新生成个晴天。劳您替臣解释。"],["天一晴，小书记就把补城门列为急件。工匠比臣签字还快。","小书记给蓑衣盖了个「急」字。雨里行军果然快了。","小书记要登记雾中哨灯照多远。灯一亮，量尺不够长了。","错过点灯，小书记提议归咎天气。臣驳回了。该检讨的是臣。"],["天晴补城门，喜鹊小七衔来了钉子。识图说它是铁匠喵。","披上蓑衣赶路快多啦。喜鹊小七还在后头追它的窝！","哨灯一亮，隔着雾都看清了。陛下，您的银扣在小七窝里！","没赶上点灯。喜鹊小七叼来颗亮珠子，问能不能凑合用喵。"]]
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const forecastKey=$('forecast')
   const node=(tag,cls='',txt='')=>{
@@ -39238,11 +39271,14 @@ const lamps=(()=>{
         (s.locked?' · '+ui.locked+' '+s.locked:'')
       const row=node('div','lamp-orders'),size=mobile(p).length
       const look=node('button','',ui.watch),move=node('button','',ui.send+' ×'+size)
+      const bank=ui.banks[+(p.x>=mid.x)]
+      look.setAttribute('aria-label',bank+' · '+ui.watch)
+      move.setAttribute('aria-label',bank+' · '+move.textContent)
       look.onclick=()=>command(p,false)
       move.onclick=()=>command(p,true);move.disabled=!size
       row.append(node('strong','',title),look,move);root.append(row)
     }
-    root.append(node('small','',ui.armies))
+    root.append(node('div','lamp-limits',ui.armies))
     if(plot&&last){
       const chat=node('div','lamp-speech')
       chat.append(avatar(me),node('span','',last));root.append(chat)
@@ -39260,7 +39296,7 @@ const lamps=(()=>{
       if(on){forecastKey.setAttribute?.('role','button');forecastKey.title=ui.shortcut}
       else{forecastKey.removeAttribute?.('role');forecastKey.title=''}
     }
-    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.weather[climate]
+    if(on&&rule.won(me)&&climate!==0)$('weather').textContent=sky().icon+' '+sky().label+' · '+ui.boon[climate]
     const footer=$('matchGoal')
     const text=campaign.active()||daily.active()?'':ui.goal[election.rule()==='conquest'?1:0]
     if(footer&&footer.textContent!==text)footer.textContent=text
