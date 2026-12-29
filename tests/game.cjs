@@ -13,7 +13,7 @@ let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},setPointerCapture:noop
 global.document={getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
 for(let i=0;i<3;i++)els['workArt'+i]=canv(272,196)
-els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.lessonFace=canv(160,160);els.medal=canv(320,320);els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
 assert.equal(Object.keys(els).filter(k=>/^(asset|ending)/.test(k)).length,13)
 const en=process.argv[2]==='en'
@@ -928,6 +928,46 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   time+=40;$('pause').click();assert(relay().children[2].children.every(b=>!b.disabled))
   $('back').click()
   console.log('Field notes · rival styles, truce, memory, hidden gates, search, horn and scout cooldown passed')
+}
+{
+  const trainingPoint=p=>({button:0,pointerId:42,clientX:(p.x-cam.x)*cam.k,clientY:(p.y-cam.y)*cam.k})
+  const box=(group)=>{
+    const a={x:Math.min(...group.map(u=>u.x))-12,y:Math.min(...group.map(u=>u.y))-12}
+    const b={x:Math.max(...group.map(u=>u.x))+12,y:Math.max(...group.map(u=>u.y))+12}
+    map.onpointerdown(trainingPoint(a));map.onpointermove(trainingPoint(b));map.onpointerup(trainingPoint(b))
+  }
+  const click=p=>{map.onpointerdown(trainingPoint(p));map.onpointerup(trainingPoint(p))}
+  for(me=0;me<4;me++){
+    init(me%2?89:147);$('plot').checked=false
+    const seed=mapSeed,trust=affinity.slice()
+    $('lessonStart').click()
+    assert(academy.active());assert.equal(mine().length,8)
+    const flag=academy.marker(),group=units.slice(0,4)
+    click(flag);assert(!units.some(u=>u.dest))
+    draw(120)
+    box(group);assert.equal(selected.length,4)
+    click(mid.x===flag.x?teams[me]:{x:flag.x-96,y:flag.y});assert.equal(selected.length,4)
+    click(flag);assert(!selected.length)
+    assert(group.every(u=>u.dest))
+    for(let i=0;i<230;i++)step(.025)
+    assert(group.every(u=>dist(u,flag)<57))
+    assert($('hold').disabled)
+    box(group);assert(!$('hold').disabled)
+    window.onkeydown({code:'KeyH'});assert(group.every(u=>u.hold))
+    for(let i=0;i<79;i++)step(.025)
+    assert(!academy.isOpen());step(.025);step(.025)
+    assert(academy.isOpen());frame(1200)
+    assert.deepEqual(affinity,trust);assert.equal(units.length,8)
+    assert(camps.every(p=>p.owner===-1));assert(!daily.active()&&!campaign.active())
+    if(me%2)$('meritExit').click();else $('meritPlay').click()
+    assert(!academy.active());assert.equal(mode,me%2?'pick':'play')
+    assert.equal(mapSeed,seed);assert.equal(mine().length,20);assert(!mine().some(u=>u.hold))
+    assert.equal(time,0)
+  }
+  me=0;init(147);$('lessonStart').click();$('lessonAgain').click()
+  assert(academy.active());window.onkeydown({code:'Escape'})
+  assert(!academy.active());assert.equal(mode,'pick')
+  console.log('Academy · box, flag order, reselection, Hold, all medals, restart and fresh game passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')

@@ -8,7 +8,7 @@ global.document={body:{dataset:{}},querySelector:()=>Object.values(els).find(e=>
 let listeners={}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f;global.addEventListener=(e,f)=>listeners[e]=f
 for(let i=0;i<3;i++)els['workArt'+i]=canv(272,196)
-els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
+els.lessonFace=canv(160,160);els.medal=canv(320,320);els.dailyPortrait=canv(184,184);els.dailyPrint=canv(1120,290);els.atlasMap=canv(1120,396);els.atlasIcon=canv(88,88);els.treatyArt=canv(1120,252);els.campaignMap=canv(590,164);els.campaignFace=canv(220,220);els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 let w0=362,h0=402
 els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
@@ -221,6 +221,31 @@ console.log('Mobile campaign, mission camera and half-army escort passed')
   }
   $('back').click();assert.deepEqual(army,selected)
   console.log('Mobile field notes · four cards, pause and selection passed')
+}
+{
+  init(147);me=2;$('plot').checked=false
+  $('lessonStart').click();assert(academy.active());draw(2040)
+  const flag=academy.marker(),group=units.slice(0,4)
+  function rectangle(squad){
+    const x=Math.min(...squad.map(u=>u.x)),y=Math.min(...squad.map(u=>u.y))
+    const other={x:Math.max(...squad.map(u=>u.x))+9,y:Math.max(...squad.map(u=>u.y))+9}
+    $('pan').click();down(...toScreen({x:x-9,y:y-9}))
+    move(...toScreen(other));up(...toScreen(other))
+  }
+  rectangle(group);assert.equal(selected.length,4)
+  tap(...toScreen(flag));assert(!selected.length)
+  for(let i=0;i<240;i++)step(.025)
+  assert(group.every(u=>dist(u,flag)<57))
+  const oldW=w0,oldH=h0
+  w0=315;h0=229;listeners.resize();draw(2060)
+  $('lessonFind').click()
+  rectangle(group);assert(!$('hold').disabled)
+  $('hold').click();for(let i=0;i<81;i++)step(.025)
+  assert(academy.isOpen());assert.equal(document.body.dataset.lesson,'yes')
+  $('meritPlay').click();assert(!academy.active());assert.equal(mode,'play')
+  assert.equal(mine().length,20);assert.equal(time,0)
+  w0=oldW;h0=oldH;listeners.resize()
+  console.log('Touch lesson · tap Select, drag, march, rotate, guard and deploy passed')
 }
 }
 eval(code.split('go.disabled=true;')[0]+mobile+'\npaint=()=>{};for(let t of teams)t.city=surface(40,40);('+tests+')().catch(e=>{console.error(e);process.exitCode=1})\n})()')

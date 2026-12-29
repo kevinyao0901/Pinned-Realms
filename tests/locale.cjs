@@ -31,6 +31,10 @@ for(const type of ['Desktop','Mobile']) {
  }
  for(const html of [online,offline]){
    const url=(html===online?origin:'file:///D:/Games/')+type.toLowerCase()+'.html?v=1.2.0'
+   const drill=enter(html,url+'&mode=practice&hero=gpt')
+   assert(drill.api.practice&&!drill.api.campaign&&!drill.api.daily)
+   drill.api.switchLanguage(false)
+   assert.equal(new URL(drill.data.changed).searchParams.get('mode'),'practice')
    const news=enter(html,url+'&mode=daily&hero=gemini')
    assert(news.api.daily&&!news.api.campaign);assert.equal(news.api.hero,3)
    news.api.switchLanguage(false)
@@ -84,13 +88,13 @@ for(const type of ['Desktop','Mobile']) {
 }
 const root=fs.readFileSync('index.html','utf8')
 const script=root.split('<script>')[1].split('</script>')[0]
-for(const [agent,points,query,expected] of [['Desktop',0,'','desktop'],['Android',3,'?mode=daily&hero=claude&lang=zh','mobile'],['Android',3,'?lang=en&hero=gpt&seed=147','mobile'],['Desktop',0,'?seed=1e5','desktop'],['Android',3,'?lang=zh','mobile'],['Macintosh',4,'?lang=en','mobile'],['iPhone',4,'?device=desktop&lang=zh','desktop'],['Desktop',0,'?device=mobile','mobile'],['Android',3,'?mode=campaign&lang=zh&hero=GPT','mobile'],['Desktop',0,'?mode=campaign&hero=gemini','desktop'],['Desktop',0,'?mode=bogus&hero=none','desktop']]){
+for(const [agent,points,query,expected] of [['Desktop',0,'','desktop'],['Android',3,'?mode=daily&hero=claude&lang=zh','mobile'],['Android',3,'?lang=en&hero=gpt&seed=147','mobile'],['Desktop',0,'?seed=1e5','desktop'],['Android',3,'?lang=zh','mobile'],['Macintosh',4,'?lang=en','mobile'],['iPhone',4,'?device=desktop&lang=zh','desktop'],['Desktop',0,'?device=mobile','mobile'],['Android',3,'?mode=campaign&lang=zh&hero=GPT','mobile'],['Desktop',0,'?mode=campaign&hero=gemini','desktop'],['Android',3,'?mode=practice&hero=gpt','mobile'],['Desktop',0,'?mode=bogus&hero=none','desktop']]){
  let target
  vm.runInNewContext(script,{URL,URLSearchParams,location:{search:query,replace:to=>target=new URL(to)},
  navigator:{userAgent:agent,maxTouchPoints:points},document:{getElementById:id=>({href:origin+id+'.html'})}})
  assert(target.pathname.endsWith('/'+expected+'.html'))
  const params=new URLSearchParams(query)
- assert.equal(target.searchParams.get('mode'),['daily','campaign'].includes(params.get('mode'))?params.get('mode'):null)
+ assert.equal(target.searchParams.get('mode'),['daily','campaign','practice'].includes(params.get('mode'))?params.get('mode'):null)
  assert.equal(target.searchParams.get('seed'),params.get('seed')==='147'?'147':null)
  const hero=params.get('hero')?.toLowerCase()
  assert.equal(target.searchParams.get('hero'),['deepseek','gpt','claude','gemini'].includes(hero)?hero:null)
