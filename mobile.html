@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.6.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.6.1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1204,7 +1204,7 @@ body[data-court] article{
   border:1px solid var(--rim);box-shadow:0 7px 22px #03080f55;border-radius:12px
 }
 body[data-court] #map{display:block;width:100%;height:auto;aspect-ratio:1000/480;align-self:center;min-width:0;grid-row:1}
-body[data-court] #tools{position:static;grid-row:2;max-width:none;border-top:1px solid #826849;display:flex;flex-wrap:nowrap;align-items:center;justify-content:end;gap:4px;padding:4px;background:#101c29}
+body[data-court][class] #tools{position:static;grid-row:2;max-width:none;border-top:1px solid #826849;display:flex;flex-wrap:nowrap;align-items:center;justify-content:end;gap:4px;padding:4px;background:#101c29}
 body[data-court] #tools #courtRoll{display:flex;order:-1;margin-right:auto;background:#362e22}
 body[data-court] #tools :is(#minus,#plus){width:44px;font-size:18px;line-height:1}
 body[data-court] #tools #atlasOpen{padding:2px 8px}
@@ -1305,9 +1305,10 @@ body[data-court] #courtModes{grid-area:choices;display:grid;grid-template-column
   body[data-court] main #bar button.active:after{top:6px;right:6px;width:5px;height:5px}
   body[data-court] main #bar button span{font-size:0;text-align:center}
   body[data-court] main #bar button b{font-size:clamp(12px,3.5vw,18px);letter-spacing:-.2px;margin:0}
-  body[data-court] #tools{gap:3px;padding:3px;align-items:stretch}
+  body[data-court][class] #tools{gap:3px;padding:3px;align-items:stretch}
   body[data-court] #tools button,body[data-court] #tools #atlasOpen{padding:2px;min-height:37px;font-size:clamp(11.5px,3.1vw,14px);min-width:0;flex:1}
-  body[data-court] #tools #atlasOpen,body[data-court] #tools #courtRoll{flex:1.48}
+  body[data-court] #tools #atlasOpen,body[data-court] #tools #courtRoll{flex:1.6;white-space:nowrap}
+  body.mobile[data-court] #tools #atlasIcon{width:clamp(15px,5vw,22px);height:auto;aspect-ratio:1}
   body[data-court] #tools :is(#minus,#plus){flex:.79;width:auto}
   body[data-court] #tools #pan{display:none}
   #courtModes button{font-size:clamp(11.3px,3vw,18px);min-height:clamp(65px,10svh,106px);padding:4px 0;gap:5px;border-radius:8px;letter-spacing:-.25px;flex-direction:column;text-align:center}
@@ -1324,6 +1325,7 @@ body[data-court] #courtModes{grid-area:choices;display:grid;grid-template-column
   #courtCopy{font-size:11.5px;padding-block:6px}
   body[data-court] main #bar button:not(#go){height:58px!important}
   #courtModes button{font-size:11px;letter-spacing:-.45px;min-height:57px}
+  body.mobile[data-court] #tools #courtRoll{flex:1.8;font-size:11px}
   body[data-court] #tools button,body[data-court] #tools #atlasOpen{min-height:33px}
 }
 @media(orientation:landscape) and (min-width:515px) and (max-height:540px){
@@ -1351,8 +1353,10 @@ body[data-court] #courtModes{grid-area:choices;display:grid;grid-template-column
   body[data-court] main #bar button b{font-size:clamp(10px,1.8vw,14px);margin:0;letter-spacing:-.3px}
   body[data-court] main #bar button.active:after{display:none}
   body[data-court] #tools button,body[data-court] #tools #atlasOpen{min-height:29px;padding:1px 3px;font-size:11px;min-width:0}
-  body[data-court] #tools #atlasIcon{width:18px;height:18px}
-  body[data-court] #tools{gap:3px;padding:2px}
+  body.mobile[data-court] #tools #atlasIcon{width:16px;height:16px}
+  body.mobile[data-court] #tools #courtRoll{flex:1.7;font-size:11px;white-space:nowrap}
+  body.mobile[data-court] #tools #atlasOpen{flex:1.62;min-width:55px}
+  body[data-court][class] #tools{gap:3px;padding:2px}
   body[data-court] #tools :is(#minus,#plus){width:30px;font-size:16px}
   body[data-court] #tools #pan{display:none}
   #courtModes button{min-height:clamp(42px,13.6svh,69px);padding:1px;flex-direction:row;gap:0;font-size:clamp(11.5px,1.85vw,16px)}
@@ -1575,7 +1579,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.6.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.6.1">Desktop</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -1816,7 +1820,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.6.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.6.1">电脑版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -14861,7 +14865,7 @@ const council=(()=>{
     return {sync(){},animate(){}}
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const actions=[()=>go.click(),()=>$('campaign').click(),()=>daily.open(),()=>nightMarket.open(),()=>academy.open()]
-  let icon=null,visible=false,stamp=-1
+  let icon=null,visible=false,stamp=-1,refresh=true
   stage.setAttribute('aria-label',ui.select)
   const buttons=ui.modes.map(([name,hint],i)=>{
     const b=document.createElement('button'),label=document.createElement('span')
@@ -14876,7 +14880,21 @@ const council=(()=>{
   })
   $('courtRoll').textContent=ui.shuffle
   $('courtRoll').onclick=()=>$('reroll').click()
+  // Some webviews discard the first bitmap when a hidden canvas enters the layout.
+  // Redraw from the resident sprites on the first visible frame and tab restore.
+  document.addEventListener?.('visibilitychange',()=>{refresh=true})
+  function refreshArt(){
+    if(!visible||!refresh||document.hidden||go.disabled)return
+    refresh=false;stamp=-1
+    avatar(me,portrait)
+    for(const t of teams){
+      const g=t.face.getContext('2d')
+      g.clearRect(0,0,t.face.width,t.face.height)
+      g.drawImage(t.icon,0,0,t.face.width,t.face.height)
+    }
+  }
   function animate(ms){
+    refreshArt()
     if(!visible||stamp>=0&&(reduce?.matches||ms-stamp<116))return
     stamp=ms
     buttons.forEach(({g},i)=>{
@@ -14895,7 +14913,7 @@ const council=(()=>{
     if(!visible){
       visible=true;document.body.dataset.court='yes'
       $('bar').setAttribute('aria-label',ui.choose)
-      icon=null
+      icon=null;refresh=true
     }
     const t=teams[me]
     if(t.icon!==icon){
@@ -14913,7 +14931,7 @@ const council=(()=>{
       if(!reduce?.matches)portrait.animate?.([{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:240})
     }
     for(const {b} of buttons)if(b.disabled!==go.disabled)b.disabled=go.disabled
-    animate(stamp<0?0:stamp)
+    if(stamp<0)animate(0)
   }
   return {sync,animate}
 })()
@@ -27719,7 +27737,7 @@ const council=(()=>{
     return {sync(){},animate(){}}
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const actions=[()=>go.click(),()=>$('campaign').click(),()=>daily.open(),()=>nightMarket.open(),()=>academy.open()]
-  let icon=null,visible=false,stamp=-1
+  let icon=null,visible=false,stamp=-1,refresh=true
   stage.setAttribute('aria-label',ui.select)
   const buttons=ui.modes.map(([name,hint],i)=>{
     const b=document.createElement('button'),label=document.createElement('span')
@@ -27734,7 +27752,21 @@ const council=(()=>{
   })
   $('courtRoll').textContent=ui.shuffle
   $('courtRoll').onclick=()=>$('reroll').click()
+  // Some webviews discard the first bitmap when a hidden canvas enters the layout.
+  // Redraw from the resident sprites on the first visible frame and tab restore.
+  document.addEventListener?.('visibilitychange',()=>{refresh=true})
+  function refreshArt(){
+    if(!visible||!refresh||document.hidden||go.disabled)return
+    refresh=false;stamp=-1
+    avatar(me,portrait)
+    for(const t of teams){
+      const g=t.face.getContext('2d')
+      g.clearRect(0,0,t.face.width,t.face.height)
+      g.drawImage(t.icon,0,0,t.face.width,t.face.height)
+    }
+  }
   function animate(ms){
+    refreshArt()
     if(!visible||stamp>=0&&(reduce?.matches||ms-stamp<116))return
     stamp=ms
     buttons.forEach(({g},i)=>{
@@ -27753,7 +27785,7 @@ const council=(()=>{
     if(!visible){
       visible=true;document.body.dataset.court='yes'
       $('bar').setAttribute('aria-label',ui.choose)
-      icon=null
+      icon=null;refresh=true
     }
     const t=teams[me]
     if(t.icon!==icon){
@@ -27771,7 +27803,7 @@ const council=(()=>{
       if(!reduce?.matches)portrait.animate?.([{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:240})
     }
     for(const {b} of buttons)if(b.disabled!==go.disabled)b.disabled=go.disabled
-    animate(stamp<0?0:stamp)
+    if(stamp<0)animate(0)
   }
   return {sync,animate}
 })()
