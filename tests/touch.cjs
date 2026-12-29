@@ -11,23 +11,24 @@ els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 let w0=362,h0=402
 els.map.getBoundingClientRect=()=>({width:w0,height:h0,left:8,top:40})
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
-let code=html.split('<script>')[1].split('</script>')[0]
+const en=process.argv[2]==='en'
+const code=require('./engine.cjs')(html,en)
 let tests=async()=>{
 const down=(x,y,i=5)=>map.onpointerdown({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40,preventDefault:noop})
 const move=(x,y,i=5)=>map.onpointermove({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40})
 const up=(x,y,i=5)=>map.onpointerup({pointerId:i,pointerType:'touch',button:0,clientX:x+8,clientY:y+40})
 const tap=(x,y)=>{down(x,y);up(x,y)}
-init();$('plot').checked=true;me=2;hud();assert(go.textContent.includes('拜 Claude 为相'));go.click()
-assert($('speaker').textContent.includes('相国'));$('skip').click();assert(!story.open)
+init();$('plot').checked=true;me=2;hud();assert(go.textContent.includes(en?'Appoint Claude':'拜 Claude 为相'));go.click()
+assert($('speaker').textContent.includes(en?'Chancellor':'相国'));$('skip').click();assert(!story.open)
 init();me=0;$('plot').checked=false;go.click();draw(35)
-assert.equal(els.pan.textContent,'框选部队')
+assert.equal(els.pan.textContent,en?'Select':'框选部队')
 assert.equal(document.body.dataset.phase,'play')
 assert.equal(map.width,w0);assert.equal(map.height,h0)
 let U=mine(),toScreen=u=>[(u.x-cam.x)*cam.k,(u.y-cam.y)*cam.k]
 let pos=toScreen(U[0]);let [x,y]=pos
 $('pan').click()
 down(x+6,y+6);move(x-6,y-6);draw(50);up(x-6,y-6)
-assert(selected.includes(U[0]));assert(!pan);assert(els.pan.textContent.includes('取消'))
+assert(selected.includes(U[0]));assert(!pan);assert.equal(els.pan.textContent,(en?'Clear · ':'取消 · ')+selected.length)
 let count=selected.length
 down(140,150);move(100,100);up(100,100);assert.equal(selected.length,count)
 let k=cam.k

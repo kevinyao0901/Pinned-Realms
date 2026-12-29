@@ -15,7 +15,8 @@ global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
 els.map=canv(1000,480);els.portrait=canv(400,400);els.mini=canv(400,192)
 for(let m of html.matchAll(/id="((?:asset|ending)\d)" src="([^"]+)"/g))els[m[1]]={src:m[2]}
 assert.equal(Object.keys(els).filter(k=>/^(asset|ending)/.test(k)).length,13)
-let code=html.split('<script>')[1].split('</script>')[0]
+const en=process.argv[2]==='en'
+const code=require('./engine.cjs')(html,en)
 
 const checks=()=>{
 let sr=71; Math.random=()=>((sr=sr*16807%2147483647)/2147483647)
@@ -42,12 +43,12 @@ checkAlbum(0,['friend','love']);checkAlbum(4,['friend']);checkAlbum(1,['love']);
 $('closeAlbum').click()
 for(let i=0;i<4;i++)for(let mask=0;mask<8;mask++){
  init();me=i;$('plot').checked=true;go.click()
- assert.equal($('speaker').textContent,teams[i].name+' · 相国')
- assert($('setting').textContent.includes(names[i]+'的君主'))
+ assert.equal($('speaker').textContent,teams[i].name+(en?' · Chancellor':' · 相国'))
+ assert($('setting').textContent.includes(en?'You rule '+names[i]:names[i]+'的君主'))
  assert.equal(affinity[i],24);press(mask&1);time=26;step(.01)
  assert.equal(chapter,2);assert.equal($('options').children.length,3);press(mask%3)
  const before=[...affinity]
- assert($('speaker').textContent.endsWith('使臣'))
+ assert($('speaker').textContent.endsWith(en?' Envoy':'使臣'))
  assert.notEqual(guest,i);press((mask>>1)&1);assert.equal(agreed,!(mask&2))
  if(agreed){
   assert(affinity[guest]>before[guest])
@@ -88,7 +89,7 @@ for(let branch=0;branch<2;branch++){
 for(let i=0;i<4;i++)for(let score of [59,60])for(let w of [0,1]){
  init();me=(i+1)%4;go.click();press(0);affinity[i]=score;mode='end';endStory(!!w,'')
  assert(panel.open);assert.equal(currentKind,score===60?'love':'friend')
- assert($('title').textContent.startsWith(score===60?'手书':'公函'))
+ assert($('title').textContent.startsWith(score===60?(en?'Personal Letter':'手书'):(en?'Official Letter':'公函')))
  assert.equal($('still').src,art(i+(w?0:4)));panel.close()
 }
 init();go.click();press(0);affinity=[35,35,35,35];camps[0].owner=me;camps[1].owner=me;throneSeconds=11.99;recordProgress(0);assert(!secretReady)

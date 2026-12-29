@@ -1,0 +1,63 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
+const variant=require('./engine.cjs')
+const origin='https://example.test/Pinned-Realms/'
+function enter(html,href,storage=new Map(),allow=false) {
+ const data={changed:null,asked:0}
+ const script=html.split('<script id="locale">')[1].split('</script>')[0]
+ const target=html.match(/id="switchEdition" href="([^"]+)"/)
+ const link=target&&{href:new URL(target[1],href).href}
+ const env={URL,URLSearchParams,
+   location:{href,search:new URL(href).search,replace:url=>data.changed=url},
+   confirm:()=>{data.asked++;return allow},
+   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+   document:{documentElement:{},currentScript:{before:tag=>data.chosen=tag},
+     getElementById:id=>id==='switchEdition'?link:{content:{cloneNode:()=>id}}}}
+ const api=vm.runInNewContext(script+'\nmodelWars',env)
+ const active=api.language
+ assert.equal(data.chosen,'layout-'+active)
+ assert.equal(env.document.documentElement.lang,active==='en'?'en':'zh-CN')
+ assert.equal(env.document.title,active==='en'?'Model Wars':'模型争霸')
+ if(link)assert.equal(new URL(link.href).searchParams.get('lang'),active)
+ return {api,data}
+}
+for(const type of ['Desktop','Mobile']) {
+ const online=fs.readFileSync(type.toLowerCase()+'.html','utf8')
+ const offline=fs.readFileSync('dist/Pinned-'+type+'.html','utf8')
+ assert.equal((offline.match(/src="data:image\/webp;base64,/g)||[]).length,13)
+ for(const en of [true,false]) {
+   assert.equal(variant(online,en),variant(offline,en))
+   new Function(variant(online,en))
+ }
+ for(const html of [online,offline]){
+   const url=(html===online?origin:'file:///D:/Games/')+type.toLowerCase()+'.html?v=1.2.0'
+   const memory=new Map()
+   let session=enter(html,url,memory)
+   assert.equal(session.api.language,'en')
+   session.api.switchLanguage(false)
+   assert.equal(session.data.changed,url+'&lang=zh')
+   assert.equal(enter(html,url,memory).api.language,'zh')
+   assert.equal(enter(html,url+'&lang=en',memory).api.language,'en')
+   assert.equal(enter(html,url+'&lang=other').api.language,'en')
+   session=enter(html,url,memory)
+   session.api.switchLanguage(true)
+   assert.equal(session.data.asked,1)
+   assert.equal(session.data.changed,null)
+   session=enter(html,url,memory,true)
+   session.api.switchLanguage(true)
+   assert.equal(enter(html,session.data.changed,memory).api.language,'en')
+   const blocked={get(){throw Error('disabled')},set(){throw Error('disabled')}}
+   session=enter(html,url,blocked)
+   session.api.switchLanguage(false)
+   assert.equal(enter(html,session.data.changed,blocked).api.language,'zh')
+ }
+}
+const root=fs.readFileSync('index.html','utf8')
+const script=root.split('<script>')[1].split('</script>')[0]
+for(const [agent,points,query,expected] of [['Desktop',0,'','desktop'],['Android',3,'?lang=zh','mobile'],['Macintosh',4,'?lang=en','mobile'],['iPhone',4,'?device=desktop&lang=zh','desktop'],['Desktop',0,'?device=mobile','mobile']]){
+ let target
+ vm.runInNewContext(script,{URL,URLSearchParams,location:{search:query,replace:to=>target=new URL(to)},
+ navigator:{userAgent:agent,maxTouchPoints:points},document:{getElementById:id=>({href:origin+id+'.html'})}})
+ assert(target.pathname.endsWith('/'+expected+'.html'))
+ assert.equal(target.searchParams.get('lang'),new URLSearchParams(query).get('lang'))
+}
+console.log('English default, Chinese switch, storage fallback, confirmation, edition routing and offline parity passed')
