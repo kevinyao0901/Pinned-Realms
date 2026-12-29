@@ -1,0 +1,156 @@
+/* English labels and text measure. Mobile sets data-phase before the first draw. */
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:.015em;white-space:nowrap}
+small:empty{display:none}
+header,header .row,#headerbar{gap:6px}
+#headerbar{justify-content:flex-end}
+#headerbar button,#headerbar #bonds{white-space:nowrap}
+#language{color:#ffdfa0}
+.active:after{content:"Chancellor";font-size:10px;line-height:1.3}
+#stillButton:after{content:"Enlarge"}
+#msg{white-space:normal;text-align:center;width:max-content;max-width:95%}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ffe4a4;outline-offset:2px}
+nav button,#spell,#formation,#weather,#hint,#options span,#scene>div{min-width:0}
+#weather,#hint,#spell,#forecast{line-height:1.3}
+#story,#panel,#feed,#skins,#collection{line-height:1.5}
+#scene{align-items:flex-start}
+#speech{line-height:1.5}
+#options button{line-height:1.4}
+#options em{max-width:42%;text-align:right}
+#chat b,#messages b,.history b{min-width:64px}
+#options button,#chat>div,#messages>div,.history>div,#barView,.feedbar,.thread{gap:7px}
+#topic{text-align:right}
+.thread{letter-spacing:.02em}
+#portrait{height:auto}
+#skins select{max-width:100%}
+#barView{flex-wrap:wrap}
+#barView button{white-space:nowrap}
+#caption,#largeCaption{font:italic clamp(15px,1.7vw,19px)/1.4 Georgia,serif;letter-spacing:0}
+#tiles span{line-height:1.35}
+body:not([data-phase]) #headerbar{row-gap:9px}
+body.desktop main{padding:7px 0}
+body.desktop header{margin-bottom:9px}
+body.desktop #hud{margin-top:9px;padding:4px 0}
+body.desktop #bar{margin:10px 0}
+body.desktop nav{margin-top:8px}
+body:not([data-phase]) nav{flex-wrap:wrap;gap:8px}
+body:not([data-phase]) #spell{flex:1 1 180px}
+body:not([data-phase]) #reroll{min-width:88px}
+body:not([data-phase]) #cast{max-width:230px}
+body:not([data-phase]) #bar{gap:7px}
+body:not([data-phase]) #bar button{padding-right:5px;gap:5px}
+body:not([data-phase]) #bar span{font-size:12px;line-height:1.2}
+body:not([data-phase]) #bar i{font-size:11px;line-height:1.16}
+body:not([data-phase]) #bar canvas{max-width:34%}
+body:not([data-phase]) #bar b{font-family:Georgia,serif}
+body:not([data-phase]) #go{flex:0 0 clamp(100px,13vw,163px);padding:0 6px;font-size:16px}
+@media(max-width:1050px),(max-height:762px){
+  body:not([data-phase]) #bar i{display:none}
+  body:not([data-phase]) #bar button{gap:4px}
+  body:not([data-phase]) #bar canvas{width:clamp(36px,5vw,55px);height:auto}
+  body:not([data-phase]) #bar span{font-size:11px}
+  body:not([data-phase]) #bar b{font-size:13px}
+  body:not([data-phase]) #bar em{font-size:13px}
+  body:not([data-phase]) #headerbar button{padding:6px 7px}
+  header small{display:none}
+}
+@media(min-width:701px) and (max-height:630px){
+  body.desktop main{min-width:min(96vw,673px);width:min(96vw,max(673px,calc((100svh - 260px)*2.08)))}
+  body.desktop footer span+span{display:none}
+  body.desktop #bar button{height:58px}
+  body.desktop #bar button:not(#go){padding-right:2px}
+  body.desktop #bar canvas{width:33px}
+  body.desktop #bar span{font-size:10px}
+  body.desktop #bar b{font-size:12px}
+  body.desktop #bar #go{flex-basis:92px;font-size:14px}
+  body.desktop #headerbar button{font-size:12px;padding:4px 7px}
+  body.desktop #headerbar{gap:4px}
+  body.desktop #hud{font-size:12px}
+}
+@media(max-width:700px){
+  body:not([data-phase]) header{flex-wrap:wrap}
+  body:not([data-phase]) #bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body:not([data-phase]) #bar button{height:61px}
+  body:not([data-phase]) #bar #go{height:44px;grid-column:1/-1}
+  body:not([data-phase]) #bar canvas{width:44px}
+  body:not([data-phase]) #spell{order:5;flex-basis:100%}
+}
+@media(max-width:560px){
+  #story #speech{font-size:14px;line-height:1.45}
+  #story #options button{flex-wrap:wrap}
+  #options em{max-width:100%}
+  #scene{display:block}
+  #scene:after{content:"";display:block;clear:both}
+  #portrait{float:left;width:clamp(64px,22vw,115px);margin:0 11px 6px 0}
+  #speaker{font-size:14px}
+  #largeCaption{padding-inline:10px}
+  #barView span{width:100%;text-align:center}
+  #barView #changeLine{white-space:normal}
+  #barView button{padding:5px 7px}
+  #chat b,#messages b,.history b{min-width:51px}
+  #chat>div,#messages>div,.history>div{gap:5px}
+  #messages>div span,.history>div span{padding:6px 8px}
+  #collection h2{font-size:17px;flex-wrap:wrap;gap:5px}
+  #closeFeed{flex-shrink:0}
+}
+body[data-phase] header,body[data-phase] header .row,body[data-phase] #headerbar{gap:4px}
+body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{padding-inline:clamp(4px,1.4vw,10px);font-size:clamp(12px,3vw,14px)}
+body[data-phase] #tools #pan{letter-spacing:0;font-size:12px}
+body[data-phase] #tools button,body[data-phase] #formation,body[data-phase] #forecast{white-space:normal}
+body[data-phase] #forecast{text-align:right}
+body[data-phase] #weather{overflow-wrap:break-word}
+body[data-phase] #cast{white-space:normal;overflow-wrap:normal}
+body[data-phase] #life{white-space:normal}
+body[data-phase] #bar #go{letter-spacing:0}
+body[data-phase] #bar b{white-space:nowrap}
+@media(max-width:440px){
+  body[data-phase] header svg{display:none}
+  body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{padding-inline:4px}
+  body[data-phase] #headerbar{gap:3px}
+  body[data-phase] #tools button:not(:nth-child(-n+2)){font-size:12px;padding-inline:2px}
+  body[data-phase] #storyMode,body[data-phase] #grid,body[data-phase] #hold,body[data-phase] #radio{padding-inline:5px}
+}
+@media(max-width:365px){
+  body[data-phase] h1{font-size:14px}
+  body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{font-size:11.5px;padding-inline:3px}
+  body[data-phase] #headerbar #clock{font-size:12px}
+  body[data-phase] #tools #pan{min-width:64px}
+  body[data-phase] #bar span{font-size:10px;letter-spacing:-.25px}
+  body[data-phase]:not([data-phase=pick]) #bar span{font-size:0}
+  body[data-phase] #hud,body[data-phase] #spell,body[data-phase] #forecast{font-size:11px}
+}
+@media(orientation:landscape) and (min-width:515px) and (max-height:499px){
+  body[data-phase] #bar span{font-size:0}
+  body[data-phase] #bar b{font-size:10px;letter-spacing:-.55px}
+  body[data-phase] #forecast,body[data-phase] #weather,body[data-phase] #formation{font-size:10.5px}
+  body[data-phase] #headerbar button,body[data-phase] #headerbar #bonds{padding-inline:6px;font-size:12px}
+  body[data-phase] #tools #pan{min-width:62px}
+  body[data-phase] #tools button:not(:nth-child(-n+2)){padding-inline:2px;font-size:11px}
+}
+/* Keep the dialogue and the choices side by side in a short landscape viewport. */
+@media(orientation:landscape) and (min-width:515px) and (max-height:560px){
+  #story[open]{
+    display:grid;width:min(97vw,1030px);padding:10px 13px;column-gap:14px;
+    grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+    grid-template-areas:'thread chat' 'chapter chat' 'setting chat' 'scene choices' 'extra skip';
+    align-items:start;
+  }
+  #story .thread{grid-area:thread;font-size:11px}
+  #story #chapter{grid-area:chapter;font-size:17px;line-height:1.2;margin:3px 0}
+  #story #setting{grid-area:setting;font-size:12px;line-height:1.3;margin:2px 0 7px}
+  #story #scene{grid-area:scene;display:block;padding:7px}
+  #scene:after{content:"";display:block;clear:both}
+  #story #portrait{float:left;width:clamp(52px,9vw,84px);margin:0 9px 5px 0}
+  #story #speaker{font-size:13px}
+  #story #speech{font-size:13px;line-height:1.35;margin:2px 0}
+  #story #extra{grid-area:extra;margin:6px 0 0;font-size:12px;padding:4px 7px}
+  #story #extra summary{min-height:24px}
+  #story #chat{grid-area:chat}
+  #story #chat>div{margin:3px 0;line-height:1.3;font-size:12px}
+  #story #chat b{min-width:50px;font-size:11px}
+  #story #chat .headshot{width:24px}
+  #story #options{grid-area:choices;margin:0}
+  #story #options button{font-size:13px;line-height:1.3;flex-wrap:wrap;padding:7px 9px;margin-top:5px;gap:4px}
+  #story #options em{font-size:11px;margin-left:auto;max-width:100%}
+  #story #skip{grid-area:skip;margin:0}
+}

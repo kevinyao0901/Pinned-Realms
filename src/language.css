@@ -1,0 +1,11 @@
+#headerbar #language {font-weight:700;color:#f9dea6;min-width:36px;justify-content:center}
+html[lang="zh-CN"] body.mobile #headerbar button {white-space:nowrap}
+@media(max-width:450px){
+  html[lang="zh-CN"] body.mobile header svg {display:none}
+  html[lang="zh-CN"] body.mobile #headerbar button {padding:3px clamp(3px,1vw,5px);font-size:12px}
+  html[lang="zh-CN"] body.mobile[data-phase="play"] header h1 {display:none}
+}
+@media(max-width:355px){
+  html[lang="zh-CN"] body.mobile #headerbar,html[lang="zh-CN"] body.mobile header {gap:2px}
+  html[lang="zh-CN"] body.mobile header h1{font-size:14px;letter-spacing:0}
+}

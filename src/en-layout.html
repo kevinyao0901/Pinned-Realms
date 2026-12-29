@@ -1,0 +1,59 @@
+<main>
+<noscript>Open this game in a browser with JavaScript enabled.</noscript>
+<header>
+  <div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>Model Wars</h1><small></small></div>
+  <div id="headerbar" class="row"><span id="clock">00:00</span><button id="bonds">Trust</button><button id="album">Gallery</button><button id="skin">Skins</button><button id="help">Help</button><button id="pause">Pause</button></div>
+</header>
+<article>
+  <canvas id="map" width="1000" height="480" aria-label="Battlefield"></canvas>
+  <div id="msg">Preparing the battlefield…</div>
+  <canvas id="mini" aria-label="Choose a location on the minimap to move the camera" width="400" height="192" hidden></canvas>
+  <div id="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" title="Go to your capital">Base</button><button id="full" title="Show the whole map">Map</button><button id="pan">Pan</button></div>
+</article>
+<div id="hud" hidden><button id="hold">H · Hold</button><span id="formation"></span><button id="radio" hidden>Chat</button><b id="weather"></b><span id="forecast"></span></div>
+<nav>
+  <button id="cast"></button><span id="spell"></span><span id="life"></span>
+  <label id="storyMode"><input type="checkbox" id="plot" checked> Story</label>
+  <button id="grid">Grid</button><button id="reroll">New map</button>
+</nav>
+<section id="bar"><button id="go">Appoint &amp; march</button></section>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><!-- SWITCH --></footer>
+</main>
+<dialog id="skins">
+  <h2>Army skins</h2>
+  <p>Choose a faction, then import a transparent image or a v2 pet sprite sheet with 8 columns and 11 rows. Your changes last until you close the game.</p>
+  <select id="pickSkin" aria-label="Faction"><option>DeepSeek · Whale Maiden</option><option>GPT · White Dragon</option><option>Claude · Noble Lady</option><option>Gemini · Catgirl</option></select>
+  <button id="choose">Choose a local image</button>
+  <input hidden type="file" accept="image/png,image/webp" id="file">
+  <button id="online">Load GPT community sprites online</button>
+  <p id="status"></p><button id="restore">Restore faction default</button><button class="gold" id="done">Done</button>
+  <p>The four original unit sprites are available under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. The optional White Dragon sprites come from <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> under the <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Copyright (c) 2026 GPT Pet contributors</p>
+</dialog>
+<dialog id="story" aria-labelledby="chapter">
+  <div class="thread"><b>Four Cities</b><span id="topic"></span></div>
+  <div id="chapter"></div><div id="setting"></div>
+  <div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div>
+  <details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details>
+  <div id="chat"></div><div id="options"></div><button id="skip">Skip story for this match</button>
+</dialog>
+<dialog id="panel" aria-labelledby="title">
+  <h2 id="title"></h2>
+  <figure id="memento" hidden><button id="stillButton" aria-label="Enlarge ending artwork"><img id="still" alt=""></button><figcaption id="caption"></figcaption></figure>
+  <div id="detail"></div>
+  <div id="actions"><button class="gold" id="back">Continue</button><button id="reset">New match</button><button id="endAlbum" hidden>Gallery</button></div>
+</dialog>
+<dialog id="feed">
+  <div class="feedbar"><b>City chat · Battle paused</b><button id="closeFeed">Resume</button></div>
+  <div id="sketch" class="history"></div><div id="messages"></div>
+</dialog>
+<dialog id="collection" aria-label="Ending gallery">
+  <h2>Ending gallery <span id="collected"></span></h2>
+  <p id="collectHelp">Each chancellor has a victory scene and a defeat scene. Both can come with an official dispatch or a personal letter. Once you’ve seen both versions, open the artwork to switch between them.</p>
+  <div id="tiles"></div><p id="memory"></p>
+  <details id="clue"><summary>Hint for the secret ending</summary>Start a match with Story on. Capture two different outposts, hold the central throne uncontested for a total of 12 seconds, and win with at least 35 Trust from each of the four AIs. In the final chapter, invite all three envoys to the table.</details>
+  <button id="closeAlbum">Back</button>
+</dialog>
+<dialog id="viewer" aria-label="Full artwork">
+  <img id="largeArt" alt=""><div id="largeCaption"></div>
+  <div id="barView"><span id="largeTitle"></span><button id="changeLine" hidden>Read letter</button><a id="savePicture" download>Save art</a><button id="closeView">Back</button></div>
+</dialog>

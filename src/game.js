@@ -31,7 +31,14 @@ function tinted(img,i,city){
 let s=surface(480,480),g=s.getContext('2d'),w=img.width/2,h=img.height/2
 g.drawImage(img,i%2*w,city?(i<2?0:img.height*.472):Math.floor(i/2)*h,w,city?img.height*(i<2?.468:.528):h,0,0,480,480)
 if(i==1){
-let pix=g.getImageData(0,0,480,480),d=pix.data
+let pix
+try{pix=g.getImageData(0,0,480,480)}catch(error){
+// Some browsers allow file:// sprites to draw but refuse pixel access.
+if(error.name!=='SecurityError')throw error
+const copy=surface(480,480),cg=copy.getContext('2d')
+cg.filter='grayscale(95%) brightness(1.25)';cg.drawImage(s,0,0);return copy
+}
+let d=pix.data
 for(let k=0;k<d.length;k+=4){
 let a=d[k],b=d[k+1],v=d[k+2],y=k/1920
 if((b>a&&b>=v-12)||(city&&b>a*.94&&b>v*.84)||(!city&&y>345&&b>=a-6&&v>=a-8)){
@@ -963,8 +970,14 @@ if(t.hp||!visible){
 c.shadowBlur=8;c.shadowColor='#101417aa';c.shadowOffsetY=4
 c.drawImage(t.city,-71,-109,142,126);c.shadowBlur=c.shadowOffsetY=0
 }else for(let j=-3;j<=3;j++)oval(j*9,Math.cos(j)*6,11,6,'#544939')
-let factor=Math.max(1,.84/cam.k);c.translate(0,12);c.scale(factor,factor);c.translate(0,-12);r(-48,12,96,23,'#0f1928ee');r(-48,12,96,1,t.light)
-c.fillStyle=t.light;c.font='bold 12px Microsoft Yahei';c.textAlign='center';c.fillText((i==me?'◆ ':'')+names[i]+(visible&&!t.hp?' · 废墟':''),0,28)
+let factor=Math.max(1,.84/cam.k);c.translate(0,12);c.scale(factor,factor);c.translate(0,-12)
+const cityLabel=(i==me?'◆ ':'')+names[i]+(visible&&!t.hp?' · 废墟':'')
+c.font='bold 12px system-ui, sans-serif'
+const halfLabel=Math.max(48,Math.ceil(c.measureText(cityLabel).width/2)+8)
+// City labels stay within the world clip on narrow screens at full zoom-out.
+c.translate(Math.max(halfLabel-x/factor,Math.min(0,(W-x)/factor-halfLabel)),0)
+r(-halfLabel,12,2*halfLabel,23,'#0f1928ee');r(-halfLabel,12,2*halfLabel,1,t.light)
+c.fillStyle=t.light;c.textAlign='center';c.fillText(cityLabel,0,28)
 if(visible&&t.hp){r(-45,34,90,4,ink);r(-45,34,90*t.hp/t.max,3,t.hp<t.max&&time>=t.healAt-2?'#72ffb9':t.light)}
 c.restore()}
 
