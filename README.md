@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 4.0 · [Four-City League](https://kevinyao0901.github.io/Pinned-Realms/?mode=league&lang=en)
+
+Appoint a chancellor and open **Battle rules → Four-City League**. Keep the same chancellor through Rush, Conquest and Standard on three different maps. Once you fall, the round ends immediately. Results give 5 / 3 / 1 / 0 points by place. Look in the league hall for a breakdown of the rankings, the final-round target and the trophy ceremony. Each chancellor gets a separate save in this browser. Closing a battle lets you restart that round on its original map.
+
+**[四城联赛](https://kevinyao0901.github.io/Pinned-Realms/?mode=league&lang=zh)**　拜相后打开「战局规则 → 四城联赛」，和同一位相国连战三图。快局争票、征服破城、标准局决胜。每轮按名次得 5、3、1、0 分。赛季积分相同依次比较冠军、亚军次数和王座控制时间，仍然相同便共享奖杯。各相国分别保存进度，离开后可从本轮原图再战。
+
 ### 3.9 · The command lens
 
 On touch screens, hold and drag to box-select. A loupe shows the field under your fingertip using the same fog as the main view. In free battles the world slows to 0.35× while dragging. Lift your finger to return to normal. Use **Pause → Box selection** to choose normal speed, slowdown or tactical pause, or to switch off the loupe. Campaigns and challenges keep normal time.

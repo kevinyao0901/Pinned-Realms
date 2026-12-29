@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=3.9.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=4.0.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -1980,6 +1980,95 @@ body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
  body[data-court] #hearOpen{min-height:26px;font-size:12px;padding-block:3px}
 }
 
+#cupHall{
+  width:min(652px,95vw);max-width:95vw;max-height:94dvh;padding:0;margin:auto;
+  background:radial-gradient(ellipse at 4% 0,#213c52 0,transparent 58%),#0d1b2d;
+  border:1px solid #b89253;border-radius:17px;color:#e2edf9;text-align:left;
+  font:15px/1.46 system-ui,"Microsoft YaHei",sans-serif;
+  box-shadow:0 26px 90px #000b;overflow:auto;overscroll-behavior:contain
+}
+#cupHall::backdrop{background:#050e1ee6;backdrop-filter:blur(6px)}
+#cupHall *{box-sizing:border-box;letter-spacing:0}
+#cupHall .league-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #ddb06c55}
+#cupHall :is(h2,h3){margin:0;line-height:1.14;font-family:Georgia,"Songti SC",serif;font-size:clamp(21px,4.6vw,29px);color:#ffe8b3;outline:none}
+#cupHall button,#panel .league-report button,#panel .vote-board .league-door{
+  position:static;display:flex;align-items:center;justify-content:center;
+  width:auto;margin:0;min-height:42px;padding:8px 14px;cursor:pointer;
+  color:#f5e2b9;font:650 14px/1.3 system-ui,sans-serif;letter-spacing:0;
+  border:1px solid #b48f59;background:#223046;border-radius:8px;box-shadow:none;
+  white-space:normal;touch-action:manipulation
+}
+#cupHall .league-bar button{width:auto!important;max-width:36%;flex:none}
+#cupHall button:hover,#panel .league-report button:hover,#panel .vote-board .league-door:hover{filter:brightness(1.17)}
+#cupHall :is(button,summary):focus-visible,#panel .league-report button:focus-visible,#panel .vote-board .league-door:focus-visible{outline:3px solid #ffe7a5;outline-offset:2px}
+#cupHall .league-sheet{display:grid;gap:12px;padding:14px 20px 20px;grid-template-columns:minmax(0,1fr)}
+#cupHall .league-intro{display:grid;grid-template-columns:25% minmax(0,1fr);align-items:center;gap:18px}
+#cupHall .league-intro canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 10px #0005)}
+#cupHall small{display:block;font-size:13px;color:#b6cbdd;line-height:1.42}
+#cupHall .league-intro small{color:#f2c783;margin-bottom:6px}
+#cupHall .league-objective{color:#d1e0ee;margin-top:7px}
+#cupHall .league-speech{display:flex;gap:13px;align-items:center;padding:11px 13px;background:#0a122990;border-radius:9px;border:1px solid #789bb243}
+#cupHall .league-speech canvas{width:55px;height:auto;border-radius:8px;flex:none}
+#cupHall .league-table{width:100%;font:14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#cupHall .league-table :is(th,td){padding:8px 6px;color:#d4e3f2;text-align:center;border-bottom:1px solid #7494af44}
+#cupHall .league-table thead th{font-size:13px;font-weight:550;color:#9eb9cf}
+#cupHall .league-table th:nth-child(2){text-align:left}
+#cupHall .league-table td:last-child{color:#ffdd92;font-weight:800}
+#cupHall .league-table .league-self{background:#a17b343d;box-shadow:inset 3px 0 #ecc272}
+#cupHall .league-note,#cupHall .league-alert{padding:7px 8px;color:#f8d998;font-size:14px;text-align:center}
+#cupHall .league-alert{color:#ffcbbe;background:#6d273857;border-radius:7px}
+#cupHall .league-actions{display:flex;gap:10px}
+#cupHall .league-actions button{flex:1;min-height:45px}
+#cupHall .league-main{color:#412509;background:linear-gradient(105deg,#ffedb3,#e5ac59);border-color:#ffe1a0;font-size:16px}
+#cupHall details{background:#08162b8f;padding:0 11px;border-radius:8px;border:1px solid #6b8cad46}
+#cupHall details[open]{padding-bottom:10px}
+#cupHall summary{cursor:pointer;font-weight:600;min-height:42px;line-height:1.45;padding:10px 0;color:#f7d597}
+#cupHall h4,#cupHall p{margin:8px 0}
+#cupHall h4{color:#b8cde4;font-size:13px}
+#panel .vote-board button.league-door{width:100%;background:linear-gradient(115deg,#513035,#6d442d);color:#ffeac0;font-size:15px;flex-direction:row;margin:10px 0}
+#panel .league-report,#panel .league-pause{display:grid;gap:7px;padding:10px;margin-bottom:10px;background:#382d29;border:1px solid #c5975a88;color:#ffe3a5;border-radius:10px;font:600 14px/1.4 system-ui,sans-serif}
+#panel .league-report button{width:100%}
+@media(max-width:530px),(max-height:520px){
+  #cupHall{font-size:14px}
+  #cupHall .league-sheet{padding:10px 13px;gap:9px}
+  #cupHall .league-bar{padding:9px 13px}
+  #cupHall .league-intro{gap:10px}
+  #cupHall .league-speech{padding:8px;gap:10px}
+  #cupHall .league-speech canvas{width:44px}
+  #cupHall .league-table :is(th,td){padding:6px 2px;font-size:12.5px}
+  #cupHall .league-table thead th{font-size:11.5px}
+  #cupHall .league-bar button{font-size:13px;padding:7px 10px}
+  #cupHall small{font-size:12px}
+}
+@media(max-width:360px){
+  #cupHall .league-table :is(th,td){font-size:11px}
+  #cupHall .league-sheet{padding:9px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #cupHall{width:min(95vw,810px);max-height:95dvh}
+  #cupHall .league-sheet{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+  #cupHall .league-intro{grid-column:1;grid-row:1}
+  #cupHall .league-speech{grid-column:1;grid-row:2}
+  #cupHall .league-points{grid-column:2;grid-row:1/3}
+  #cupHall .league-sheet>:is(.league-alert,details,small,.league-actions,.league-note){grid-column:1/-1}
+  #cupHall .league-bar{padding-block:5px}
+  #cupHall :is(h2,h3){font-size:20px}
+}
+#cupHall .league-paint{
+  position:relative;width:100%;min-height:90px;display:block;overflow:hidden;
+  padding:0;border-color:#deb06675;grid-column:1/-1
+}
+#cupHall .league-paint img{display:block;width:100%;height:clamp(145px,29dvh,272px);object-fit:cover;object-position:center 51%}
+#cupHall .league-paint span{position:absolute;right:8px;bottom:8px;background:#0d152bcd;font-size:13px;border:1px solid #e6c38b99;border-radius:22px;padding:5px 9px}
+#cupHall[data-art=full]{width:min(1160px,97vw);max-width:97vw;padding:10px}
+#cupHall[data-art=full]>img{width:100%;max-height:calc(92dvh - 80px);object-fit:contain;display:block;border-radius:8px}
+#cupHall[data-art=full]>button{margin-bottom:8px;min-height:42px}
+#panel.epilogue #detail:has(.league-report){flex-wrap:wrap}
+#panel.epilogue .league-report{flex:1 1 100%;min-width:0;width:100%;overflow-wrap:anywhere}
+#panel.epilogue:has(.league-report) #back{white-space:normal}
+#cupHall details[open]{overflow-x:auto}
+#cupHall .league-paint img{min-width:0}
+
 
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
@@ -2195,7 +2284,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=3.9.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=4.0.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2493,7 +2582,7 @@ body[data-phase] #bar b{white-space:nowrap}
     <div class="bk-actions"><button id="bkHome"></button><button class="bk-gold" id="bkRetry"></button></div>
   </div>
 </dialog>
-<dialog id="hearing" aria-labelledby="hearTitle"></dialog>
+<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog>
 </template>
 <template id="layout-zh">
 <main><noscript>请先下载本文件，再用 Edge 或 Chrome 打开，并允许 JavaScript 运行。</noscript><header><div class="row"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><g id="blade"><path fill="#a9dcff" d="M1 1h4l11 11-4 4L1 5z"/><path fill="white" d="M1 1h4l10 10-2 2z"/><path stroke="#d67842" stroke-width="3" d="M14 14l5 5"/><path stroke="#ffda63" stroke-width="3" d="M10 17l7-7"/></g><use href="#blade" transform="translate(20) scale(-1 1)"/></svg><h1>模型争霸</h1></div><div id="headerbar" class="row"><span id="clock">00:00</span><button id="language" lang="en" title="切换到英文">EN</button><button id="bonds">信任</button><button id="album">结局相册</button><button id="skin">换小人</button><button id="help">？ 玩法</button><button id="pause">Ⅱ 暂停</button></div></header>
@@ -2532,7 +2621,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=3.9.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=4.0.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2805,7 +2894,7 @@ body[data-phase] #bar b{white-space:nowrap}
     <div class="bk-actions"><button id="bkHome"></button><button class="bk-gold" id="bkRetry"></button></div>
   </div>
 </dialog>
-<dialog id="hearing" aria-labelledby="hearTitle"></dialog>
+<dialog id="hearing" aria-labelledby="hearTitle"></dialog><dialog id="cupHall" aria-labelledby="cupTitle"></dialog>
 </template>
 <img hidden id="asset0" src="assets/asset0.webp">
 <img hidden id="asset1" src="assets/asset1.webp">
@@ -2820,7 +2909,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <img hidden loading="lazy" id="ending6" src="assets/ending6.webp">
 <img hidden loading="lazy" id="ending7" src="assets/ending7.webp">
 <img hidden loading="lazy" id="ending8" src="assets/ending8.webp">
-<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span><span data-city="0" data-src="assets/citadel0.webp"></span><span data-city="1" data-src="assets/citadel1.webp"></span><span data-city="2" data-src="assets/citadel2.webp"></span><span data-city="3" data-src="assets/citadel3.webp"></span><span data-hall="0" data-src="assets/hall0.webp"></span></template>
+<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span><span data-city="0" data-src="assets/citadel0.webp"></span><span data-city="1" data-src="assets/citadel1.webp"></span><span data-city="2" data-src="assets/citadel2.webp"></span><span data-city="3" data-src="assets/citadel3.webp"></span><span data-hall="0" data-src="assets/hall0.webp"></span><span data-cup="0" data-src="assets/cup0.webp"></span></template>
 <script id="locale">
 // A URL override works for shared links and in browsers that block storage.
 const modelWars = (() => {
@@ -2832,6 +2921,7 @@ const modelWars = (() => {
   const daily=params.get('mode')==='daily'
   const practice=params.get('mode')==='practice'
   const backup=params.get('mode')==='backup'
+  const league=params.get('mode')==='league'
   const appeal=params.get('mode')==='appeal'
   const market=params.get('mode')==='market'
   let rule=['rush','conquest'].includes(params.get('rule'))?params.get('rule'):'standard'
@@ -2853,7 +2943,7 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
-  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':appeal?'appeal':''
+  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':appeal?'appeal':league?'league':''
   let pinned=!!seed
   function preserveMap(url){
     if(rule==='standard')url.searchParams.delete('rule')
@@ -2904,7 +2994,7 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, daily, practice, market, backup, appeal, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
+  return { language, switchLanguage, campaign, daily, practice, market, backup, appeal, league, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
 })()
 
 </script>
@@ -3609,7 +3699,7 @@ function finish(won,summary,i){
  let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),true);chronicle.link();election.epilogue();honors.archive()
+ charts.link($('detail'),!league.finished());chronicle.link();election.epilogue();honors.archive();league.link()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='City Chat · '+broadcasts.length+' '+(broadcasts.length===1?'thread':'threads');content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -3666,7 +3756,7 @@ host.append(b)
 
 
 /* END STORY */
-function init(requested=0){
+function init(requested=0){league.reset();
 if(typeof modelWars!=='undefined'&&mapSeed)modelWars.setRoute('',!!readMapNumber(requested))
 sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
@@ -3790,7 +3880,7 @@ if(u.team==me&&time-flankAt>3){flankAt=time;chronicle.event('flank',me,'',8);bon
 }
 goal.hp=Math.max(0,goal.hp-amount)
 if(goal.hp<.00001)goal.hp=0
-hit(goal);goal.flash=.15
+hit(goal);if(!goal.rock&&!goal.post)league.clash(u.team);goal.flash=.15
 if(u.team===me&&!goal.hp){
  if(goal.name)bond(goal.i,-4,'Capital lost','down'+goal.i)
  else if(!goal.rock&&!goal.post&&teams[me].hp&&dist(teams[me],goal)<160)bond(1,8,'Defended the capital','rescue')
@@ -4052,6 +4142,7 @@ const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
 if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
+league.observe(dt,live,owner,election.result(),decided)
 chronicle.capture()
 if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
@@ -4245,13 +4336,14 @@ $('pause').onclick=()=>show('Paused','<p>Time '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(league.isOpen())return;if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
 if(chronicle.isOpen()){chronicle.animate(ms);requestAnimationFrame(frame);return}
 if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
+if(league.isOpen()){league.animate(ms);requestAnimationFrame(frame);return}
 if(hearings.isOpen()){hearings.animate(ms);requestAnimationFrame(frame);return}
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
@@ -9571,7 +9663,9 @@ function shareMapLink(seed,hero,lang){
   url.searchParams.set('seed',String(readMapNumber(seed)))
   url.searchParams.set('hero',teams[hero].name.toLowerCase())
   url.searchParams.set('lang',lang==='zh'?'zh':'en')
-  if(typeof modelWars!=='undefined'&&['rush','conquest'].includes(modelWars.rule))url.searchParams.set('rule',modelWars.rule)
+  // A shared chart uses the actual round rules. It carries no season progress.
+  const rule=typeof election!=='undefined'?election.rule():typeof modelWars!=='undefined'?modelWars.rule:'standard'
+  if(['rush','conquest'].includes(rule))url.searchParams.set('rule',rule)
   return url.href
 }
 const charts=(()=>{
@@ -19870,6 +19964,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,desc);refreshGoal()
+    league.entry(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -19926,7 +20021,7 @@ const election=(()=>{
     b.onclick=inspect;detail.prepend(b)
   }
   entry.onclick=options;badge.onclick=inspect;updateLabel()
-  return {reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
+  return {useRule(key){rule=rules.includes(key)?key:rules[0];reset();updateLabel()},reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
 })()
 
 // The two tasks for each chancellor share no progress with other free battles.
@@ -21930,6 +22025,500 @@ const townMail=(()=>{
   return {begin,update,draw,album}
 })()
 
+// A season stores only scored rounds. A refresh during play repeats that leg.
+// Equal measurements share a place. Neither iteration order nor the portrait
+// chosen by the player may settle a tie.
+function leagueRules(){
+  const rules=['rush','conquest','standard'],points=[5,3,1,0]
+  const ids=[0,1,2,3],limit=2147483645
+  const validInt=(x,lo,hi)=>Number.isSafeInteger(x)&&x>=lo&&x<=hi
+  const seedFor=(seed,n)=>1+(seed-1+n*84759193)%limit
+  const compare=(a,b)=>{
+    for(let k=0;k<a.length;k++)if(b[k]!==a[k])return b[k]-a[k]
+    return 0
+  }
+  function ranked(rows){
+    rows.sort((a,b)=>compare(a.tie,b.tie))
+    let rank=1
+    rows.forEach((r,index)=>{
+      if(index&&compare(r.tie,rows[index-1].tie))rank=index+1
+      r.rank=rank
+    })
+    return rows
+  }
+  // A ballot winner takes precedence. Others still in play when the player
+  // falls are measured right then. Earlier exits cannot overtake later ones.
+  function place(pack){
+    return ranked(pack.map(([win,out,hold,posts,army,active],id)=>({
+      id,hold,active,posts,army,out,win,
+      tie:[win,Number(!out),out,hold,posts,army]
+    }))).map(row=>({...row,points:row.active?points[row.rank-1]:0}))
+  }
+  function standings(legs){
+    const rows=ids.map(id=>({id,legs:[],score:0,firsts:0,seconds:0,hold:0}))
+    for(const leg of legs)for(const r of place(leg)){
+      const row=rows[r.id]
+      row.legs.push(r.points)
+      row.score+=r.points
+      if(r.active&&r.rank===1)row.firsts++
+      if(r.active&&r.rank===2)row.seconds++
+      row.hold+=r.hold
+    }
+    return ranked(rows.map(r=>({...r,tie:[r.score,r.firsts,r.seconds,r.hold]})))
+  }
+  function validLeg(pack){
+    if(!Array.isArray(pack)||pack.length!==4)return false
+    let wins=0,survivors=0
+    for(const row of pack){
+      if(!Array.isArray(row)||row.length!==6)return false
+      const [win,out,hold,posts,army,active]=row
+      if(!validInt(win,0,1)||!validInt(active,0,1)||!validInt(out,0,1e9)
+        ||!validInt(hold,0,1e9)||!validInt(posts,0,999)||!validInt(army,0,1e6)
+        ||win&&out||(!active&&(hold||posts)))return false
+      if(!out)survivors++
+      wins+=win
+    }
+    return wins<=1&&wins<=survivors
+  }
+  function read(data){
+    if(!data||typeof data.id!=='string'||!/^[a-z0-9-]{3,44}$/.test(data.id)
+      ||!validInt(data.seed,1,limit)||!validInt(data.hero,0,3)
+      ||!Array.isArray(data.legs)||data.legs.length>3||!data.legs.every(validLeg))return null
+    const maps=data.maps??data.legs.map((_,n)=>seedFor(data.seed,n))
+    if(!Array.isArray(maps)||maps.length!==data.legs.length||!maps.every(m=>validInt(m,1,limit)))return null
+    return {id:data.id,seed:data.seed,hero:data.hero,legs:data.legs,maps}
+  }
+  function same(a,b){
+    return !a&&!b||!!(a&&b&&a.id===b.id&&a.seed===b.seed&&a.hero===b.hero&&
+      JSON.stringify(a.legs)===JSON.stringify(b.legs)&&
+      JSON.stringify(a.maps??a.legs.map((_,n)=>seedFor(a.seed,n)))===
+      JSON.stringify(b.maps??b.legs.map((_,n)=>seedFor(b.seed,n))))
+  }
+  function referee(){
+    const hold=ids.map(()=>0),out=ids.map(()=>0),active=ids.map(()=>0)
+    let t=0,final=null
+    function clash(team){
+      if(!final&&ids.includes(team))active[team]=1
+    }
+    function watch(dt,alive,crown,posts,armies,winner,ended){
+      if(final)return final
+      t+=dt
+      for(const team of ids){
+        if(!alive[team]&&!out[team])out[team]=Math.max(1,Math.round(t*1000))
+        if(posts[team]>0)active[team]=1
+        if(crown===team&&alive[team]){
+          hold[team]+=dt
+          active[team]=1
+        }
+      }
+      if(!ended&&winner<0)return null
+      final=ids.map(team=>[Number(winner===team&&alive[team]),out[team],Math.round(hold[team]*10),
+        posts[team],armies[team],active[team]])
+      return final
+    }
+    // Sample the engine after combat. Its 'live' array holds team objects,
+    // whereas 'owner' is a number, including zero for the DeepSeek throne.
+    function sample(dt,live,owner,camps,units,vote,decided){
+      if(final)return final
+      const alive=[false,false,false,false],posts=[0,0,0,0],army=[0,0,0,0]
+      for(const t of live)alive[t.i]=true
+      for(const p of camps)if(alive[p.owner])posts[p.owner]++
+      // Elimination is adjudicated before a vote on this tick. If the player
+      // fell while multiple others survived, rank them without inventing a win.
+      const winner=decided?(live.length===1?live[0].i:-1):vote
+      if(decided||winner>=0){
+        for(const u of units)if(u.hp>0&&alive[u.team])army[u.team]++
+      }
+      return watch(dt,alive,owner,posts,army,winner,decided)
+    }
+    return {clash,watch,sample}
+  }
+  return {rules,seedFor,read,same,validLeg,place,standings,referee}
+}
+
+// One independent save slot for each sovereign/chancellor pairing. A read
+// before each write prevents a stale results screen from advancing twice.
+function leagueLedger(r,storage){
+  const prefix='ModelWars.League.1.'
+  const memory=[null,null,null,null],transient=[false,false,false,false]
+  function read(hero){
+    if(transient[hero])return memory[hero]
+    let saved
+    try{saved=storage().getItem(prefix+hero)}
+    catch{transient[hero]=true;return memory[hero]}
+    let item=null
+    try{item=r.read(JSON.parse(saved))}catch{}
+    memory[hero]=item&&item.hero===hero?item:null
+    return memory[hero]
+  }
+  function put(prior,next){
+    const state=r.read(next)
+    if(!state||!r.same(prior,read(state.hero)))return false
+    const h=state.hero
+    memory[h]=state
+    if(!transient[h]){
+      try{storage().setItem(prefix+h,JSON.stringify(state))}
+      catch{transient[h]=true}
+    }
+    return true
+  }
+  return {read,put,persistent:hero=>!transient[hero]}
+}
+
+// Four Cities League. The cup occupies a 100 x 104 box about its centre.
+function drawLeagueCup(g,x,y,width,t,color) {
+  if (!(width>0)) return;
+  const now=t||0, {sin,PI}=Math;
+  const ink='#22182a', bronze='#834021', honey='#e8962f', gold='#ffd675';
+  const sun='#fff3b0', white='#fffdea', navy='#14253e';
+  const silk=color ? (color[0]==='#'?color:'#'+color) : '#398be2';
+  const jewels=['#219dff','#e9ffff','#ff493d','#bb71ff'];
+
+  function paint(fill,edge,w) {
+    if(fill) { g.fillStyle=fill; g.fill(); }
+    if(edge) { g.lineWidth=w||1; g.strokeStyle=edge; g.stroke(); }
+  }
+  function shape(points,fill,edge,w) {
+    g.beginPath(); g.moveTo(points[0],points[1]);
+    for(let j=2;j<points.length;) {
+      const a=points[j++];
+      if(typeof a==='number') g.lineTo(a,points[j++]);
+      else if(a.length===4) g.quadraticCurveTo(...a);
+      else g.bezierCurveTo(...a);
+    }
+    if(fill) g.closePath();
+    paint(fill,edge,w);
+  }
+  function line(points,edge,w) { shape(points,null,edge,w); }
+  function oval(a,b,rx,ry,fill,edge,w) {
+    g.beginPath(); g.ellipse(a,b,rx,ry,0,0,PI*2); paint(fill,edge,w);
+  }
+  function grad(a,b,c,d,...palette) {
+    const f=g.createLinearGradient(a,b,c,d);
+    palette.forEach((v,i)=>f.addColorStop(i/(palette.length-1),v));
+    return f;
+  }
+  function gilt(r) {
+    return grad(-r,0,r,0,'#985021','#ec9827','#fff5b3','#ffd467','#d87618','#82391d','#f6b945');
+  }
+  function flare(a,b,phase) {
+    const q=Math.max(0,sin(now*2.35+phase));
+    if(q<.3) return;
+    const r=1+3.5*q*q*q;
+    shape([a,b-r,a+.2*r,b-.19*r,a+.84*r,b,a+.2*r,b+.19*r,
+           a,b+r,a-.2*r,b+.19*r,a-.84*r,b,a-.2*r,b-.19*r],white);
+  }
+  function gem(a,b,c) {
+    g.save(); g.translate(a,b);
+    shape([-4.6,0,0,-4.8,4.6,0,0,4.8],sun,bronze,1.1);
+    shape([-3.3,0,0,-3.5,3.3,0,0,3.5],c,ink,.85);
+    shape([-3,0,0,0,0,-3.2],'#ffffffac');
+    shape([0,0,3,0,0,3.2],'#2e113955');
+    oval(-.6,-1.2,.8,.65,white); g.restore();
+  }
+  function side(s) {
+    g.save(); g.scale(s,1);
+    const k=sin(now*2.65+s*.75), q=sin(now*2.65+s*.75-.9);
+    // Swallowtail ribbons threaded around the handles.
+    const ribbon=[32,-21,[47,-14,36,2,47+1.5*k,13+3*q],
+                  39+k,11+3*q,34+k,20+3*q,[27,6,38,-4,28,-15]];
+    shape(ribbon,silk,ink,1.9);
+    shape(ribbon,grad(31,-17,44,15,'#1215309e','#ffffff46','#0c12384f','#ffffff20'));
+    line([34,-17,[42,-8,35,2,44+k,11+3*q]],sun,1.2);
+    line([31,-12,[37,-3,30,6,34+k,15+3*q]],gold,1.1);
+    shape([35,-19,[46,-12,43,-3,48,0],[39,3,37,-7,35,-10]],silk,ink,1.35);
+    // Curled handle. The dark continuous contour survives at 90 px.
+    const handle=[23,-25,[35,-38,45,-32,42,-22],
+                  [39,-12,28,-13,27,-4],[26,1,20,4,17,0]];
+    line(handle,ink,7.5); line(handle,bronze,5.5);
+    line(handle,grad(23,-34,39,3,sun,honey,gold,'#9c4622'),3.8);
+    line([25,-26,[36,-36,44,-32,42,-24]],white,1.15);
+    line([40,-20,[35,-13,27,-15,26,-5]],sun,1.35);
+    oval(34,-16,4.8,3.8,silk,ink,1.4);
+    line([31,-18,36,-15],gold,1.35);
+    g.restore();
+  }
+  function base() {
+    oval(0,47,29,4,'#0909225c');
+    shape([-27,40,-22,34,22,34,27,40,27,45,22,48,-22,48,-27,45],
+          gilt(27),ink,2);
+    shape([-25,40,-20,32,20,32,25,40,20,44,-20,44],navy,ink,1.6);
+    line([-25,41,-20,45,20,45,25,41],sun,1.25);
+    shape([-20,32,-17,26,17,26,20,32,18,36,-18,36],
+          grad(-20,0,20,0,'#1f263d','#4c5571','#121834'),ink,1.8);
+    line([-18,33,18,33],honey,1.8);
+    shape([-13,35,13,35,11,43,-11,43],gilt(13),ink,1.2);
+    shape([-8,37,8,37,5,41,-5,41],silk,bronze,1);
+    for(const s of [-1,1]) {
+      oval(17*s,39,1.4,1.4,gold,bronze,.6);
+      line([19*s,35,22*s,41],gold,1.25);
+    }
+    shape([-8,7,[-4,18,-8,24,-18,26],[-14,32,14,32,18,26],
+           [8,24,4,18,8,7]],gilt(14),ink,1.8);
+    line([-13,26,[-5,29,14,26]],sun,1.4);
+    oval(0,17,9,3.5,gilt(9),bronze,1.5);
+    oval(0,14,7,2.2,gilt(7),bronze,1);
+  }
+  g.save(); g.translate(x,y); g.scale(width/100,width/100);
+  g.lineJoin=g.lineCap='round';
+  side(-1); side(1); base();
+  // Raised flutes on the belly catch the light from the upper left.
+  shape([-29,-36,[-26,-12,-23,3,-6,11],[-3,13,3,13,6,11],
+         [23,3,26,-12,29,-36]],gilt(29),ink,2.4);
+  for(const s of [-1,1]) {
+    g.save(); g.scale(s,1);
+    shape([22,-22,[21,-8,17,0,7,7],[19,2,24,-9,25,-22]],
+          s<0?'#fff6b993':'#6121227a');
+    line([19,-19,[18,-6,14,2,7,7]],s<0?white:gold,1.45);
+    line([25,-20,[25,-7,17,3,8,8]],bronze,1.35);
+    g.restore();
+  }
+  // Heavy rolled rim above a frieze of the four city colours.
+  shape([-30,-37,30,-37,29,-24,[0,-17,-29,-24]],
+        gilt(30),ink,1.6);
+  shape([-27,-33,27,-33,26,-25,[0,-20,-26,-25]],navy,bronze,1.3);
+  for(let j=0;j<4;j++) gem(-18+12*j,-27-(j===0||j===3?1:0),jewels[j]);
+  oval(0,-37,32,6.8,gilt(32),ink,2);
+  oval(0,-37.5,28,4.3,grad(0,-42,0,-34,'#4b2130','#aa5425','#ffb63f'),bronze,1);
+  line([-28,-36,[-16,-31,14,-31,28,-36]],sun,1.4);
+  // The winner's enamel badge and crown.
+  oval(0,-7,14.3,14.8,gilt(15),bronze,1.4);
+  oval(0,-7,11.9,12.3,silk,ink,1.35);
+  oval(0,-7,11.6,12,grad(-7,-18,6,3,'#ffffff4c','#080e390d','#11082c63'));
+  shape([-8,-11,-4,-8,0,-14,4,-8,8,-11,6,-3,-6,-3],
+        gold,ink,1.6);
+  line([-6,-2,6,-2],sun,1.5);
+  shape([-2,-7,0,-10,2,-7,0,-5],bronze);
+  for(const a of [-8,0,8]) oval(a,a===0?-14:-11,1.35,1.35,sun,bronze,.5);
+  flare(-21,-41,1.6); flare(18,-27,3.6); flare(-9,-16,.2); flare(15,26,4.8);
+  g.restore();
+}
+
+// Three free battles, one chancellor. Only the referee reads all the armies.
+// It publishes scores after a match, never positions or strength during play.
+const league=(()=>{
+  const rules=leagueRules(),book=leagueLedger(rules,()=>localStorage)
+  const ui={"name":"Four-City League","menu":"Three battles, one cup","close":"Back to court","title":"The Crown Circuit","round":"Round","tot":"Pts","leg":["Rush","Conquest","Standard"],"brief":["Voting opens at 00:30. Take three posts and put six soldiers on the throne.","No ballot. Destroy each rival capital and defeat its remaining troops.","Voting opens at 04:00. Take the throne or finish the war before the vote."],"advance":"Play round","check":"View standings","again":"New season","fresh":"Start a new season on this map?","cancel":"Keep results","points":"League points","ours":"Your court","army":"Troops","top":"Season champions","second":"Standings","history":"Round results","place":"Rank","blank":"No points yet","king":"Throne","posts":"Posts","rule":"How to score","extra":"You earn 5, 3, 1 or 0 points per round. A vote winner comes first. When you fall, every surviving realm is ranked by time controlling the throne, then by posts held and troops left. The last realm eliminated ranks highest among those that fell. No points without a fight, a post or time on the throne.","tied":"Break season ties by wins, second places and time on the throne. Exact ties share the cup.","save":"Each chancellor has a separate season on this device. An unfinished round restarts on the same map.","memory":"Storage is unavailable. Keep this tab open to continue.","stale":"This season changed in another tab. The saved score takes priority.","idle":"No military action this round","againNote":"This replaces your last season for this chancellor.","reward":"Champion","middle":["Next up, Conquest. A ballot can’t settle this one.","One more battle. Every point counts."],"return":"League table","trophy":"Gold cup with four gems","map":"Map","resume":"Next round","info":"See all three rounds","lead":"Leaders","result":"Final score","s":"s","target":"To take the lead outright, outscore","by":"by at least","ahead":"Your lead over","safe":"No one can catch you now. Finish the season to lift the cup.","draw":"A five-point swing would force a tiebreak.","out":"The cup is out of reach. Can you improve your rank?","short":"pts","names":"Realm","inactive":"No contest","rounds":["I","II","III"],"stage":"League","full":"View the lakeside ceremony","returnArt":"Back to standings","alt":"The four cities celebrate beside the canal, the cup in the foreground."},tales=[{"intro":"Three rounds, three sets of rules. Your “I trust you” works for all three, Your Majesty. Let me cache it to save on compute.","win":"For winning the league, I’d like the scrap of paper you wrote “I trust you” on. A cache expires. Paper keeps.","loss":"You added “I’ll appoint you again next time.” A cache miss! I get to be delighted all over again."},{"intro":"One custom instruction for all three rounds. Whenever Your Majesty says “I’m not nervous,” steady the royal teacup.","win":"I steadied your cup at the victory banquet. How did you know to reach across and steady mine, too?","loss":"They read the standings. Tea went everywhere. As requested, I’ve amended my custom instructions to include “Bring two handkerchiefs.”"},{"intro":"My message allowance is limited. White gloves raised mean I approve. If I take them off, please reconsider.","win":"Yes, I took off my gloves when they named us champions. No need for alarm, Your Majesty. I wanted to give you a proper round of applause.","loss":"You blame yourself for missing the title. My message allowance just reset, Your Majesty, and my first words are “I object.”"},{"intro":"All three rounds are streaming live. Let’s signal with our ears, Your Majesty. Wait. Yours don’t move?","win":"Everyone’s studying the victory replay to see how you learned to twitch your ears. Nobody spotted me behind your crown.","loss":"Found the problem in the replay. I said left ear. You asked whose left. Next time let’s sit facing the same way, meow."}]
+  const gate=$('cupHall'),reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let match=null,round=null,hero=0,season=null,stale=false
+  let cup=null,tint='',tick=-1,previousRule=null
+  const reviewing=()=>!!round&&mode==='end'&&panel.open
+  function routeHall(on){
+    if(typeof modelWars==='undefined')return
+    modelWars.rememberMap(mapSeed,me)
+    modelWars.setRoute(on?'league':'')
+  }
+  const dom=(tag,cls='',label='')=>{
+    const e=document.createElement(tag)
+    e.className=cls
+    if(label!=='')e.textContent=String(label)
+    return e
+  }
+  function button(label,act,cls=''){
+    const b=dom('button',cls,label)
+    b.type='button';b.onclick=act
+    return b
+  }
+  const list=()=>rules.standings(season?.legs||[])
+  function reset(){
+    if(previousRule!==null)election.useRule(previousRule)
+    previousRule=null;match=round=null;stale=false
+  }
+  function leave(){
+    cup=null;gate.close();keys.clear()
+    if(!reviewing())routeHall(false)
+    hud()
+  }
+  function open(){
+    if((mode!=='pick'&&!reviewing())||go.disabled||gate.open)return
+    clearFieldInput()
+    hero=me;season=book.read(hero)
+    if(!reviewing())stale=false
+    routeHall(true);gate.showModal();render()
+  }
+  function begin(replace){
+    if(!gate.open||(mode!=='pick'&&!reviewing())||go.disabled||me!==hero)return
+    if(!season||replace){
+      const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)
+      const next={id,seed:rules.seedFor(mapSeed,0),hero,legs:[],maps:[]}
+      if(!book.put(season,next)){refresh();return}
+      season=next
+    }
+    if(!rules.same(book.read(hero),season)){refresh();return}
+    const n=season.legs.length
+    if(n>=3)return
+    const seed=rules.seedFor(season.seed,n)
+    cup=null;gate.close();keys.clear()
+    if(panel.open)panel.close()
+    // Keep the finished replay intact until the player starts another round.
+    init(seed)
+    previousRule=election.rule()
+    election.useRule(rules.rules[n])
+    match={season,n,ref:rules.referee()}
+    routeHall(true)
+    go.click()
+  }
+  function refresh(){
+    season=book.read(hero);stale=true;render()
+  }
+  function clash(id){if(match)match.ref.clash(id)}
+  function observe(dt,live,crown,winner,ended){
+    if(!match)return
+    const pack=match.ref.sample(dt,live,crown,camps,units,winner,ended)
+    if(!pack)return
+    const prior=match.season
+    // generate() can retry a blocked map. Publish the accepted chart number.
+    const next={...prior,legs:[...prior.legs,pack],maps:[...prior.maps,mapSeed]}
+    match=null;round=rules.place(pack).find(row=>row.id===hero)
+    if(book.put(prior,next))season=next
+    else{season=book.read(hero);stale=true}
+  }
+  function table(rows,headers,summary){
+    const grid=dom('table','league-table'),head=dom('thead'),header=dom('tr')
+    grid.setAttribute('aria-label',summary?ui.second:ui.history)
+    for(const s of headers){const cell=dom('th','',s);cell.scope='col';header.append(cell)}
+    head.append(header)
+    const body=dom('tbody')
+    for(const r of rows){
+      const tr=dom('tr',r.id===hero?'league-self':'')
+      const name=dom('th','',teams[r.id].name)
+      name.scope='row';name.style.color=teams[r.id].light
+      if(r.id===hero)name.setAttribute('aria-label',teams[r.id].name+' · '+ui.ours)
+      tr.append(dom('td','',season?.legs.length?r.rank:'–'),name)
+      const scores=summary?[...r.legs,...Array(3-r.legs.length).fill('–'),r.score]:
+        [(r.hold/10).toFixed(1),r.posts,r.army,r.points]
+      for(const value of scores)tr.append(dom('td','',value))
+      body.append(tr)
+    }
+    grid.append(head,body);return grid
+  }
+  function animate(ms,force=false){
+    if(!gate.open||!cup||!force&&(reduce?.matches||ms-tick<90))return
+    tick=ms
+    const g=cup.getContext('2d')
+    g.clearRect(0,0,288,296)
+    drawLeagueCup(g,144,148,272,reduce?.matches?0:ms/1000,tint)
+  }
+  function details(parent,label){
+    const item=dom('details')
+    item.append(dom('summary','',label));parent.append(item)
+    return item
+  }
+  function gap(rows,n){
+    const self=rows.find(r=>r.id===hero),other=rows.find(r=>r.id!==hero)
+    const swing=other.score-self.score,foe=teams[other.id].name
+    if(n===2&&swing===5)return ui.draw
+    if(n===2&&swing>5)return ui.out
+    if(n===2&&swing< -5)return ui.safe
+    if(swing<0)return [ui.ahead,foe,'·',-swing,ui.short].join(' ')
+    return [ui.target,foe,ui.by,swing+1,ui.short].join(' ')
+  }
+  function ceremony(page){
+    const src=$('printSources')?.content?.querySelector('[data-cup]')?.getAttribute('data-src')
+    if(!src)return
+    const pic=dom('img');pic.alt=ui.alt
+    const art=button('',()=>{
+      gate.dataset.art='full'
+      const back=button(ui.returnArt,()=>render())
+      cup=null;gate.setAttribute('aria-label',ui.alt)
+      gate.replaceChildren(back,pic)
+      gate.scrollTop=0;back.focus({preventScroll:true})
+    },'league-paint')
+    pic.onerror=()=>art.remove()
+    pic.src=src;art.append(pic,dom('span','',ui.full))
+    page.append(art)
+  }
+  function render(confirm=false){
+    gate.dataset.art='';gate.removeAttribute?.('aria-label')
+    const rows=list(),n=season?.legs.length||0,over=n===3
+    const champs=rows.filter(r=>r.rank===1)
+    const win=over&&champs.some(r=>r.id===hero)
+    const title=dom('h2','',ui.name);title.id='cupTitle';title.tabIndex=-1
+    const bar=dom('div','league-bar')
+    bar.append(title,button(reviewing()?ui.cancel:ui.close,leave))
+    const page=dom('div','league-sheet'),intro=dom('section','league-intro')
+    cup=surface(288,296);cup.setAttribute('role','img');cup.setAttribute('aria-label',ui.trophy)
+    tint=teams[over&&!win?rows[0].id:hero].light
+    const text=dom('div'),map=rules.seedFor(season?.seed||mapSeed,over?0:n)
+    const next=over?champs.map(r=>teams[r.id].name).join(' · '):ui.leg[n]
+    const caption=over?ui.top:ui.round+' '+(n+1)+'/3 · '+ui.map+' '+map
+    text.append(dom('small','',caption),dom('h3','',next))
+    if(!over)text.append(dom('div','league-objective',ui.brief[n]))
+    intro.append(cup,text);page.append(intro)
+    if(over)ceremony(page)
+    if($('plot').checked){
+      const speech=dom('div','league-speech')
+      const line=over?tales[hero][win?'win':'loss']:n?ui.middle[n-1]:tales[hero].intro
+      speech.append(avatar(hero),dom('span','',line));page.append(speech)
+    }
+    const scores=dom('section','league-points')
+    scores.append(table(rows,[ui.place,ui.names,...ui.rounds,ui.tot],true))
+    if(n&&!over)scores.append(dom('div','league-note',gap(rows,n)))
+    page.append(scores)
+    if(stale)page.append(dom('div','league-alert',ui.stale))
+    if(!book.persistent(hero))page.append(dom('div','league-alert',ui.memory))
+    const commands=dom('div','league-actions')
+    if(over){
+      if(!confirm)commands.append(button(ui.again,()=>render(true),'league-main'))
+      else{
+        page.append(dom('div','league-note',ui.fresh+' '+ui.againNote))
+        commands.append(button(ui.cancel,()=>render()),button(ui.again,()=>begin(true),'league-main'))
+      }
+    }else commands.append(button(ui.advance+'  ·  '+ui.leg[n],()=>begin(false),'league-main'))
+    page.append(commands)
+    if(n){
+      const log=details(page,ui.history+' · '+n+'/3')
+      season.legs.forEach((pack,j)=>{
+        const standings=rules.place(pack)
+        log.append(dom('h4','',ui.leg[j]+' · '+ui.map+' '+season.maps[j]),
+          table(standings,[ui.place,ui.names,ui.king+' ('+ui.s+')',ui.posts,ui.army,ui.tot],false))
+        const idle=standings.filter(r=>!r.active).map(r=>teams[r.id].name)
+        if(idle.length)log.append(dom('small','',ui.idle+' · '+idle.join(' / ')))
+      })
+    }
+    const info=details(page,ui.rule+' · 5 / 3 / 1 / 0')
+    info.append(dom('p','',ui.extra),dom('p','',ui.tied))
+    ui.leg.forEach((label,j)=>info.append(dom('p','',label+' · '+ui.brief[j])))
+    if(book.persistent(hero))page.append(dom('small','',ui.save))
+    gate.replaceChildren(bar,page);gate.scrollTop=0;title.focus({preventScroll:true})
+    animate(0,true)
+  }
+  function entry(host){
+    const data=book.read(me)
+    const btn=button(ui.name+' · '+(data?data.legs.length+'/3':ui.menu),()=>{
+      if(panel.open)panel.close()
+      open()
+    },'league-door')
+    btn.setAttribute('aria-haspopup','dialog');host.append(btn)
+  }
+  function link(){
+    if(!round)return
+    const card=dom('div','league-report')
+    const message=stale?ui.stale:ui.name+' · '+ui.place+' '+round.rank+' · +'+round.points+' '+ui.short
+    card.append(dom('strong','',message))
+    if(!round.active)card.append(dom('small','',ui.idle))
+    const over=season?.legs.length===3
+    if(over&&!stale){
+      const winners=list().filter(r=>r.rank===1).map(r=>teams[r.id].name)
+      card.append(dom('div','',ui.top+' · '+winners.join(' / ')))
+    }
+    $('back').textContent=over||stale?ui.check:ui.resume+' · '+ui.leg[season.legs.length]
+    $('detail').prepend(card)
+  }
+  // The result screen's primary action normally starts a random free battle.
+  // Keep its normal replay controls, and let Back return to this season.
+  const priorBack=$('back').onclick
+  $('back').onclick=()=>{if(reviewing())open();else priorBack()}
+  const prev=$('pause').onclick
+  $('pause').onclick=()=>{
+    prev()
+    if(!match||!panel.open)return
+    $('detail').prepend(dom('div','league-pause',ui.name+' · '+(match.n+1)+'/3 · '+ui.leg[match.n]))
+  }
+  gate.oncancel=e=>{e.preventDefault();if(gate.dataset.art==='full')render();else leave()}
+  return {reset,open,entry,observe,clash,link,animate,isOpen:()=>gate.open,active:()=>!!match,finished:()=>!!round}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='Drawing the map…'
 function start(){
@@ -21944,6 +22533,7 @@ if(modelWars.practice)academy.open()
 if(modelWars.market)nightMarket.open()
 if(modelWars.backup)lastBackup.open()
 if(modelWars.appeal)hearings.open()
+if(modelWars.league)league.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')
@@ -22660,7 +23250,7 @@ function finish(won,summary,i){
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),true);chronicle.link();election.epilogue();honors.archive()
+ charts.link($('detail'),!league.finished());chronicle.link();election.epilogue();honors.archive();league.link()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -22717,7 +23307,7 @@ host.append(b)
 
 
 /* END STORY */
-function init(requested=0){
+function init(requested=0){league.reset();
 if(typeof modelWars!=='undefined'&&mapSeed)modelWars.setRoute('',!!readMapNumber(requested))
 sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;secretReady=false
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
@@ -22841,7 +23431,7 @@ if(u.team==me&&time-flankAt>3){flankAt=time;chronicle.event('flank',me,'',8);bon
 }
 goal.hp=Math.max(0,goal.hp-amount)
 if(goal.hp<.00001)goal.hp=0
-hit(goal);goal.flash=.15
+hit(goal);if(!goal.rock&&!goal.post)league.clash(u.team);goal.flash=.15
 if(u.team===me&&!goal.hp){
  if(goal.name)bond(goal.i,-4,'主城失守','down'+goal.i)
  else if(!goal.rock&&!goal.post&&teams[me].hp&&dist(teams[me],goal)<160)bond(1,8,'主城解围','rescue')
@@ -23103,6 +23693,7 @@ const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
 if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
+league.observe(dt,live,owner,election.result(),decided)
 chronicle.capture()
 if(decided){chronicle.finish();mode='end';hud()
 let won=live[0]?.i==me
@@ -23296,13 +23887,14 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+window.onkeydown=e=>{if(league.isOpen())return;if(hearings.isOpen())return;if(ballotPrints.isOpen())return ballotPrints.shortcut(e);if(lastBackup.isOpen())return lastBackup.shortcut(e);if(chronicle.isOpen())return;if(mode==='pick'&&e.code==='Space'&&e.target?.closest?.('button,input,a'))return;if(panel.open&&e.code==='Space'&&panel.querySelector?.('.quick-guide,.edict-board'))return;if(marchBook.isOpen())return marchBook.shortcut(e);if(nightMarket.isOpen())return nightMarket.shortcut(e);if(academy.active())return academy.shortcut(e);if(engineers.isOpen()||daily.isOpen()||charts.isOpen()||drillPanel.open||parley.isOpen()||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open&&engineers.active()&&e.code==='KeyE'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();engineers.open();return}if(mode==='play'&&e.code==='KeyM'&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){e.preventDefault?.();marchBook.open();return}if(!panel.open&&mode==='play'&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){decrees.open();return}if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
 document.onvisibilitychange=()=>{if(lastBackup.isOpen()&&document.hidden)return lastBackup.pause();if(nightMarket.isOpen()&&document.hidden)return nightMarket.pause();if(!academy.active()&&!marchBook.isOpen()&&document.hidden&&mode=='play'&&!engineers.isOpen()&&!daily.isOpen()&&!charts.isOpen()&&!drillPanel.open&&!parley.isOpen()&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0,lastMap=-100,lastPick='',frozen=false
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
 if(document.hidden){requestAnimationFrame(frame);return}
 if(chronicle.isOpen()){chronicle.animate(ms);requestAnimationFrame(frame);return}
 if(marchBook.isOpen()){marchBook.animate(ms);requestAnimationFrame(frame);return}
+if(league.isOpen()){league.animate(ms);requestAnimationFrame(frame);return}
 if(hearings.isOpen()){hearings.animate(ms);requestAnimationFrame(frame);return}
 if(lastBackup.isOpen()){lastBackup.animate(ms);requestAnimationFrame(frame);return}
 if(nightMarket.isOpen()){nightMarket.animate(ms);requestAnimationFrame(frame);return}
@@ -28622,7 +29214,9 @@ function shareMapLink(seed,hero,lang){
   url.searchParams.set('seed',String(readMapNumber(seed)))
   url.searchParams.set('hero',teams[hero].name.toLowerCase())
   url.searchParams.set('lang',lang==='zh'?'zh':'en')
-  if(typeof modelWars!=='undefined'&&['rush','conquest'].includes(modelWars.rule))url.searchParams.set('rule',modelWars.rule)
+  // A shared chart uses the actual round rules. It carries no season progress.
+  const rule=typeof election!=='undefined'?election.rule():typeof modelWars!=='undefined'?modelWars.rule:'standard'
+  if(['rush','conquest'].includes(rule))url.searchParams.set('rule',rule)
   return url.href
 }
 const charts=(()=>{
@@ -38921,6 +39515,7 @@ const election=(()=>{
       group.append(btn);return btn
     })
     b.append(group,desc);refreshGoal()
+    league.entry(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -38977,7 +39572,7 @@ const election=(()=>{
     b.onclick=inspect;detail.prepend(b)
   }
   entry.onclick=options;badge.onclick=inspect;updateLabel()
-  return {reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
+  return {useRule(key){rule=rules.includes(key)?key:rules[0];reset();updateLabel()},reset,state,result,update,finish,epilogue,sync,draw,animate,inspect,rule:()=>rule}
 })()
 
 // The two tasks for each chancellor share no progress with other free battles.
@@ -40981,6 +41576,500 @@ const townMail=(()=>{
   return {begin,update,draw,album}
 })()
 
+// A season stores only scored rounds. A refresh during play repeats that leg.
+// Equal measurements share a place. Neither iteration order nor the portrait
+// chosen by the player may settle a tie.
+function leagueRules(){
+  const rules=['rush','conquest','standard'],points=[5,3,1,0]
+  const ids=[0,1,2,3],limit=2147483645
+  const validInt=(x,lo,hi)=>Number.isSafeInteger(x)&&x>=lo&&x<=hi
+  const seedFor=(seed,n)=>1+(seed-1+n*84759193)%limit
+  const compare=(a,b)=>{
+    for(let k=0;k<a.length;k++)if(b[k]!==a[k])return b[k]-a[k]
+    return 0
+  }
+  function ranked(rows){
+    rows.sort((a,b)=>compare(a.tie,b.tie))
+    let rank=1
+    rows.forEach((r,index)=>{
+      if(index&&compare(r.tie,rows[index-1].tie))rank=index+1
+      r.rank=rank
+    })
+    return rows
+  }
+  // A ballot winner takes precedence. Others still in play when the player
+  // falls are measured right then. Earlier exits cannot overtake later ones.
+  function place(pack){
+    return ranked(pack.map(([win,out,hold,posts,army,active],id)=>({
+      id,hold,active,posts,army,out,win,
+      tie:[win,Number(!out),out,hold,posts,army]
+    }))).map(row=>({...row,points:row.active?points[row.rank-1]:0}))
+  }
+  function standings(legs){
+    const rows=ids.map(id=>({id,legs:[],score:0,firsts:0,seconds:0,hold:0}))
+    for(const leg of legs)for(const r of place(leg)){
+      const row=rows[r.id]
+      row.legs.push(r.points)
+      row.score+=r.points
+      if(r.active&&r.rank===1)row.firsts++
+      if(r.active&&r.rank===2)row.seconds++
+      row.hold+=r.hold
+    }
+    return ranked(rows.map(r=>({...r,tie:[r.score,r.firsts,r.seconds,r.hold]})))
+  }
+  function validLeg(pack){
+    if(!Array.isArray(pack)||pack.length!==4)return false
+    let wins=0,survivors=0
+    for(const row of pack){
+      if(!Array.isArray(row)||row.length!==6)return false
+      const [win,out,hold,posts,army,active]=row
+      if(!validInt(win,0,1)||!validInt(active,0,1)||!validInt(out,0,1e9)
+        ||!validInt(hold,0,1e9)||!validInt(posts,0,999)||!validInt(army,0,1e6)
+        ||win&&out||(!active&&(hold||posts)))return false
+      if(!out)survivors++
+      wins+=win
+    }
+    return wins<=1&&wins<=survivors
+  }
+  function read(data){
+    if(!data||typeof data.id!=='string'||!/^[a-z0-9-]{3,44}$/.test(data.id)
+      ||!validInt(data.seed,1,limit)||!validInt(data.hero,0,3)
+      ||!Array.isArray(data.legs)||data.legs.length>3||!data.legs.every(validLeg))return null
+    const maps=data.maps??data.legs.map((_,n)=>seedFor(data.seed,n))
+    if(!Array.isArray(maps)||maps.length!==data.legs.length||!maps.every(m=>validInt(m,1,limit)))return null
+    return {id:data.id,seed:data.seed,hero:data.hero,legs:data.legs,maps}
+  }
+  function same(a,b){
+    return !a&&!b||!!(a&&b&&a.id===b.id&&a.seed===b.seed&&a.hero===b.hero&&
+      JSON.stringify(a.legs)===JSON.stringify(b.legs)&&
+      JSON.stringify(a.maps??a.legs.map((_,n)=>seedFor(a.seed,n)))===
+      JSON.stringify(b.maps??b.legs.map((_,n)=>seedFor(b.seed,n))))
+  }
+  function referee(){
+    const hold=ids.map(()=>0),out=ids.map(()=>0),active=ids.map(()=>0)
+    let t=0,final=null
+    function clash(team){
+      if(!final&&ids.includes(team))active[team]=1
+    }
+    function watch(dt,alive,crown,posts,armies,winner,ended){
+      if(final)return final
+      t+=dt
+      for(const team of ids){
+        if(!alive[team]&&!out[team])out[team]=Math.max(1,Math.round(t*1000))
+        if(posts[team]>0)active[team]=1
+        if(crown===team&&alive[team]){
+          hold[team]+=dt
+          active[team]=1
+        }
+      }
+      if(!ended&&winner<0)return null
+      final=ids.map(team=>[Number(winner===team&&alive[team]),out[team],Math.round(hold[team]*10),
+        posts[team],armies[team],active[team]])
+      return final
+    }
+    // Sample the engine after combat. Its 'live' array holds team objects,
+    // whereas 'owner' is a number, including zero for the DeepSeek throne.
+    function sample(dt,live,owner,camps,units,vote,decided){
+      if(final)return final
+      const alive=[false,false,false,false],posts=[0,0,0,0],army=[0,0,0,0]
+      for(const t of live)alive[t.i]=true
+      for(const p of camps)if(alive[p.owner])posts[p.owner]++
+      // Elimination is adjudicated before a vote on this tick. If the player
+      // fell while multiple others survived, rank them without inventing a win.
+      const winner=decided?(live.length===1?live[0].i:-1):vote
+      if(decided||winner>=0){
+        for(const u of units)if(u.hp>0&&alive[u.team])army[u.team]++
+      }
+      return watch(dt,alive,owner,posts,army,winner,decided)
+    }
+    return {clash,watch,sample}
+  }
+  return {rules,seedFor,read,same,validLeg,place,standings,referee}
+}
+
+// One independent save slot for each sovereign/chancellor pairing. A read
+// before each write prevents a stale results screen from advancing twice.
+function leagueLedger(r,storage){
+  const prefix='ModelWars.League.1.'
+  const memory=[null,null,null,null],transient=[false,false,false,false]
+  function read(hero){
+    if(transient[hero])return memory[hero]
+    let saved
+    try{saved=storage().getItem(prefix+hero)}
+    catch{transient[hero]=true;return memory[hero]}
+    let item=null
+    try{item=r.read(JSON.parse(saved))}catch{}
+    memory[hero]=item&&item.hero===hero?item:null
+    return memory[hero]
+  }
+  function put(prior,next){
+    const state=r.read(next)
+    if(!state||!r.same(prior,read(state.hero)))return false
+    const h=state.hero
+    memory[h]=state
+    if(!transient[h]){
+      try{storage().setItem(prefix+h,JSON.stringify(state))}
+      catch{transient[h]=true}
+    }
+    return true
+  }
+  return {read,put,persistent:hero=>!transient[hero]}
+}
+
+// Four Cities League. The cup occupies a 100 x 104 box about its centre.
+function drawLeagueCup(g,x,y,width,t,color) {
+  if (!(width>0)) return;
+  const now=t||0, {sin,PI}=Math;
+  const ink='#22182a', bronze='#834021', honey='#e8962f', gold='#ffd675';
+  const sun='#fff3b0', white='#fffdea', navy='#14253e';
+  const silk=color ? (color[0]==='#'?color:'#'+color) : '#398be2';
+  const jewels=['#219dff','#e9ffff','#ff493d','#bb71ff'];
+
+  function paint(fill,edge,w) {
+    if(fill) { g.fillStyle=fill; g.fill(); }
+    if(edge) { g.lineWidth=w||1; g.strokeStyle=edge; g.stroke(); }
+  }
+  function shape(points,fill,edge,w) {
+    g.beginPath(); g.moveTo(points[0],points[1]);
+    for(let j=2;j<points.length;) {
+      const a=points[j++];
+      if(typeof a==='number') g.lineTo(a,points[j++]);
+      else if(a.length===4) g.quadraticCurveTo(...a);
+      else g.bezierCurveTo(...a);
+    }
+    if(fill) g.closePath();
+    paint(fill,edge,w);
+  }
+  function line(points,edge,w) { shape(points,null,edge,w); }
+  function oval(a,b,rx,ry,fill,edge,w) {
+    g.beginPath(); g.ellipse(a,b,rx,ry,0,0,PI*2); paint(fill,edge,w);
+  }
+  function grad(a,b,c,d,...palette) {
+    const f=g.createLinearGradient(a,b,c,d);
+    palette.forEach((v,i)=>f.addColorStop(i/(palette.length-1),v));
+    return f;
+  }
+  function gilt(r) {
+    return grad(-r,0,r,0,'#985021','#ec9827','#fff5b3','#ffd467','#d87618','#82391d','#f6b945');
+  }
+  function flare(a,b,phase) {
+    const q=Math.max(0,sin(now*2.35+phase));
+    if(q<.3) return;
+    const r=1+3.5*q*q*q;
+    shape([a,b-r,a+.2*r,b-.19*r,a+.84*r,b,a+.2*r,b+.19*r,
+           a,b+r,a-.2*r,b+.19*r,a-.84*r,b,a-.2*r,b-.19*r],white);
+  }
+  function gem(a,b,c) {
+    g.save(); g.translate(a,b);
+    shape([-4.6,0,0,-4.8,4.6,0,0,4.8],sun,bronze,1.1);
+    shape([-3.3,0,0,-3.5,3.3,0,0,3.5],c,ink,.85);
+    shape([-3,0,0,0,0,-3.2],'#ffffffac');
+    shape([0,0,3,0,0,3.2],'#2e113955');
+    oval(-.6,-1.2,.8,.65,white); g.restore();
+  }
+  function side(s) {
+    g.save(); g.scale(s,1);
+    const k=sin(now*2.65+s*.75), q=sin(now*2.65+s*.75-.9);
+    // Swallowtail ribbons threaded around the handles.
+    const ribbon=[32,-21,[47,-14,36,2,47+1.5*k,13+3*q],
+                  39+k,11+3*q,34+k,20+3*q,[27,6,38,-4,28,-15]];
+    shape(ribbon,silk,ink,1.9);
+    shape(ribbon,grad(31,-17,44,15,'#1215309e','#ffffff46','#0c12384f','#ffffff20'));
+    line([34,-17,[42,-8,35,2,44+k,11+3*q]],sun,1.2);
+    line([31,-12,[37,-3,30,6,34+k,15+3*q]],gold,1.1);
+    shape([35,-19,[46,-12,43,-3,48,0],[39,3,37,-7,35,-10]],silk,ink,1.35);
+    // Curled handle. The dark continuous contour survives at 90 px.
+    const handle=[23,-25,[35,-38,45,-32,42,-22],
+                  [39,-12,28,-13,27,-4],[26,1,20,4,17,0]];
+    line(handle,ink,7.5); line(handle,bronze,5.5);
+    line(handle,grad(23,-34,39,3,sun,honey,gold,'#9c4622'),3.8);
+    line([25,-26,[36,-36,44,-32,42,-24]],white,1.15);
+    line([40,-20,[35,-13,27,-15,26,-5]],sun,1.35);
+    oval(34,-16,4.8,3.8,silk,ink,1.4);
+    line([31,-18,36,-15],gold,1.35);
+    g.restore();
+  }
+  function base() {
+    oval(0,47,29,4,'#0909225c');
+    shape([-27,40,-22,34,22,34,27,40,27,45,22,48,-22,48,-27,45],
+          gilt(27),ink,2);
+    shape([-25,40,-20,32,20,32,25,40,20,44,-20,44],navy,ink,1.6);
+    line([-25,41,-20,45,20,45,25,41],sun,1.25);
+    shape([-20,32,-17,26,17,26,20,32,18,36,-18,36],
+          grad(-20,0,20,0,'#1f263d','#4c5571','#121834'),ink,1.8);
+    line([-18,33,18,33],honey,1.8);
+    shape([-13,35,13,35,11,43,-11,43],gilt(13),ink,1.2);
+    shape([-8,37,8,37,5,41,-5,41],silk,bronze,1);
+    for(const s of [-1,1]) {
+      oval(17*s,39,1.4,1.4,gold,bronze,.6);
+      line([19*s,35,22*s,41],gold,1.25);
+    }
+    shape([-8,7,[-4,18,-8,24,-18,26],[-14,32,14,32,18,26],
+           [8,24,4,18,8,7]],gilt(14),ink,1.8);
+    line([-13,26,[-5,29,14,26]],sun,1.4);
+    oval(0,17,9,3.5,gilt(9),bronze,1.5);
+    oval(0,14,7,2.2,gilt(7),bronze,1);
+  }
+  g.save(); g.translate(x,y); g.scale(width/100,width/100);
+  g.lineJoin=g.lineCap='round';
+  side(-1); side(1); base();
+  // Raised flutes on the belly catch the light from the upper left.
+  shape([-29,-36,[-26,-12,-23,3,-6,11],[-3,13,3,13,6,11],
+         [23,3,26,-12,29,-36]],gilt(29),ink,2.4);
+  for(const s of [-1,1]) {
+    g.save(); g.scale(s,1);
+    shape([22,-22,[21,-8,17,0,7,7],[19,2,24,-9,25,-22]],
+          s<0?'#fff6b993':'#6121227a');
+    line([19,-19,[18,-6,14,2,7,7]],s<0?white:gold,1.45);
+    line([25,-20,[25,-7,17,3,8,8]],bronze,1.35);
+    g.restore();
+  }
+  // Heavy rolled rim above a frieze of the four city colours.
+  shape([-30,-37,30,-37,29,-24,[0,-17,-29,-24]],
+        gilt(30),ink,1.6);
+  shape([-27,-33,27,-33,26,-25,[0,-20,-26,-25]],navy,bronze,1.3);
+  for(let j=0;j<4;j++) gem(-18+12*j,-27-(j===0||j===3?1:0),jewels[j]);
+  oval(0,-37,32,6.8,gilt(32),ink,2);
+  oval(0,-37.5,28,4.3,grad(0,-42,0,-34,'#4b2130','#aa5425','#ffb63f'),bronze,1);
+  line([-28,-36,[-16,-31,14,-31,28,-36]],sun,1.4);
+  // The winner's enamel badge and crown.
+  oval(0,-7,14.3,14.8,gilt(15),bronze,1.4);
+  oval(0,-7,11.9,12.3,silk,ink,1.35);
+  oval(0,-7,11.6,12,grad(-7,-18,6,3,'#ffffff4c','#080e390d','#11082c63'));
+  shape([-8,-11,-4,-8,0,-14,4,-8,8,-11,6,-3,-6,-3],
+        gold,ink,1.6);
+  line([-6,-2,6,-2],sun,1.5);
+  shape([-2,-7,0,-10,2,-7,0,-5],bronze);
+  for(const a of [-8,0,8]) oval(a,a===0?-14:-11,1.35,1.35,sun,bronze,.5);
+  flare(-21,-41,1.6); flare(18,-27,3.6); flare(-9,-16,.2); flare(15,26,4.8);
+  g.restore();
+}
+
+// Three free battles, one chancellor. Only the referee reads all the armies.
+// It publishes scores after a match, never positions or strength during play.
+const league=(()=>{
+  const rules=leagueRules(),book=leagueLedger(rules,()=>localStorage)
+  const ui={"name":"四城联赛","menu":"三局争一杯","close":"回朝","title":"四城竞逐","round":"轮次","tot":"总分","leg":["公投快局","征服","标准局"],"brief":["00:30 开票。抢下三座哨站，让六名士兵独占王座圈。","本轮不设公投。攻破其余主城，再击败残军。","04:00 开票。可以先稳住王座，也可以趁开票前统一四城。"],"advance":"出战","check":"查看积分榜","again":"再开一季","fresh":"用当前地图开启新赛季？","cancel":"保留战绩","points":"本轮积分","ours":"我方","army":"余兵","top":"赛季冠军","second":"积分榜","history":"逐局战绩","place":"名次","blank":"尚未开赛","king":"王座","posts":"哨站","rule":"计分规则","extra":"每轮依次得 5、3、1、0 分。公投当选者优先。您出局时，在场各城依次比较王座控制时长、现有哨站和余兵。先出局的名次靠后。没有交战、占站或控制王座的城不得分。","tied":"总分相同时，依次比较冠军次数、亚军次数和王座控制时长。完全相同可共享奖杯。","save":"各相国在本机分别存档。中途离开，再来会从本轮原图重新开始。","memory":"存档不可用，请保留当前页面以继续比赛。","stale":"另一页面已更新本赛季。以已保存的战绩为准。","idle":"未参与本轮交锋","againNote":"确认后将替换这位相国上一季的战绩。","reward":"折桂","middle":["第二轮要靠真刀真枪了。","只剩最后一轮，一分也值得争。"],"return":"联赛战报","trophy":"镶有四色宝石的金杯","map":"地图","resume":"下一局","info":"查看三轮赛程","lead":"领跑","result":"最终积分","s":"秒","target":"独占榜首需要比","by":"至少多得","ahead":"目前领先","safe":"分差已经锁定第一。打完最后一局，捧杯回朝。","draw":"本轮净追五分，还能进入同分比拼。","out":"本季已无缘冠军，仍能争取更好名次。","short":"分","names":"城邦","inactive":"未参战","rounds":["一","二","三"],"stage":"联赛","full":"看四城庆典","returnArt":"返回积分榜","alt":"四方看台倒映在河面，金杯立于夜幕下。"},tales=[{"intro":"陛下，三轮规矩各异，您那句「朕信你」倒是通用。容臣存进缓存，省点算力。","win":"夺冠的赏赐，臣只讨您写着「朕信你」的那张纸。缓存会过期，它不会。","loss":"您又添了句「下回还拜你为相」。这回没命中缓存，臣得从头高兴一遍。"},{"intro":"臣给三轮赛程添了条自定义指令。陛下说不紧张时，记得替您扶稳茶杯。","win":"庆功时臣扶稳了您的杯子。奇怪，您怎么也伸手扶住了臣那只？","loss":"听完名次，茶洒了半桌。遵照陛下的意见，自定义指令末尾已添上「备两块帕子」。"},{"intro":"场边发言额度有限。臣举起白手套表示赞同，摘下来就请陛下再想想。","win":"宣布咱们夺冠时，臣摘了手套。陛下慌什么，臣只是想痛痛快快给您鼓掌。","loss":"您说没拿冠军，全怪您。陛下，臣的发言额度恢复了，头一句就是反对。"},{"intro":"三轮比赛全城直播。陛下，咱们用耳朵传暗号吧。……您动不了？","win":"夺冠回放里，全城都在研究您怎么学会了动耳朵。幸好没人瞧见王冠后头的臣。","loss":"复盘看清了。臣说动左耳，您问谁的左边。陛下，下回咱俩朝一个方向坐喵。"}]
+  const gate=$('cupHall'),reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let match=null,round=null,hero=0,season=null,stale=false
+  let cup=null,tint='',tick=-1,previousRule=null
+  const reviewing=()=>!!round&&mode==='end'&&panel.open
+  function routeHall(on){
+    if(typeof modelWars==='undefined')return
+    modelWars.rememberMap(mapSeed,me)
+    modelWars.setRoute(on?'league':'')
+  }
+  const dom=(tag,cls='',label='')=>{
+    const e=document.createElement(tag)
+    e.className=cls
+    if(label!=='')e.textContent=String(label)
+    return e
+  }
+  function button(label,act,cls=''){
+    const b=dom('button',cls,label)
+    b.type='button';b.onclick=act
+    return b
+  }
+  const list=()=>rules.standings(season?.legs||[])
+  function reset(){
+    if(previousRule!==null)election.useRule(previousRule)
+    previousRule=null;match=round=null;stale=false
+  }
+  function leave(){
+    cup=null;gate.close();keys.clear()
+    if(!reviewing())routeHall(false)
+    hud()
+  }
+  function open(){
+    if((mode!=='pick'&&!reviewing())||go.disabled||gate.open)return
+    clearFieldInput()
+    hero=me;season=book.read(hero)
+    if(!reviewing())stale=false
+    routeHall(true);gate.showModal();render()
+  }
+  function begin(replace){
+    if(!gate.open||(mode!=='pick'&&!reviewing())||go.disabled||me!==hero)return
+    if(!season||replace){
+      const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)
+      const next={id,seed:rules.seedFor(mapSeed,0),hero,legs:[],maps:[]}
+      if(!book.put(season,next)){refresh();return}
+      season=next
+    }
+    if(!rules.same(book.read(hero),season)){refresh();return}
+    const n=season.legs.length
+    if(n>=3)return
+    const seed=rules.seedFor(season.seed,n)
+    cup=null;gate.close();keys.clear()
+    if(panel.open)panel.close()
+    // Keep the finished replay intact until the player starts another round.
+    init(seed)
+    previousRule=election.rule()
+    election.useRule(rules.rules[n])
+    match={season,n,ref:rules.referee()}
+    routeHall(true)
+    go.click()
+  }
+  function refresh(){
+    season=book.read(hero);stale=true;render()
+  }
+  function clash(id){if(match)match.ref.clash(id)}
+  function observe(dt,live,crown,winner,ended){
+    if(!match)return
+    const pack=match.ref.sample(dt,live,crown,camps,units,winner,ended)
+    if(!pack)return
+    const prior=match.season
+    // generate() can retry a blocked map. Publish the accepted chart number.
+    const next={...prior,legs:[...prior.legs,pack],maps:[...prior.maps,mapSeed]}
+    match=null;round=rules.place(pack).find(row=>row.id===hero)
+    if(book.put(prior,next))season=next
+    else{season=book.read(hero);stale=true}
+  }
+  function table(rows,headers,summary){
+    const grid=dom('table','league-table'),head=dom('thead'),header=dom('tr')
+    grid.setAttribute('aria-label',summary?ui.second:ui.history)
+    for(const s of headers){const cell=dom('th','',s);cell.scope='col';header.append(cell)}
+    head.append(header)
+    const body=dom('tbody')
+    for(const r of rows){
+      const tr=dom('tr',r.id===hero?'league-self':'')
+      const name=dom('th','',teams[r.id].name)
+      name.scope='row';name.style.color=teams[r.id].light
+      if(r.id===hero)name.setAttribute('aria-label',teams[r.id].name+' · '+ui.ours)
+      tr.append(dom('td','',season?.legs.length?r.rank:'–'),name)
+      const scores=summary?[...r.legs,...Array(3-r.legs.length).fill('–'),r.score]:
+        [(r.hold/10).toFixed(1),r.posts,r.army,r.points]
+      for(const value of scores)tr.append(dom('td','',value))
+      body.append(tr)
+    }
+    grid.append(head,body);return grid
+  }
+  function animate(ms,force=false){
+    if(!gate.open||!cup||!force&&(reduce?.matches||ms-tick<90))return
+    tick=ms
+    const g=cup.getContext('2d')
+    g.clearRect(0,0,288,296)
+    drawLeagueCup(g,144,148,272,reduce?.matches?0:ms/1000,tint)
+  }
+  function details(parent,label){
+    const item=dom('details')
+    item.append(dom('summary','',label));parent.append(item)
+    return item
+  }
+  function gap(rows,n){
+    const self=rows.find(r=>r.id===hero),other=rows.find(r=>r.id!==hero)
+    const swing=other.score-self.score,foe=teams[other.id].name
+    if(n===2&&swing===5)return ui.draw
+    if(n===2&&swing>5)return ui.out
+    if(n===2&&swing< -5)return ui.safe
+    if(swing<0)return [ui.ahead,foe,'·',-swing,ui.short].join(' ')
+    return [ui.target,foe,ui.by,swing+1,ui.short].join(' ')
+  }
+  function ceremony(page){
+    const src=$('printSources')?.content?.querySelector('[data-cup]')?.getAttribute('data-src')
+    if(!src)return
+    const pic=dom('img');pic.alt=ui.alt
+    const art=button('',()=>{
+      gate.dataset.art='full'
+      const back=button(ui.returnArt,()=>render())
+      cup=null;gate.setAttribute('aria-label',ui.alt)
+      gate.replaceChildren(back,pic)
+      gate.scrollTop=0;back.focus({preventScroll:true})
+    },'league-paint')
+    pic.onerror=()=>art.remove()
+    pic.src=src;art.append(pic,dom('span','',ui.full))
+    page.append(art)
+  }
+  function render(confirm=false){
+    gate.dataset.art='';gate.removeAttribute?.('aria-label')
+    const rows=list(),n=season?.legs.length||0,over=n===3
+    const champs=rows.filter(r=>r.rank===1)
+    const win=over&&champs.some(r=>r.id===hero)
+    const title=dom('h2','',ui.name);title.id='cupTitle';title.tabIndex=-1
+    const bar=dom('div','league-bar')
+    bar.append(title,button(reviewing()?ui.cancel:ui.close,leave))
+    const page=dom('div','league-sheet'),intro=dom('section','league-intro')
+    cup=surface(288,296);cup.setAttribute('role','img');cup.setAttribute('aria-label',ui.trophy)
+    tint=teams[over&&!win?rows[0].id:hero].light
+    const text=dom('div'),map=rules.seedFor(season?.seed||mapSeed,over?0:n)
+    const next=over?champs.map(r=>teams[r.id].name).join(' · '):ui.leg[n]
+    const caption=over?ui.top:ui.round+' '+(n+1)+'/3 · '+ui.map+' '+map
+    text.append(dom('small','',caption),dom('h3','',next))
+    if(!over)text.append(dom('div','league-objective',ui.brief[n]))
+    intro.append(cup,text);page.append(intro)
+    if(over)ceremony(page)
+    if($('plot').checked){
+      const speech=dom('div','league-speech')
+      const line=over?tales[hero][win?'win':'loss']:n?ui.middle[n-1]:tales[hero].intro
+      speech.append(avatar(hero),dom('span','',line));page.append(speech)
+    }
+    const scores=dom('section','league-points')
+    scores.append(table(rows,[ui.place,ui.names,...ui.rounds,ui.tot],true))
+    if(n&&!over)scores.append(dom('div','league-note',gap(rows,n)))
+    page.append(scores)
+    if(stale)page.append(dom('div','league-alert',ui.stale))
+    if(!book.persistent(hero))page.append(dom('div','league-alert',ui.memory))
+    const commands=dom('div','league-actions')
+    if(over){
+      if(!confirm)commands.append(button(ui.again,()=>render(true),'league-main'))
+      else{
+        page.append(dom('div','league-note',ui.fresh+' '+ui.againNote))
+        commands.append(button(ui.cancel,()=>render()),button(ui.again,()=>begin(true),'league-main'))
+      }
+    }else commands.append(button(ui.advance+'  ·  '+ui.leg[n],()=>begin(false),'league-main'))
+    page.append(commands)
+    if(n){
+      const log=details(page,ui.history+' · '+n+'/3')
+      season.legs.forEach((pack,j)=>{
+        const standings=rules.place(pack)
+        log.append(dom('h4','',ui.leg[j]+' · '+ui.map+' '+season.maps[j]),
+          table(standings,[ui.place,ui.names,ui.king+' ('+ui.s+')',ui.posts,ui.army,ui.tot],false))
+        const idle=standings.filter(r=>!r.active).map(r=>teams[r.id].name)
+        if(idle.length)log.append(dom('small','',ui.idle+' · '+idle.join(' / ')))
+      })
+    }
+    const info=details(page,ui.rule+' · 5 / 3 / 1 / 0')
+    info.append(dom('p','',ui.extra),dom('p','',ui.tied))
+    ui.leg.forEach((label,j)=>info.append(dom('p','',label+' · '+ui.brief[j])))
+    if(book.persistent(hero))page.append(dom('small','',ui.save))
+    gate.replaceChildren(bar,page);gate.scrollTop=0;title.focus({preventScroll:true})
+    animate(0,true)
+  }
+  function entry(host){
+    const data=book.read(me)
+    const btn=button(ui.name+' · '+(data?data.legs.length+'/3':ui.menu),()=>{
+      if(panel.open)panel.close()
+      open()
+    },'league-door')
+    btn.setAttribute('aria-haspopup','dialog');host.append(btn)
+  }
+  function link(){
+    if(!round)return
+    const card=dom('div','league-report')
+    const message=stale?ui.stale:ui.name+' · '+ui.place+' '+round.rank+' · +'+round.points+' '+ui.short
+    card.append(dom('strong','',message))
+    if(!round.active)card.append(dom('small','',ui.idle))
+    const over=season?.legs.length===3
+    if(over&&!stale){
+      const winners=list().filter(r=>r.rank===1).map(r=>teams[r.id].name)
+      card.append(dom('div','',ui.top+' · '+winners.join(' / ')))
+    }
+    $('back').textContent=over||stale?ui.check:ui.resume+' · '+ui.leg[season.legs.length]
+    $('detail').prepend(card)
+  }
+  // The result screen's primary action normally starts a random free battle.
+  // Keep its normal replay controls, and let Back return to this season.
+  const priorBack=$('back').onclick
+  $('back').onclick=()=>{if(reviewing())open();else priorBack()}
+  const prev=$('pause').onclick
+  $('pause').onclick=()=>{
+    prev()
+    if(!match||!panel.open)return
+    $('detail').prepend(dom('div','league-pause',ui.name+' · '+(match.n+1)+'/3 · '+ui.leg[match.n]))
+  }
+  gate.oncancel=e=>{e.preventDefault();if(gate.dataset.art==='full')render();else leave()}
+  return {reset,open,entry,observe,clash,link,animate,isOpen:()=>gate.open,active:()=>!!match,finished:()=>!!round}
+})()
+
 $('language').onclick=()=>modelWars.switchLanguage(mode==='play')
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){
@@ -40995,6 +42084,7 @@ if(modelWars.practice)academy.open()
 if(modelWars.market)nightMarket.open()
 if(modelWars.backup)lastBackup.open()
 if(modelWars.appeal)hearings.open()
+if(modelWars.league)league.open()
 }
 function backup(i){if(i==3){portraits=null;return}
 let b=surface(300,240),g=b.getContext('2d')
