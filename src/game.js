@@ -213,6 +213,7 @@ break}
 v=best}
 return v}
 function pathTo(u,goal){
+if(u.breakAt)return formationPath(u,goal)
 if(u.dest&&dist(u,u.dest)<85)u.dest=null
 let p=u.dest||goal
 if(!(u.align>time)&&dist(p,u)<58&&clearLine(u,p))return p
@@ -631,7 +632,7 @@ function init(){sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();t
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;forecast=Math.random()<.5?1:2;changeAt=30;underFire=flankAt=-100
 
 generate();zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset()
+ferry.reset();watch.reset();campaign.reset();drillReset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -694,7 +695,7 @@ v.addColorStop(0,'#eaf5ff33');v.addColorStop(1,'#d0e8ff00');r(-240,-240,480,480,
 }
 c.restore()}
 function hold(u,flag){
-u.mail=null;u.rushUntil=0;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=flag;u.dig=0;u.tx=u.x;u.ty=u.y;u.target=u.dest=null;u.walk=false
 }
 function guardToggle(){
 if(mode!='play'||story.open||panel.open||skinPanel.open)return
@@ -749,12 +750,22 @@ rebuild();goal.broken=time;if(u.team===me){bond(3,met.has('pass0')?6:12,'打通�
 if(sees(goal,eyes(me)))say('石障已破，捷径开放')
 for(let v of units)if(v.target===goal){v.target=null;v.dest=null}
 }}
-function order(group,p){
+function order(group,p,plan){
 if(!group.length)return
 let target=passes.find(q=>q.hp&&Math.abs(q.x-p.x)<53&&Math.abs(q.y-p.y)<56)||teams.find(t=>t.hp&&(dist(t,p)<54||Math.abs(t.x-p.x)<62&&p.y<t.y&&p.y>t.y-95)&&t.i!=group[0].team)
 let goal=snap(target||p)
+let positions=plan&&!target&&(plan!=='mass'||holdOnArrival)?formationPositions(group,p,goal,plan):null
+if(plan){
+  orderMarkers=positions||[];orderDefensive=holdOnArrival;orderUntil=time+1.65
+}
 group.forEach((u,j)=>{
-u.mail=null;u.rushUntil=0;u.hold=false;u.dig=0
+u.mail=null;u.rushUntil=0;u.breakAt=0;u.fallIn=false;u.wing=false;u.hold=false;u.dig=0
+if(positions){
+  let v=positions[j]
+  u.tx=v.x;u.ty=v.y;u.target=null;u.dest=goal;u.breakAt=Math.max(85,dist(v,goal)+35)
+  u.fallIn=holdOnArrival;u.wing=plan==='pincer'
+  return
+}
 let angle=j*2.4,l=Math.sqrt(j)*(target?4:14),x=goal.x+Math.cos(angle)*l,y=goal.y+Math.sin(angle)*l
 if(target?.rock){x=target.x+(u.x<target.x?1:-1)*(66+l);y=target.y+Math.sin(angle)*17}
 let v=snap({x,y});u.tx=v.x;u.ty=v.y;u.target=target;u.dest=target?null:goal
@@ -819,7 +830,11 @@ if(u.hp<=0)return
 u.flash-=dt;u.cd-=dt
 if(u.rushUntil&&!watch.sprint(u))u.rushUntil=0
 if(u.hold){u.dig+=dt;if(u.team===me&&u.dig>=2)bond(1,10,'驻守成形','guard')}
-let ox=u.x,oy=u.y,near=null,best=u.post?74:42,k=hash(u.x,u.y)
+if(u.breakAt&&Math.hypot(u.x-u.tx,u.y-u.ty)<(u.fallIn?7:3.1)){
+  u.dest=null;u.breakAt=0;u.wing=false
+  if(u.fallIn)hold(u,true)
+}
+let ox=u.x,oy=u.y,near=null,best=u.post?74:u.wing?32.001:42,k=hash(u.x,u.y)
 nearby.length=0
 for(let dy=-64;dy<=64;dy+=64)for(let dx=-1;dx<=1;dx++){
 let bin=bins.get(k+dy+dx)
@@ -873,7 +888,7 @@ if(!cast(teams[me],targets.concat(p)))say('请瞄准视野内的敌军')
 return}
 
 if(dist(a,p)>10){selected=mine().filter(u=>(u.x-a.x)*(u.x-p.x)<=0&&(u.y-a.y)*(u.y-p.y)<=0);say(selected.length?'选中 '+selected.length+' 名 · 点击目的地':'已取消选择')}
-else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p);fx.push({...p,life:.55,ring:true});selected=[]}
+else{let g=selected.length?selected:mine().filter(u=>!u.hold);if(!g.length){say('部队驻守中，框选或全选后下令');return}if(e.shiftKey)g=g.slice(0,Math.ceil(g.length/2));order(g,p,drillKind);fx.push({...p,life:.55,ring:true});selected=[]}
 hud()}
 
 function hit(p){fx.push({x:p.x,y:p.y,life:.24})}
@@ -970,10 +985,10 @@ return face}
 function profile(i){let f=avatar(i);f.className='headshot';return f}
 function tacticsHud(){radioTick()
 ferry.hud()
-let group=selected.length?selected:mine(),count=mine().filter(u=>u.hold).length
+let group=selected.length?selected:mine()
 $('hold').disabled=!group.length
 $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · 解除驻守':'H · 就地驻守'
-$('formation').textContent=(selected.length?'已选 '+selected.length+' 人':'机动 '+(mine().length-count))+'　驻守 '+count
+drillHud()
 $('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
 $('forecast').textContent=Math.max(1,Math.ceil(changeAt-time))+' 秒后 '+climates[forecast].label
 $('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
@@ -1060,6 +1075,7 @@ c.restore()
 if(u.lock>time){circle(x,y,14,'#ffb36e',true);r(x-10,y+13,20*(u.lock-time)/4,2,'#ffc575')}if(u.hold)shieldIcon(u,x,y)
 if(u.cross>time){stroke([x-22,y-5,x-17,y,x-22,y+5],'#ff643c',3);stroke([x+22,y-5,x+17,y,x+22,y+5],'#ff643c',3)}
 if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?2:4)),2,'#ff8f75')}}
+drawSquads()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
 else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden)radar(seen)
@@ -1070,10 +1086,11 @@ $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textCon
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}
 panel.oncancel=e=>{if(mode=='end')e.preventDefault()}
-window.onkeydown=e=>{if(campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
-document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
+window.onkeydown=e=>{if(drillPanel.open||campaign.isOpen()||skinPanel.open||story.open||viewer.open||collection.open||feed.open)return;if(drillShortcut(e))return;if(!panel.open)keys.add(e.code);if(e.code=='Escape'&&aim&&!panel.open)cancel();if(e.code==='KeyR'&&!e.repeat&&!panel.open)watch.playerRecall();if(e.code=='KeyH'&&!e.repeat&&!panel.open)guardToggle();if(e.code=='KeyQ'&&!e.repeat&&!panel.open)$('cast').click();if(e.code=='Space'){e.preventDefault();if(!e.repeat){if(panel.open)$('back').click();else if(mode=='pick')go.click();else $('pause').click()}}}
+document.onvisibilitychange=()=>{if(document.hidden&&mode=='play'&&!drillPanel.open&&!campaign.isOpen()&&!feed.open&&!collection.open&&!viewer.open&&!panel.open&&!skinPanel.open&&!story.open)$('pause').click()}
 let prev=0,last=0
 function frame(ms){let dt=Math.min(.08,(ms-prev)/1000);prev=ms
+if(drillPanel.open){animateDrill(ms);requestAnimationFrame(frame);return}
 if(campaign.isOpen()){campaign.animate(ms);requestAnimationFrame(frame);return}
 if(!story.open&&!panel.open&&!skinPanel.open&&!viewer.open&&!collection.open&&!feed.open){
 let v=dt*550/cam.k;cam.x+=v*(keys.has('KeyD')-keys.has('KeyA'));cam.y+=v*(keys.has('KeyS')-keys.has('KeyW'));clampCam()}
@@ -1084,6 +1101,7 @@ let focusField=p=>{cam.k=1.25;cam.x=p.x-500/cam.k;cam.y=p.y-240/cam.k;clampCam()
 /* WATCH */
 let consumeSplit=()=>false
 /* CAMPAIGN */
+/* DRILL */
 /* MOBILE */
 go.disabled=true;$('reroll').disabled=true;$('msg').textContent='正在绘制四境…'
 function start(){

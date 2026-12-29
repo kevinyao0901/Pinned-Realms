@@ -11,6 +11,11 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   let splitNext=false
   const fingers=new Map()
   let startTouch=null,pair=null,longPress=null
+  $('bar').insertBefore($('squadBar'),go)
+  drillTouchReset=()=>{
+    clearTouches();pan=false;splitNext=false
+    map.style.cursor='crosshair'
+  }
   function blockInput(){return !!document.querySelector('dialog[open]')}
   function clearTouches(){
     clearTimeout(longPress);fingers.clear();startTouch=pair=drag=panning=null
@@ -38,6 +43,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     setPhase()
     $('grid').textContent=grid?'收网格':'网格'
     if(mode==='play'){
+      if(!$('squadBar').hidden)go.textContent=drillUI.all
       $('hold').textContent=$('hold').textContent.replace(/^H · /,'')
       $('hint').textContent=pan?'任意方向拖框，靠边自动滚屏 · 抬手选中，轻点下令':selected.length?'已选 '+selected.length+' 人 · 轻点地图下令或就地驻守':tips
       if($('home').textContent==='主城受袭')$('home').textContent='受袭!'

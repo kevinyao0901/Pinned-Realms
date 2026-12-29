@@ -1,0 +1,128 @@
+{
+  "en": {
+    "label": "Squads",
+    "title": "Field orders",
+    "back": "Resume",
+    "idle": "free",
+    "guard": "holding",
+    "count": "selected",
+    "hold": "Hold on arrival",
+    "active": "✓ Hold on arrival",
+    "holdHint": "For ground orders only. Each soldier digs in after reaching their spot.",
+    "assign": "Assign",
+    "replace": "Replace",
+    "remove": "Clear",
+    "select": "Select",
+    "empty": "Empty",
+    "squad": "Squad {n}",
+    "names": [
+      "Mass",
+      "Line",
+      "Wedge",
+      "Pincer"
+    ],
+    "notes": [
+      "Rally around the marker. A good fit for the tight circle at a ferry landing.",
+      "Face the march in shallow ranks. Hold the far end of a bridge to block the road.",
+      "Lead with a point and keep the reserves close. Aim just beyond the gap you want to cross.",
+      "Close from both sides. Flank the same soldier at 120° or more for +50% damage."
+    ],
+    "help": "Box a group, choose a formation and assign a number. Tap a saved squad to select it, tap again to find it. A soldier can serve in one squad.",
+    "keys": "F opens orders. Shift + 1–3 assigns. Press 1–3 to select, twice to locate.",
+    "guide": "The current formation applies to ground orders. Squads remember the formation they were assigned. Hold on arrival takes effect for each soldier at their post. Attacks, recalls and escort duties override it.",
+    "choose": "Select soldiers first.",
+    "cleared": "Squad cleared",
+    "saved": "Squad saved",
+    "holders": "Hold",
+    "quotes": [
+      [
+        "A thousand orders used to cost a fortune. This one fits on a flag.",
+        "A short line saves boots and bandages. I checked both ledgers.",
+        "The first three get hot soup. I budgeted for the rest, too.",
+        "Two wings for the price of one. You can check my arithmetic."
+      ],
+      [
+        "I've numbered the regiments. No, I haven't reset them.",
+        "A fine line, Sire. I'll leave a gap for the postman.",
+        "I drew the arrow. You choose where it points.",
+        "Left and right have the same orders. I checked the context twice."
+      ],
+      [
+        "The roster is in order. I took the liberty of declining the duplicates.",
+        "The line holds here. Petitions to cross may be filed in triplicate.",
+        "I'll sign this order once the first rank has read it.",
+        "Two witnesses, one target. The angle is admissible."
+      ],
+      [
+        "They fit in one box. May I keep the box?",
+        "One long windowsill and a very good view.",
+        "Pointy end forward. My ears came up with the plan.",
+        "I saw both flanks at once. Someone still has to watch the fish."
+      ]
+    ],
+    "all": "Select all"
+  },
+  "zh": {
+    "label": "编队",
+    "title": "点兵布阵",
+    "back": "继续指挥",
+    "idle": "机动",
+    "guard": "驻守",
+    "count": "已选",
+    "hold": "抵达后驻守",
+    "active": "✓ 抵达后驻守",
+    "holdHint": "只影响向地面下达的命令。各自到位后开始构筑防御。",
+    "assign": "编入",
+    "replace": "改编",
+    "remove": "解编",
+    "select": "选中",
+    "empty": "空",
+    "squad": "第 {n} 队",
+    "names": [
+      "集结",
+      "横阵",
+      "锋矢",
+      "两翼"
+    ],
+    "notes": [
+      "围绕落点集结。渡船靠岸时，让更多人站进金圈。",
+      "横向列阵，正面朝向行进方向。抵达后驻守，适合封住桥口。",
+      "尖兵在前，后队沿两侧展开。要穿过狭口，就把落点放在狭口后方。",
+      "从两侧合拢。两兵近身夹击同一敌兵，夹角达 120° 时伤害增加 50%。"
+    ],
+    "help": "框选后选阵型、编入队伍。点队号选中，再点一次定位。每名士兵只归一队。",
+    "keys": "F 打开布阵。Shift 加 1 至 3 编队，按数字选队，连按两次定位。",
+    "guide": "地面命令使用当前阵型，各队记住编入时的阵型。「抵达后驻守」开启时，每名士兵各自就位后开始防御。攻城、破障、回援和护送优先。",
+    "choose": "先框选一批士兵。",
+    "cleared": "已解编",
+    "saved": "编队已记下",
+    "holders": "守",
+    "quotes": [
+      [
+        "以前千军万马要传多少道令。陛下，一面旗就够了。",
+        "少走几步，省鞋也省药。两笔账臣都算过了。",
+        "尖兵先喝热汤。后队那碗也在预算里。",
+        "一份军费，两路包抄。陛下要看算式吗？"
+      ],
+      [
+        "陛下，臣给兵册编了号。没重置，放心。",
+        "好一道横阵。臣给送信的留个缺口。",
+        "箭头臣画好了，指向哪里，您定。",
+        "左右两翼收到的军令一致。臣核了两遍上下文。"
+      ],
+      [
+        "名册已齐。重复上报的那几位，臣替您驳回了。",
+        "横阵到此为止。借道的申请请一式三份。",
+        "请前排将士先过目，臣再落印。",
+        "证人两名，目标一个。这个夹角，臣准了。"
+      ],
+      [
+        "一只框就装下了！陛下，这个空框能留给我吗？",
+        "好长一排窗台，能看好远。",
+        "尖尖的朝前。这一计是耳朵想的。",
+        "两翼我都看着呢。谁帮我看一下鱼？"
+      ]
+    ],
+    "all": "全选军团"
+  }
+}
