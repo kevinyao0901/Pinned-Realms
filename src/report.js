@@ -14,14 +14,14 @@ const chronicle=(()=>{
   function begin(){
     record.reset();live=valid()
     if(!live)return
-    capture(true);record.note(0,'start')
+    capture(true);record.note(0,'start');honors.begin()
   }
   function capture(force=false){
     if(!live)return
     record.capture(time,teams,units,camps,passes,climate,owner,force)
   }
   function event(id,i=me,more='',gap=0){
-    if(live)record.note(time,id,i,more,gap)
+    if(live){record.note(time,id,i,more,gap);honors.observe(id,i)}
   }
   function finish(){
     if(!live)return

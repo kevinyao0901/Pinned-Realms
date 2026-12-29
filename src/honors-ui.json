@@ -1,0 +1,62 @@
+{
+  "en": {
+    "entry": "Banners",
+    "chapter": "Eight royal standards",
+    "kicker": "Free battle",
+    "wear": "Raise",
+    "ongoing": "In progress",
+    "secret": "Commission",
+    "desc": "Accept one commission for your chancellor per battle. Earn a permanent banner even if you lose. It changes the look of your capital.",
+    "hint": "Switch chancellors at court to see the other commissions.",
+    "fast": "A new banner",
+    "done": "Completed",
+    "missed": "Unfinished",
+    "volatile": "Storage unavailable. This collection lasts until the tab closes.",
+    "actions": [
+      "Claim two different posts.",
+      "Receive one ferry shipment.",
+      "Successfully cast Reset.",
+      "Issue a Recall order to at least one soldier during a home alert.",
+      "Control the throne for 12 seconds in total.",
+      "Land a flanking hit.",
+      "Break a rock barrier.",
+      "Complete a two-point scout."
+    ],
+    "pause": "Commission",
+    "close": "Done",
+    "picked": "Accepted",
+    "choose": "Take this task",
+    "release": "Take down",
+    "none": "Not yet earned"
+  },
+  "zh": {
+    "entry": "军旗",
+    "chapter": "八面御赐军旗",
+    "kicker": "自由战",
+    "wear": "升旗",
+    "ongoing": "进行中",
+    "secret": "相国委托",
+    "desc": "每场自由战为相国选一件委托。完成便能永久收藏一面军旗，落败也保留。军旗只改变主城外观。",
+    "hint": "在拜相台换一位相国，可以看到她的两件委托。",
+    "fast": "新军旗",
+    "done": "已办妥",
+    "missed": "尚未办妥",
+    "volatile": "无法保存到浏览器，本页关闭前仍可使用。",
+    "actions": [
+      "本局夺取两座不同的哨站。",
+      "亲自接应一次渡船补给。",
+      "成功发动一次 Reset。",
+      "主城遇袭时向至少一名士兵发出回防令。",
+      "独占王座累计 12 秒。",
+      "成功打出一次夹击。",
+      "打通一处河道石障。",
+      "完成一次双点侦察。"
+    ],
+    "pause": "相国委托",
+    "close": "确定",
+    "picked": "已领旨",
+    "choose": "接下委托",
+    "release": "降旗",
+    "none": "待解锁"
+  }
+}

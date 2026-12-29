@@ -1,0 +1,62 @@
+body[data-court] main #openHonors{
+  position:absolute;z-index:1;left:7px;top:7px;gap:4px;min-height:35px;
+  padding:5px 8px;color:#ffedc3;border:1px solid #dbc186;background:#132232ed;
+  border-radius:6px;box-shadow:0 2px 7px #09101b66;font:650 12px/1.25 system-ui
+}
+#openHonors::before{content:'⚑';color:#ffcf68;font-size:15px}
+#openHonors[hidden]{display:none!important}
+#panel:has(.honor-hall){
+  width:min(96vw,610px);max-height:95dvh;overflow:auto;padding:17px;
+  background:radial-gradient(ellipse at 0 0,#27495b,transparent 60%),#0d1c30;border:1px solid #b6a066
+}
+#panel:has(.honor-hall) #title{font:700 22px/1.3 Georgia,"Songti SC",serif;color:#ffe6ac}
+#panel:has(.honor-hall) #reset{display:none!important}
+#panel:has(.honor-hall) #actions{display:block;margin:0}
+#panel:has(.honor-hall) #back{width:100%;padding:7px;min-height:41px;margin-top:8px;box-shadow:none}
+#panel .honor-hall,#panel .honor-after{font:500 14px/1.4 system-ui;color:#d4e0ee}
+#panel .honor-kicker{margin:4px 0 9px;font-weight:700;color:#aed0df}
+#panel .honor-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#panel .honor-card{
+  padding:10px;display:grid;justify-items:center;gap:6px;grid-template-rows:auto auto 1fr auto auto;
+  background:#101f32;border:1px solid #516c80;border-radius:8px;text-align:center
+}
+#panel .honor-card.in-service{background:linear-gradient(145deg,#3c3d39,#172736);border-color:#eac682}
+#panel .honor-card canvas{width:min(44%,105px);height:auto;image-rendering:auto;aspect-ratio:220/332}
+#panel .honor-card b{font:700 17px/1.25 Georgia,"Songti SC",serif;color:#ffde94}
+#panel .honor-card span{font-size:13px;display:block}
+#panel .honor-card button,#panel .honor-pause{
+  margin:0;width:100%;min-height:40px;padding:5px;box-shadow:none;border-radius:6px;
+  background:#203953;color:#e5f2ff;border:1px solid #54718c;font:650 14px/1.2 system-ui
+}
+#panel .honor-pause{margin-top:7px}
+#panel .honor-card button[aria-pressed=true]{background:#614929;color:#ffedc1;border-color:#efca7f}
+#panel .honor-wear:disabled{color:#9eb4c6;background:#112230;border-color:#3a5265}
+#panel .honor-speech,#panel .honor-proof{display:flex;align-items:center;gap:9px;margin:9px 0}
+#panel .honor-speech canvas,#panel .honor-proof canvas{width:52px;height:auto;flex:none;image-rendering:auto}
+#panel .honor-speech canvas{border-radius:10px}
+#panel .honor-hint{margin-top:9px}
+#panel .honor-foot{color:#aec6d8;font-size:13px}
+#panel .honor-after{padding:9px 11px;background:#101f32;border-left:3px solid #d1a75e;margin-top:9px}
+#panel .honor-after summary{font-weight:650;color:#ffdf9d;cursor:pointer}
+@media(max-width:580px){
+  body[data-court] main #openHonors{top:3px;left:3px;min-height:29px;font-size:11px;padding:3px 6px}
+  #panel:has(.honor-hall){padding:10px}
+  #panel .honor-card{padding:7px;gap:4px}
+  #panel .honor-card b{font-size:14px}
+  #panel .honor-card button{font-size:12px}
+  #panel .honor-card span{font-size:12px}
+  #panel .honor-hall{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:490px){
+  body[data-court] main #openHonors{left:2px;top:2px;padding:3px;min-height:25px;font-size:10.5px}
+  #panel:has(.honor-hall){width:min(96vw,850px);padding:10px}
+  #panel .honor-hall{display:grid;grid-template-columns:3fr 2fr;gap:5px 11px;font-size:12px}
+  #panel .honor-cards{grid-column:1;grid-row:1/4}
+  #panel .honor-card{padding:5px;gap:4px}
+  #panel .honor-card canvas{width:min(27%,49px)}
+  #panel .honor-card b{font-size:14px}
+  #panel .honor-card button{min-height:31px;font-size:12px}
+  #panel .honor-card span,#panel .honor-foot{font-size:11.5px}
+  #panel .honor-speech canvas{width:35px}
+  #panel .honor-kicker,#panel .honor-hint{margin-block:0}
+}

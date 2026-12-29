@@ -1,0 +1,102 @@
+{
+  "en": [
+    {
+      "name": "Two Posts, One Pass",
+      "offer": "Take two different outposts and I’ll negotiate a travel pass for our lunch courier.",
+      "ok": "Half-price passage! He spent the savings on two marinated eggs. One for each of us.",
+      "miss": "We’re short a stamp. I’ll pack my own lunch. That’s one less box for him to carry."
+    },
+    {
+      "name": "Porridge Afloat",
+      "offer": "When we meet our first ferry, send this pot of porridge to the night shift across the river.",
+      "ok": "The porridge arrived. They sent back one word. “Refill.” Apparently the pot counts as a cup.",
+      "miss": "We missed the boat. Stir for me, Your Majesty. This pot can’t take much more deep thinking."
+    },
+    {
+      "name": "Present and Counted",
+      "offer": "Someone’s missing from the roll, Your Majesty. Use Reset once and I’ll call the names again.",
+      "ok": "It was the roll clerk himself. Memory updated. He’ll be the first to answer from now on.",
+      "miss": "I couldn’t redo the roll. I’ve left a line blank. Keep your pen handy, Your Majesty."
+    },
+    {
+      "name": "The Wandering Band",
+      "offer": "The band marched right out of town. Use Recall when the alarm sounds to bring them back.",
+      "ok": "They’re back! I asked them to play a little more softly. Now they’re all on tiptoe.",
+      "miss": "No luck with the recall. Hear that flat trumpet note? At least we know which way they went."
+    },
+    {
+      "name": "Twelve Seconds to Speak",
+      "offer": "Hold the throne alone for 12 seconds in total. Let the townsfolk speak. I won’t interrupt.",
+      "ok": "They want the bench moved into the shade. Let me take this end, Your Majesty.",
+      "miss": "We ran short of time. I’ve moved my petitions down the list. The townsfolk go first tomorrow."
+    },
+    {
+      "name": "The Proofreaders’ Pincer",
+      "offer": "Land a flanking attack. You start at page one, I’ll start at the back. We’ll catch that typo.",
+      "ok": "Caught it! “Pincer” came out as “Picnic.” The printer admits he missed lunch.",
+      "miss": "Our lines never met. I did find your little sketch of me yawning in the margin."
+    },
+    {
+      "name": "Underwater Memories",
+      "offer": "Break a river barrier and I’ll dive for that old camera. Mind my tail, Your Majesty!",
+      "ok": "Got it! Last photo’s a fish staring into the lens. Image search says “Rightful owner.”",
+      "miss": "The rocks are still there. Look, Your Majesty. The fish are lining up for portraits."
+    },
+    {
+      "name": "Two Windows, One Cat",
+      "offer": "Use my scouting skill once. Two spots, two cat families, one big group photo!",
+      "ok": "The stitcher removed a duplicate. Both families own the same ginger cat! No wonder he eats twice.",
+      "miss": "No split screen today. Scoot closer, Your Majesty. Let’s test the lighting with just us two."
+    }
+  ],
+  "zh": [
+    {
+      "name": "一担双驿",
+      "offer": "陛下，拿下两座不同的哨站，臣就能替送饭的驿卒谈张通票。",
+      "ok": "两站通票半价！驿卒拿省下的过路钱，给您和臣各添了枚卤蛋。",
+      "miss": "通票的印没凑齐。臣先自己带饭，省他多挑一盒。"
+    },
+    {
+      "name": "粥香过河",
+      "offer": "头回接到驿船，劳陛下把这锅粥捎给对岸值夜的伙计。",
+      "ok": "粥送到了，对岸回了两个字，「续杯」。他们管锅叫杯。",
+      "miss": "没接上船。陛下替臣搅两圈，锅底可经不起深度思考了。"
+    },
+    {
+      "name": "册上有名",
+      "offer": "陛下，归队名册漏了一位。请发动一次 Reset，臣重新点名。",
+      "ok": "漏的是点名官本人。已更新记忆，往后让他头一个喊到。",
+      "miss": "名册没能重编。臣留了行空白，您那支笔也先别收。"
+    },
+    {
+      "name": "锣鼓归队",
+      "offer": "军乐队吹着吹着出城了。陛下，警报响时用一次回防，把人叫回来。",
+      "ok": "都回来啦。臣让他们轻点儿吹，结果全队踮起了脚尖。",
+      "miss": "没能召回。陛下，您听见远处那声跑调的号了吗？至少方向有了。"
+    },
+    {
+      "name": "十二秒民声",
+      "offer": "攒够十二秒，就够街坊说完诉求了。臣保证不插嘴。",
+      "ok": "街坊想把长凳挪进树荫里。陛下，您别全扛了，臣抬这头。",
+      "miss": "时辰没凑够。臣把自己的奏疏往后挪了挪，明早让街坊先说。"
+    },
+    {
+      "name": "两路校勘",
+      "offer": "陛下，试一次夹击吧。您从卷首，臣从卷尾，捉住兵书里的错字。",
+      "ok": "两路会合，查获「两面夹鸡」一处。印书匠承认自己没吃午饭。",
+      "miss": "两路没碰上。臣这边倒先查出，您在书角画了只打哈欠的臣。"
+    },
+    {
+      "name": "河底旧影",
+      "offer": "陛下，破开一处河道石障，臣下去捞那台老相机。尾巴交给您啦！",
+      "ok": "捞着了！最后一张是条鱼瞪着镜头。识图结果居然是「失主」。",
+      "miss": "石障还在。陛下您瞧，鱼都在镜头前排起队了。"
+    },
+    {
+      "name": "双窗合照",
+      "offer": "陛下，开一次双点侦察吧。臣要把两家猫的全家福拼在一起喵。",
+      "ok": "拼图时自动去重了。原来两家养的是同一只橘猫！难怪它吃双份。",
+      "miss": "双窗没开成。陛下往臣这边挪挪，咱俩先拍一张试试光。"
+    }
+  ]
+}

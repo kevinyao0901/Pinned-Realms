@@ -1,6 +1,6 @@
 {
   "en":{
-    "ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne",
+    "honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne",
     "name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield",
     "own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts",
     "top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.",
@@ -11,7 +11,7 @@
     "menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"
   },
   "zh":{
-    "ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座",
+    "honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座",
     "name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照",
     "own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站",
     "top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。",
