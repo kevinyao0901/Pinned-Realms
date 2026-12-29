@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 2.9 · War chronicle
+
+**Pause → Troops over time** shows your own strength, outposts and capital during a free battle. **Replay the battle** in the ending panel unlocks the four-army map. Jump to a bridge truce, ferry arrival, lost capital or successful flank. Play, step through events, or drag the timeline at 1–16× speed. The chronicle uses snapshots, keeps the latest 144 events and reduces the sample rate on very long battles. Starting another battle clears it. No replay data is uploaded.
+
+**战局回放**　自由战中从暂停页查看己方战况。结算后点「回看本局」，可以拖动时间轴、跳到夹击或主城陷落等关键事件，并以 1 至 16 倍速查看四军位置、兵力、哨站和城防。回放是当前战局的采样快照，长局会自动降采样，新开一局后清空。
+
 ### 2.8.1 · March orders
 
 Select a squad and open **Squads → Route** or press **M**. The clock stops while you place up to three waypoints and a gold destination flag. Drag to pan, pinch or scroll to zoom. Undo a flag, split the force or cancel without sending troops. The estimate follows the standard bearer across bridges and fords, using road bonuses and the next weather forecast. Traffic, combat, hidden palisades and breaking rocks can delay arrival. An intermediate flag counts at a clear distance of 22. Half stays selected when opening Squads. Re-select a moving unit to show its planned route.
