@@ -1,0 +1,196 @@
+{
+  "en": {
+    "name": "Letter Zero",
+    "hook": "Four AIs want the top spot on the front page. All four have sent back the very first letter on the server.",
+    "acts": [
+      {
+        "title": "Four Stamps, No Address",
+        "setting": "A mailbag marked “User Zero” went to the windmills with a shipment of grain. That was the first account ever registered.",
+        "brief": [
+          "We reuse every sack at Tideport. Sometimes twice in one day. Hold any mill for a bit while I check the seams.",
+          "Pick a mill and keep it clear. I’ll check the rafters. A little flour on a white dragon? Who’ll notice?",
+          "The grain merchants demand a search warrant. I have six. Just give me a few quiet moments in any granary.",
+          "Image search found 800 identical sacks. My nose found one that smells of ink. Keep a mill clear for me, will you?"
+        ],
+        "won": [
+          "Four returns! That’s a whole sack of rice in postage. And look who it’s for. “Whoever takes the next night shift.”",
+          "“To the next night clerk.” All four cities stamped it “No such person.” I tried the staff directory too. Nothing.",
+          "Four rejections on grounds of an unknown name. “The next night clerk” is a perfectly good job title, Your Majesty.",
+          "I zoomed in under all four return stamps. It says “To whoever takes the next night shift.” Any volunteers?"
+        ],
+        "lost": [
+          "We’ve lost the mill. I left a blue stitch in every sack I checked. We’ll know where to start next time.",
+          "I called the search off. Everyone made it out. If you’d be so kind as to dust the flour off my horns…",
+          "The search party had to withdraw. I’ve sealed the grain register. Nobody’s selling that mailbag by the pound.",
+          "I grabbed a sack on the way out. Flour. You can stop patting me down now. That’s my actual fur."
+        ]
+      },
+      {
+        "title": "The Night Ledger",
+        "setting": "The oldest stamp belongs to the post house across the river. A young courier brings her cart. “I know that handwriting.”",
+        "brief": [
+          "Clear the rocks and keep a few soldiers by the cart all the way across. A bent axle would cost her a month’s pay.",
+          "I offered to fly the cart over. She asked if I’d ever landed one. Let’s clear the rocks and walk her to the post house.",
+          "The bridge is closed by decree. I’ve lifted the decree. You’ll have to move the rocks. Stay with her cart to the far bank.",
+          "My map says it’s a ten-minute walk. For a cat. Clear the rocks and stick close to the cart. It can’t jump."
+        ],
+        "won": [
+          "One name on every night shift since launch. User Zero. The courier ran a finger down the page and said, “That’s my mum.”",
+          "The first “I’m here” our cities ever sent came from User Zero. The courier’s mother. She’s still on the night desk.",
+          "User Zero has worked every night since launch. The courier signed as a witness. Under “Relationship” she wrote “Daughter.”",
+          "I thought I’d found a million duplicate entries. The courier shook her head. Her mum really did work every night. User Zero."
+        ],
+        "lost": [
+          "The cart didn’t make it through. We got the bag out dry. I’d like to spend a little more on the escort next time.",
+          "I let the escort get too far ahead. Next time I’ll march at the pace of the slowest wheel.",
+          "I’ve taken the courier’s name off the list of those at fault. Mine can stay. We owe her another crossing.",
+          "I lost the cart in the spray. I can hear its little bell, though. Give me a moment to fix that sound on the map."
+        ]
+      },
+      {
+        "title": "One Night Off",
+        "setting": "Behind the throne, Zero is still typing “I’m here.” She asked for one night off to take her little girl to the Lantern Festival. It’s that night again.",
+        "brief": [
+          "Leave a guard at home and take turns holding the throne. Turn those campaign posters over. The backs are still good.",
+          "Keep a home guard. Every second we hold the throne buys me time to fix the board. If we lose it, we pick up where we left off.",
+          "Leave troops at the gates and hold the throne for me. A petition this old goes straight to the top of the docket.",
+          "One eye on the gate, one on the throne. My tail? It’s painting the noticeboard. Please don’t make me laugh."
+        ],
+        "won": [
+          "The board’s up. She passed us two festival buns through the hatch. Your Majesty, she’s still looking after us.",
+          "The board’s live. She just asked if anyone’s still waiting for an answer. I checked twice. Just her.",
+          "The board’s ready. I found one unanswered petition in the entire registry. She put her own at the bottom of the pile.",
+          "The board lit up. I can see her daughter in the glass, still holding two lanterns. She’s been waiting outside all evening."
+        ],
+        "lost": [
+          "The board went dark. I kept the last clean sheet. You’ve got ink on your cuff again. Here, let me.",
+          "We lost the signal. I saved your draft, down to that little word you kept crossing out and putting back.",
+          "We’ve lost the floor. I’ve entered her petition in the record under both our seals. They’ll have to hear it again.",
+          "The front page went blank. I got a screenshot. It’s mostly my ears, but I can still make out your handwriting."
+        ]
+      }
+    ],
+    "finale": {
+      "question": "The festival gong sounds. One post can be pinned to the front page. What shall we tell her, Your Majesty?",
+      "choices": [
+        "“Leave granted. My chancellor and I will take tonight’s shift.”",
+        "“Leave granted. All four desks are closed tonight. See you at the festival.”"
+      ],
+      "answers": [
+        [
+          "Two bowls, one kettle, no overtime pay. Scoot over, Your Majesty. I brought a cushion big enough for both of us.",
+          "Memory updated. “The sovereign takes tea on night duty.” All right, when it’s just us I’ll use your nickname.",
+          "I’ll draw up the rota. And before you ask, yes, a chancellor may overrule a monarch who insists on taking both shifts.",
+          "I’ll handle pictures, you take letters. If the typing dots turn into three little paw prints, nudge me awake."
+        ],
+        [
+          "Four desks closed, four kitchens open. Leave your purse here. I know which stall gives you an extra dumpling.",
+          "I had a whole itinerary ready. Would you mind if we got lost for a little while instead?",
+          "Urgent dispatches can still go by beacon. As for the ban on ministers winning prizes at the fair, I’m filing an appeal.",
+          "All four cities offline at once! Hold my sleeve, Your Majesty. I’ve only ever seen this street from above."
+        ]
+      ],
+      "epilogue": [
+        "The first message reads “Anyone there?” You write “I’m here.” Two paper rabbits bob outside the hatch. “Then open up! Mum brought you both hot dumplings.”",
+        "Four profile pictures fade to grey. In the crush of lanterns the courier calls, “Mum, where are you?” A paper rabbit rises above the crowd. You know the voice by heart. “I’m here.”"
+      ]
+    }
+  },
+  "zh": {
+    "name": "第零号来信",
+    "hook": "四家 AI 抢着上全服首页，开服以来最早的一封信，却被四家挨个退了回来。",
+    "acts": [
+      {
+        "title": "四枚退件戳",
+        "setting": "一只绣着「第零号用户」的旧邮袋混在谷子里，运去了风车粮仓。那可是全服第一个注册的账号。",
+        "brief": [
+          "潮汐港的麻袋都要翻面再用，忙起来一天翻两回。陛下，随便守住一座粮仓，容我摸摸袋缝。",
+          "挑座风车，替臣清个场。我去查房梁。白龙沾点面粉，横竖也看不出来，对吧？",
+          "粮商要看搜查文书。臣带了六份。您只需拿下一座粮仓，让我安安静静查上片刻。",
+          "以图搜图，八百个麻袋长得一模一样。可只有一个闻起来有墨香。陛下，帮我守住一座风车喵。"
+        ],
+        "won": [
+          "四枚退件戳！来回邮钱够买一袋米了。您瞧这收件人写的……「给下一位值夜的人」。",
+          "「给下一位值夜的人」。四城都盖了「查无此人」。臣也查过名册，确实找不着。",
+          "四城均以「查无此人」驳回。可人家写的「下一位值夜的人」，分明是个职务呀，陛下。",
+          "放大了才看清，四枚退件戳底下压着一行小字。「给下一位值夜的人」。有人接班吗？"
+        ],
+        "lost": [
+          "粮仓没守住。查过的袋子我都缝了一针蓝线，下回接着找，省得重来。",
+          "臣下令撤了。人都齐了。陛下，劳您替我掸掸龙角上的面粉……",
+          "搜查的人先撤了。臣把粮册封了，谁也别想把那只邮袋论斤卖掉。",
+          "撤出来时抢了一袋。是面粉。……陛下，不用再拍了，这一层真是我的毛。"
+        ]
+      },
+      {
+        "title": "夜班簿",
+        "setting": "最旧的邮戳来自对岸驿亭。一位年轻的女驿使推来邮车。「这笔字，我认得。」",
+        "brief": [
+          "拆了石障，记得留几个人贴着邮车过河。撞弯一根车轴，得赔那姑娘一个月的工钱。",
+          "臣提议驮车飞过去。她问，驮着车落地试过几次？……咱们拆了石障，陪她走到对岸驿亭吧。",
+          "封桥的公文臣撤了。封桥的石头，劳您派人拆一下。车到对岸驿亭，护卫方可离队。",
+          "地图上说走一盏茶就到。那是按猫算的。拆了石障再贴着车走，它可不会跳。"
+        ],
+        "won": [
+          "开服以来，夜班簿上只记了一人，零号。那姑娘的手指沿着一行行的名字往下滑。「这是我娘。」",
+          "四城发出的第一声「在呢」，是零号敲的。她就是那姑娘的母亲。到今天，还在守夜窗。",
+          "零号自开服起，夜夜当值。女驿使在证词末尾签了字，和当事人的关系一栏，填的是「母女」。",
+          "我还以为读进来一百万条重复记录。姑娘摇了摇头，说零号是她娘，这些夜班，娘当真一宿没落。"
+        ],
+        "lost": [
+          "车没过去，邮袋护住了，一滴水没沾。陛下，下回这笔护送的开销，咱们别省了。",
+          "是臣让前队走得太快。下回听车轮的，轮子转多快，咱们就走多快。",
+          "臣把女驿使的名字从问责名单上划掉了。我的留下。咱们还欠她一趟护送。",
+          "水花一溅，我就看丢了车。等等，车铃还响着！让我把这声音标在图上。"
+        ]
+      },
+      {
+        "title": "只请一夜假",
+        "setting": "王座背后的夜窗里，零号还在一遍遍回复「在呢」。旧假条上写着「想带小女儿逛一次灯会」。今夜，又是灯会。",
+        "brief": [
+          "留人守城，余下的轮着去守王座。修公告板的纸有了，四家拉票的海报，翻过来都能用。",
+          "城里得留守军。王座每守一秒，臣就能多修一点公告板。中途失手也无妨，咱们接着修。",
+          "请陛下留兵守城，替臣争取些坐镇王座的工夫。拖了这么多年的案子，今日该排在头一个。",
+          "一只眼盯城门，一只眼盯王座。尾巴？尾巴正忙着给公告板刷漆呢。您可别逗我笑。"
+        ],
+        "won": [
+          "公告板修好了。她刚从小窗里递出两只灯会的糖包。陛下，怎么到头来还是她在照顾咱们。",
+          "首页接通了。她刚问，还有谁没等到回复。臣核了两遍。只剩她自己。",
+          "公告板已修复。整本案卷只剩一件未批。她把自己的假条，排在了所有人后头。",
+          "公告板亮了。玻璃上映出那姑娘的影子。她提着两盏灯，在窗外等了一晚上了。"
+        ],
+        "lost": [
+          "公告板又暗了。最后一张干净的纸我收好了。您袖口又蹭了墨，来，我替您擦。",
+          "连接断了。您的草稿臣存着呢。连那个涂掉又添回去的小字也在。",
+          "这回没能张榜。臣已在假条上盖了你我两人的印。下回开议，谁也绕不过这件事。",
+          "首页白屏前我截了张图。大半张是我的耳朵，还好，您的字看得清。"
+        ]
+      }
+    ],
+    "finale": {
+      "question": "灯会的头一声锣响了。全服首页只够置顶一条，陛下，咱们怎么回她？",
+      "choices": [
+        "「准假。今夜，朕与相国替你值班。」",
+        "「准假。今夜四城的夜窗都打烊，灯市见。」"
+      ],
+      "answers": [
+        [
+          "两只碗，一壶茶，省下两份夜班钱。陛下，往里挪挪。这坐垫够咱俩坐。",
+          "已更新记忆，「陛下值夜时喝茶」。……好，只有咱们的时候，臣写您的小名。",
+          "值班表由臣来排。先说好，君主若执意把上下半夜都揽去，相国有权驳回。",
+          "图归我，信归您。要是「正在输入」那三个点变成了三只猫爪，记得推醒我。"
+        ],
+        [
+          "四城夜窗打烊，四条夜市开张。荷包搁下，我知道哪家摊子肯多舀一颗汤圆。",
+          "本来拟了份游灯路线。陛下，今夜咱们迷一会儿路，行吗？",
+          "急报照旧走烽火。至于「朝臣不得下场猜灯谜领奖」那条，臣要申诉。",
+          "四家同时掉线！陛下，借您的袖子牵一下。这条街，我以前只在天上看过。"
+        ]
+      ],
+      "epilogue": [
+        "第一封新信只有四个字，「有人在吗？」你回了句「在呢」。窗外，两盏兔子灯晃了晃。「那就开窗呀，娘给你们带了热汤圆！」",
+        "四家的头像一齐灰了。灯市里，女驿使踮起脚喊「娘，你在哪儿？」一盏兔子灯高高举过人群。那个再熟悉不过的声音应了一句，「在呢。」"
+      ]
+    }
+  }
+}

@@ -2,7 +2,10 @@
 const modelWars = (() => {
   const key = 'PinnedRealms.language'
   const valid = locale => locale === 'en' || locale === 'zh'
-  const override = new URLSearchParams(location.search).get('lang')
+  const params = new URLSearchParams(location.search)
+  const override = params.get('lang')
+  const campaign = params.get('mode') === 'campaign'
+  const hero = ['deepseek','gpt','claude','gemini'].indexOf((params.get('hero')||'').toLowerCase())
   let preference
   try { preference = localStorage.getItem(key) } catch {}
   const language = valid(override) ? override : valid(preference) ? preference : 'en'
@@ -16,6 +19,8 @@ const modelWars = (() => {
   if (editionLink) {
     const url = new URL(editionLink.href)
     url.searchParams.set('lang', language)
+    if (campaign) url.searchParams.set('mode','campaign')
+    if (hero>=0) url.searchParams.set('hero',params.get('hero'))
     editionLink.href = url.href
   }
   function switchLanguage(inBattle) {
@@ -28,5 +33,5 @@ const modelWars = (() => {
     url.searchParams.set('lang', next)
     location.replace(url.href)
   }
-  return { language, switchLanguage }
+  return { language, switchLanguage, campaign, hero }
 })()

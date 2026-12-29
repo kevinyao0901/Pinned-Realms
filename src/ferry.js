@@ -3,7 +3,7 @@ const ferry=(()=>{
   const ui=/* TEXT */, stories=/* STORY */
   const radius=83, dwell=12, crossing=15, holdFor=2
   const button=$('ferry'), originalHelp=$('help').onclick
-  let route, direction, counts, decision, shipments
+  let route=[], direction, counts=[], decision, shipments
   function reset(){
     direction=mapSeed%2?1:-1
     counts=teams.map(()=>0);decision=-1;shipments=0
@@ -13,7 +13,7 @@ const ferry=(()=>{
       return {id,x:river(y),y,arrival,depart:arrival+dwell,leader:-1,owner:-1,progress:0,contested:false}
     })
   }
-  function next(){return route.find(s=>time<s.depart)}
+  function next(){if(campaign.active())return;return route.find(s=>time<s.depart)}
   function pending(){return counts[me]>0&&decision<0}
   function supply(i,kind){
     if(kind===0)for(let u of mine(i))u.hp=Math.min(u.hp+2,4)
@@ -146,6 +146,7 @@ const ferry=(()=>{
     if(time<depart+9)return {y:y+((direction>0?H+42:-42)-y)*(time-depart)/9,owner,moored:false}
   }
   function draw(seen){
+    if(campaign.active())return
     const s=next()
     for(const p of route)drawFerryPier(p.y,seen(p)?p.owner:-1,mode==='play'&&p===s)
     const b=mode==='pick'?{y:route[0].y-54,moored:true,owner:-1}:boat()

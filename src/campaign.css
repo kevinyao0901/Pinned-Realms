@@ -1,0 +1,102 @@
+#campaignMap,#campaignFace{touch-action:pan-y;pointer-events:none}
+#campaign{
+ color:#ffe5aa;background:linear-gradient(145deg,#704221,#3b2820);
+ border:1px solid #d5aa67;box-shadow:inset 0 0 0 2px #452d1b,0 2px 0 #0003;
+ font:700 14px/1.15 system-ui,sans-serif;min-width:0;padding:7px 13px;white-space:nowrap
+}
+.mobile[data-phase=pick] #campaign{grid-area:1/2;font-size:clamp(11px,3.3vw,14px);padding:4px 2px}
+@media(orientation:landscape) and (min-width:515px){
+ .mobile[data-phase=pick] #campaign{grid-area:2/3/3/4;font-size:12px}
+}
+#campaignMenu{
+ width:min(665px,95vw);max-height:94svh;overflow:auto;
+ color:#e7ecf6;padding:17px 21px 14px;
+ background:radial-gradient(ellipse at 68% 0%,#31475d,transparent 68%),linear-gradient(152deg,#19283f,#111a2a 80%);
+ border:1px solid #be985d;border-radius:14px;box-shadow:0 16px 80px #0009;
+ font:15px/1.45 system-ui,sans-serif;overscroll-behavior:contain
+}
+#campaignMenu button{min-height:40px;padding:8px 12px;font:600 14px/1.3 system-ui,sans-serif;border-width:1px;box-shadow:none;margin:0;min-width:0}
+#campaignMenu p{margin:3px 0 0}
+.mission-help{color:#ffdea2;font-size:13px}
+.quest-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#campaignMode{font-size:12px;color:#f2c87f;letter-spacing:.11em;text-transform:uppercase}
+#campaignMenu #campaignClose{flex-shrink:0;white-space:nowrap;width:auto;min-height:35px;color:#e2eaf5;border-color:#8694a9;background:#1422368a;padding:5px 12px}
+#campaignTitle{font:700 clamp(21px,4vw,30px)/1.23 Georgia,"Songti SC","SimSun",serif;letter-spacing:.02em;color:#ffe7bd;margin:-2px 0 4px}
+#campaignHook{font-size:14px;color:#d5dfeb}
+#campaignMap{width:100%;height:clamp(112px,25vw,172px);display:block;image-rendering:auto;user-select:none;margin:12px 0 5px;background:#22374a;border-radius:5px}
+#campaignStages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#campaignStages button{font-size:13px;gap:6px;background:#0d1726a1;color:#ceddf3;padding:6px}
+#campaignStages b{color:#f8cd81}
+#campaignStages button[aria-pressed=true]{border-color:#f0c573;background:#634125;color:#fff0cf}
+#campaignStages button:disabled{opacity:.63}
+#campaignStages button:disabled b{color:inherit}
+.quest-text{display:flex;align-items:center;gap:12px;margin:14px 0 8px;padding:10px 12px;background:#0e16258f;border-radius:10px;box-shadow:inset 3px 0 var(--hero)}
+#campaignFace{flex:none;width:80px;max-width:25%;height:auto;border-radius:8px;image-rendering:auto}
+#campaignSpeaker{color:var(--hero);font-size:14px}
+#campaignTask{color:#ffe0a5;font-size:14px;margin:9px 0;white-space:pre-line}
+#campaignActions{display:grid;gap:7px}
+#campaignActions button{min-height:43px}
+#campaignActions small{display:block;font:400 12px/1.3 system-ui,sans-serif;color:#d4e2f3;letter-spacing:0;margin-top:2px}
+#campaignActions .carry{display:block;line-height:1.35;text-align:left;background:#293f59;border-color:#738eb7}
+#campaignFoot{color:#bacce3;font-size:12px;text-align:center;margin-top:9px}
+#campaignFoot:empty,#campaignActions:empty,#campaignStages:empty,#campaignTask:empty{display:none}
+#campaignFoot button{display:inline-flex;width:auto;min-height:34px;margin:2px 4px;color:#ffe3a9;background:#192538;font-size:12px}
+#missionStack{
+ position:absolute;top:8px;left:8px;display:flex;flex-direction:column;
+ align-items:flex-start;gap:5px;pointer-events:none
+}
+#missionStack button{
+ pointer-events:auto;display:block;text-align:left;padding:7px 11px;position:relative;
+ min-height:42px;line-height:1.2;overflow:hidden;color:#ffe3ad;background:#131e30f2;
+ border:1px solid #d0a86b;border-radius:7px;box-shadow:0 2px 6px #0a122877;
+ font-size:13px;font-variant-numeric:tabular-nums;
+}
+#missionStack #escort{color:#ceeaff;background:#1b394dee;border-color:#87c2d5;min-height:37px}
+#mission small{display:block;color:#e7eef8;font:500 11px/1.4 system-ui,sans-serif;letter-spacing:0}
+#mission i{position:absolute;bottom:0;left:0;height:3px;background:#f7bd65}
+#mission.urgent{border-color:#ff9877;color:#ffb193}
+@media(max-width:1024px){
+ article:has(#missionStack:not([hidden])) #msg{
+   left:auto;right:5px;max-width:calc(100% - 156px);transform:none;top:6px;
+   padding:5px 7px;white-space:normal;line-height:1.25;font-size:11.5px
+ }
+}
+.mobile #missionStack{left:5px;top:5px}
+.mobile #missionStack button{font-size:12px;padding:5px 8px;max-width:139px}
+@media(max-width:540px),(max-height:530px){
+ #campaignMenu{padding:10px 12px 12px;font-size:13.5px;max-height:96svh}
+ #campaignMode{font-size:10px;letter-spacing:.06em}
+ #campaignMenu #campaignClose{padding:5px 9px;font-size:12px}
+ #campaignMenu #campaignTitle{margin-top:1px}
+ #campaignMenu #campaignHook,#campaignTask{font-size:13px}
+ #campaignMap{margin-top:8px;height:115px}
+ #campaignStages button{display:block;padding:5px 2px;line-height:1.22;font-size:11.5px}
+ #campaignStages b{display:block;font-size:11px}
+ .quest-text{padding:8px;gap:8px;margin:8px 0}
+ #campaignSpeaker{font-size:12px}
+ #campaignActions button{font-size:13px;padding:7px 9px}
+}
+@media(orientation:landscape) and (max-height:530px) and (min-width:550px){
+ #campaignMenu[open]{width:min(96vw,820px);display:grid;grid-template-columns:1fr 1fr;column-gap:15px;align-content:start}
+ #campaignMenu .quest-top{grid-column:1/-1;margin:0 0 5px}
+ #campaignMenu #campaignTitle{grid-area:2/1;font-size:20px}
+ #campaignHook{grid-area:3/1}
+ #campaignMap{grid-area:4/1;height:98px}
+ #campaignStages{grid-area:5/1}
+ #campaignMenu .quest-text{grid-area:2/2/4/3;margin:0;font-size:12.5px}
+ #campaignMenu #campaignTask{grid-area:4/2;align-self:center;font-size:12.5px}
+ #campaignActions{grid-area:5/2;align-self:end}
+ #campaignFoot{grid-column:1/-1;margin-top:6px}
+}
+
+@media(max-height:736px) and (orientation:portrait){
+ #campaignMenu:has(#campaignBegin){padding:8px 10px 10px}
+ #campaignMenu:has(#campaignBegin) #campaignMap{height:95px;margin:5px 0}
+ #campaignMenu:has(#campaignBegin) #campaignHook{font-size:12px;line-height:1.35}
+ #campaignMenu:has(#campaignBegin) #campaignTitle{font-size:19px}
+ #campaignMenu:has(#campaignBegin) .quest-text{font-size:12.5px;line-height:1.33;margin:5px 0}
+ #campaignMenu:has(#campaignBegin) #campaignTask{font-size:12.5px;line-height:1.35;margin:6px 0}
+ #campaignActions:has(#campaignBegin){position:sticky;bottom:0;z-index:2;background:#111a2a;box-shadow:0 5px 0 #111a2a}
+ #campaignMenu #campaignBegin{min-height:41px}
+ #campaignMenu #campaignFoot{line-height:1.28}
+}

@@ -1,0 +1,154 @@
+{
+  "en": {
+    "campaign": "Campaign",
+    "home": "Back",
+    "return": "Leave campaign",
+    "assign": "Escort",
+    "need": "Send 3 troops",
+    "clear": "Clear the pass",
+    "moving": "Crossing",
+    "tied": "Escort assigned",
+    "noFree": "Select a troop or release a guard first.",
+    "names": [
+      "Windmill",
+      "Night mail",
+      "Front page"
+    ],
+    "task": [
+      "Clear the guards and take either mill. Then hold it alone with 3 troops for 12s.",
+      "Break the marked barricade. Keep 3 soldiers close to the mail cart to escort it across the river. It stops if enemies outnumber your escort.",
+      "Repair the noticeboard. Keep 3 soldiers alone on the throne for 30 seconds in total."
+    ],
+    "guide": [
+      "Tap again for the other granary.",
+      "Tap Escort to clear the pass and guide the cart.",
+      "Guard home. Throne progress is cumulative."
+    ],
+    "time": "Limit",
+    "keep": "Defend home.",
+    "begin": "Begin act",
+    "restart": "Retry",
+    "defaultPlay": "Play this act",
+    "over": "Time ran out",
+    "fell": "Your capital fell",
+    "unlocked": "Next act unlocked",
+    "path": "Choose what to take with you",
+    "bonus": "From the last act",
+    "stay": "Campaign progress is saved separately for each chancellor.",
+    "noSave": "Storage is unavailable. Progress lasts until you close this page.",
+    "end": "Post a reply",
+    "archive": "Read again",
+    "won": [
+      "Mailbag found",
+      "Across the river",
+      "Back on the front page"
+    ],
+    "closing": [
+      "The night shift",
+      "A city of lights"
+    ],
+    "repeat": "Replay the campaign",
+    "effects": [
+      [
+        "Recruit 4 extra soldiers for the crossing.",
+        "Give the escort a safer start. The barricade begins at half strength."
+      ],
+      [
+        "Add 10 HP to your capital in the last act.",
+        "Begin with 5 scouts near the throne."
+      ]
+    ],
+    "orders": [
+      [
+        "“Pay the mill hands for a day’s guard duty.”",
+        "“Send the millwrights ahead with their picks.”"
+      ],
+      [
+        "“Use the spare oak to reinforce the gates.”",
+        "“Let the couriers guide our scouts.”"
+      ]
+    ],
+    "blocked": "Route blocked",
+    "soldiers": "3 troops",
+    "gotIt": "Reach the cart",
+    "actHelp": "Escort sends your selection, or up to 8 nearby mobile troops. New orders release them.",
+    "secure": "Take a mill · 2s",
+    "tutorial": "Choose a chancellor, then press Campaign. The envelope locates your objective. Each act has a time limit, and losing your capital ends the attempt. Choose a benefit after the first two acts. Progress is saved per chancellor. Use the main gold button for a regular battle."
+  },
+  "zh": {
+    "campaign": "战役",
+    "home": "返回",
+    "return": "退出战役",
+    "assign": "护送",
+    "need": "派 3 人护送",
+    "clear": "拆除石障",
+    "moving": "护送过河",
+    "tied": "已派出护卫",
+    "noFree": "请先选兵，或解除驻守。",
+    "names": [
+      "风车粮仓",
+      "夜班簿",
+      "全服首页"
+    ],
+    "task": [
+      "击退守卫，夺取任意粮仓。派至少 3 人在仓边连续独守 12 秒。",
+      "击破标记的石障，派至少 3 名士兵贴近邮车护送过桥。敌军人数超过护卫时，车会停下。",
+      "派至少 3 名士兵独占中央王座累计 30 秒，修好公告板。"
+    ],
+    "guide": [
+      "再点任务可定位另一座粮仓。",
+      "点「护送」，护卫会先破障再跟车。",
+      "分兵守城，王座进度可以累积。"
+    ],
+    "time": "时限",
+    "keep": "守住主城。",
+    "begin": "出征",
+    "restart": "重试本幕",
+    "defaultPlay": "开始本幕",
+    "over": "未能如期抵达",
+    "fell": "主城失守",
+    "unlocked": "下一幕已解锁",
+    "path": "请陛下为下一幕安排援手",
+    "bonus": "上幕军令",
+    "stay": "每位相国分别保存战役进度。",
+    "noSave": "当前浏览器不允许保存，进度只在本次打开时保留。",
+    "end": "置顶回信",
+    "archive": "重读终章",
+    "won": [
+      "找到了旧邮袋",
+      "邮车平安过河",
+      "首页重新亮起"
+    ],
+    "closing": [
+      "今晚我当值",
+      "四城灯市"
+    ],
+    "repeat": "重游战役",
+    "effects": [
+      [
+        "下一幕出兵时额外增加 4 人。",
+        "下一幕标记石障的初始耐久减半。"
+      ],
+      [
+        "终幕主城额外增加 10 点耐久。",
+        "终幕开始时，王座附近有 5 名己方斥候。"
+      ]
+    ],
+    "orders": [
+      [
+        "「付一天工钱，请磨坊的伙计们来当护卫。」",
+        "「让修磨坊的师傅们带着铁镐先行。」"
+      ],
+      [
+        "「拿剩下的橡木加固城门。」",
+        "「请驿使领一队斥候先去王座。」"
+      ]
+    ],
+    "blocked": "前方受阻，需增援",
+    "soldiers": "3 人",
+    "gotIt": "接应邮车",
+    "actHelp": "护送优先调动选中部队，未选时会派最近的至多 8 名机动兵。下达新军令可调走护卫。",
+    "secure": "夺取粮仓 · 2 秒",
+    "tutorial": "选好相国再点「战役」。进入战场后点任务可定位目标。每幕限时，主城失守则重试。前两幕通关后可选择援手，按相国分别保存通关进度。直接点出征仍是普通对局。"
+  }
+}
