@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=4.1.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=4.2.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -2069,6 +2069,29 @@ body[data-court] #hearOpen::before{content:'◆';font-size:10px;color:#faca8b}
 #cupHall details[open]{overflow-x:auto}
 #cupHall .league-paint img{min-width:0}
 
+#panel .rebuild-control,#panel .rebuild-rule{
+  display:block;border:1px solid #c38a5a91;border-radius:10px;margin:8px 0;
+  background:#291f2d;padding:9px 11px;color:#fde1ab;font:14px/1.45 system-ui,sans-serif
+}
+#panel .rebuild-control>div{display:flex;gap:7px;margin:7px 0}
+#panel .rebuild-rule summary{cursor:pointer;font-weight:650;min-height:34px;padding:6px 0}
+#panel .rebuild-rule summary:focus-visible,#panel :is(.rebuild-control,.rebuild-rule) button:focus-visible{outline:2px solid #ffedc0;outline-offset:2px}
+#panel .rebuild-rule p,#panel .rebuild-control small{font-size:13px;color:#d0d9e9;margin:5px 0}
+#panel .rebuild-control button,#panel .vote-board .rebuild-rule button{
+  font:600 14px/1.4 system-ui,sans-serif;min-height:43px;margin:0;padding:6px;
+  background:#453746;color:#ffebc9;border:1px solid #926f57;border-radius:7px;
+  flex:1;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;
+  cursor:pointer;letter-spacing:0;touch-action:manipulation
+}
+#panel .vote-board .rebuild-rule button{width:100%}
+#panel .rebuild-control button:disabled{opacity:.63}
+#panel .vote-board .rebuild-rule button[aria-pressed=true]{background:#285245;border-color:#58b491;color:#ccffe5}
+#panel .rebuild-memo{margin:10px 0;background:#2b2530;color:#f8ddb4;border:1px solid #bc8a63;border-radius:10px;overflow:hidden}
+#panel .rebuild-memo summary{padding:12px 14px;min-height:42px;cursor:pointer;font-weight:650}
+#panel .rebuild-memo img{width:100%;height:auto;display:block}
+#panel .rebuild-memo p{color:#ffe8c2;margin:9px 14px 14px;font:15px/1.6 Georgia,"Songti SC",serif}
+#panel .rebuild-memo summary:focus-visible{outline:3px solid #ffd787;outline-offset:-3px}
+
 
 </style></head><body class="desktop">
 <noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>
@@ -2284,7 +2307,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=4.1.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=4.2.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2621,7 +2644,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=4.1.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=4.2.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -2909,7 +2932,7 @@ body[data-phase] #bar b{white-space:nowrap}
 <img hidden loading="lazy" id="ending6" src="assets/ending6.webp">
 <img hidden loading="lazy" id="ending7" src="assets/ending7.webp">
 <img hidden loading="lazy" id="ending8" src="assets/ending8.webp">
-<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span><span data-city="0" data-src="assets/citadel0.webp"></span><span data-city="1" data-src="assets/citadel1.webp"></span><span data-city="2" data-src="assets/citadel2.webp"></span><span data-city="3" data-src="assets/citadel3.webp"></span><span data-hall="0" data-src="assets/hall0.webp"></span><span data-cup="0" data-src="assets/cup0.webp"></span></template>
+<template id="printSources"><span data-print="0" data-src="assets/vote0.webp"></span><span data-print="1" data-src="assets/vote1.webp"></span><span data-print="2" data-src="assets/vote2.webp"></span><span data-print="3" data-src="assets/vote3.webp"></span><span data-print="4" data-src="assets/vote4.webp"></span><span data-print="5" data-src="assets/vote5.webp"></span><span data-print="6" data-src="assets/vote6.webp"></span><span data-print="7" data-src="assets/vote7.webp"></span><span data-city="0" data-src="assets/citadel0.webp"></span><span data-city="1" data-src="assets/citadel1.webp"></span><span data-city="2" data-src="assets/citadel2.webp"></span><span data-city="3" data-src="assets/citadel3.webp"></span><span data-hall="0" data-src="assets/hall0.webp"></span><span data-cup="0" data-src="assets/cup0.webp"></span><span data-gate="0" data-src="assets/gate0.webp"></span></template>
 <script id="locale">
 // A URL override works for shared links and in browsers that block storage.
 const modelWars = (() => {
@@ -3699,7 +3722,7 @@ function finish(won,summary,i){
  let top=secret?'An Open Road':'Chancellor '+teams[me].name+' · '+editionName(currentKind)+(own?' from Court':' from Abroad')
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>Decisions at Court</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+' · Battle Report</summary><div class="result">'+summary+' · '+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),!league.finished());chronicle.link();election.epilogue();honors.archive();league.link()
+ charts.link($('detail'),!league.finished());chronicle.link();election.epilogue();honors.archive();league.link();homecoming.print()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='City Chat · '+broadcasts.length+' '+(broadcasts.length===1?'thread':'threads');content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -3762,7 +3785,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset();homecoming.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -3785,13 +3808,13 @@ if(mode==='pick')$('hint').textContent=names[me]+' · '+portfolios[me]+' '+castP
 tacticsHud();let t=teams[me],left=Math.max(0,t.ready-time),button=$('cast')
 $('reroll').style.display=mode=='pick'?'flex':'none'
 $('storyMode').style.display=mode=='pick'?'inline':'none'
-$('life').textContent=mode=='pick'?'':!t.hp?'Base lost':'HP '+t.hp+'/'+t.max+(t.hp<t.max?(time<t.healAt-2?' · Repair in '+Math.ceil(t.healAt-2-time)+'s':' · Repairing'):'')
+$('life').textContent=mode=='pick'?'':!t.hp?'Base lost':'HP '+t.hp+'/'+t.max+(t.hp<t.max?(time<homecoming.repairAt(t)?' · Repair in '+Math.ceil(homecoming.repairAt(t)-time)+'s':' · Repairing'):'')
 button.disabled=mode!='play'||!available(t)
 button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'Cancel':(me?'Q · ':'Passive · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'Target visible foes · Right-click to cancel':'Scout point '+(targets.length+1)+'/2 · Right-click to cancel'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · Lost':mine(1).length>=20?' · Full':''):'')
-watch.hud();campaign.hud();charts.hud();daily.hud();engineers.hud()
+homecoming.hud(t);watch.hud();campaign.hud();charts.hud();daily.hud();engineers.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'?'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -3885,7 +3908,7 @@ if(u.team===me&&!goal.hp){
  if(goal.name)bond(goal.i,-4,'Capital lost','down'+goal.i)
  else if(!goal.rock&&!goal.post&&teams[me].hp&&dist(teams[me],goal)<160)bond(1,8,'Defended the capital','rescue')
 }
-if(!goal.hp&&goal.name&&goal.i===me)radioPush('fallen')
+if(!goal.hp&&goal.name&&goal.i===me&&!homecoming.firstBreach(me))radioPush('fallen')
  if(!goal.hp&&goal.name&&sees(goal,eyes(me)))say(goal.name+'’s castle has fallen!')
 if(!goal.hp&&goal.rock){
 rebuild();goal.broken=time;chronicle.event('breach',u.team);if(u.team===me){bond(3,met.has('pass0')?6:12,'Cleared a shortcut','pass'+Number(met.has('pass0')));radioPush('bridge')}
@@ -4118,6 +4141,7 @@ const updateSites=(()=>{
     return sole(crown)
   }
 })()
+function recruitDelay(t){return (owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
 function step(dt){
 if(academy.active())return academy.step(dt)
 time+=dt;parley.update();weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
@@ -4128,8 +4152,8 @@ watch.scan()
 owner=crownOwner;recordProgress(dt)
 for(let t of teams){
 t.flash=Math.max(0,(t.flash||0)-dt)
-if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+decrees.repair(t)}
-if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
+if(t.hp>0&&t.hp<t.max&&time>=t.healAt&&homecoming.canHeal(t.i)){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+decrees.repair(t)}
+if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=recruitDelay(t)}
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
 groupUnits();for(let u of units)act(u,dt)
 units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
@@ -4137,8 +4161,9 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
+homecoming.update(dt)
 honors.sample();citadels.update()
-const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
+const live=teams.filter(t=>t.hp>0||units.some(u=>u.team===t.i&&u.hp>0))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
 if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
@@ -4257,7 +4282,7 @@ const halfLabel=Math.max(48,Math.ceil(c.measureText(cityLabel).width/2)+8)
 c.translate(Math.max(halfLabel-x/factor,Math.min(0,(W-x)/factor-halfLabel)),0)
 r(-halfLabel,12,2*halfLabel,23,'#0f1928ee');r(-halfLabel,12,2*halfLabel,1,t.light)
 c.fillStyle=t.light;c.textAlign='center';c.fillText(cityLabel,0,28)
-if(visible&&t.hp){r(-45,34,90,4,ink);r(-45,34,90*t.hp/t.max,3,t.hp<t.max&&time>=t.healAt-2?'#72ffb9':t.light)}
+if(visible&&t.hp){r(-45,34,90,4,ink);r(-45,34,90*t.hp/t.max,3,t.hp<t.max&&time>=homecoming.repairAt(t)?'#72ffb9':t.light)}
 c.restore()}
 
 let veil=surface(256,256),brush=veil.getContext('2d'),shade=brush.createRadialGradient(128,128,96,128,128,128)
@@ -4298,10 +4323,10 @@ if(!academy.active())ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
-for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
+for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)||t.i===me&&homecoming.enabled()));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw();townMail.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw();townMail.draw();homecoming.draw(seen)}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -11980,6 +12005,13 @@ const doctrines=(()=>{
     }))
     horns=new Set();signalAt=0
   }
+  function reopened(i){
+    // Only the defending commander knows immediately. Opponents
+    // must see the new walls before treating that gate as a target.
+    const r=reports[i]
+    r.fallenAt=r.lostAt=null;r.rally=false;r.target=-1;r.until=0
+    horns.delete(i)
+  }
   function patrol(t,r,n){
     return r.patrols[n]??=makePatrol(W,H,t.i+n*4,snap,[...camps,...bridgesOpen,...teams])
   }
@@ -11997,7 +12029,9 @@ const doctrines=(()=>{
   function observe(t,r,view){
     const enemy=i=>i!==t.i&&i<4&&!parley.friends(t.i,i)
     for(const v of teams){
-      if(enemy(v.i)&&!r.ruins.has(v.i)&&sees(v,view)&&v.hp<=0)r.ruins.add(v.i)
+      if(!enemy(v.i)||!sees(v,view))continue
+      if(v.hp>0)r.ruins.delete(v.i)
+      else r.ruins.add(v.i)
     }
     const visible=units.filter(u=>enemy(u.team)&&u.hp>0&&sees(u,view))
     if(r.last&&(time>=r.last.expires||!enemy(r.last.team)))r.last=null
@@ -12133,8 +12167,8 @@ const doctrines=(()=>{
   }
   function advance(t,r,army,view,visible){
     const leader=standardBearer(army)
-    // A previously scouted ruin stays a ruin. There is no fort repair
-    // after destruction. Unvisited starting positions remain valid routes.
+    // Use only the last visible state of a gate. Unvisited starting
+    // positions remain valid routes, including after a recovery.
     const towns=teams.filter(v=>v!==t&&!parley.friends(t.i,v.i)&&!r.ruins.has(v.i))
     let gate=towns.find(v=>v.i===r.target)
     if(!gate||time>=r.until){
@@ -12184,6 +12218,8 @@ const doctrines=(()=>{
     const visible=observe(t,r,view)
     if(i===2)snare(t,army,visible)
     if(!t.hp){
+      army=homecoming.reserve(t,army,view,visible)
+      if(!army.length)return
       r.fallenAt??=time
       if(visible.some(v=>army.some(u=>dist(u,v)<180))){r.lostAt=time;r.rally=false}
       r.lostAt??=time
@@ -12284,7 +12320,7 @@ const doctrines=(()=>{
     help()
     if(panel.open)intel($('detail'),false)
   }
-  return {reset,think,animate}
+  return {reset,think,animate,reopened}
 })()
 
 // Coronation standard and drill medal. Both use local coordinates; the
@@ -16619,7 +16655,7 @@ function battleArchive(){
     const prev=frames[frames.length-1]
     for(let i=0;i<4;i++){
       peaks[i]=Math.max(peaks[i],totals[i])
-      if(prev?.hp[i]&&!hp[i]&&fall[i]===null){fall[i]=t;note(t,'fallen',i)}
+      if(prev?.hp[i]&&!hp[i]){fall[i]??=t;note(t,'fallen',i)}
     }
     if(prev&&crown>=0&&prev.crown!==crown)note(t,'throne',crown,'',10)
     if(prev&&weather!==prev.weather)note(t,'sky',-1,weather)
@@ -16640,7 +16676,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"inbound":"Approach spotted","entrench":"Guard duty","relief":"Relief on the march","honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","campMail":"From home","lamp":"Weather lamp lit","lampOrder":"Lamp guards sent","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"Approach spotted","entrench":"Guard duty","relief":"Relief on the march","honor":"Commission complete","ballot":"Vote opens","firstVote":"First vote","halfVote":"Halfway","elected":"Elected","delegate":"Reinforces the throne","returnHome":"Homecoming","campMail":"From home","lamp":"Weather lamp lit","lampOrder":"Lamp guards sent","name":"War chronicle","play":"Play","pause":"Pause","back":"Close","map":"Recorded battlefield","own":"Your campaign so far","all":"All four armies","total":"Troops","health":"Capital","posts":"Posts","top":"Peak","end":"Final","key":"Moments","change":"Drag along the chart to rewind. Counts are sampled, not a video.","start":"Opening deployment","finish":"Battle ends","sky":"Weather","throne":"Takes the throne","fallen":"Capital falls","site":"Captures a post","cast":"Casts","road":"Edict","aid":"Ferry","summon":"Recall","flank":"Flank","works":"Construction","pact":"Bridge truce","breach":"Pass cleared","march":"March orders","seek":"Battle time","pace":"Playback speed","next":"Next event","prev":"Previous event","hidden":"Fog is still active. This chart only shows your troops.","menu":"Troops over time","graph":"Army strength","empty":"No field reports yet.","replay":"Replay the battle"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -19968,6 +20004,7 @@ const election=(()=>{
     })
     b.append(group,desc);refreshGoal()
     league.entry(b)
+    homecoming.settings(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -22522,6 +22559,307 @@ const league=(()=>{
   return {reset,open,entry,observe,clash,link,animate,isOpen:()=>gate.open,active:()=>!!match,finished:()=>!!round}
 })()
 
+// A single window after the first capital falls. The referee has no ownership
+// of units, AI orders or health. It issues a one-frame request to restore.
+function restorationRecord(){
+  let elapsed=0,work=0,waiting=0,phase='whole',reason='',event=''
+  function summary(){
+    return {phase,reason,event,work,left:Math.max(0,90-elapsed),progress:work/16}
+  }
+  function step(dt,standing,survivors,post,workers,occupied){
+    event=''
+    if(phase==='spent'||phase==='closed')return
+    if(phase==='whole'){
+      if(standing)return
+      phase='open';event='breach'
+    }
+    if(standing||!survivors){
+      phase='closed';reason='';event='';return
+    }
+    const delta=Math.min(90-elapsed,Math.max(0,dt))
+    elapsed+=delta
+    reason=occupied?'blocked':!post?'post':workers<5?'crew':''
+    if(reason){
+      // The three-second grace period does not restart when one cause of
+      // interruption changes to another.
+      const cost=Math.max(0,waiting+delta-3)-Math.max(0,waiting-3)
+      waiting+=delta;work=Math.max(0,work-cost)
+    }else{
+      waiting=0;work+=delta
+    }
+    if(work>=16-1e-7){
+      work=16;phase='spent';event='built'
+    }else if(elapsed>=90-1e-7){
+      phase='closed';reason='';event='late'
+    }
+    return event
+  }
+  return {step,summary}
+}
+function takeRebuilders(soldiers,base,now,away,eligible,metric,limit){
+  // Prefer troops already close by. Reserve guards and dispatch riders stay put.
+  return soldiers.filter(u=>u.team===base.i&&u.hp>0&&(u.lock||0)<=now&&
+    !u.hold&&u.mail==null&&metric(u,base)>88&&eligible(u)&&!away(u))
+    .sort((a,b)=>metric(a,base)-metric(b,base)).slice(0,Math.max(0,limit))
+}
+function reopenCapital(t,now,delay){
+  Object.assign(t,{
+    hp:Math.max(1,Math.round(t.max*.25)),healAt:now+10,timer:delay,
+    flash:0,blows:[],alarmUntil:-1,alarmFrom:-1,alert:null,quietSince:now
+  })
+}
+
+// The hoist and winch stop when the work site is contested.
+function drawSiegeWorks(g,x,y,p,t,tint,stalled){
+  g.save();g.translate(x,y);g.lineCap='round'
+  const a='#241d29',b='#ab6938',c='#f0b86d'
+  const d=stalled?0:Math.sin(t*3),h=-18-39*p+d*2
+  function L(x,y,u,v,w=4,f=b){
+    g.beginPath();g.moveTo(x,y);g.lineTo(u,v)
+    g.strokeStyle=f;g.lineWidth=w;g.stroke()
+  }
+  function R(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+  function O(x,y,r,f){
+    g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=f;g.fill()
+  }
+  function B(x,y,u,v){
+    L(x,y,u,v,6,a);L(x,y,u,v,4);L(x-1,y-1,u-1,v-1,1,c)
+  }
+  for(const s of [-1,1]){
+    g.save();g.scale(s,1)
+    B(34,4,34,-56);B(55,10,55,-47)
+    B(34,-4,55,-40);B(55,5,34,-46)
+    for(let j=0;j<3;j++){
+      const y=-5-j*18
+      B(30,y,59,y+5)
+      O(34,y,2,a);O(55,y+4,2,c)
+    }
+    L(58,-37,58,-50,4,a)
+    O(58,-52,4,'#ed5725')
+    O(58,-54+Math.sin(t*9+s),2.7,'#ffe47a')
+    g.restore()
+  }
+  B(-37,-54,-14,-76);B(-42,-70,17,-70)
+  B(-34,-45,-9,-70)
+  L(-38,-28,-22,-71,1.5,c);L(-22,-71,10,-71,1.5,c);L(10,-71,10,h,1.5,c)
+  for(const [u,v,r] of [[-38,-28,9],[-22,-71,5],[10,-71,5]]){
+    O(u,v,r,a);O(u,v,r-2,c);O(u,v,r-3,b)
+    L(u,v,u+(r-2)*Math.cos(d*3),v+(r-2)*Math.sin(d*3),2,a)
+    O(u,v,1.6,c)
+  }
+  L(10,h,1,h+6,1.5,c);L(10,h,19,h+6,1.5,c)
+  R(-1,h+5,22,12,a);R(0,h+6,20,9,'#718290')
+  R(0,h+6,20,3,'#c0c8c6');R(16,h+9,4,6,'#465365')
+  R(5,h+6,3,10,tint);R(13,h+6,3,10,tint)
+  g.restore()
+}
+
+// Optional for all four sides in ordinary free play. Post capture and
+// soldiers remain under the existing battle rules. No units are created.
+const homecoming=(()=>{
+  const ui={"label":"Homecoming","switch":"Rebuild fallen capitals","on":"On","off":"Off","hint":"Off by default in free battles. After your capital falls, keep one post and five unbound troops in the ruins for 16s. Enemies halt work. Progress slips after a 3s break. Each realm gets one 90s window. Lose all survivors and you're out. Rebuild at 25% HP. Automatic repairs resume after 10s.","ready":"Rebuilding","crew":"Need troops","post":"Need a post","blocked":"Contested","late":"Rebuild window closed","breach":"Capital lost","built":"Gates reopened","return":"Send troops home","watch":"View ruins","remain":"Time left","s":"s","now":"Guard","send":"Troops returning","notice":"Send help from the pause menu","noRoom":"No troops available","tip":"Send up to seven mobile troops. Entrenched units and couriers stay put.","lines":[["New walls cost a fortune. Sort the old bricks by size and we can use the lot again.","Enough bricks left for a stove, Your Majesty. Porridge tonight?","I saved the last brick. It’ll prop up our ledger so the sums stop sloping downhill."],["The gate’s down. Hold off on Reset, Your Majesty. I drew a repair plan by hand.","Gate’s up. The builders took the sixth finger on the sketch for a door bolt.","We missed the deadline, but we still have troops. May I offer a second approach?"],["I checked the census. Everyone’s still on the rolls. Admission to the city is temporarily on hold.","My reopening decree ran to twelve thousand words. Yours said “Welcome home.” Approved.","We can close the city records. I’ll copy each defender’s name into a book of its own."],["The wall fell, but the cat flap held. I had a peek. Five people could right that winch.","The tower’s back. Why two cat flaps? One for each direction, obviously.","They’ve taken the rooftop. Put the map on the floor and we’ll pick our next perch together."]],"art":"A picture from home","alt":"In the morning light a father and daughter walk back through the rebuilt gate.","quotes":["I priced every brick. There’s no column in my ledger for the sound of that child running home.","I’ve saved this moment. Next time Your Majesty asks where home is, I’ll give you this painting.","The first signature on our city charter was a red paper pinwheel. I made an exception.","I counted twice from the tower. Two people went out, Your Majesty. They brought the wind back with them."]}
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let on=false,books=[]
+  function node(tag,cls='',label=''){
+    const el=document.createElement(tag);el.className=cls
+    if(label)el.textContent=label
+    return el
+  }
+  function button(label,action){
+    const b=node('button','',label);b.type='button';b.onclick=action;return b
+  }
+  function settings(host){
+    const row=node('details','rebuild-rule'),summary=node('summary')
+    const toggle=button('',()=>{
+      if(mode!=='pick')return
+      on=!on;update()
+    })
+    function update(){
+      toggle.setAttribute?.('aria-pressed',String(on))
+      toggle.textContent=ui.switch+' · '+(on?ui.on:ui.off)
+      summary.textContent=ui.label+' · '+(on?ui.on:ui.off)
+    }
+    update();row.append(summary,node('p','',ui.hint),toggle);host.append(row)
+  }
+  function reset(){
+    books=teams.map(()=>({log:restorationRecord(),workers:0,peace:0,closed:false,post:null}))
+  }
+  function enabled(){
+    return on&&mode==='play'&&!league.active()&&!campaign.active()&&!academy.active()&&!daily.active()
+  }
+  function choose(t,limit){
+    return takeRebuilders(units,t,time,()=>false,u=>!watch.sprint(u),dist,limit)
+  }
+  function send(t,group){
+    if(!group.length)return
+    order(group,{x:t.x,y:t.y,team:4})
+    if(t.i===me){
+      selected=selected.filter(u=>!group.includes(u))
+      say(ui.send+' ×'+group.length)
+    }
+  }
+  function firstBreach(i){
+    return enabled()&&books[i]?.log.summary().phase==='whole'
+  }
+  function notice(t,event){
+    if(!event)return
+    if(t.i!==me)t.think=0
+    if(event==='built'){
+      // Keep the skill and recall clocks, army, post timers and forge charges.
+      // The rebuilt gate starts its own recruit interval and ten quiet seconds.
+      reopenCapital(t,time,recruitDelay(t))
+      books[t.i].peace=t.healAt
+      doctrines.reopened(t.i)
+      chronicle.event('returnHome',t.i,ui.built)
+    }
+    if(t.i!==me)return
+    say(ui[event]+(event==='breach'?' · '+ui.notice:''))
+    if(event==='late')chronicle.event('returnHome',me,ui.late)
+    if(!plot)return
+    const stamp=[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    const i=['breach','built','late'].indexOf(event)
+    broadcasts.unshift([stamp,ui.label,[me,ui.lines[me][i]]]);unread++
+  }
+  // Called after the dead have been removed. An empty garrison has no
+  // grace life. The existing elimination check sees any new walls this tick.
+  function update(dt){
+    if(!enabled())return
+    for(const t of teams){
+      const q=books[t.i]
+      if(!q||q.closed||t.hp>0)continue
+      let crew=0,n=0,occupied=false
+      for(const u of units){
+        if(u.hp<=0||u.team<0||u.team>=4)continue
+        if(u.team===t.i)n++
+        if(Math.abs(u.x-t.x)>88||Math.abs(u.y-t.y)>88||dist(u,t)>88)continue
+        if(u.team===t.i){
+          if(!(u.lock>time)&&u.mail==null)crew++
+        }else if(!parley.friends(u.team,t.i))occupied=true
+      }
+      const post=camps.some(p=>p.owner===t.i)
+      q.workers=crew
+      const event=q.log.step(dt,false,n,post,crew,occupied)
+      q.closed=q.log.summary().phase!=='open'
+      notice(t,event)
+    }
+  }
+  // Reserve the AI detail inside doctrines.think. Later orders (especially
+  // the last stand at the throne) only see the remaining field army.
+  function reserve(t,army,view,visible){
+    if(!enabled()||t.i===me||t.hp||army.length<5)return army
+    const q=books[t.i],s=q.log.summary()
+    if(s.phase!=='open'||s.left+1e-7<16-s.work)return army
+    const free=army.filter(u=>u.mail==null&&!watch.sprint(u)&&!(u.lock>time))
+    const mobile=free.filter(u=>!u.hold)
+    const posts=camps.filter(p=>p.owner===t.i)
+    const move=(group,p)=>order(group,{x:p.x,y:p.y,team:4})
+    if(!posts.length){
+      // A post may be occupied by an unseen opponent. Only a friendly
+      // banner actually in sight can rule out that route.
+      if(!mobile.length)return army
+      const options=camps.filter(p=>!sees(p,view)||!parley.friends(t.i,p.owner))
+      if(!options.includes(q.post)){
+        const leader=standardBearer(mobile)
+        const cost=p=>dist(leader,p)+dist(p,t)*.6
+        q.post=options.sort((a,b)=>cost(a)-cost(b))[0]
+      }
+      if(!q.post)return army
+      const column=mobile.sort((a,b)=>dist(a,q.post)-dist(b,q.post)).slice(0,9)
+      move(column,q.post)
+      return army.filter(u=>!column.includes(u))
+    }
+    q.post=null
+    const local=free.filter(u=>dist(u,t)<=88).sort((a,b)=>dist(a,t)-dist(b,t)).slice(0,7)
+    const guards=free.filter(u=>posts.some(p=>dist(u,p)<64))
+    const column=takeRebuilders(army,t,time,u=>guards.includes(u),u=>!watch.sprint(u),dist,7-local.length)
+    const detail=local.concat(column)
+    // If the only five survivors just captured a post, let them all
+    // march home. Post ownership itself persists without a garrison.
+    if(detail.length<5)detail.push(...guards.filter(u=>!u.hold).sort((a,b)=>dist(a,t)-dist(b,t)).slice(0,5-detail.length))
+    if(detail.length<5)return army
+    const intruder=visible.find(u=>dist(u,t)<=88)
+    move(detail.filter(u=>!u.hold),intruder||t)
+    const watchmen=guards.filter(u=>!detail.includes(u)).slice(0,2)
+    for(const guard of watchmen)if(!guard.hold)hold(guard,true)
+    return army.filter(u=>!detail.includes(u)&&!watchmen.includes(u))
+  }
+  function canHeal(i){return !(books[i]?.peace>time)}
+  function repairAt(t){return Math.max(t.healAt-2,books[t.i]?.peace||0)}
+  function hud(t){
+    if(t.hp||!enabled())return
+    const s=books[t.i].log.summary()
+    if(s.phase==='open')$('life').textContent=ui.label+' · '+Math.floor(s.work)+'/16 · '+Math.ceil(s.left)+ui.s
+  }
+  function label(q,s){
+    const status=s.reason==='blocked'&&q.workers<5?'crew':s.reason
+    return ui[status||'ready']+' · '+q.workers+'/5 · '+Math.floor(s.work)+'/16'+ui.s
+  }
+  function draw(seen){
+    if(!enabled())return
+    for(const t of teams){
+      const q=books[t.i]
+      if(!q||q.closed||t.hp>0)continue
+      const own=t.i===me,s=q.log.summary()
+      if(s.phase!=='open'||!own&&(!s.work||!seen(t)))continue
+      const k=1/Math.max(.45,cam.k)
+      c.save();c.translate(t.x,t.y)
+      if(s.work>0)drawSiegeWorks(c,0,0,s.progress,reduced?.matches?0:time,t.light,!!s.reason)
+      c.lineWidth=2*k;c.strokeStyle=own?'#ffe5a98c':'#ef705966'
+      c.setLineDash([6*k,5*k]);c.beginPath();c.arc(0,0,88,0,Math.PI*2);c.stroke();c.setLineDash([])
+      const a=-Math.PI/2
+      c.beginPath();c.arc(0,0,88,a,a+Math.PI*2*s.progress);c.lineWidth=4.2*k
+      c.strokeStyle=s.reason?'#ffba66':t.light;c.stroke()
+      if(own){
+        c.translate(0,Math.max(11*k-t.y,-95-9*k));c.scale(k,k)
+        const text=label(q,s)+' · '+Math.ceil(s.left)+ui.s
+        c.font='bold 12px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle'
+        const w=Math.min(205,Math.ceil(c.measureText(text).width)+14)
+        c.translate(Math.max(w/2-t.x/k,Math.min(0,(W-t.x)/k-w/2)),0)
+        c.fillStyle='#131928ed';c.fillRect(-w/2,-10,w,20)
+        c.fillStyle=s.reason?'#ffe59d':'#92fad5';c.fillText(text,0,0,w-8)
+      }
+      c.restore()
+    }
+  }
+  const previous=$('pause').onclick
+  $('pause').onclick=()=>{
+    previous()
+    if(!enabled()||!panel.open)return
+    const q=books[me],t=teams[me],s=q.log.summary()
+    if(s.phase!=='open')return
+    const group=choose(t,7)
+    const row=node('div','rebuild-control')
+    row.append(node('strong','',ui.label+' · '+label(q,s)+' · '+ui.remain+' '+Math.ceil(s.left)+ui.s))
+    const controls=node('div')
+    const act=flag=>{
+      if(!panel.open||!enabled())return
+      panel.close();clearFieldInput(true);if(flag)send(t,group)
+      focusField(t);hud()
+    }
+    const march=button(group.length?ui.return+' ×'+group.length:ui.noRoom,()=>act(true))
+    march.disabled=!group.length
+    controls.append(button(ui.watch,()=>act(false)),march)
+    row.append(controls,node('small','',ui.tip))
+    $('detail').prepend(row)
+  }
+  function print(){
+    if(!plot||books[me]?.log.summary().phase!=='spent')return
+    const box=node('details','rebuild-memo')
+    const head=node('summary','',ui.art+' · '+teams[me].name)
+    box.append(head)
+    const src=$('printSources')?.content?.querySelector('[data-gate]')?.getAttribute('data-src')
+    if(src){
+      const pic=node('img');pic.alt=ui.alt
+      pic.onerror=()=>pic.remove()
+      box.ontoggle=()=>{if(box.open&&!pic.getAttribute('src'))pic.src=src}
+      box.append(pic)
+    }
+    box.append(node('p','',ui.quotes[me]))
+    $('detail').prepend(box)
+  }
+  return {reset,settings,enabled,update,draw,hud,firstBreach,reserve,canHeal,repairAt,print}
+})()
+
 // World coordinates match the terrain painter. This generator never advances
 // the battle RNG. Only the first three crossings have a ferry berth.
 function makeRiverScene(seed,h,river,wet,bridgeRows,half=46){
@@ -23434,7 +23772,7 @@ function finish(won,summary,i){
  let top=secret?'四城通邮':'相国 '+teams[me].name+'　·　'+(own?'本朝':'邻城')+editionName(currentKind)
  let chat=plot?'<p>'+storyText+'</p>'+(answers.length?'<b>御前议事</b><p>'+answers.join('<br>')+'</p>':''):''
  show(title,'<details><summary>'+top+'　·　查看本局</summary><div class="result">'+summary+'　·　'+names[me]+'</div>'+ferry.epilogue()+engineers.epilogue()+decrees.epilogue()+chat+ledgerHTML()+'</details>',id)
- charts.link($('detail'),!league.finished());chronicle.link();election.epilogue();honors.archive();league.link()
+ charts.link($('detail'),!league.finished());chronicle.link();election.epilogue();honors.archive();league.link();homecoming.print()
  $('caption').textContent=versionLine(id,currentKind)
  if(!secret)$('detail').prepend(profile(i))
  if(plot&&broadcasts.length){let archive=document.createElement('details'),title=document.createElement('summary'),content=document.createElement('div');title.textContent='四城群聊 · '+broadcasts.length+' 段';content.className='history';feedList(content);archive.append(title,content);$('detail').append(archive)}
@@ -23497,7 +23835,7 @@ sketchAt=0;broadcasts=[];unread=0;played.clear();posts.clear();throneSeconds=0;s
 chapter=0;answers=[];resetBonds();guest=-1;nightReply=-1;postGame=false;plot=false;keys.clear();climate=0;changeAt=30;underFire=flankAt=-100
 
 generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.floor(rand()*2);zoom(fit);if(pan)$('pan').click();aim=false;targets=[];zones=[];sights=[]
-ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset()
+ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset();homecoming.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
 for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
@@ -23520,13 +23858,13 @@ if(mode==='pick')$('hint').textContent=names[me]+' · '+portfolios[me]+'　'+cas
 tacticsHud();let t=teams[me],left=Math.max(0,t.ready-time),button=$('cast')
 $('reroll').style.display=mode=='pick'?'flex':'none'
 $('storyMode').style.display=mode=='pick'?'inline':'none'
-$('life').textContent=mode=='pick'?'':!t.hp?'主城已陷落':'城防 '+t.hp+'/'+t.max+(t.hp<t.max?(time<t.healAt-2?' · 脱战 '+Math.ceil(t.healAt-2-time)+'s':' · 修复中'):'')
+$('life').textContent=mode=='pick'?'':!t.hp?'主城已陷落':'城防 '+t.hp+'/'+t.max+(t.hp<t.max?(time<homecoming.repairAt(t)?' · 脱战 '+Math.ceil(homecoming.repairAt(t)-time)+'s':' · 修复中'):'')
 button.disabled=mode!='play'||!available(t)
 button.style.setProperty('--pct',(me?100*(1-left/cd[me]):100)+'%')
 button.style.color=t.light
 button.textContent=aim?'取消瞄准':(me?'Q · ':'被动 · ')+skills[me]+(left?' '+Math.ceil(left)+'s':'')
 $('spell').textContent=aim?(me==2?'点击视野内的敌群，右键取消':'点击第 '+(targets.length+1)+' 个侦察点，右键取消'):desc[me]+(mode=='play'&&me==1?(!t.hp?' · 主城已失守':mine(1).length>=20?' · 兵力充足':''):'')
-watch.hud();campaign.hud();charts.hud();daily.hud();engineers.hud()
+homecoming.hud(t);watch.hud();campaign.hud();charts.hud();daily.hud();engineers.hud()
 let vision=eyes(me)
 
 for(let t of teams){let n=mine(t.i).length;t.el.querySelector('em').textContent=mode=='play'&&t.i!=me?(mine(t.i).filter(u=>sees(u,vision)).length||'？'):n;t.el.classList.toggle('active',me==t.i);t.el.style.opacity=mode=='end'&&!n&&!t.hp?.45:1;t.el.disabled=mode!='pick'&&me!=t.i}
@@ -23620,7 +23958,7 @@ if(u.team===me&&!goal.hp){
  if(goal.name)bond(goal.i,-4,'主城失守','down'+goal.i)
  else if(!goal.rock&&!goal.post&&teams[me].hp&&dist(teams[me],goal)<160)bond(1,8,'主城解围','rescue')
 }
-if(!goal.hp&&goal.name&&goal.i===me)radioPush('fallen')
+if(!goal.hp&&goal.name&&goal.i===me&&!homecoming.firstBreach(me))radioPush('fallen')
  if(!goal.hp&&goal.name&&sees(goal,eyes(me)))say(goal.name+' 的城堡被攻破！')
 if(!goal.hp&&goal.rock){
 rebuild();goal.broken=time;chronicle.event('breach',u.team);if(u.team===me){bond(3,met.has('pass0')?6:12,'打通捷径','pass'+Number(met.has('pass0')));radioPush('bridge')}
@@ -23853,6 +24191,7 @@ const updateSites=(()=>{
     return sole(crown)
   }
 })()
+function recruitDelay(t){return (owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
 function step(dt){
 if(academy.active())return academy.step(dt)
 time+=dt;parley.update();weatherStep();zones=zones.filter(z=>z.end>time);sights=sights.filter(z=>z.end>time);if(time>notice)$('msg').textContent=''
@@ -23863,8 +24202,8 @@ watch.scan()
 owner=crownOwner;recordProgress(dt)
 for(let t of teams){
 t.flash=Math.max(0,(t.flash||0)-dt)
-if(t.hp>0&&t.hp<t.max&&time>=t.healAt){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+decrees.repair(t)}
-if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=(owner==t.i?.85:1.85)/(t.i==0?1.1:1)}
+if(t.hp>0&&t.hp<t.max&&time>=t.healAt&&homecoming.canHeal(t.i)){t.hp=Math.min(t.max,t.hp+1);t.healAt=time+decrees.repair(t)}
+if(t.hp&&(t.timer-=dt)<=0){if(mine(t.i).length<50)spawn(t);t.timer+=recruitDelay(t)}
 if(t.i!=me&&(t.think-=dt)<0){bot(t);t.think=3+Math.random()*3}}
 groupUnits();for(let u of units)act(u,dt)
 units=units.filter(u=>u.hp>0);selected=selected.filter(u=>u.hp>0)
@@ -23872,8 +24211,9 @@ parley.afterCombat();ferry.update(dt)
 fx=fx.filter(f=>(f.life-=dt)>0)
 if(campaign.active()){campaign.step(dt);return}
 if(daily.active()){daily.step();return}
+homecoming.update(dt)
 honors.sample();citadels.update()
-const live=teams.filter(t=>t.hp||units.some(u=>u.team==t.i))
+const live=teams.filter(t=>t.hp>0||units.some(u=>u.team===t.i&&u.hp>0))
 const decided=!live.includes(teams[me])||live.length===1
 // Count only one victory, even if the final assault coincides with the ballot.
 if(!decided){election.update(dt);if(election.result()<0){lookout.update();townMail.update()}}
@@ -23992,7 +24332,7 @@ const halfLabel=Math.max(48,Math.ceil(c.measureText(cityLabel).width/2)+8)
 c.translate(Math.max(halfLabel-x/factor,Math.min(0,(W-x)/factor-halfLabel)),0)
 r(-halfLabel,12,2*halfLabel,23,'#0f1928ee');r(-halfLabel,12,2*halfLabel,1,t.light)
 c.fillStyle=t.light;c.textAlign='center';c.fillText(cityLabel,0,28)
-if(visible&&t.hp){r(-45,34,90,4,ink);r(-45,34,90*t.hp/t.max,3,t.hp<t.max&&time>=t.healAt-2?'#72ffb9':t.light)}
+if(visible&&t.hp){r(-45,34,90,4,ink);r(-45,34,90*t.hp/t.max,3,t.hp<t.max&&time>=homecoming.repairAt(t)?'#72ffb9':t.light)}
 c.restore()}
 
 let veil=surface(256,256),brush=veil.getContext('2d'),shade=brush.createRadialGradient(128,128,96,128,128,128)
@@ -24033,10 +24373,10 @@ if(!academy.active())ferry.draw(seen)
 let glow=owner<0||!seen(mid)?'#ffdb58':teams[owner].light
 circle(mid.x,mid.y,53,glow,true)
 drawThroneModel(mid.x,mid.y,seen(mid)?owner:-1)
-for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));for(let p of camps)outpost(p,seen(p))
+for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)||t.i===me&&homecoming.enabled()));for(let p of camps)outpost(p,seen(p))
 engineers.draw(seen);decrees.draw();honors.draw(ms)
 if(mode=='play')mist(view)
-if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw();townMail.draw()}
+if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw();election.draw();lamps.draw();townMail.draw();homecoming.draw(seen)}
 for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
@@ -31715,6 +32055,13 @@ const doctrines=(()=>{
     }))
     horns=new Set();signalAt=0
   }
+  function reopened(i){
+    // Only the defending commander knows immediately. Opponents
+    // must see the new walls before treating that gate as a target.
+    const r=reports[i]
+    r.fallenAt=r.lostAt=null;r.rally=false;r.target=-1;r.until=0
+    horns.delete(i)
+  }
   function patrol(t,r,n){
     return r.patrols[n]??=makePatrol(W,H,t.i+n*4,snap,[...camps,...bridgesOpen,...teams])
   }
@@ -31732,7 +32079,9 @@ const doctrines=(()=>{
   function observe(t,r,view){
     const enemy=i=>i!==t.i&&i<4&&!parley.friends(t.i,i)
     for(const v of teams){
-      if(enemy(v.i)&&!r.ruins.has(v.i)&&sees(v,view)&&v.hp<=0)r.ruins.add(v.i)
+      if(!enemy(v.i)||!sees(v,view))continue
+      if(v.hp>0)r.ruins.delete(v.i)
+      else r.ruins.add(v.i)
     }
     const visible=units.filter(u=>enemy(u.team)&&u.hp>0&&sees(u,view))
     if(r.last&&(time>=r.last.expires||!enemy(r.last.team)))r.last=null
@@ -31868,8 +32217,8 @@ const doctrines=(()=>{
   }
   function advance(t,r,army,view,visible){
     const leader=standardBearer(army)
-    // A previously scouted ruin stays a ruin. There is no fort repair
-    // after destruction. Unvisited starting positions remain valid routes.
+    // Use only the last visible state of a gate. Unvisited starting
+    // positions remain valid routes, including after a recovery.
     const towns=teams.filter(v=>v!==t&&!parley.friends(t.i,v.i)&&!r.ruins.has(v.i))
     let gate=towns.find(v=>v.i===r.target)
     if(!gate||time>=r.until){
@@ -31919,6 +32268,8 @@ const doctrines=(()=>{
     const visible=observe(t,r,view)
     if(i===2)snare(t,army,visible)
     if(!t.hp){
+      army=homecoming.reserve(t,army,view,visible)
+      if(!army.length)return
       r.fallenAt??=time
       if(visible.some(v=>army.some(u=>dist(u,v)<180))){r.lostAt=time;r.rally=false}
       r.lostAt??=time
@@ -32019,7 +32370,7 @@ const doctrines=(()=>{
     help()
     if(panel.open)intel($('detail'),false)
   }
-  return {reset,think,animate}
+  return {reset,think,animate,reopened}
 })()
 
 // Coronation standard and drill medal. Both use local coordinates; the
@@ -36354,7 +36705,7 @@ function battleArchive(){
     const prev=frames[frames.length-1]
     for(let i=0;i<4;i++){
       peaks[i]=Math.max(peaks[i],totals[i])
-      if(prev?.hp[i]&&!hp[i]&&fall[i]===null){fall[i]=t;note(t,'fallen',i)}
+      if(prev?.hp[i]&&!hp[i]){fall[i]??=t;note(t,'fallen',i)}
     }
     if(prev&&crown>=0&&prev.crown!==crown)note(t,'throne',crown,'',10)
     if(prev&&weather!==prev.weather)note(t,'sky',-1,weather)
@@ -36375,7 +36726,7 @@ function battleArchive(){
 }
 
 const chronicle=(()=>{
-  const ui={"inbound":"来袭预判","entrench":"就地驻防","relief":"增援出发","honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","campMail":"百姓捎信","lamp":"候风灯点亮","lampOrder":"前往守灯","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
+  const ui={"inbound":"来袭预判","entrench":"就地驻防","relief":"增援出发","honor":"相国委托完成","ballot":"开始公投","firstVote":"赢得首票","halfVote":"支持过半","elected":"当选首页","delegate":"驰援王座","returnHome":"归城","campMail":"百姓捎信","lamp":"候风灯点亮","lampOrder":"前往守灯","name":"战局回放","play":"播放","pause":"暂停","back":"关闭","map":"战场快照","own":"本军战况","all":"四城兵力","total":"兵力","health":"城防","posts":"哨站","top":"峰值","end":"终局","key":"关键战况","change":"拖动时间轴回看战况。按时刻采样，细节以实战为准。","start":"开局布阵","finish":"战局结束","sky":"天气","throne":"独占王座","fallen":"主城失守","site":"夺取哨站","cast":"发动技能","road":"颁诏","aid":"接应驿船","summon":"紧急召回","flank":"夹击","works":"完工","pact":"桥上停战","breach":"破障通行","march":"行军令","seek":"战斗时间","pace":"回放速度","next":"下一事件","prev":"上一事件","hidden":"迷雾尚未散去，此处只展示己方兵力。","menu":"本军战况","graph":"兵力变化","empty":"暂无战报。","replay":"回看本局"},record=battleArchive(),dialog=$('report')
   const field=$('replayField'),chart=$('historyChart'),range=$('reportPosition')
   const button=$('playHistory'),log=$('reportLog'),legend=$('replayChips')
   const speeds=[1,2,4,8,16]
@@ -39703,6 +40054,7 @@ const election=(()=>{
     })
     b.append(group,desc);refreshGoal()
     league.entry(b)
+    homecoming.settings(b)
     lookout.settings(b)
     lamps.settings(b)
     ballotPrints.link(b)
@@ -42255,6 +42607,307 @@ const league=(()=>{
   }
   gate.oncancel=e=>{e.preventDefault();if(gate.dataset.art==='full')render();else leave()}
   return {reset,open,entry,observe,clash,link,animate,isOpen:()=>gate.open,active:()=>!!match,finished:()=>!!round}
+})()
+
+// A single window after the first capital falls. The referee has no ownership
+// of units, AI orders or health. It issues a one-frame request to restore.
+function restorationRecord(){
+  let elapsed=0,work=0,waiting=0,phase='whole',reason='',event=''
+  function summary(){
+    return {phase,reason,event,work,left:Math.max(0,90-elapsed),progress:work/16}
+  }
+  function step(dt,standing,survivors,post,workers,occupied){
+    event=''
+    if(phase==='spent'||phase==='closed')return
+    if(phase==='whole'){
+      if(standing)return
+      phase='open';event='breach'
+    }
+    if(standing||!survivors){
+      phase='closed';reason='';event='';return
+    }
+    const delta=Math.min(90-elapsed,Math.max(0,dt))
+    elapsed+=delta
+    reason=occupied?'blocked':!post?'post':workers<5?'crew':''
+    if(reason){
+      // The three-second grace period does not restart when one cause of
+      // interruption changes to another.
+      const cost=Math.max(0,waiting+delta-3)-Math.max(0,waiting-3)
+      waiting+=delta;work=Math.max(0,work-cost)
+    }else{
+      waiting=0;work+=delta
+    }
+    if(work>=16-1e-7){
+      work=16;phase='spent';event='built'
+    }else if(elapsed>=90-1e-7){
+      phase='closed';reason='';event='late'
+    }
+    return event
+  }
+  return {step,summary}
+}
+function takeRebuilders(soldiers,base,now,away,eligible,metric,limit){
+  // Prefer troops already close by. Reserve guards and dispatch riders stay put.
+  return soldiers.filter(u=>u.team===base.i&&u.hp>0&&(u.lock||0)<=now&&
+    !u.hold&&u.mail==null&&metric(u,base)>88&&eligible(u)&&!away(u))
+    .sort((a,b)=>metric(a,base)-metric(b,base)).slice(0,Math.max(0,limit))
+}
+function reopenCapital(t,now,delay){
+  Object.assign(t,{
+    hp:Math.max(1,Math.round(t.max*.25)),healAt:now+10,timer:delay,
+    flash:0,blows:[],alarmUntil:-1,alarmFrom:-1,alert:null,quietSince:now
+  })
+}
+
+// The hoist and winch stop when the work site is contested.
+function drawSiegeWorks(g,x,y,p,t,tint,stalled){
+  g.save();g.translate(x,y);g.lineCap='round'
+  const a='#241d29',b='#ab6938',c='#f0b86d'
+  const d=stalled?0:Math.sin(t*3),h=-18-39*p+d*2
+  function L(x,y,u,v,w=4,f=b){
+    g.beginPath();g.moveTo(x,y);g.lineTo(u,v)
+    g.strokeStyle=f;g.lineWidth=w;g.stroke()
+  }
+  function R(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+  function O(x,y,r,f){
+    g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=f;g.fill()
+  }
+  function B(x,y,u,v){
+    L(x,y,u,v,6,a);L(x,y,u,v,4);L(x-1,y-1,u-1,v-1,1,c)
+  }
+  for(const s of [-1,1]){
+    g.save();g.scale(s,1)
+    B(34,4,34,-56);B(55,10,55,-47)
+    B(34,-4,55,-40);B(55,5,34,-46)
+    for(let j=0;j<3;j++){
+      const y=-5-j*18
+      B(30,y,59,y+5)
+      O(34,y,2,a);O(55,y+4,2,c)
+    }
+    L(58,-37,58,-50,4,a)
+    O(58,-52,4,'#ed5725')
+    O(58,-54+Math.sin(t*9+s),2.7,'#ffe47a')
+    g.restore()
+  }
+  B(-37,-54,-14,-76);B(-42,-70,17,-70)
+  B(-34,-45,-9,-70)
+  L(-38,-28,-22,-71,1.5,c);L(-22,-71,10,-71,1.5,c);L(10,-71,10,h,1.5,c)
+  for(const [u,v,r] of [[-38,-28,9],[-22,-71,5],[10,-71,5]]){
+    O(u,v,r,a);O(u,v,r-2,c);O(u,v,r-3,b)
+    L(u,v,u+(r-2)*Math.cos(d*3),v+(r-2)*Math.sin(d*3),2,a)
+    O(u,v,1.6,c)
+  }
+  L(10,h,1,h+6,1.5,c);L(10,h,19,h+6,1.5,c)
+  R(-1,h+5,22,12,a);R(0,h+6,20,9,'#718290')
+  R(0,h+6,20,3,'#c0c8c6');R(16,h+9,4,6,'#465365')
+  R(5,h+6,3,10,tint);R(13,h+6,3,10,tint)
+  g.restore()
+}
+
+// Optional for all four sides in ordinary free play. Post capture and
+// soldiers remain under the existing battle rules. No units are created.
+const homecoming=(()=>{
+  const ui={"label":"归城","switch":"城破后复建","on":"开","off":"关","hint":"自由战默认关闭，四方各一次。城破后 90 秒内，保住一座哨站，让五名未被禁锢的士兵在废墟圈内施工 16 秒。敌军进圈即停工，中断超过三秒会倒退。残兵全灭直接出局。复建后城防为 25%，十秒内不自动修复。","ready":"复建中","crew":"缺人","post":"缺哨站","blocked":"敌军封锁","late":"复建期已过","breach":"主城已破","built":"城门重开","return":"派兵归城","watch":"查看废墟","remain":"剩余","s":"秒","now":"守军","send":"归城令已发","notice":"请在暂停菜单调兵","noRoom":"附近没有可调动的兵力","tip":"派出至多七名机动兵，驻守部队和信使留在原处。","lines":[["陛下，砌新城太贵。倒下的砖按大小排好，咱们拿原料再盖一遍。","账算完了，省下来的砖还能砌个灶台。陛下，今晚喝粥吗？","最后一块砖臣留下了。回去垫账本，免得又写歪。"],["城门坏了。您先别按 Reset，臣这还有一份手写的修缮图。","门立起来了。图纸上的六根手指，工匠说就当是门闩。","没能按期完工。陛下，咱们还有兵，请允许臣给出第二种方案。"],["陛下，臣查过了，户籍尚在。此城只是暂时停止受理入城申请。","臣拟的复城告示有一万二千字。您只写了四个字，『欢迎回家』。准了。","城池可以封存。守城人的名字，臣会一笔一画另誊一册。"],["城墙塌了，猫洞还在。臣钻过去看了一眼，五个人就能把绞盘扶正。","城楼重开。陛下，别问臣为何留了两扇小门，进出总得分流喵。","屋脊给人占了。陛下，把地图铺低些，臣陪您挑个新的落脚点。"]],"art":"归城留影","alt":"晨光穿过新砌的拱门，父女牵手走回河港。","quotes":["臣算过每一块砖的价钱。那孩子跑进门的脚步声，账本里可没地方填。","臣把这一幕存好了。下次您问「家在哪里」，臣就把这张画交给您。","复城文书上，头一个签名是一朵红纸风车。臣破例认了。","臣在城楼上数了两遍。陛下，出去是两个人，回来还多了一阵风。"]}
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let on=false,books=[]
+  function node(tag,cls='',label=''){
+    const el=document.createElement(tag);el.className=cls
+    if(label)el.textContent=label
+    return el
+  }
+  function button(label,action){
+    const b=node('button','',label);b.type='button';b.onclick=action;return b
+  }
+  function settings(host){
+    const row=node('details','rebuild-rule'),summary=node('summary')
+    const toggle=button('',()=>{
+      if(mode!=='pick')return
+      on=!on;update()
+    })
+    function update(){
+      toggle.setAttribute?.('aria-pressed',String(on))
+      toggle.textContent=ui.switch+' · '+(on?ui.on:ui.off)
+      summary.textContent=ui.label+' · '+(on?ui.on:ui.off)
+    }
+    update();row.append(summary,node('p','',ui.hint),toggle);host.append(row)
+  }
+  function reset(){
+    books=teams.map(()=>({log:restorationRecord(),workers:0,peace:0,closed:false,post:null}))
+  }
+  function enabled(){
+    return on&&mode==='play'&&!league.active()&&!campaign.active()&&!academy.active()&&!daily.active()
+  }
+  function choose(t,limit){
+    return takeRebuilders(units,t,time,()=>false,u=>!watch.sprint(u),dist,limit)
+  }
+  function send(t,group){
+    if(!group.length)return
+    order(group,{x:t.x,y:t.y,team:4})
+    if(t.i===me){
+      selected=selected.filter(u=>!group.includes(u))
+      say(ui.send+' ×'+group.length)
+    }
+  }
+  function firstBreach(i){
+    return enabled()&&books[i]?.log.summary().phase==='whole'
+  }
+  function notice(t,event){
+    if(!event)return
+    if(t.i!==me)t.think=0
+    if(event==='built'){
+      // Keep the skill and recall clocks, army, post timers and forge charges.
+      // The rebuilt gate starts its own recruit interval and ten quiet seconds.
+      reopenCapital(t,time,recruitDelay(t))
+      books[t.i].peace=t.healAt
+      doctrines.reopened(t.i)
+      chronicle.event('returnHome',t.i,ui.built)
+    }
+    if(t.i!==me)return
+    say(ui[event]+(event==='breach'?' · '+ui.notice:''))
+    if(event==='late')chronicle.event('returnHome',me,ui.late)
+    if(!plot)return
+    const stamp=[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    const i=['breach','built','late'].indexOf(event)
+    broadcasts.unshift([stamp,ui.label,[me,ui.lines[me][i]]]);unread++
+  }
+  // Called after the dead have been removed. An empty garrison has no
+  // grace life. The existing elimination check sees any new walls this tick.
+  function update(dt){
+    if(!enabled())return
+    for(const t of teams){
+      const q=books[t.i]
+      if(!q||q.closed||t.hp>0)continue
+      let crew=0,n=0,occupied=false
+      for(const u of units){
+        if(u.hp<=0||u.team<0||u.team>=4)continue
+        if(u.team===t.i)n++
+        if(Math.abs(u.x-t.x)>88||Math.abs(u.y-t.y)>88||dist(u,t)>88)continue
+        if(u.team===t.i){
+          if(!(u.lock>time)&&u.mail==null)crew++
+        }else if(!parley.friends(u.team,t.i))occupied=true
+      }
+      const post=camps.some(p=>p.owner===t.i)
+      q.workers=crew
+      const event=q.log.step(dt,false,n,post,crew,occupied)
+      q.closed=q.log.summary().phase!=='open'
+      notice(t,event)
+    }
+  }
+  // Reserve the AI detail inside doctrines.think. Later orders (especially
+  // the last stand at the throne) only see the remaining field army.
+  function reserve(t,army,view,visible){
+    if(!enabled()||t.i===me||t.hp||army.length<5)return army
+    const q=books[t.i],s=q.log.summary()
+    if(s.phase!=='open'||s.left+1e-7<16-s.work)return army
+    const free=army.filter(u=>u.mail==null&&!watch.sprint(u)&&!(u.lock>time))
+    const mobile=free.filter(u=>!u.hold)
+    const posts=camps.filter(p=>p.owner===t.i)
+    const move=(group,p)=>order(group,{x:p.x,y:p.y,team:4})
+    if(!posts.length){
+      // A post may be occupied by an unseen opponent. Only a friendly
+      // banner actually in sight can rule out that route.
+      if(!mobile.length)return army
+      const options=camps.filter(p=>!sees(p,view)||!parley.friends(t.i,p.owner))
+      if(!options.includes(q.post)){
+        const leader=standardBearer(mobile)
+        const cost=p=>dist(leader,p)+dist(p,t)*.6
+        q.post=options.sort((a,b)=>cost(a)-cost(b))[0]
+      }
+      if(!q.post)return army
+      const column=mobile.sort((a,b)=>dist(a,q.post)-dist(b,q.post)).slice(0,9)
+      move(column,q.post)
+      return army.filter(u=>!column.includes(u))
+    }
+    q.post=null
+    const local=free.filter(u=>dist(u,t)<=88).sort((a,b)=>dist(a,t)-dist(b,t)).slice(0,7)
+    const guards=free.filter(u=>posts.some(p=>dist(u,p)<64))
+    const column=takeRebuilders(army,t,time,u=>guards.includes(u),u=>!watch.sprint(u),dist,7-local.length)
+    const detail=local.concat(column)
+    // If the only five survivors just captured a post, let them all
+    // march home. Post ownership itself persists without a garrison.
+    if(detail.length<5)detail.push(...guards.filter(u=>!u.hold).sort((a,b)=>dist(a,t)-dist(b,t)).slice(0,5-detail.length))
+    if(detail.length<5)return army
+    const intruder=visible.find(u=>dist(u,t)<=88)
+    move(detail.filter(u=>!u.hold),intruder||t)
+    const watchmen=guards.filter(u=>!detail.includes(u)).slice(0,2)
+    for(const guard of watchmen)if(!guard.hold)hold(guard,true)
+    return army.filter(u=>!detail.includes(u)&&!watchmen.includes(u))
+  }
+  function canHeal(i){return !(books[i]?.peace>time)}
+  function repairAt(t){return Math.max(t.healAt-2,books[t.i]?.peace||0)}
+  function hud(t){
+    if(t.hp||!enabled())return
+    const s=books[t.i].log.summary()
+    if(s.phase==='open')$('life').textContent=ui.label+' · '+Math.floor(s.work)+'/16 · '+Math.ceil(s.left)+ui.s
+  }
+  function label(q,s){
+    const status=s.reason==='blocked'&&q.workers<5?'crew':s.reason
+    return ui[status||'ready']+' · '+q.workers+'/5 · '+Math.floor(s.work)+'/16'+ui.s
+  }
+  function draw(seen){
+    if(!enabled())return
+    for(const t of teams){
+      const q=books[t.i]
+      if(!q||q.closed||t.hp>0)continue
+      const own=t.i===me,s=q.log.summary()
+      if(s.phase!=='open'||!own&&(!s.work||!seen(t)))continue
+      const k=1/Math.max(.45,cam.k)
+      c.save();c.translate(t.x,t.y)
+      if(s.work>0)drawSiegeWorks(c,0,0,s.progress,reduced?.matches?0:time,t.light,!!s.reason)
+      c.lineWidth=2*k;c.strokeStyle=own?'#ffe5a98c':'#ef705966'
+      c.setLineDash([6*k,5*k]);c.beginPath();c.arc(0,0,88,0,Math.PI*2);c.stroke();c.setLineDash([])
+      const a=-Math.PI/2
+      c.beginPath();c.arc(0,0,88,a,a+Math.PI*2*s.progress);c.lineWidth=4.2*k
+      c.strokeStyle=s.reason?'#ffba66':t.light;c.stroke()
+      if(own){
+        c.translate(0,Math.max(11*k-t.y,-95-9*k));c.scale(k,k)
+        const text=label(q,s)+' · '+Math.ceil(s.left)+ui.s
+        c.font='bold 12px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle'
+        const w=Math.min(205,Math.ceil(c.measureText(text).width)+14)
+        c.translate(Math.max(w/2-t.x/k,Math.min(0,(W-t.x)/k-w/2)),0)
+        c.fillStyle='#131928ed';c.fillRect(-w/2,-10,w,20)
+        c.fillStyle=s.reason?'#ffe59d':'#92fad5';c.fillText(text,0,0,w-8)
+      }
+      c.restore()
+    }
+  }
+  const previous=$('pause').onclick
+  $('pause').onclick=()=>{
+    previous()
+    if(!enabled()||!panel.open)return
+    const q=books[me],t=teams[me],s=q.log.summary()
+    if(s.phase!=='open')return
+    const group=choose(t,7)
+    const row=node('div','rebuild-control')
+    row.append(node('strong','',ui.label+' · '+label(q,s)+' · '+ui.remain+' '+Math.ceil(s.left)+ui.s))
+    const controls=node('div')
+    const act=flag=>{
+      if(!panel.open||!enabled())return
+      panel.close();clearFieldInput(true);if(flag)send(t,group)
+      focusField(t);hud()
+    }
+    const march=button(group.length?ui.return+' ×'+group.length:ui.noRoom,()=>act(true))
+    march.disabled=!group.length
+    controls.append(button(ui.watch,()=>act(false)),march)
+    row.append(controls,node('small','',ui.tip))
+    $('detail').prepend(row)
+  }
+  function print(){
+    if(!plot||books[me]?.log.summary().phase!=='spent')return
+    const box=node('details','rebuild-memo')
+    const head=node('summary','',ui.art+' · '+teams[me].name)
+    box.append(head)
+    const src=$('printSources')?.content?.querySelector('[data-gate]')?.getAttribute('data-src')
+    if(src){
+      const pic=node('img');pic.alt=ui.alt
+      pic.onerror=()=>pic.remove()
+      box.ontoggle=()=>{if(box.open&&!pic.getAttribute('src'))pic.src=src}
+      box.append(pic)
+    }
+    box.append(node('p','',ui.quotes[me]))
+    $('detail').prepend(box)
+  }
+  return {reset,settings,enabled,update,draw,hud,firstBreach,reserve,canHeal,repairAt,print}
 })()
 
 // World coordinates match the terrain painter. This generator never advances

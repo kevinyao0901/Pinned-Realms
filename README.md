@@ -8,6 +8,12 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+### 4.2 · Homecoming
+
+Enable **Homecoming** in Battle rules before an ordinary free battle. After their capital falls, each realm gets one 90-second chance to rebuild. Control a post and keep five unbound troops in the ruins for 16 seconds. Losing all survivors still eliminates a realm. Opponents can take the last post or occupy the site. After three seconds of interruption, progress starts slipping. A restored capital opens at 25% health without automatic repairs for 10 seconds. Use the pause menu to send reinforcements. With story on, check the results for an illustrated keepsake after you rebuild, even if the city falls again. Campaigns, challenges and the league keep their original rules.
+
+**归城**　在战局规则里自选开启。主城被破后，四方各有一次 90 秒的复建机会。保住至少一个哨站，让五名未被禁锢的士兵在废墟圈内工作 16 秒。敌军闯入即停工，受阻超过三秒会倒退。复建后城防为 25%，十秒内暂停自修。可在暂停菜单调兵归城。开启剧情并成功复建后，无论最终胜负，战报都保留一张「归城留影」。战役、挑战与联赛不受影响。
+
 ### 4.1 · Down by the river
 
 Sunlight follows the river bends. Reeds grow between the stones, ducks gather in sheltered pools, and rain turns the glints on the water into ripples. Scenic details have their own random sequence, so the same map still plays the same way. Far views skip fine details and the reduced motion setting stills the water.
