@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.3.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=2.3.1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -969,7 +969,7 @@ body.mobile[data-box=on] #hud #formation{color:#91ffdf}
 #bar #lessonStart{background:linear-gradient(#1c4c51,#143336);border:1px solid #86ccb6;color:#cbffed;justify-content:center;text-align:center;padding:2px 3px;box-shadow:inset 0 -2px #0c2223;line-height:1.1;font:bold 14px system-ui}
 @media(min-width:751px){
   body.desktop #bar:has(#lessonStart:not([hidden])){display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) clamp(102px,12vw,155px);grid-template-rows:1fr 1fr;row-gap:6px}
-  body.desktop #bar:has(#lessonStart:not([hidden]))>button:not(#go,#lessonStart){grid-row:1/3;min-width:0;height:100%;min-height:74px;overflow:hidden}
+  body.desktop #bar:has(#lessonStart:not([hidden]))>button:not(#go,#lessonStart){grid-row:1/3;min-width:0;height:100%;min-height:74px;overflow:visible}
   body.desktop #bar:has(#lessonStart:not([hidden]))>button canvas{height:auto;max-height:79px;max-width:34%}
   body.desktop #bar:has(#lessonStart:not([hidden])) #go,body.desktop #bar #lessonStart{grid-column:5;height:100%;min-height:35px;box-shadow:none}
   body.desktop #bar #lessonStart{grid-row:2}
@@ -1000,6 +1000,10 @@ body[data-lesson] #hud{display:flex;justify-content:center;border:none}
 body[data-lesson] #hold{min-width:140px;min-height:40px;opacity:.6;font-size:15px;margin:0}
 body[data-lesson] #hold.lesson-ready{background:#ffda75;border-color:#fff1b3;color:#432b12;box-shadow:0 0 12px #ffc55e44;opacity:1}
 body[data-lesson] h1{display:block}
+body[data-lesson] header>.row:after{content:'Field school';font:600 13px system-ui;color:#8feaca}
+html[lang^=zh] body[data-lesson] header>.row:after{content:'校场点兵'}
+body[data-lesson] header>.row{gap:8px}
+@media(max-width:345px){body[data-lesson] header>.row:after{font-size:11px}}
 #medalBox{text-align:center;max-height:93dvh;overflow:auto;width:min(438px,94vw);padding:16px 22px 21px;background:radial-gradient(ellipse at 50% 30%,#30536b,#101e31);border:1px solid #cda962}
 #medalBox h2{line-height:1.4}#medalBox b{display:block;color:#ffe8b4;font-size:16px;line-height:1.4}
 #medalBox p{font-size:14px;line-height:1.45;margin:9px 0 0;color:#d3e5f6}
@@ -1240,7 +1244,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.3.0">Desktop</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong>Last army standing wins.</strong></span><a id="switchEdition" href="desktop.html?v=2.3.1">Desktop</a></footer>
 </main>
 <dialog id="skins">
   <h2>Army skins</h2>
@@ -1423,7 +1427,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.3.0">电脑版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong>最后存活的军团获胜</strong></span><a id="switchEdition" href="desktop.html?v=2.3.1">电脑版</a></footer>
 </main><dialog id="skins"><h2>更换军团小人</h2><p>在下方选阵营，导入透明单图，或导入 8 列 × 11 行的 v2 宠物图集。文件仅在本次游戏中使用。</p><select id="pickSkin"><option>DeepSeek 鲸鱼娘</option><option>GPT 白龙娘</option><option>Claude 大小姐</option><option>Gemini 猫娘</option></select><button id="choose">选择本地图集</button><input hidden type="file" accept="image/png,image/webp" id="file"><button id="online">联网载入 GPT 社区图集</button><p id="status"></p><button id="restore">恢复该阵营默认小人</button><button class="gold" id="done">完成</button><p>默认四款小人为本作新绘，按 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 开放。联网选项从 <a href="https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f" target="_blank" rel="noopener">weit0529/gpt-pet</a> 加载白龙娘，适用 <a href="https://github.com/weit0529/gpt-pet/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>。Copyright (c) 2026 GPT Pet contributors</p></dialog><dialog id="story" aria-labelledby="chapter"><div class="thread"><b>四城纪事</b><span id="topic"></span></div><div id="chapter"></div><div id="setting"></div><div id="scene"><canvas id="portrait" width="400" height="400"></canvas><div><b id="speaker"></b><p id="speech"></p></div></div><details id="extra" hidden><summary id="fold"></summary><p id="inside"></p></details><div id="chat"></div><div id="options"></div><button id="skip">跳过本局剧情</button></dialog>
 <dialog id="panel" aria-labelledby="title">
 <h2 id="title"></h2>
@@ -2891,13 +2895,16 @@ for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));fo
 engineers.draw(seen)
 if(mode=='play')mist(view)
 if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw()}
-for(let p of zones.concat(sights))if(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p)){
+for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
 
 
 for(let u of units)if(u.walk&&watch.sprint(u)&&seen(u))drawReturnTrail(u)
 for(let u of units.slice().sort((a,b)=>a.y-b.y)){if(!seen(u))continue
+// The opening atlas labels must remain legible at the full-world zoom.
+// Muster outside the selected gate once the player gives the opening order.
+if(mode==='pick'&&!u.post)continue
 let x=Math.round(u.x),y=Math.round(u.y)
 causeways.dust(c,u)
 oval(x,y+10,14,5,'#17212b77')
@@ -11168,9 +11175,10 @@ const academy=(()=>{
     if(typeof modelWars!=='undefined')modelWars.setRoute('practice')
     keys.clear();drag=panning=null;selected=[];fx=[];time=0;plot=false
     mode='play';active=true;stage=0;start.hidden=true;room.hidden=false
+    charts.hud();daily.hud()
     if(document.body?.dataset)document.body.dataset.lesson='yes'
     // Reserve an obviously lit training lane even in maps with distant forts.
-    sights=[{...focus,r:243,end:Infinity,team:me}]
+    sights=[{...focus,r:243,end:Infinity,team:me,lesson:true}]
     avatar(me,$('lessonFace'))
     hud();focusField(focus);sync()
   }
@@ -12904,13 +12912,16 @@ for(let q of passes)drawPass(q,z,seen(q));teams.forEach(t=>castle(t,seen(t)));fo
 engineers.draw(seen)
 if(mode=='play')mist(view)
 if(!academy.active()){ferry.mark(seen);campaign.draw();parley.draw()}
-for(let p of zones.concat(sights))if(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p)){
+for(let p of zones.concat(sights))if(!p.lesson&&(p.team==me||parley.friends(me,p.team)||p.team!=3&&seen(p))){
 let color=teams[p.team].light;oval(p.x,p.y,p.r,p.r,color+'22');circle(p.x,p.y,p.r,color,true)
 if(p.team==3)gem(p.x,p.y,6,11,color,white)}
 
 
 for(let u of units)if(u.walk&&watch.sprint(u)&&seen(u))drawReturnTrail(u)
 for(let u of units.slice().sort((a,b)=>a.y-b.y)){if(!seen(u))continue
+// The opening atlas labels must remain legible at the full-world zoom.
+// Muster outside the selected gate once the player gives the opening order.
+if(mode==='pick'&&!u.post)continue
 let x=Math.round(u.x),y=Math.round(u.y)
 causeways.dust(c,u)
 oval(x,y+10,14,5,'#17212b77')
@@ -21181,9 +21192,10 @@ const academy=(()=>{
     if(typeof modelWars!=='undefined')modelWars.setRoute('practice')
     keys.clear();drag=panning=null;selected=[];fx=[];time=0;plot=false
     mode='play';active=true;stage=0;start.hidden=true;room.hidden=false
+    charts.hud();daily.hud()
     if(document.body?.dataset)document.body.dataset.lesson='yes'
     // Reserve an obviously lit training lane even in maps with distant forts.
-    sights=[{...focus,r:243,end:Infinity,team:me}]
+    sights=[{...focus,r:243,end:Infinity,team:me,lesson:true}]
     avatar(me,$('lessonFace'))
     hud();focusField(focus);sync()
   }

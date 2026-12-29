@@ -8,6 +8,8 @@ Four AI cities compete for new users and one spot at the top of the front page. 
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
 
+**2.3.1** · The opening map now shows every city name clearly. Practice hides unrelated tools. 选将时先看清四座城，出征后再显示列阵的军队。练兵界面已移除舆图和邸报。
+
 ### 2.3 · Field school
 
 [**Practice with GPT**](https://kevinyao0901.github.io/Pinned-Realms/?mode=practice&hero=gpt&lang=en) · [**与 GPT 一同练兵**](https://kevinyao0901.github.io/Pinned-Realms/?mode=practice&hero=gpt&lang=zh)
