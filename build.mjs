@@ -196,6 +196,7 @@ for (const edition of ['Desktop','Mobile']) {
       '<style>\n'+css+'\n</style></head><body class="'+edition.toLowerCase()+'">',
       '<noscript>Enable JavaScript to play Model Wars. 请允许 JavaScript 运行。</noscript>',
       en.layout, zh.layout, images, printFrames(offline), '<script id="locale">\n'+read('locale.js')+'\n</script>',
+      offline?'':'<script id="visit-count">\n'+read('play-stats.js')+'\n</script>',
       en.game, zh.game, '</body></html>\n'
     ].join('\n'))
     console.log('Built',target)

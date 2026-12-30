@@ -3654,6 +3654,33 @@ const modelWars = (() => {
 })()
 
 </script>
+<script id="visit-count">
+// Count visible page visits only. No gameplay events, user choices, campaign tags or referrers.
+;(() => {
+  const endpoint = 'https://modelwars-players-0901.zg96ftnbm5.chatgpt.site/visit'
+  if (location.origin !== 'https://kevinyao0901.github.io' ||
+      !/^\/Pinned-Realms\/(mobile|desktop)\.html$/.test(location.pathname) ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1') return
+  function visit() {
+    if (document.visibilityState !== 'visible') return
+    document.removeEventListener('visibilitychange', visit)
+    try {
+      const key = 'PinnedRealms.anonymousVisitor'
+      let id = ''
+      try { id = localStorage.getItem(key) || '' } catch {}
+      if (!/^[a-f0-9]{32}$/.test(id)) {
+        id = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('')
+        try { localStorage.setItem(key, id) } catch {}
+      }
+      fetch(endpoint, { method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+        body: id, keepalive: true, headers: {'Content-Type':'text/plain'} }).catch(() => {})
+    } catch {} // Privacy settings and network failures never block play.
+  }
+  document.addEventListener('visibilitychange', visit)
+  visit()
+})()
+
+</script>
 <script id="game-en">
 if(modelWars.language==="en"){
 (function(){
@@ -25729,6 +25756,9 @@ function drawHarborKeepsake(g,hero){
       table.push(...a)
     }
     path(table,linear(-8,-32,12,35,fire,body,base,dark,body,fire),'#ffffff42',.65)
+    path([-31,-6,-23,-21,-8,-30,22,-21,[3,-22,-13,-18,-31,-6]],'#ffffff28')
+    path([-25,17,[4,23,22,7,30,-6],23,22,8,30,-9,30],'#ffffff14')
+    path([-26,19,-10,28,8,28,21,19,[0,32,-26,19]],fire)
     line([-44,-8,[-39,-38,-10,-44]],light,2)
     oval(-17,-23,10,4.6,'#ffffff8a')
     oval(-22,-24,4.4,2.8,'#fffbdc')
@@ -25748,11 +25778,11 @@ function drawHarborKeepsake(g,hero){
     }
   }
   function fluke(){
-    g.rotate(-.12)
+    g.translate(6,0);g.rotate(-.12)
     // Rolled gold follows the two upturned tips of the blue glass.
-    const tail=[0,-25,[24,-86,71,-63,103,-85],[104,-19,75,4,44,17],
-      [21,27,15,36,17,55],-17,55,[-15,36,-21,27,-44,17],
-      [-75,4,-104,-19,-103,-85],[-71,-63,-24,-86,0,-25]]
+    const tail=[0,-25,[24,-86,71,-63,103,-85],[97,-14,76,8,42,13],
+      [29,15,15,28,17,55],-17,55,[-15,28,-29,15,-42,13],
+      [-76,8,-97,-14,-103,-85],[-71,-63,-24,-86,0,-25]]
     g.save();g.translate(0,4);path(tail,'#714023',ink,9);g.restore()
     path(tail,linear(0,-85,0,52,'#bcfffc','#199edd','#0c54bf','#082571','#136ed3','#50e8ff'),ink,8)
     path(tail,null,metal(-91,-67,85,10),5)
@@ -25816,14 +25846,15 @@ function drawHarborKeepsake(g,hero){
     pair(s=>{
       path([0,-54,[31,-45,48,-20,40,7],[34,33,13,53,0,79],0,55,
         [27,17,31,-23,0,-54]],s>0?'#42669855':'#ffffffb8')
-      for(let i=0;i<4;i++){
-        const y=-44+i*21,w=31-i*2
-        line([1,y+27,[w*.62,y+13,w,y]],'#6e99ab',2.1)
-        line([1,y+24,[w*.62,y+10,w,y-3]],'#fff',2)
+      for(let i=0;i<3;i++){
+        const y=-35+i*24,w=35-i*2
+        line([0,y+19,[w*.55,y+18,w,y]],'#8399ab',2.1)
+        line([0,y+16,[w*.55,y+15,w,y-3]],'#fff',2)
+        line([0,y+9,[w*.22,y+9,w*.55,y+2]],'#d5b670',1.15)
       }
       line([0,65,[29,25,42,10,37,-17]],'#eaffff',1.9)
     })
-    path([0,-51,6,-1,0,75,-5,-1],linear(-5,0,6,0,'#8dadbe','#ffffff','#bccccf'))
+    path([0,-28,5,12,0,69,-5,12],linear(-5,0,6,0,'#9abdc6','#ffffff','#aac0d1'))
     g.restore()
     pair(()=>{
       line([0,86,[20,60,44,33,46,17],[50,0,35,1,37,11],[39,18,46,12,42,9]],ice,5)
@@ -48744,6 +48775,9 @@ function drawHarborKeepsake(g,hero){
       table.push(...a)
     }
     path(table,linear(-8,-32,12,35,fire,body,base,dark,body,fire),'#ffffff42',.65)
+    path([-31,-6,-23,-21,-8,-30,22,-21,[3,-22,-13,-18,-31,-6]],'#ffffff28')
+    path([-25,17,[4,23,22,7,30,-6],23,22,8,30,-9,30],'#ffffff14')
+    path([-26,19,-10,28,8,28,21,19,[0,32,-26,19]],fire)
     line([-44,-8,[-39,-38,-10,-44]],light,2)
     oval(-17,-23,10,4.6,'#ffffff8a')
     oval(-22,-24,4.4,2.8,'#fffbdc')
@@ -48763,11 +48797,11 @@ function drawHarborKeepsake(g,hero){
     }
   }
   function fluke(){
-    g.rotate(-.12)
+    g.translate(6,0);g.rotate(-.12)
     // Rolled gold follows the two upturned tips of the blue glass.
-    const tail=[0,-25,[24,-86,71,-63,103,-85],[104,-19,75,4,44,17],
-      [21,27,15,36,17,55],-17,55,[-15,36,-21,27,-44,17],
-      [-75,4,-104,-19,-103,-85],[-71,-63,-24,-86,0,-25]]
+    const tail=[0,-25,[24,-86,71,-63,103,-85],[97,-14,76,8,42,13],
+      [29,15,15,28,17,55],-17,55,[-15,28,-29,15,-42,13],
+      [-76,8,-97,-14,-103,-85],[-71,-63,-24,-86,0,-25]]
     g.save();g.translate(0,4);path(tail,'#714023',ink,9);g.restore()
     path(tail,linear(0,-85,0,52,'#bcfffc','#199edd','#0c54bf','#082571','#136ed3','#50e8ff'),ink,8)
     path(tail,null,metal(-91,-67,85,10),5)
@@ -48831,14 +48865,15 @@ function drawHarborKeepsake(g,hero){
     pair(s=>{
       path([0,-54,[31,-45,48,-20,40,7],[34,33,13,53,0,79],0,55,
         [27,17,31,-23,0,-54]],s>0?'#42669855':'#ffffffb8')
-      for(let i=0;i<4;i++){
-        const y=-44+i*21,w=31-i*2
-        line([1,y+27,[w*.62,y+13,w,y]],'#6e99ab',2.1)
-        line([1,y+24,[w*.62,y+10,w,y-3]],'#fff',2)
+      for(let i=0;i<3;i++){
+        const y=-35+i*24,w=35-i*2
+        line([0,y+19,[w*.55,y+18,w,y]],'#8399ab',2.1)
+        line([0,y+16,[w*.55,y+15,w,y-3]],'#fff',2)
+        line([0,y+9,[w*.22,y+9,w*.55,y+2]],'#d5b670',1.15)
       }
       line([0,65,[29,25,42,10,37,-17]],'#eaffff',1.9)
     })
-    path([0,-51,6,-1,0,75,-5,-1],linear(-5,0,6,0,'#8dadbe','#ffffff','#bccccf'))
+    path([0,-28,5,12,0,69,-5,12],linear(-5,0,6,0,'#9abdc6','#ffffff','#aac0d1'))
     g.restore()
     pair(()=>{
       line([0,86,[20,60,44,33,46,17],[50,0,35,1,37,11],[39,18,46,12,42,9]],ice,5)

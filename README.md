@@ -451,3 +451,11 @@ npm test
 项目源码和随附的原创游戏内容使用 [MIT 许可](LICENSE)。四款默认小人仍按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 开放。项目插画含 AI 生成内容。角色为虚构拟人创作，与对应品牌无官方关联，商标及第三方内容的权利归原权利人所有。
 
 可选的 [weit0529/gpt-pet](https://github.com/weit0529/gpt-pet/tree/125c3da9a5dc040518e791fc3d75282aa993755f) 社区图集由用户自行联网加载，未打包进仓库或离线版。其许可见[原项目](https://github.com/weit0529/gpt-pet/blob/main/LICENSE)。
+
+## Visits · 访问统计
+
+[![Game visitors · 游戏页独立访客](https://modelwars-players-0901.zg96ftnbm5.chatgpt.site/visitors.svg)](https://kevinyao0901.github.io/Pinned-Realms/) [![Game views · 游戏页访问次数](https://modelwars-players-0901.zg96ftnbm5.chatgpt.site/views.svg)](https://kevinyao0901.github.io/Pinned-Realms/) ![README views · 仓库首页浏览量估计](https://modelwars-players-0901.zg96ftnbm5.chatgpt.site/repo.svg)
+
+Game visitors are counted by browser. Game views include repeat visits. The README badge counts image requests and may be affected by caching and bots. [GitHub Traffic for maintainers](https://github.com/kevinyao0901/Pinned-Realms/graphs/traffic)
+
+游戏页按浏览器去重，刷新会增加访问次数。仓库首页按徽章加载次数估算，缓存和机器人会影响结果。均从计数器上线起累计。
