@@ -1,0 +1,40 @@
+{
+  "en": {
+    "label": "By the fire",
+    "revisit": "Last night",
+    "prompt": "Stay a little longer",
+    "effect": [
+      "+4 troops at the capital",
+      "Reveal the throne and two nearby posts for 8s"
+    ],
+    "extend": "Extend the opening scout from 20s to 28s",
+    "ready": "Tomorrow",
+    "kept": "Our evenings",
+    "you": "You",
+    "about": "After the first two battles you can stay by the fire. Pick reinforcements or scouting for the next expedition. Skipping the evening costs no rapport.",
+    "skip": "Skip this night",
+    "night": [
+      "First night",
+      "Second night"
+    ]
+  },
+  "zh": {
+    "label": "篝火夜话",
+    "revisit": "重温昨夜",
+    "prompt": "再坐一会儿",
+    "effect": [
+      "主城增援 4 人",
+      "照亮王座和最近的两座哨站 8 秒"
+    ],
+    "extend": "开局侦察由 20 秒延长至 28 秒",
+    "ready": "明早",
+    "kept": "那些夜晚",
+    "you": "你",
+    "about": "前两战结束后可以留下聊一会儿，为下一战选增援或侦察。跳过夜话不影响好感度。",
+    "skip": "跳过今晚",
+    "night": [
+      "第一夜",
+      "第二夜"
+    ]
+  }
+}

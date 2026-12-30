@@ -4,16 +4,23 @@ function harborBook(hero,storage,hasLetter=()=>false){
   const int=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max
   const clean=()=>({turns:[],pending:null,archive:[null,null]})
   const validRecord=r=>r&&int(r.answer,1)&&int(r.users,100000)&&typeof r.won==='boolean'&&
-    int(r.posts,100)&&int(r.held,1000)&&int(r.crown,1000)&&typeof r.aid==='boolean'
+    (r.camp===undefined||int(r.camp,1))&&int(r.posts,100)&&int(r.held,1000)&&int(r.crown,1000)&&typeof r.aid==='boolean'
   const validSave=s=>s&&Array.isArray(s.turns)&&s.turns.length<=3&&s.turns.every(validRecord)&&
     (s.pending===null||s.turns.length<3&&int(s.pending,1))&&Array.isArray(s.archive)&&s.archive.length===2&&
     s.archive.every(r=>r===null||Array.isArray(r)&&r.length===3&&r.every(validRecord))
   let state=clean(),persistent=true,raw=null,stale=false
   function read(){
+    try{raw=storage().getItem(key)}catch{persistent=false;return}
+    if(raw==null)return
     try{
-      raw=storage().getItem(key)
       const stored=JSON.parse(raw)
-      if(validSave(stored))state=stored
+      if(validSave(stored)){state=stored;return}
+    }catch{}
+    // Preserve damaged progress before allowing a new run to repair it.
+    try{
+      const backup=key+'.damaged'
+      const disk=storage()
+      if(disk.getItem(backup)!==raw)disk.setItem(backup,raw)
     }catch{persistent=false}
   }
   read()
@@ -37,6 +44,13 @@ function harborBook(hero,storage,hasLetter=()=>false){
     if(state.pending!==null||state.turns.length>=3||!int(choice,1))return false
     return save({...state,pending:choice})
   }
+  function camp(choice){
+    const n=state.turns.length
+    if(state.pending!==null||n<1||n>2||!int(choice,1)||state.turns[n-1].camp!==undefined)return false
+    const turns=state.turns.slice()
+    turns[n-1]={...turns[n-1],camp:choice}
+    return save({...state,turns})
+  }
   function settle(stats,won,aid){
     if(state.pending===null||state.turns.length>=3)return false
     const entry={answer:state.pending,users:stats.users[hero],won,posts:stats.posts,
@@ -50,6 +64,6 @@ function harborBook(hero,storage,hasLetter=()=>false){
     }
     return save({turns,pending:null,archive})
   }
-  return {answer,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
+  return {answer,camp,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
     replay:()=>state.turns.length===3&&save({...clean(),archive:state.archive})}
 }

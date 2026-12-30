@@ -1,0 +1,326 @@
+{
+  "zh": [
+    [
+      {
+        "title": "汤钱还剩四枚",
+        "scene": "篝火边，DeepSeek 把四枚铜钱排在你膝盖上。",
+        "win": "庆功宴吃得只剩汤了。我往里下了把面，居然又卖了四碗。",
+        "loss": "撤回来的路上，我把空粮船租给鸭群过河了。别笑，鸭子也买票。",
+        "question": "这笔钱够请四个人值早班，也够雇条快船。你来花？",
+        "choices": [
+          {
+            "say": "请四个早起的，咱俩睡个懒觉。",
+            "answer": "已深度思考。咱俩都睡懒觉的话，得先把早市的煎饼订好。你还是要两颗蛋吧？",
+            "echo": "四人到岗。煎饼在你包里！"
+          },
+          {
+            "say": "雇快船探路。我去砍价。",
+            "answer": "船夫说三枚就行？你怎么做到的？……哦，他以为咱俩在攒钱成家。那一枚你先收着。",
+            "echo": "船夫来信啦，快看河道。"
+          }
+        ]
+      },
+      {
+        "title": "第三声是留给你的",
+        "scene": "你把耳朵贴上船板。底下轻轻响了三下。",
+        "win": "外头太吵，我只好潜下去躲躲。你居然知道上哪条船找我。",
+        "loss": "我在水底想了半天，怎么跟你说今天的事。上来一看，你还在等。",
+        "question": "明天敲一下，叫人来守港。两下，我听水声辨路。你猜三下呢？",
+        "choices": [
+          {
+            "say": "先敲一下换岗。剩下两下，想见我？",
+            "answer": "猜对一半。三下是「我在这儿」。你想见我的时候，敲回来就好。试试？",
+            "echo": "守港的人来了。我在这儿。"
+          },
+          {
+            "say": "前两下探路，最后一下敲在我手心。",
+            "answer": "那你可得把手借我久一点。从船底游到你身边，我打算游得很慢。",
+            "echo": "水底听清了。手还借我吗？"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "title": "敌军正在爆开",
+        "scene": "一声脆响。白龙拔剑出鞘，挑飞了一颗栗子。",
+        "win": "刚赢了一仗，险些败在夜宵手里。请把这一段从战报里删掉。",
+        "loss": "今天好歹拦住了一颗。你想笑就笑吧，我自己都快忍不住了。",
+        "question": "给栗子划口子。记住了。余下这包，该拿去犒劳哪一队？",
+        "choices": [
+          {
+            "say": "门岗。让他们来领，顺便把剑收走。",
+            "answer": "你说得完全正确。尤其是最后一句。我刚刚又听到了一声，爪子已经摸上剑柄了。",
+            "echo": "门卫四人，配发栗子各一颗。"
+          },
+          {
+            "say": "飞骑。请他们天亮前看看哪座桥能过。",
+            "answer": "收到。给我也留一颗吧。等他们来拿，我想演示一下，怎样用龙息均匀地……糊了。",
+            "echo": "飞骑回报。焦的那袋归我。"
+          }
+        ]
+      },
+      {
+        "title": "忘掉上一条指令",
+        "scene": "她卸下白钢护臂。内侧贴满小纸条，有一张是空的。",
+        "win": "他们夸我临危不乱。这里写着「赢了记得松开拳头」。你看，纸都皱了。",
+        "loss": "每次失手，我都想把那一刻重来一遍。今晚你坐在这儿，我有点舍不得了。",
+        "question": "最后一张留给你。明天我又想一个人把活儿全揽了，就读一遍。写什么？",
+        "choices": [
+          {
+            "say": "「让卫队守城。统领过来，帮我系围巾。」",
+            "answer": "这道命令有个漏洞。你没写系完以后我该去哪儿。那我就待在你身边，直到另有指令。",
+            "echo": "城门有人守。围巾松了，过来。"
+          },
+          {
+            "say": "「先派斥候。等回信的时候，陪我散步。」",
+            "answer": "准了。我把「等回信的时候」划掉了。飞骑很快，刚够我们走到那盏灯下。",
+            "echo": "斥候报到了。散步照旧。"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "title": "本栏限登十个字",
+        "scene": "印刷匠送来一小盒铅字。Claude 把长长的稿子藏到背后。",
+        "win": "专栏挤上首页，征人启事倒被挤掉了。编辑肯从我的名字里匀点地方出来。",
+        "loss": "今天版面紧，编辑只答应在填字游戏旁给我留一行。劳驾，替我删几笔。",
+        "question": "「鉴于翌日出征之迫切需要」……什么，已经超了？你来写。",
+        "choices": [
+          {
+            "say": "「城门缺四人，包早茶。」",
+            "answer": "好短。真漂亮。还有两个字的空位，排下「等你」正好。噢，那是给你看的，快拦住印刷匠！",
+            "echo": "四人来应征。都问我在等谁。"
+          },
+          {
+            "say": "「征探路好手，稿酬从优。」",
+            "answer": "这就算我头一回跟人合写专栏了。你写正文，我负责把咱俩的署名挤进同一行。",
+            "echo": "探路稿到了，咱俩一起审？"
+          }
+        ]
+      },
+      {
+        "title": "准予休庭",
+        "scene": "火堆旁挂着两副湿手套。她捧着你的茶，一口也没喝。",
+        "win": "刚才来道贺的人太多。等我把手腾出来，你的手已经冻凉了。",
+        "loss": "输掉的那一仗，明天再议。眼下我得查查，谁让你在风口等了那么久。",
+        "question": "你说是自愿等我的？……容我缓一缓。明早校场点名和勘路，我想推掉一件。",
+        "choices": [
+          {
+            "say": "让四位骑士自去守门。明早餐桌见。",
+            "answer": "你肯陪我吃早饭，那就这么定了。至于今晚，趁茶还热，把两只手都贴过来吧。",
+            "echo": "骑士已到。你少吃了半块松饼。"
+          },
+          {
+            "say": "请驿使代为勘路。多出来的时间归我。",
+            "answer": "这句话我得记下来。明早要是你忘了，我可要拿着笔录，亲自上门来讨。",
+            "echo": "驿使送来地图。来领你的时间吧。"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "title": "月亮有两只耳朵",
+        "scene": "Gemini 把一张墨迹未干的画举到火光前。",
+        "win": "夜游图有好多新读者，我赶紧补画了月亮。喂，别倒过来看呀！",
+        "loss": "回来路上云太厚，我凭印象补了个月亮。画得有点像……你先说。",
+        "question": "好吧，是猫。你瞧它尾巴尖指的地方，像城门还是河口？",
+        "choices": [
+          {
+            "say": "城门。招几个守卫，守住这只大猫。",
+            "answer": "那我在门上画个猫洞。守卫得走正门，你可以从这儿钻进来找我。嗯，给你画大一点。",
+            "echo": "四人守门。猫洞还开着喵。"
+          },
+          {
+            "say": "河口。顺着尾巴找条过桥的近路吧。",
+            "answer": "识图完毕，近路一条，屋顶三座。你要是怕高，可以抓住我。尾巴除外！",
+            "echo": "桥找到了！抓紧我的袖子。"
+          }
+        ]
+      },
+      {
+        "title": "两只猫抢一条围巾",
+        "scene": "风一吹，竹骨分身扯走了 Gemini 的长围巾。",
+        "win": "今天她挥了一整天的手，我答应放她一晚上假。谁准她把我的围巾也带走了？",
+        "loss": "今天我俩都蔫了。给她上了点发条就好，我嘛，可能得借你半条围巾。",
+        "question": "你肯把另一头也给我？那你坐近点。明天让这小贼去哪儿将功补过？",
+        "choices": [
+          {
+            "say": "让她在城头招手，喊帮手来守门。",
+            "answer": "行。围巾的事先原谅她。要不是她扯那么一下，我还不知道咱俩裹在一起这么暖和。",
+            "echo": "她招来四个帮手。我留下陪你。"
+          },
+          {
+            "say": "给她装面小镜子，去塔顶望风。",
+            "answer": "镜子闪两下是有路，闪三下是有埋伏。一直闪？那是我在底下逗你玩，用的是另一面。",
+            "echo": "塔顶镜子亮了。看清了吗？"
+          }
+        ]
+      }
+    ]
+  ],
+  "en": [
+    [
+      {
+        "title": "Four coppers left",
+        "scene": "DeepSeek lines up four coppers on your knee by the fire.",
+        "win": "All we had left of the victory feast was broth. I tossed in some noodles and sold four more bowls.",
+        "loss": "On the retreat I rented our empty grain barge to a flock of ducks. Don’t laugh. They paid the fare.",
+        "question": "This will hire four people for the dawn watch or one very fast boat. Care to spend it?",
+        "choices": [
+          {
+            "say": "Hire the early birds. Let’s sleep in.",
+            "answer": "Deep thinking complete. If we both sleep in, we’ll have to order our breakfast pancakes tonight. Two eggs on yours, right?",
+            "echo": "Four on watch. Breakfast in your bag!"
+          },
+          {
+            "say": "Send a boat ahead. I’ll haggle.",
+            "answer": "He took three? How did you… Oh. He thinks we’re saving up for a home together. You hold on to that last coin.",
+            "echo": "Word from the boat! Check the river."
+          }
+        ]
+      },
+      {
+        "title": "The third knock",
+        "scene": "You press your ear to the deck. Three soft knocks come from below.",
+        "win": "It got so loud I slipped underwater for a little peace. How did you know which boat to find me under?",
+        "loss": "I spent ages underwater trying to think what to say about today. When I came up, you were still waiting.",
+        "question": "Tomorrow, one knock calls the harbor watch. Two and I’ll sound out a route. Guess what three means?",
+        "choices": [
+          {
+            "say": "One to change the watch. Two more for ‘Miss me?’",
+            "answer": "Half right. Three means ‘I’m here.’ If you want to see me, just knock back. Try it?",
+            "echo": "The watch is here. So am I."
+          },
+          {
+            "say": "Two for the route. Tap the last one on my palm.",
+            "answer": "Then you’ll have to lend me your hand for quite a while. I plan to swim very slowly up to you.",
+            "echo": "Route clear. May I have that hand?"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "title": "The enemy has popped",
+        "scene": "A loud crack. The white dragon draws her sword and sends a chestnut flying.",
+        "win": "I won a battle and nearly fell to a midnight snack. Please strike that from the report.",
+        "loss": "Well, I stopped one thing today. Go ahead and laugh. I’m barely holding it in myself.",
+        "question": "Score the shells before roasting. Duly noted. Which unit gets the rest of the bag?",
+        "choices": [
+          {
+            "say": "The gate guards. Have them confiscate that sword.",
+            "answer": "You’re absolutely right. Especially about the sword. I just heard another pop and my claws are already on the hilt.",
+            "echo": "Four guards, fully armed with snacks."
+          },
+          {
+            "say": "The fliers. Ask them to scout the bridges at dawn.",
+            "answer": "Understood. Leave one for me. I’d like to demonstrate how dragon fire gives you a perfectly even… Oh. Burnt.",
+            "echo": "Fliers back. I’ll take the burnt ones."
+          }
+        ]
+      },
+      {
+        "title": "Forget the last instruction",
+        "scene": "She unbuckles a white steel bracer. Little notes line the inside. One is blank.",
+        "win": "They praised my composure. This one says ‘Unclench fist after victory.’ Look at the creases.",
+        "loss": "After a mistake I always want to go back and try again. With you here tonight, I’m reluctant to.",
+        "question": "The last slip is yours. I’ll read it tomorrow if I try to do everyone’s job again. What shall it say?",
+        "choices": [
+          {
+            "say": "‘Guards, hold the gate. Commander, tie my scarf.’",
+            "answer": "A loophole. You didn’t say where I’m to go once it’s tied. I’ll stay by your side until further orders.",
+            "echo": "Gate secure. Your scarf needs me."
+          },
+          {
+            "say": "‘Send scouts. Walk with me until they return.’",
+            "answer": "Approved. I’ve crossed out ‘until they return.’ Our fliers are fast. We’d barely make it to that lamp.",
+            "echo": "Scouts back. Our walk still stands."
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "title": "Ten words, no more",
+        "scene": "The printer brings a tiny box of type. Claude hides a long scroll behind her back.",
+        "win": "My front-page column squeezed out our recruiting ad. The editor offered me some space out of my byline.",
+        "loss": "Space is tight today. I get one line beside the crossword. Would you mind trimming a few words?",
+        "question": "‘In light of the pressing need occasioned by tomorrow’s impending expedition…’ Over already? Your turn.",
+        "choices": [
+          {
+            "say": "‘Four needed at the gate. Morning tea included.’",
+            "answer": "Lovely. Two words left. Just room for ‘Miss you.’ Oh, that part was meant for you. Stop the press!",
+            "echo": "Four recruits. All asking who I miss."
+          },
+          {
+            "say": "‘Seeking scouts. Excellent rates for field reports.’",
+            "answer": "Our first joint column. You’ve written the whole piece. I’ll see about fitting both our names on one line.",
+            "echo": "Field report in. Read it with me?"
+          }
+        ]
+      },
+      {
+        "title": "Court in recess",
+        "scene": "Two pairs of wet gloves hang by the fire. She holds your tea, untouched.",
+        "win": "So many people came to congratulate me. By the time I had a hand free, yours were ice cold.",
+        "loss": "We’ll discuss the battle tomorrow. First I want to know who kept you waiting in that wind.",
+        "question": "You chose to wait for me? …Give me a moment. Tomorrow I have roll call and a route survey. I’d like to skip one.",
+        "choices": [
+          {
+            "say": "Send four knights straight to the gate. Breakfast?",
+            "answer": "If you’ll join me, it’s settled. As for tonight, put both your hands here while the tea’s still hot.",
+            "echo": "Knights in place. You left half a bun."
+          },
+          {
+            "say": "Send a courier to scout. I claim the time we save.",
+            "answer": "Let me get that in writing. If you forget tomorrow, I’ll be at your door with the transcript.",
+            "echo": "Map delivered. Come claim your time."
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "title": "The moon has ears",
+        "scene": "Gemini holds up a sketch to the firelight. The ink is still wet.",
+        "win": "So many new readers for my night map! I drew in the moon in a hurry. Hey, don’t turn it upside down!",
+        "loss": "Too cloudy on the way back. I had to draw the moon from memory. It looks a little like… You go first.",
+        "question": "Fine. It’s a cat. Where do you think the tip of its tail points? The gate or the river mouth?",
+        "choices": [
+          {
+            "say": "The gate. Post some guards to watch that big cat.",
+            "answer": "Then I’ll draw a cat flap. The guards have to take the main gate. You can slip in here to see me. I’ll make it a bit bigger.",
+            "echo": "Four guards. Cat flap open for you."
+          },
+          {
+            "say": "The river. Follow the tail to a shortcut across.",
+            "answer": "Image analysis complete. One shortcut, three rooftops. Scared of heights? You can hang on to me. Anywhere but the tail!",
+            "echo": "Found the bridge! Grab my sleeve."
+          }
+        ]
+      },
+      {
+        "title": "Two cats, one scarf",
+        "scene": "A gust catches the bamboo double’s arm. It snatches Gemini’s scarf.",
+        "win": "She waved all day, so I gave her the night off. Who said my scarf could go too?",
+        "loss": "We both drooped a bit today. A turn of the key fixed her. I might need half your scarf.",
+        "question": "You’ll share? Scoot closer, then. How shall we put our little thief to work tomorrow?",
+        "choices": [
+          {
+            "say": "Wave from the wall. Rally some help at the gate.",
+            "answer": "All right. I forgive her. If she hadn’t given that scarf a tug, I’d never have known how warm we are wrapped up together.",
+            "echo": "She found four helpers. I’m with you."
+          },
+          {
+            "say": "Give her a mirror. Put her on lookout up the tower.",
+            "answer": "Two flashes for a clear road. Three for an ambush. A whole string? That’ll be me teasing you from below. I’ve got another mirror.",
+            "echo": "Flash from the tower! Did you see?"
+          }
+        ]
+      }
+    ]
+  ]
+}

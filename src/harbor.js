@@ -1,5 +1,6 @@
 // The same dialog hosts the story, the two-person debrief and the gallery.
 const harbor=(()=>{
+  const nights=/* CAMP STORIES */,fire=/* CAMP UI */
   const tactics=/* TANDEM */
   const ui=/* HARBOR UI */,tales=/* HARBOR TALES */
   const room=$('harbor'),entry=$('harborEntry'),counter=$('harborCount')
@@ -49,7 +50,7 @@ const harbor=(()=>{
   }
   function route(){
     if(screen==='tandem')return close()
-    if(screen==='keepsake')return backTo()
+    if(screen==='camp'||screen==='keepsake')return backTo()
     if(screen==='ending'||screen==='cinema')return archiveView?gallery():showHome()
     if(screen==='landing')return warRoom()
     showHome()
@@ -146,19 +147,84 @@ const harbor=(()=>{
     primary(row,n===3?ui.revisit:n||s.pending!==null?ui.resume:ui.meet,()=>n===3?cinema(s.turns,false):s.pending!==null?prepare():conversation())
     if(n===3)row.append(action(ui.new,()=>{if(confirm(ui.confirm)&&book().replay())showHome()}))
     else row.append(action(ui.how,help))
+    campLink(row,showHome)
     box.append(row,node('p','hv-intro',n?ui.drama:ui.partners))
     chipList()
   }
   function help(){
     const box=frame('help',hero)
     title(box,ui.storyline,ui.how,ui.guide)
-    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help))
+    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help),node('p','hv-sub',fire.about))
     primary(box,ui.back,showHome)
+  }
+  const campEffect=choice=>choice===1&&hero===3?fire.extend:fire.effect[choice]
+  function lastNight(){
+    const {turns}=book().view(),i=turns.length-1,choice=turns[i]?.camp
+    return i>=0&&i<2&&choice!==undefined?{choice,story:nights[hero][i],line:nights[hero][i].choices[choice]}:null
+  }
+  function campToken(i){
+    const art=node('canvas','hv-token')
+    art.width=art.height=320
+    art.setAttribute('aria-hidden','true')
+    const g=art.getContext('2d')
+    g.scale(2,2);drawCampToken(g,hero,i)
+    return art
+  }
+  function memory(story,row){
+    const line=story.choices[row.camp]
+    return [story.scene,story[row.won?'win':'loss'],story.question,fire.you+' · '+line.say,name()+' · '+line.answer,line.echo].join('\n')
+  }
+  function campfire(back){
+    const {turns,pending}=book().view(),i=turns.length-1
+    if(i<0||i>=2||pending!==null)return showHome()
+    const row=turns[i],story=nights[hero][i],choice=row.camp
+    backTo=back
+    const box=frame('camp',hero),head=node('div','hv-camp-head'),copy=node('div','')
+    title(copy,label(fire.label,fire.night[i]),story.title)
+    head.append(campToken(i),copy);box.append(head)
+    const sparks=node('div','hv-embers')
+    sparks.setAttribute('aria-hidden','true')
+    for(let k=0;k<12;k++){
+      const star=node('i','')
+      star.style.setProperty('--k',String(k))
+      sparks.append(star)
+    }
+    room.append(sparks)
+    if(choice===undefined){
+      box.append(node('p','hv-sub',story.scene))
+      quote(box,story[row.won?'win':'loss']+' '+story.question)
+      const options=node('div','hv-answers')
+      story.choices.forEach((opt,j)=>{
+        const b=action('',()=>{
+          if(screen!=='camp'||!room.open)return
+          if(!book().camp(j))return showHome()
+          campfire(back)
+        },'hv-choice hv-strategy hv-camp-pick')
+        const words=node('span','')
+        words.append(node('b','',opt.say),node('small','',label(fire.ready,campEffect(j))))
+        b.append(words);options.append(b)
+      })
+      box.append(options,action(fire.skip,conversation))
+    }else{
+      const line=story.choices[choice]
+      box.append(node('p','hv-sub',label(fire.you,line.say)))
+      quote(box,line.answer)
+      box.append(node('p','hv-oath',label(fire.ready,campEffect(choice))))
+      primary(box,ui.next,conversation)
+      detail(box,ui.remember,story.scene+'\n'+story[row.won?'win':'loss']+' '+story.question)
+    }
+  }
+  function campLink(box,back){
+    const {turns,pending}=book().view()
+    if(turns.length>0&&turns.length<3&&pending===null){
+      box.append(action(lastNight()?fire.revisit:fire.label,()=>campfire(back),'hv-fire'))
+    }
   }
   function conversation(){
     const s=book().view(),n=s.turns.length,t=tale(),episode=t.dates[n]
     const box=frame('talk',hero)
     title(box,label(t.place,(n+1)+'/3'),episode.title,episode.scene)
+    if(n&&!lastNight())campLink(box,conversation)
     if(n)detail(box,ui.remember,t.dates[n-1].options[s.turns[n-1].answer].echo)
     quote(box,episode.line)
     const choices=node('div','hv-answers')
@@ -234,6 +300,12 @@ const harbor=(()=>{
       },'hv-primary')
       box.append(letter)
     }else box.append(node('p','hv-explain',ui.cooperate))
+    turns.slice(0,2).forEach((row,i)=>{
+      if(row.camp!==undefined){
+        const night=nights[hero][i]
+        detail(box,label(fire.night[i],night.title),memory(night,row))
+      }
+    })
     detail(box,ui.vignette,piece.say+'\n'+piece.answer+'\n'+piece.echo)
     box.append(action(ui.back,back))
   }
@@ -244,6 +316,8 @@ const harbor=(()=>{
     quote(box,promises[hero].ask[n])
     box.append(node('p','hv-oath','◇  '+label(ui.promise,ui.errand[n])))
     detail(box,ui.assist,ui.aid[hero]+'\n'+ui.cooperate+'\n'+tactics.help)
+    const previous=lastNight()
+    if(previous)box.append(node('p','hv-camp-benefit',label(previous.story.title,campEffect(previous.choice))))
     tempoControls(box)
     primary(box,ui.begin,launch)
   }
@@ -259,7 +333,10 @@ const harbor=(()=>{
     copy.append(node('strong','',promiseLabel(n-1,row)),node('p','',resultLine(n-1,row)))
     letter.append(jewel(hero),copy);box.append(letter)
     box.append(node('p','hv-sub',ui.camps+' '+row.posts+'  ·  '+ui.guard+' '+row.held+ui.sec+'  ·  '+ui.front+' '+row.crown+ui.sec))
-    primary(box,ui.next,conversation)
+    const rowButtons=node('div','hv-row')
+    campLink(rowButtons,()=>debrief(book().view().turns[n-1]))
+    primary(rowButtons,ui.next,conversation)
+    box.append(rowButtons)
   }
   function cinema(turns,archive){
     archiveView=archive
@@ -459,9 +536,12 @@ const harbor=(()=>{
     const city=teams[hero]
     if(hero===0)for(let j=0;j<6;j++)spawn(city)
     if(hero===1){city.hp+=8;city.max+=8}
-    if(hero===3){
+    const camp=lastNight()
+    if(camp?.choice===0)for(let j=0;j<4;j++)spawn(city)
+    if(hero===3||camp?.choice===1){
+      const duration=(hero===3?20:0)+(camp?.choice===1?8:0)
       const posts=camps.slice().sort((a,b)=>dist(a,city)-dist(b,city)).slice(0,2)
-      for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+20})
+      for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+duration})
     }
     go.click()
     if(battle.tempo.assist){
@@ -470,6 +550,11 @@ const harbor=(()=>{
       battle.messageUntil=time+5;battle.lastLine=ui.effect[hero]
       say(ui.goFirst)
     }else say(ui.effect[hero])
+    if(camp){
+      battle.notes.camp=camp.line.echo
+      battle.messageUntil=time+5;battle.lastLine=camp.line.echo
+      if(battle.tempo.assist)battle.queue.push(ui.effect[hero])
+    }
     hud()
   }
   function abort(){
