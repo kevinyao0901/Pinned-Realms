@@ -4,7 +4,17 @@
 
 ![Model Wars](Cover.png)
 
-[**60-second trailer**](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Wide.mp4) · [Portrait](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Tall.mp4) · [中文横版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Wide.mp4) · [中文竖版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Tall.mp4) · [HTML5 ZIP](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-HTML5.zip) · [Covers / 封面](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v5.1.0)
+[**60-second trailer**](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Wide.mp4) · [Portrait](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Tall.mp4) · [中文横版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Wide.mp4) · [中文竖版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Tall.mp4) · [HTML5 ZIP](https://github.com/kevinyao0901/Pinned-Realms/releases/latest/download/Model-Wars-HTML5.zip) · [Covers / 封面](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v5.1.0)
+
+## 5.4.0 · Lights across the river / 两岸灯火
+
+**Hold a bridge.** During a story battle, tap her portrait, open **Bridge beacons** and locate the north or south crossing. Send soldiers to the marked bank and leave at least two on **Hold**. After two seconds, fire reveals the opposite bank. Fog reduces the range. Losing your second guard cuts the signal. The new farms, windmills, pavilions and landings follow the same map seed as the rivers and roads.
+
+**Collect the evenings.** A choice by the fire adds one of four new illustrations to Keepsakes. Choices saved in 5.3 count too. Open **Illustrations** to browse unlocked pictures. Swipe or use arrow keys. Pinch, double-tap or scroll to zoom, then drag to look around.
+
+**守桥探路。** 在剧情战里点她的头像，展开「桥头烽火」定位北桥或南桥。选兵走到标记的桥头，至少留两人就地驻守。两秒后烽火会照亮对岸。大雾时视距缩短，守军少于两人就会熄灭。河边新增了风车、亭阁、田园和小码头，地图编号相同就能重访原来的风景。
+
+**收藏夜景。** 在夜话中作出一次选择即可收藏该角色的新插画。5.3 的夜话记录也算。进入「回忆册 → 赏画」浏览已解锁的图片，支持左右滑动、双指缩放、双击放大和拖动查看。电脑也能用方向键和滚轮。
 
 ## 5.3.0 · By the fire / 篝火夜话
 
