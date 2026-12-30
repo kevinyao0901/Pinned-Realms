@@ -297,9 +297,11 @@ body[data-audience] .hv-plan:is(:focus-visible,:hover){outline:2px solid var(--t
 }
 @media(max-aspect-ratio:1/1){#harbor .hv-atmosphere{height:var(--scene)}}
 #harbor[data-page=picture]{background:#040711}
+#harbor[data-page=picture] .hv-matte{position:absolute;z-index:-1;pointer-events:none;inset:-10%;width:120%;height:120%;object-fit:cover;opacity:.45;filter:blur(42px) saturate(.85)}
+#harbor[data-page=picture] .hv-top:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#02061366,transparent);z-index:-1}
 #harbor[data-page=picture] .hv-top{position:relative;z-index:3;pointer-events:none;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));background:none}
 #harbor[data-page=picture] .hv-top button,#harbor .hv-filmstrip button{min-height:42px;min-width:45px;pointer-events:auto;color:#fff7df;background:#101625ba;border-color:#ffdb954d;backdrop-filter:blur(8px)}
-#harbor[data-page=picture] img.hv-photo{z-index:0;pointer-events:auto;touch-action:none;animation:none}
+#harbor[data-page=picture] img.hv-photo{z-index:0;filter:drop-shadow(0 3px 24px #02040ab0);pointer-events:auto;touch-action:none;animation:none}
 #harbor .hv-filmstrip{
   position:absolute;z-index:3;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);
   display:flex;align-items:center;gap:9px;max-width:97%;width:max-content;border-radius:12px;

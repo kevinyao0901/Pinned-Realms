@@ -148,9 +148,11 @@ const harbor=(()=>{
     const held=node('span','',caption+'   '+(idx+1)+'/'+allowed.length)
     held.setAttribute('aria-live','polite')
     strip.append(button('‹',light.prev,()=>change(-1)),held,button('›',light.next,()=>change(1)))
-    room.append(strip)
+    const matte=photo(n,'hv-matte')
+    matte.setAttribute('aria-hidden','true')
+    room.append(matte,strip)
     text.hidden=true;backTo=previous
-    stopView=artViewer(room,sceneImage,zoom,light,change)
+    stopView=artViewer(room,sceneImage,zoom,light,change,n)
   }
   function chipList(){
     const rail=node('div','hv-rail')
