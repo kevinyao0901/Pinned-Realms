@@ -6,6 +6,12 @@
 
 [**60-second trailer**](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Wide.mp4) · [Portrait](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Tall.mp4) · [中文横版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Wide.mp4) · [中文竖版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Tall.mp4) · [HTML5 ZIP](https://github.com/kevinyao0901/Pinned-Realms/releases/latest/download/Model-Wars-HTML5.zip) · [Covers / 封面](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v5.1.0)
 
+## 5.4.1 · Portrait framing / 赏画取景
+
+The zoom button frames the character in each of the 20 pictures. A double tap still zooms where you touch. Rotate a phone and the portrait stays in view.
+
+「放大」会按每张图的人物位置取景，旋转手机也能保持人像居中。双击画面可放大你想看的细节。
+
 ## 5.4.0 · Lights across the river / 两岸灯火
 
 **Hold a bridge.** During a story battle, tap her portrait, open **Bridge beacons** and locate the north or south crossing. Send soldiers to the marked bank and leave at least two on **Hold**. After two seconds, fire reveals the opposite bank. Fog reduces the range. Losing your second guard cuts the signal. The new farms, windmills, pavilions and landings follow the same map seed as the rivers and roads.

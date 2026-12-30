@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=5.4.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=5.4.1">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -2616,9 +2616,11 @@ body[data-audience] .hv-plan:is(:focus-visible,:hover){outline:2px solid var(--t
 }
 @media(max-aspect-ratio:1/1){#harbor .hv-atmosphere{height:var(--scene)}}
 #harbor[data-page=picture]{background:#040711}
+#harbor[data-page=picture] .hv-matte{position:absolute;z-index:-1;pointer-events:none;inset:-10%;width:120%;height:120%;object-fit:cover;opacity:.45;filter:blur(42px) saturate(.85)}
+#harbor[data-page=picture] .hv-top:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#02061366,transparent);z-index:-1}
 #harbor[data-page=picture] .hv-top{position:relative;z-index:3;pointer-events:none;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));background:none}
 #harbor[data-page=picture] .hv-top button,#harbor .hv-filmstrip button{min-height:42px;min-width:45px;pointer-events:auto;color:#fff7df;background:#101625ba;border-color:#ffdb954d;backdrop-filter:blur(8px)}
-#harbor[data-page=picture] img.hv-photo{z-index:0;pointer-events:auto;touch-action:none;animation:none}
+#harbor[data-page=picture] img.hv-photo{z-index:0;filter:drop-shadow(0 3px 24px #02040ab0);pointer-events:auto;touch-action:none;animation:none}
 #harbor .hv-filmstrip{
   position:absolute;z-index:3;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);
   display:flex;align-items:center;gap:9px;max-width:97%;width:max-content;border-radius:12px;
@@ -2843,7 +2845,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=5.4.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=5.4.1">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -3180,7 +3182,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=5.4.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=5.4.1">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -26483,7 +26485,21 @@ function artBounds(w,h,ratio,zoom,x,y){
   const dy=Math.max(0,(Math.min(h,w/ratio)*zoom-h)/2)
   return {x:Math.max(-dx,Math.min(dx,x)),y:Math.max(-dy,Math.min(dy,y))}
 }
-function artViewer(room,img,toggle,ui,cycle){
+// Normalized eye lines of the 20 paintings. The portrait button follows
+// the subject while free zoom still follows the user's fingers or cursor.
+function artPortrait(index,w,h,ratio){
+  const focus=[
+    [65,36],[75,31],[74,38],[69,36],
+    [49,42],[55,27],[54,41],[44,36],
+    [50,37],[50,29],[54,25],[74,40],
+    [52,31],[73,28],[48,38],[44,26],
+    [74,33],[74,35],[80,30],[76,36]
+  ]
+  const [cx,cy]=focus[index]||[50,50]
+  const k=w<h?2.4:1.9
+  return {k,...artBounds(w,h,ratio,k,(.5-cx/100)*k*Math.min(w,h*ratio),(.5-cy/100)*k*Math.min(h,w/ratio))}
+}
+function artViewer(room,img,toggle,ui,cycle,index){
   let x=0,y=0,k=1,start=null,pinch=0,tap=null
   const fingers=new Map()
   const point=e=>({x:e.clientX-room.clientWidth/2,y:e.clientY-room.clientHeight/2})
@@ -26498,11 +26514,23 @@ function artViewer(room,img,toggle,ui,cycle){
     img.style.cursor=k>1?'grab':'zoom-in'
   }
   function scale(amount,p={x:0,y:0}){
+    portrait=false
     const next=Math.max(1,Math.min(4,amount))
     x=p.x-(p.x-x)*next/k;y=p.y-(p.y-y)*next/k
     k=next;paint()
   }
-  toggle.onclick=()=>scale(k>1?1:2.4)
+  let portrait=false
+  function framePortrait(){
+    const r=img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:16/9
+    const target=artPortrait(index,room.clientWidth,room.clientHeight,r)
+    x=target.x;y=target.y;k=target.k;paint()
+  }
+  function resize(){if(portrait)framePortrait();else paint()}
+  toggle.onclick=()=>{
+    portrait=k===1
+    if(portrait)framePortrait()
+    else scale(1)
+  }
   img.onpointerdown=e=>{
     if(e.button!==0||fingers.size>=2)return
     img.setPointerCapture(e.pointerId)
@@ -26520,7 +26548,7 @@ function artViewer(room,img,toggle,ui,cycle){
       const [a,b]=fingers.values(),d=length(a,b)
       if(pinch>4)scale(k*d/pinch,{x:(a.x+b.x)/2,y:(a.y+b.y)/2})
       pinch=d
-    }else if(k>1){x+=p.x-last.x;y+=p.y-last.y;paint()}
+    }else if(k>1){portrait=false;x+=p.x-last.x;y+=p.y-last.y;paint()}
   }
   img.onpointerup=e=>{
     if(!fingers.delete(e.pointerId)||!start||fingers.size)return
@@ -26546,10 +26574,10 @@ function artViewer(room,img,toggle,ui,cycle){
       e.preventDefault();scale(k*(e.key==='-'?.75:1.35))
     }
   }
-  window.addEventListener?.('resize',paint)
+  window.addEventListener?.('resize',resize)
   paint()
   return ()=>{
-    window.removeEventListener?.('resize',paint)
+    window.removeEventListener?.('resize',resize)
     img.onpointerdown=img.onpointermove=img.onpointerup=img.onpointercancel=img.onlostpointercapture=img.onwheel=room.onkeydown=null
     img.style.transform=img.style.cursor=''
     fingers.clear()
@@ -26706,9 +26734,11 @@ const harbor=(()=>{
     const held=node('span','',caption+'   '+(idx+1)+'/'+allowed.length)
     held.setAttribute('aria-live','polite')
     strip.append(button('‹',light.prev,()=>change(-1)),held,button('›',light.next,()=>change(1)))
-    room.append(strip)
+    const matte=photo(n,'hv-matte')
+    matte.setAttribute('aria-hidden','true')
+    room.append(matte,strip)
     text.hidden=true;backTo=previous
-    stopView=artViewer(room,sceneImage,zoom,light,change)
+    stopView=artViewer(room,sceneImage,zoom,light,change,n)
   }
   function chipList(){
     const rail=node('div','hv-rail')
@@ -50226,7 +50256,21 @@ function artBounds(w,h,ratio,zoom,x,y){
   const dy=Math.max(0,(Math.min(h,w/ratio)*zoom-h)/2)
   return {x:Math.max(-dx,Math.min(dx,x)),y:Math.max(-dy,Math.min(dy,y))}
 }
-function artViewer(room,img,toggle,ui,cycle){
+// Normalized eye lines of the 20 paintings. The portrait button follows
+// the subject while free zoom still follows the user's fingers or cursor.
+function artPortrait(index,w,h,ratio){
+  const focus=[
+    [65,36],[75,31],[74,38],[69,36],
+    [49,42],[55,27],[54,41],[44,36],
+    [50,37],[50,29],[54,25],[74,40],
+    [52,31],[73,28],[48,38],[44,26],
+    [74,33],[74,35],[80,30],[76,36]
+  ]
+  const [cx,cy]=focus[index]||[50,50]
+  const k=w<h?2.4:1.9
+  return {k,...artBounds(w,h,ratio,k,(.5-cx/100)*k*Math.min(w,h*ratio),(.5-cy/100)*k*Math.min(h,w/ratio))}
+}
+function artViewer(room,img,toggle,ui,cycle,index){
   let x=0,y=0,k=1,start=null,pinch=0,tap=null
   const fingers=new Map()
   const point=e=>({x:e.clientX-room.clientWidth/2,y:e.clientY-room.clientHeight/2})
@@ -50241,11 +50285,23 @@ function artViewer(room,img,toggle,ui,cycle){
     img.style.cursor=k>1?'grab':'zoom-in'
   }
   function scale(amount,p={x:0,y:0}){
+    portrait=false
     const next=Math.max(1,Math.min(4,amount))
     x=p.x-(p.x-x)*next/k;y=p.y-(p.y-y)*next/k
     k=next;paint()
   }
-  toggle.onclick=()=>scale(k>1?1:2.4)
+  let portrait=false
+  function framePortrait(){
+    const r=img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:16/9
+    const target=artPortrait(index,room.clientWidth,room.clientHeight,r)
+    x=target.x;y=target.y;k=target.k;paint()
+  }
+  function resize(){if(portrait)framePortrait();else paint()}
+  toggle.onclick=()=>{
+    portrait=k===1
+    if(portrait)framePortrait()
+    else scale(1)
+  }
   img.onpointerdown=e=>{
     if(e.button!==0||fingers.size>=2)return
     img.setPointerCapture(e.pointerId)
@@ -50263,7 +50319,7 @@ function artViewer(room,img,toggle,ui,cycle){
       const [a,b]=fingers.values(),d=length(a,b)
       if(pinch>4)scale(k*d/pinch,{x:(a.x+b.x)/2,y:(a.y+b.y)/2})
       pinch=d
-    }else if(k>1){x+=p.x-last.x;y+=p.y-last.y;paint()}
+    }else if(k>1){portrait=false;x+=p.x-last.x;y+=p.y-last.y;paint()}
   }
   img.onpointerup=e=>{
     if(!fingers.delete(e.pointerId)||!start||fingers.size)return
@@ -50289,10 +50345,10 @@ function artViewer(room,img,toggle,ui,cycle){
       e.preventDefault();scale(k*(e.key==='-'?.75:1.35))
     }
   }
-  window.addEventListener?.('resize',paint)
+  window.addEventListener?.('resize',resize)
   paint()
   return ()=>{
-    window.removeEventListener?.('resize',paint)
+    window.removeEventListener?.('resize',resize)
     img.onpointerdown=img.onpointermove=img.onpointerup=img.onpointercancel=img.onlostpointercapture=img.onwheel=room.onkeydown=null
     img.style.transform=img.style.cursor=''
     fingers.clear()
@@ -50449,9 +50505,11 @@ const harbor=(()=>{
     const held=node('span','',caption+'   '+(idx+1)+'/'+allowed.length)
     held.setAttribute('aria-live','polite')
     strip.append(button('‹',light.prev,()=>change(-1)),held,button('›',light.next,()=>change(1)))
-    room.append(strip)
+    const matte=photo(n,'hv-matte')
+    matte.setAttribute('aria-hidden','true')
+    room.append(matte,strip)
     text.hidden=true;backTo=previous
-    stopView=artViewer(room,sceneImage,zoom,light,change)
+    stopView=artViewer(room,sceneImage,zoom,light,change,n)
   }
   function chipList(){
     const rail=node('div','hv-rail')
