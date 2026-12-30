@@ -19,6 +19,11 @@ function checkHistory(code){
   check(book.read().frames.length===3,'no repeated timestamp')
   book.reset()
   check(!book.read().frames.length&&!book.read().events.length,'new match')
+  units[0].x=3249;units[0].y=1559
+  for(let i=1;i<8;i++)sites.push({owner:i%4})
+  snap(0)
+  const edge=book.read().frames[0]
+  check(edge.army[0]===3249&&edge.army[1]===1559&&edge.sites[7]===3,'far corner and eighth outpost')
 }
 checkHistory(require('node:fs').readFileSync('src/record.js','utf8'))
 console.log('Chronicle snapshots verified')

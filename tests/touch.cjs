@@ -73,9 +73,13 @@ assert($('ferry').hidden&&!$('missionStack').hidden)
 go.click();const groupSize=selected.length
 $('mission').click();assert.equal(selected.length,groupSize)
 w0=320;h0=222;listeners.resize();draw(283)
-$('mission').click()
-const [gx,gy]=toScreen(camps.filter(p=>p.kind==='granary').sort((a,b)=>dist(teams[me],b)-dist(teams[me],a))[0])
-assert(gx>=0&&gx<=w0&&gy>=0&&gy<=h0)
+const mills=camps.filter(p=>p.kind==='granary').sort((a,b)=>dist(teams[me],a)-dist(teams[me],b))
+assert.equal(mills.length,4)
+for(const p of [...mills.slice(1),mills[0]]){
+  $('mission').click()
+  const [gx,gy]=toScreen(p)
+  assert(gx>=0&&gx<=w0&&gy>=0&&gy<=h0,'Mission cycles through every granary')
+}
 time=126;campaign.step(.01);assert(campaign.isOpen())
 $('campaignClose').click();assert.equal(mode,'pick');assert(!campaign.active())
 $('campaign').click();$('campaignActions').children[0].click()

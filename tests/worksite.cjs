@@ -80,9 +80,9 @@ test('prefer a connected bank, then find the only off-grid legal foundation',()=
     (Math.abs(x-one.x)>30||Math.abs(y-one.y)>14)}
   assert.deepEqual({...valid(post,terrain)},one)
 })
-test('independent placements for six neighboring posts do not cover one another',()=>{
-  const posts=[at(300,285),at(532,515),at(410,920),at(2260,210),at(2025,445),at(2220,895)]
-  const terrain={...land(),W:2600,H:1248,posts,blocked:(x,y)=>Math.abs(x-1300)<40||
+test('independent placements for eight neighboring posts do not cover one another',()=>{
+  const posts=[at(300,285),at(532,515),at(410,920),at(2260,210),at(2025,445),at(2220,895),at(612,1380),at(2910,1370)]
+  const terrain={...land(),W:3250,H:1560,posts,blocked:(x,y)=>Math.abs(x-1625)<40||
     ((x-312)/95)**2+((y-772)/61)**2<1,
     roads:[[posts[0],at(830,295)],[posts[5],at(2080,716)]]}
   const others=[...posts].reverse()

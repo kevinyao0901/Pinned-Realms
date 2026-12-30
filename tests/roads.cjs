@@ -139,8 +139,8 @@ test('unreachable, blocked and invalid endpoints do not invent a road',()=>{
   assert.deepEqual(traceRoad(a,b,narrow),[])
 })
 test('long obstacle route bounds sampling work',()=>{
-  const nav=grid((x,y)=>Math.abs(x-1300)<31&&Math.abs(y-624)>25,2600,1248)
-  const route=checked(nav,point(280,258),point(2325,338))
+  const nav=grid((x,y)=>Math.abs(x-1625)<31&&Math.abs(y-780)>25,3250,1560)
+  const route=checked(nav,point(350,322),point(2906,423))
   assert(route.length<=6,JSON.stringify(route))
   assert(nav.counts.clear<430,JSON.stringify(nav.counts))
   assert(nav.counts.blocked<60000,JSON.stringify(nav.counts))

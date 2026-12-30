@@ -6,7 +6,7 @@ const file=process.argv[2]||path.join(__dirname,'..','src','search.js')
 const math=Object.create(Math)
 math.random=()=>{throw Error('search must not draw random numbers')}
 const makePatrol=vm.runInNewContext(fs.readFileSync(file,'utf8')+'\nmakePatrol',{Math:math})
-const W=2600,H=1248,pt=(x,y)=>({x,y}),identity=p=>p
+const W=3250,H=1560,pt=(x,y)=>({x,y}),identity=p=>p
 const sq=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2
 function circuit(patrol){
   const seen=new Set(),points=[]
@@ -72,8 +72,9 @@ test('eight staggered starts sweep all edges and the entire open map, in both di
   const starts=routes.map(route=>route[0].x+','+route[0].y)
   assert.equal(new Set(starts).size,8)
   const corners=[pt(0,0),pt(W,0),pt(W,H),pt(0,H)]
+  const cols=Math.ceil((W-36)/176),rows=Math.ceil((H-36)/176)
   for(const route of routes){
-    covered(route.slice(0,50),corners,32)
+    covered(route.slice(0,2*(cols+rows)),corners,32)
     assert.equal(route.length,routes[0].length)
     assert(route.every(p=>p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H))
   }
@@ -81,7 +82,7 @@ test('eight staggered starts sweep all edges and the entire open map, in both di
   for(let i=0;i<4;i++)assert.equal(turn(routes[i]),-turn(routes[i+4]))
   const samples=[]
   for(let x=0;x<=W;x+=13)for(let y=0;y<=H;y+=13)samples.push(pt(x,y))
-  covered(routes[0].slice(0,130),samples,142)
+  covered(routes[0].slice(0,(cols+1)*(rows+1)),samples,142)
   covered(routes[0],samples,142-64)
   assert.deepEqual(circuit(makePatrol(W,H,0,identity,[])),routes[0])
 })
@@ -98,7 +99,7 @@ test('snapped coast and lake route keeps every surveyed land cell within sight',
     for(const q of dry){const d=sq(q,p);if(d<best){best=d;cell=q}}
     return cell
   }
-  const route=circuit(makePatrol(W,H,6,snap,[pt(1200,170),pt(1300,624)]))
+  const route=circuit(makePatrol(W,H,6,snap,[pt(1200,170),pt(W/2,H/2)]))
   const valid=new Set(dry.map(p=>p.x+','+p.y))
   assert(route.every(p=>valid.has(p.x+','+p.y)))
   covered(route,dry,142)

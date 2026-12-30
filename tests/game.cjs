@@ -173,9 +173,15 @@ console.log('Lantern Ferry routes, choice branches, rivals, contention, rewards 
 // The watch must respect fog and hold orders, including when the player
 // issues a manual command during an emergency sprint.
 init();me=1;$('plot').checked=true;go.click();press(0)
+assert.deepEqual([W,H,cols,rows],[3250,1560,250,120])
+assert.equal(camps.length,8)
 for(const west of [false,true]){
- const bank=camps.filter(p=>(p.x<W/2)===west)
- assert.deepEqual(bank.map(p=>p.kind).sort(),['beacon','forge','granary'])
+ const bank=camps.filter(p=>(p.x<mid.x)===west).sort((a,b)=>a.y-b.y||a.x-b.x)
+ assert.equal(bank.length,4)
+ assert.equal(bank[0].kind,'granary')
+ assert.equal(bank[3].kind,'granary')
+ assert.deepEqual(bank.slice(1,3).map(p=>p.kind).sort(),['beacon','forge'])
+ for(const post of bank)assert.equal(units.filter(u=>u.post===post).length,4)
 }
 const capital=teams[me],leftGuard=mine()[0],dispatch=mine().slice(1)
 const raiders=mine(0).slice(0,4),sign=capital.x<W/2?1:-1
@@ -213,6 +219,7 @@ time+=.31;watch.scan();assert.equal(watch.protection(me),6)
 $('pause').click();assert(panel.open)
 const table=$('detail').children.findLast(child=>child.className==='war-table')
 assert.equal(table.className,'war-table')
+assert.deepEqual(table.children[0].children.map(bank=>bank.children.length),[4,4])
 const landmark=table.children[0].children[0].children[0]
 assert(landmark.title);landmark.click();assert(!panel.open)
 init();assert.equal(watch.protection(me),0);assert.equal(watch.vision(me),214)
@@ -233,7 +240,7 @@ for(let hero=0;hero<4;hero++){
  campaignChoice(0);assert.equal(campaign.stage(),0);assert.equal(mode,'play');assert(!story.open)
  assert($('ferry').hidden);assert(!$('missionStack').hidden)
  $('mission').click();draw(100)
- const point1=cam.x;$('mission').click();assert.notEqual(cam.x,point1)
+ const point1=[cam.x,cam.y];$('mission').click();assert.notDeepEqual([cam.x,cam.y],point1)
  teams[me].hp=0;campaign.step(.025);assert.equal(mode,'end');assert(campaign.isOpen())
  assert(!letterProgress().done);campaignChoice(0);assert.equal(campaign.stage(),0)
  const mill=camps.find(p=>p.kind==='granary')
@@ -505,7 +512,7 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   const originalRand=seed
   causeways.build()
   assert.equal(seed,originalRand)
-  assert.equal(causeways.lanes.length,14)
+  assert.equal(causeways.lanes.length,teams.length*2+camps.length)
   for(const road of causeways.lanes){
     assert(road.length>1)
     road.slice(1).forEach((b,i)=>{
@@ -519,7 +526,8 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   const way=causeways.lanes[0].at(-1)
   const runner={x:way.x,y:way.y,rushUntil:10,team:me}
   assert.equal(causeways.marchSpeed(runner),102)
-  const open=cells.find(v=>!v.wall&&!causeways.on(v))
+  const open=cells.find(v=>!v.wall&&!causeways.on(v)&&wilds.kind(v)==='grass')
+  assert(open,'Passable grassland away from roads')
   assert.equal(causeways.marchSpeed({x:open.x,y:open.y}),68)
   causeways.paint(ctx);causeways.overlay(ctx)
   $('grid').click();assert(grid);draw(138)
@@ -536,7 +544,7 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   assert(pool[3]===255&&pool[2]>pool[0])
   assert(causeways.lanes.length>=10)
   assert.equal(c,ctx)
-  console.log('Fourteen passable roads, shared speed, recall, guards, grid and rendered bridge passed')
+  console.log('Sixteen passable roads, shared speed, recall, guards, grid and rendered bridge passed')
 }
 {
   const key='ModelWars.atlas.v1',originalWrite=localStorage.setItem
@@ -707,7 +715,8 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
       assert(!story.open&&!plot&&$('plot').checked);assert.equal(mode,'play')
       assert.equal(mine().length,20);assert.equal(chartRequest,one.seed)
       assert(Array.from({length:60},(_,j)=>1+(one.seed-1+j*104729)%2147483645).includes(mapSeed))
-      if(task===0)assert.equal(mapSeed,733084342)
+      // The enlarged field fits this issue's first layout without a retry.
+      if(task===0)assert.equal(mapSeed,732979613)
       const seedOnStart=mapSeed
       if(task===0){
         clearBanks()
@@ -763,7 +772,7 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
     assert(!engineers.start(a,kind,me))
     const neutral=mine(4).filter(u=>u.post===a||u.post===b||u.post===d)
     units=units.filter(u=>!neutral.includes(u))
-    for(const u of units)if(!u.post){u.x=1300;u.y=624}
+    for(const u of units)if(!u.post){u.x=mid.x;u.y=mid.y}
     watch.claim(a,me);watch.claim(b,me);watch.claim(d,me)
     window.onkeydown({code:'KeyE',preventDefault:noop})
     assert(engineers.isOpen())
@@ -846,7 +855,8 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   const routed=(u,p)=>u.dest===snap(p)
   const brief=()=>$('detail').children.find(n=>n.className==='field-notes')
   war(1)
-  const bin=camps.find(p=>p.kind==='granary'&&(p.x<mid.x)===(teams[0].x<mid.x))
+  const bin=camps.filter(p=>p.kind==='granary'&&(p.x<mid.x)===(teams[0].x<mid.x))
+    .sort((a,b)=>dist(a,teams[0])-dist(b,teams[0]))[0]
   time=4;bot(teams[0])
   const convoy=ferry.next()
   assert.equal(mine(0).filter(u=>routed(u,bin)).length,11)
@@ -901,7 +911,7 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   const scout=mine(0)[0]
   place(scout,mid,35)
   // Reveal ruins with no foreign soldiers standing at them.
-  for(const i of [0,2,3])mine(i).slice(i===0?1:0).forEach(u=>place(u,{x:75,y:624}))
+  for(const i of [0,2,3])mine(i).slice(i===0?1:0).forEach(u=>place(u,{x:75,y:mid.y}))
   bot(gate)
   const old={x:scout.x,y:scout.y}
   place(scout,{x:10,y:850})

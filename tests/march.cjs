@@ -1,3 +1,4 @@
+'use strict'
 function checkRoute(source){
   const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y)
   const clearLine=(a,b)=>a.bank===b.bank

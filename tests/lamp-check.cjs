@@ -10,23 +10,29 @@ const makeSeasonLamps=vm.runInNewContext(
 const site=(x,y,owner=-1)=>Object.freeze({x,y,owner})
 const camps=Object.freeze([
   site(1900,560),site(300,1020),site(500,190),
-  site(2100,900),site(830,480),site(1570,180)
+  site(2100,900),site(830,480),site(1670,180),
+  site(1440,1370),site(2190,1390)
 ])
-const sorted=[[camps[2],camps[4],camps[1]],[camps[5],camps[0],camps[3]]]
+const sorted=[[camps[2],camps[4],camps[1],camps[6]],[camps[5],camps[0],camps[3],camps[7]]]
 const seed=2147483645
 const rule=makeSeasonLamps(seed)
 const first=[...rule.pair(camps,0)]
-for(let round=0;round<7;round++){
+for(let round=0;round<9;round++){
   const pair=rule.pair(camps,round)
   assert.equal(pair.length,2)
   for(let i=0;i<2;i++){
     const index=sorted[i].indexOf(first[i])
     assert.ok(index>=0)
-    assert.equal(pair[i],sorted[i][(index+round)%3])
+    assert.equal(pair[i],sorted[i][(index+round)%sorted[i].length])
   }
   const other=makeSeasonLamps(seed).pair([...camps].reverse(),round)
   assert.deepEqual([...pair],[...other])
 }
+// All four choices on both banks can open the season.
+const starts=new Set()
+for(let n=1;n<=16;n++)starts.add(makeSeasonLamps(n).pair(camps,0).map(p=>p.x).join(','))
+assert.equal(starts.size,16)
+assert.equal(makeSeasonLamps(seed,undefined,1300).pair([site(1180,500),site(1430,900)],0).length,2)
 assert.notDeepEqual([...rule.pair(camps,0)],[...makeSeasonLamps(seed-1).pair(camps,0)])
 assert.deepEqual([...rule.pair([],0)],[])
 const tied=[site(872,99),site(234,99),site(667,99)]
@@ -90,7 +96,7 @@ assert.deepEqual([...rule.resolve(map,[],3,120,1)],[])
 assert.equal(rule.won(3),false)
 assert.equal(rule.speed(3,1),1)
 
-// A game with all six outposts must ignore non-selected outposts entirely.
+// A game with all eight outposts must ignore non-selected outposts entirely.
 const occupied=camps.map(p=>own(p,2))
 const waiting=occupied.filter(p=>!first.some(q=>q.x===p.x)).flatMap(guard)
 assert.deepEqual([...rule.resolve(occupied,waiting,0,time,1)],[])
@@ -109,7 +115,7 @@ assert.equal(allies.status(west,visitors,time,0).ready,false)
 const publicMap=camps.map(({x,y})=>({x,y,get owner(){throw Error('private owner read')}}))
 const point=({x,y})=>({x,y})
 assert.deepEqual({...rule.recommend(publicMap,0,left)},point(left))
-assert.deepEqual({...rule.recommend(publicMap,0,left,p=>p.x>=1300)},point(right))
+assert.deepEqual({...rule.recommend(publicMap,0,left,p=>p.x>=1625)},point(right))
 assert.equal(rule.recommend(publicMap,0,left,()=>false),null)
 assert.equal(rule.recommend([],0,right),null)
 console.log('Season lamps checks passed')
