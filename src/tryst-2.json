@@ -1,0 +1,182 @@
+{
+  "en": {
+    "place": "The Rose Cloister",
+    "role": "Jurist & columnist",
+    "invitation": "Before we ride out together for a spot on the front page, I have a confession to make. Meet me under the rose window?",
+    "keepsake": "A white glove button",
+    "dates": [
+      {
+        "title": "A Note in Red",
+        "scene": "Under the abbey’s rose window, Claude opens her family’s book of dances. Red ink cuts through a line of gold.",
+        "line": "‘The first dance belongs to the host.’ Someone crossed out ‘belongs’ and wrote ‘is theirs to ask for.’ Care to name the culprit?",
+        "options": [
+          {
+            "say": "I’d know that handwriting anywhere.",
+            "answer": "You know my hand? But I have a clerk copy every bill… Oh. You kept the little notes I tuck in with them.",
+            "echo": "I left my seal off tonight’s invitation. I was fairly sure you’d know the hand."
+          },
+          {
+            "say": "Pass me the red ink. I’ll sign it too.",
+            "answer": "A royal endorsement! Hold the page flat, please. My father will want to know exactly who encouraged me.",
+            "echo": "Father saw your signature. It seems you and I are now jointly responsible for teaching the dance."
+          }
+        ]
+      },
+      {
+        "title": "The Difficult Turn",
+        "scene": "Back from the field, you find Claude pinning up her copper hair under the silk lanterns. A new reader has asked her for a dance lesson.",
+        "line": "Every knight in my family can turn a horse on a silver coin. I need most of this cloister to turn myself. Shall we try?",
+        "options": [
+          {
+            "say": "May I take your hand? You lead.",
+            "answer": "Yes. One, two… Oh, would you mind looking at my feet for a moment? I quite lose count when you look at me.",
+            "echo": "I’ve mastered the turn. I’m still working on looking you in the eye."
+          },
+          {
+            "say": "Let’s chalk the steps on the stones.",
+            "answer": "Excellent. That makes three arrows, two crosses and a small siege plan. No wonder the fiddler looks worried.",
+            "echo": "The novices found our chalk marks. Half the abbey can do the turn now."
+          }
+        ]
+      },
+      {
+        "title": "The First Dance",
+        "scene": "A pipa joins the viols at the readers’ ball. Behind a pillar, Claude twists a loose pearl button on her white glove.",
+        "line": "The herald has already written our names together. I wanted to ask you myself. Now I’m so cross I could put the whole ball on hold.",
+        "options": [
+          {
+            "say": "Ask me here. The music carries through the arch.",
+            "answer": "May I have this dance? Good. Come a little closer. There’s barely room for two behind this pillar, and I rather like it.",
+            "echo": "I heard the same tune at the quay today and nearly danced straight into a barrel."
+          },
+          {
+            "say": "I’ll strike the list. You pick the first tune.",
+            "answer": "Then a round dance! The herald can join hands with the fishmongers. Let’s see him put that in order of rank.",
+            "echo": "The herald married a fishmonger years ago. Apparently we gave them their first dance in ages."
+          }
+        ]
+      },
+      {
+        "title": "In Her Own Hand",
+        "scene": "After three campaigns, you find a pearl button in the book beside the words ‘I love you.’ You write ‘I love you too.’ Claude kisses you under the rose window.",
+        "line": "I’d drafted twelve pages on why we’d be happy together. Then I saw your four words next to mine. I think I’ll keep just this page.",
+        "options": [
+          {
+            "say": "Our names look lovely together. Write them again.",
+            "answer": "Hold my hand steady, then. Or keep kissing my fingers and see what happens to my penmanship.",
+            "echo": "The printer asked why the last letter wobbled. I said I was laughing. That part was true."
+          },
+          {
+            "say": "I’m keeping this book beside our bed.",
+            "answer": "I’ll bind it in blue silk. I’ve saved you a page for your account of our first dance. I still say it was my foot you stepped on.",
+            "echo": "I woke up to find two little footprints beside my version of events. And you, still asleep on my arm."
+          }
+        ]
+      }
+    ],
+    "victory": "My column made the front page! One of our new users asks how to invite someone they admire to a ball. May I consult you on my reply?",
+    "defeat": "We lost the front page. I’ve filed an appeal. I had a thousand words of comfort prepared for you, but all I can say is ‘Thank goodness you’re safe.’",
+    "vow": "I’ll still stand up in council and tell you when you’re wrong. Then I’ll walk home with you, hand in hand.",
+    "friend": "I know this book by heart. One more page, please. You’re still holding my hand.",
+    "after": [
+      "Your latest letter took up my entire reading hour. Yes, it was four lines. I read it several times.",
+      "I’ve had a dreadful morning. Could I put my head on your shoulder until the bell rings?",
+      "That turn again? Very well. This time I’ll keep my eyes on you and let the musicians do the counting."
+    ],
+    "ordinary": [
+      "The archivist asked why a dance manual needs a lock. I said the last few steps were rather advanced.",
+      "I’ll trade you my window seat for a kiss. Actually, sit here beside me. There’s room if we’re very close.",
+      "My glove’s lost another button. Darling, I’ve seen the little tin where you keep them all."
+    ]
+  },
+  "zh": {
+    "place": "蔷薇回廊",
+    "role": "法学家与专栏作家",
+    "invitation": "咱俩出征争首页之前，有桩旧案，我想亲自招供。花窗下见？",
+    "keepsake": "白手套上的珠扣",
+    "dates": [
+      {
+        "title": "朱笔批注",
+        "scene": "修道院的玫瑰花窗下，Claude 翻开家传的古舞谱，一道朱笔划过了烫金的字。",
+        "line": "「头一支舞，宴会主人独享。」有人把「独享」划了，改成了「可先开口相邀」。猜猜谁干的？",
+        "options": [
+          {
+            "say": "这笔迹，在哪儿我都认得。",
+            "answer": "你认得我的字？可我送去的法案都请人誊过……噢。夹在里头的小纸条，你都留着呀。",
+            "echo": "今晚的请帖我没盖印。想着那一行字，你应该认得。"
+          },
+          {
+            "say": "朱笔借我，也签我一个。",
+            "answer": "好极了。劳你压住书页，签清楚些。父亲一定很想知道，到底是谁在给我撑腰。",
+            "echo": "父亲见了你的签名，判咱俩一起去教这支舞。"
+          }
+        ]
+      },
+      {
+        "title": "最难的半圈",
+        "scene": "出征归来，你看见 Claude 正在绢灯下盘起琥珀色的长发。有位新读者写信请她教跳舞。",
+        "line": "我家的骑士，能让马踩着一枚银币转身。我自己转个身，得占半条回廊。陪我试试？",
+        "options": [
+          {
+            "say": "能牵你的手吗？你来领舞。",
+            "answer": "好。一，二……劳驾，先看看我的脚行吗？你这样看着我，我就总也数不到三。",
+            "echo": "转身我练会了。看着你的眼睛转身，还得练。"
+          },
+          {
+            "say": "拿白垩把舞步画在地上吧。",
+            "answer": "好主意。三道箭头，两个叉……怎么画出了张攻城图？难怪拉琴的先生一脸紧张。",
+            "echo": "见习修士们发现了咱们画的舞步。如今半个修道院都会转了。"
+          }
+        ]
+      },
+      {
+        "title": "头一支舞",
+        "scene": "读者舞会上，琵琶和弦琴合奏起来。Claude 躲在石柱后，捻着白手套上一颗快脱线的珠扣。",
+        "line": "司仪擅自把咱俩的名字写在了一起。我明明想亲口邀你的。真想把这场舞会整个儿冻结了。",
+        "options": [
+          {
+            "say": "就在这儿邀我吧，拱门里听得清。",
+            "answer": "那，我能请你跳支舞吗？……好。再靠近些吧。柱子后头恰好只够站两个人，我挺喜欢的。",
+            "echo": "今天码头上有人拉起那支曲子，我差点一路转进酒桶里。"
+          },
+          {
+            "say": "我去撤了名单，你挑支开场曲。",
+            "answer": "就跳圆圈舞吧！让司仪牵着鱼贩的手，我倒想看看，这一圈他怎么排座次。",
+            "echo": "原来司仪的爱人就在鱼市摆摊。这夫妇俩好多年没一起跳过舞了。"
+          }
+        ]
+      },
+      {
+        "title": "亲笔三字",
+        "scene": "三次并肩出征后，你在舞谱的珠扣旁读到三个字，「我爱你」。你添上一句「我也爱你」。花窗下，Claude 踮起脚吻了你。",
+        "line": "我本来写了十二页陈词，论证咱俩在一起会多幸福。看见你那四个字挨着我的三个字，我只想留下这一页了。",
+        "options": [
+          {
+            "say": "咱俩的名字并排真好看。再写一次吧。",
+            "answer": "那你帮我扶稳手指。或者像刚才一样，继续亲它们，看看我的字还能歪到哪儿去。",
+            "echo": "印书师傅问起最后一笔为什么歪了。我说当时在笑。这可是实话。"
+          },
+          {
+            "say": "这本舞谱，我要搁在咱们床头。",
+            "answer": "我用蓝绸子来裱。给你留了一页，写头一支舞到底是谁踩了谁。我可坚持是我被踩了。",
+            "echo": "早上醒来，我的证词旁边多了两个小脚印。还有你，枕着我的胳膊睡得正香。"
+          }
+        ]
+      }
+    ],
+    "victory": "我的专栏上首页了！有位新用户来问，怎么邀心上人跳舞。回信该怎么写，能请你参详一下吗？",
+    "defeat": "首页让别家拿走了，申诉我已经递了。我本来准备了一千字安慰你。真见着你了，只会说一句，你平安回来，太好了。",
+    "vow": "议事时你若错了，我还是要当面说的。散会以后，我想牵着你的手回家。",
+    "friend": "这本书我早就背熟了。再翻一页吧，你还牵着我的手呢。",
+    "after": [
+      "读你那封信，花了我整整一个钟头。对，信只有四行。我又没说只读了一遍。",
+      "今早真是糟透了。能借我靠一会儿肩膀吗？到钟响就好。",
+      "又练转身？好。这回我只管看你，数拍子的事留给乐师。"
+    ],
+    "ordinary": [
+      "管书人问我，舞谱为什么要上锁。我说，后头几步难度颇高，不宜初学者照做。",
+      "拿窗边的座位换你一个吻。算了，坐我旁边吧。挨紧点就坐得下。",
+      "白手套又掉了颗扣子。亲爱的，你藏扣子的小铁盒我都看见啦。"
+    ]
+  }
+}

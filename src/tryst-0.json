@@ -1,0 +1,182 @@
+{
+  "en": {
+    "place": "Sixth Quay",
+    "role": "Tideport Treasurer",
+    "invitation": "I know a boat that takes the long way home. Meet me by the blue awning?",
+    "keepsake": "Whale-tail ferry token",
+    "dates": [
+      {
+        "title": "Before the market bell",
+        "scene": "Beneath the tiled eaves of the customs house, she tucks her blue tail under the bench to make room for you.",
+        "line": "Morning, partner. If my page slips below the fold, will you still come looking for me? Half a warm pear tart rides on your answer.",
+        "options": [
+          {
+            "say": "I’d scroll all the way to the sea for you.",
+            "answer": "Oh. I had a whole sales pitch ready. Give me a moment. Still thinking. Have the other half while you wait.",
+            "echo": "I told the baker what you said about the sea. He asked why my ears were red. Must’ve been the oven."
+          },
+          {
+            "say": "Always. Split the tart and show me your figures?",
+            "answer": "Of course. I’ve worked out when the bakers check the front page. You’ll have my charts before you sail. And a parcel of tarts for the crew.",
+            "echo": "You took the chart with you. I kept the paper the tart came in. You drew a pair of whales on it while I was talking."
+          }
+        ]
+      },
+      {
+        "title": "The bridge hums back",
+        "scene": "A lute falls silent on the stone bridge and a low, clear note rises from the little boat beneath it.",
+        "line": "That was me. The new users asked to hear a whale song. I can sing for miles underwater. Up here my knees shake, even with you beside me.",
+        "options": [
+          {
+            "say": "I’ll turn away. Squeeze my hand to bring me back.",
+            "answer": "All right. If I hang on after the last note, give me a little longer. I like how quiet you are.",
+            "echo": "I sang the last line twice. You knew, didn’t you? You let me keep your hand anyway."
+          },
+          {
+            "say": "I can do the low part. How does it go?",
+            "answer": "Like this. A little lower. Oh, mercy, that’s the fog signal. Wave to the ferryman before he turns us around.",
+            "echo": "The ferryman wants us back next week. He says we cleared the whole channel in under a minute."
+          }
+        ]
+      },
+      {
+        "title": "Seven extra minutes",
+        "scene": "At the guildhall window she smooths a chart of the harbor, one finger covering a loop of blue ink.",
+        "line": "I cut seven minutes off the grain run. Then I paid the boatman to add them to our trip. I miss you when you’re away winning me new users.",
+        "options": [
+          {
+            "say": "I kept missing the early boat on purpose.",
+            "answer": "You too? I’ve been sending the harbor master increasingly cross notes about that boat. I owe him a very fine pear tart.",
+            "echo": "I took us both off the early boat’s list. There’s no need to make excuses now."
+          },
+          {
+            "say": "Next time I’ll row. You can have the evening off.",
+            "answer": "An entire evening? I hardly know what to do with one. Wait. Yes, I do. I want to see the glassblowers light their furnaces.",
+            "echo": "You rowed so slowly past the glassworks that I saw a little blue whale take shape in the fire."
+          }
+        ]
+      },
+      {
+        "title": "A crossing for two",
+        "scene": "Beneath the quay lanterns, she slips a blue glass whale’s tail into your palm and folds your fingers around hers.",
+        "line": "I whispered ‘I love you’ on the way out. When you whispered it back just now, I nearly tipped us both into the river. My tail’s a terrible secret keeper.",
+        "options": [
+          {
+            "say": "I love you. Let’s sail past the last harbor light.",
+            "answer": "I love you too. We’ve got a warm blanket, two slices of pear tart and a whole night at sea. My idea of a perfect first date.",
+            "echo": "The boatman rang the bell three times before either of us looked up from that first kiss."
+          },
+          {
+            "say": "I want to wake up beside you here on Sixth Quay.",
+            "answer": "Then I have a confession. I’ve measured the kitchen in the house with the blue shutters. There’s room for two people to dance in it.",
+            "echo": "When we tried it, your elbow nudged the kettle. I think it was trying to whistle along."
+          }
+        ]
+      }
+    ],
+    "victory": "We made the front page! A new user just asked me to help price her first loaf of bread. Come look. We got our first baker.",
+    "defeat": "We missed the front page. A new user found us by word of mouth, though. I’ll answer them while you eat. I saved you the crispy bits.",
+    "vow": "I know the price of every berth in Tideport. For the rest of my life I’d like to keep one seat free beside me, just for you.",
+    "friend": "Our first purchase for the little house on Sixth Quay will be a very wide bench. Room for two, a tea tray and one thoroughly besotted whale’s tail.",
+    "after": [
+      "You’ve got pear syrup on your lip. Hold still. There. I may have missed a spot. May I try again?",
+      "I wrote us into tomorrow’s ledger. Two breakfasts, one boat, an extravagance of kisses. I can afford it.",
+      "I found a song long enough for the whole crossing. You’ll have to lean in. This one only needs to travel a few inches."
+    ],
+    "ordinary": [
+      "Your side of the bed is cold. If you insist on watching the sunrise, at least take me with you. And the quilt.",
+      "That little blue whale on the windowsill is facing the door now. There are two of us waiting for you to come home.",
+      "Come dance with me in the kitchen. Mind the kettle, love. I’ve only just got it back in tune."
+    ]
+  },
+  "zh": {
+    "place": "六码头",
+    "role": "潮汐港财政官",
+    "invitation": "我知道有条船，回去时会绕个远。傍晚蓝布篷下见？",
+    "keepsake": "琉璃鲸尾船筹",
+    "dates": [
+      {
+        "title": "开市钟响以前",
+        "scene": "关税所的青瓦檐下，她把蓝鲸尾巴往长凳底下一收，给你腾出半个座。",
+        "line": "早呀，搭档。哪天我掉出首页了，你还会翻到后面来找我吗？想好再答，这关系到半块热乎乎的蜜梨酥。",
+        "options": [
+          {
+            "say": "一直往下翻，翻到海底也去找你。",
+            "answer": "啊。我连推销词都想好了。你等一下，我还在深度思考……等的时候，另半块也给你吃吧。",
+            "echo": "我把你那句「翻到海底」讲给了面包师。他问我耳朵怎么红了。八成是炉子烤的。"
+          },
+          {
+            "say": "当然。酥饼分一半，账也给我看看？",
+            "answer": "好呀。面包师们爱几点看首页，我都算出来了。图表等你出航前给你。还有一包蜜梨酥，给船员们分。",
+            "echo": "你带走了航图，我留下了包蜜梨酥的纸。那天我讲账的时候，你在纸上画了两头鲸。"
+          }
+        ]
+      },
+      {
+        "title": "桥洞里的和声",
+        "scene": "石桥上的鲁特琴歇了，桥洞下的小船里却传来一声低低的长吟。",
+        "line": "嗯，是我在唱。新用户想听鲸歌。我在水底一唱能传几十里，上了岸，连你陪着我，我都腿软。",
+        "options": [
+          {
+            "say": "我转过身。想让我回头就捏捏我的手。",
+            "answer": "好呀。唱完了要是我还没松手，你就多等一会儿。你这么安静地陪着，我挺喜欢的。",
+            "echo": "末尾那句我偷偷多唱了一遍。你听出来了吧？还是把手多借了我一会儿。"
+          },
+          {
+            "say": "我给你和个低音。怎么唱？",
+            "answer": "像这样。再低一点……坏了，这是雾里的避船号！快跟船夫招招手，别让人家掉头呀。",
+            "echo": "船夫约咱俩下周再去唱。他说航道从来没清得这么快过。"
+          }
+        ]
+      },
+      {
+        "title": "多出来的七分钟",
+        "scene": "商会的花窗前，她展平港图，指尖恰好压住一小圈蓝墨水。",
+        "line": "我替粮船省了七分钟，转头又自己掏钱，请船夫在咱俩回去的路上多绕七分钟。你在外头帮我争取新用户的时候，我可想你了。",
+        "options": [
+          {
+            "say": "其实我每次都是故意误了头班船。",
+            "answer": "你也……哎呀，我还给港务长写了好几封信，一封比一封凶。明早得给人家送份顶好的蜜梨酥。",
+            "echo": "我把咱俩的名字从头班船的册子上划掉了。往后谁也不用找借口啦。"
+          },
+          {
+            "say": "下回我划船，给你放一晚假。",
+            "answer": "整整一晚？我都快忘了放假能做什么了。等等，想起来了。我想去看琉璃坊点炉子。",
+            "echo": "经过琉璃坊时你划得好慢，我正好看完一头蓝鲸从火里一点点长出来。"
+          }
+        ]
+      },
+      {
+        "title": "一张双人船票",
+        "scene": "码头风灯摇曳，她把一枚蓝琉璃鲸尾船筹放入你手心，顺势与你十指相扣。",
+        "line": "去时我对着风偷偷说了句「我喜欢你」。刚刚你贴在我耳边说「我也喜欢你」，我的尾巴差点把船打翻了。它实在藏不住事。",
+        "options": [
+          {
+            "say": "我喜欢你。咱们驶过最后一盏港灯吧。",
+            "answer": "我也喜欢你。一条暖毯，两块蜜梨酥，还有一整晚的海。头一次约会，我想要的全在船上了。",
+            "echo": "咱们第一次接吻的时候，船夫敲了三遍钟，谁也没听见。"
+          },
+          {
+            "say": "往后我想和你一起在六码头睡醒。",
+            "answer": "那我得老实交代，蓝百叶窗那家的厨房，我偷偷量过了。地方正好够两个人跳舞。",
+            "echo": "后来咱俩试了一回，你胳膊肘碰响了水壶。我听着像在给咱们伴奏。"
+          }
+        ]
+      }
+    ],
+    "victory": "咱们上首页啦！刚来的一位新用户问我，头炉面包该卖多少钱。快来看，咱们有第一位面包师了！",
+    "defeat": "没抢到首页。倒有位新用户听朋友介绍找来了。你先吃饭，我给人家回个信。锅底最脆的那一层给你留着呢。",
+    "vow": "潮汐港每个泊位值多少钱，我都背得出。唯独身边这个位子，我想一辈子都给你留着。",
+    "friend": "六码头的小家，头一件家具得买张很宽的长凳。坐得下咱俩，放得下茶盘，还得给一条爱缠着你的鲸尾巴留地方。",
+    "after": [
+      "你嘴角沾了梨糖。别动……好啦。嗯，好像还有一点点。能让我再亲一下吗？",
+      "明天的账我记好了。两份早饭，一条小船，好多个吻。奢侈是奢侈了点，我付得起。",
+      "我找了首刚好能唱一路的歌。你靠近些呀，这回歌声只用传到你耳朵里。"
+    ],
+    "ordinary": [
+      "你那半边被窝凉了。下回看日出，记得把我也捎上。还有被子。",
+      "窗台上那头小蓝鲸，今天让我转了个面，朝着门口。现在有两个在等你回家啦。",
+      "来厨房陪我跳一支吧。当心水壶呀，亲爱的，我好容易才给它调准了音。"
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+// The same dialog hosts the story, the two-person debrief and the gallery.
+const harbor=(()=>{
+  const ui=/* HARBOR UI */,tales=/* HARBOR TALES */
+  const room=$('harbor'),entry=$('harborEntry'),counter=$('harborCount')
+  const quiet=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const empty={isOpen:()=>false,active:()=>false,boot(){},abort(){},tick(){return false},sync(){},paint(){}}
+  if(!room?.showModal||!document.body?.dataset||!entry?.setAttribute)return empty
+  const books=teams.map((_,i)=>harborBook(i,()=>localStorage))
+  const art=n=>$('printSources')?.content?.querySelector('[data-tryst="'+n+'"]')?.getAttribute('data-src')
+  const source=n=>art(n)||$('ending'+n%4)?.src
+  const node=(tag,cls,label)=>{
+    const e=document.createElement(tag);e.className=cls
+    if(label!==undefined)e.textContent=String(label)
+    return e
+  }
+  function action(label,fn,cls=''){
+    const b=node('button',cls,label);b.type='button';b.onclick=fn;return b
+  }
+  function photo(n,cls,alt=''){
+    const img=node('img',cls);img.alt=alt;img.draggable=false
+    img.onerror=()=>{img.onerror=null;img.src=$('ending'+n%4).src}
+    img.src=source(n);return img
+  }
+  const label=(a,b)=>a+'  ·  '+b
+  const total=rows=>rows.reduce((v,r)=>v+r.users,0)
+  let hero=0,battle=null,screen='landing',archiveView=false,countdown=0,card=null,backTo=null
+  let artKey=-1,sceneImage=null,scrollBox=null,deck=null,top=null
+  const tale=()=>tales[hero],book=()=>books[hero],name=()=>teams[hero].name
+  const heroIdx=['deepseek','gpt','claude','gemini']
+  const identity=()=>{modelWars.rememberMap(mapSeed,hero);modelWars.setRoute('story')}
+  function resetTimer(){clearTimeout(countdown);countdown=0}
+  function close(){
+    resetTimer();room.close();room.removeAttribute('data-wide')
+    delete document.body.dataset.harbor;clearFieldInput()
+  }
+  function select(id){
+    hero=id;me=id;hud();identity()
+    return showHome()
+  }
+  function warRoom(){
+    close()
+    if(mode==='end')init()
+    me=hero;hud();modelWars.setRoute('war')
+  }
+  function route(){
+    if(screen==='memory')return gallery()
+    if(screen==='ending'||screen==='cinema')return archiveView?gallery():showHome()
+    if(screen==='landing')return warRoom()
+    showHome()
+  }
+  function frame(page,key,wide=false){
+    resetTimer();screen=page
+    if(!room.open){
+      clearFieldInput()
+      document.body.dataset.harbor='yes'
+      room.setAttribute('aria-label',ui.together)
+      room.showModal()
+    }
+    room.dataset.page=page
+    room.dataset.art=String(key)
+    room.style.setProperty('--face',[67,79,73,70,51,54,55,45,53,51,52,57,53,73,51,44][key]+'%')
+    room.dataset.hero=heroIdx[hero]
+    room.style.setProperty('--glow',teams[hero].light)
+    room.toggleAttribute('data-wide',wide)
+    if(artKey!==key||!sceneImage){
+      artKey=key;sceneImage=photo(key,'hv-photo',name())
+    }
+    top=node('div','hv-top')
+    const brand=node('div','hv-brand',ui.title)
+    const tools=node('div','hv-nav')
+    if(page==='landing'){
+      tools.append(action(ui.gallery,gallery),action(ui.battle,warRoom))
+      if($('switchEdition')){
+        const link=node('a','hv-device',$('switchEdition').textContent)
+        link.href=$('switchEdition').href;tools.append(link)
+      }
+      tools.append(action($('language').textContent,()=>modelWars.switchLanguage(false),'hv-language'))
+    }else{
+      tools.append(action('‹  '+(page==='cinema'||page==='ending'?ui.home:ui.back),route))
+    }
+    top.append(brand,tools)
+    scrollBox=node('div','hv-scroll')
+    const content=node('div','hv-content')
+    deck=node('div','hv-deck')
+    scrollBox.append(content,deck)
+    room.replaceChildren(sceneImage,node('div','hv-shade'),top,scrollBox)
+    if(book().stale()||!book().persistent())content.append(node('p','hv-warning',book().stale()?ui.stale:ui.notSaved))
+    room.scrollTop=0;scrollBox.scrollTop=0
+    room.focus({preventScroll:true})
+    return content
+  }
+  function full(n,previous){
+    const text=frame('picture',n,true)
+    room.setAttribute('data-wide','')
+    top.replaceChildren(action('‹  '+ui.back,previous,'hv-return'))
+    text.hidden=true
+    backTo=previous
+  }
+  function chipList(){
+    const rail=node('div','hv-rail')
+    rail.setAttribute('role','group');rail.setAttribute('aria-label',ui.together)
+    for(let i=0;i<4;i++){
+      const b=action('',()=>select(i),'hv-person')
+      b.setAttribute('aria-pressed',String(i===hero));b.style.setProperty('--tone',teams[i].light)
+      const portrait=node('div','hv-thumb'),image=photo(i,'')
+      image.style.objectPosition=['75% 39%','88% 35%','83% 41%','81% 45%'][i]
+      portrait.append(image);b.append(portrait,node('span','',teams[i].name))
+      const n=books[i].view().turns.length
+      if(n)b.append(node('i','hv-dot',n===3?'♥':'◆'))
+      rail.append(b)
+    }
+    deck.append(rail)
+  }
+  function title(box,eyebrow,title,desc){
+    box.append(node('div','hv-kicker',eyebrow),node('h2','',title))
+    if(desc)box.append(node('p','hv-sub',desc))
+  }
+  function detail(box,word,copy){
+    const d=node('details','hv-note')
+    d.append(node('summary','',word),node('p','',copy));box.append(d)
+  }
+  function quote(box,words,speaker=name()){
+    const el=node('div','hv-line')
+    el.append(node('strong','',speaker),node('p','',words));box.append(el)
+  }
+  function primary(box,word,fn){
+    box.append(action(word+'     ›',fn,'hv-primary'))
+  }
+  function showHome(){
+    archiveView=false
+    const s=book().view(),n=s.turns.length,t=tale()
+    const box=frame('landing',hero)
+    title(box,t.place,name(),t.role)
+    box.append(node('p','hv-invite',n===3?t.dates[3].options[book().ending()].echo:
+      s.pending!==null?t.dates[n].options[s.pending].answer:n?t.dates[n-1].options[s.turns[n-1].answer].echo:t.invitation))
+    const stats=node('div','hv-progress')
+    stats.append(node('span','',ui.status[n]),node('span','',ui.rapport+' '+book().affinity()),node('span','',ui.progress+' '+n+'/3'))
+    box.append(stats)
+    const row=node('div','hv-row')
+    primary(row,n===3?ui.revisit:n||s.pending!==null?ui.resume:ui.meet,()=>n===3?cinema(s.turns,false):s.pending!==null?prepare():conversation())
+    if(n===3)row.append(action(ui.new,()=>{if(confirm(ui.confirm)&&book().replay())showHome()}))
+    else row.append(action(ui.how,help))
+    box.append(row,node('p','hv-intro',n?ui.drama:ui.partners))
+    chipList()
+  }
+  function help(){
+    const box=frame('help',hero)
+    title(box,ui.storyline,ui.how,ui.guide)
+    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint))
+    primary(box,ui.back,showHome)
+  }
+  function conversation(){
+    const s=book().view(),n=s.turns.length,t=tale(),episode=t.dates[n]
+    const box=frame('talk',hero)
+    title(box,label(t.place,(n+1)+'/3'),episode.title,episode.scene)
+    if(n)detail(box,ui.remember,t.dates[n-1].options[s.turns[n-1].answer].echo)
+    quote(box,episode.line)
+    const choices=node('div','hv-answers')
+    episode.options.forEach((o,i)=>choices.append(action(o.say,()=>{
+      if(screen!=='talk')return
+      if(!book().answer(i)){showHome();return}
+      prepare()
+    },'hv-choice')))
+    box.append(choices)
+  }
+  function prepare(){
+    const s=book().view(),n=s.turns.length,t=tale(),answer=t.dates[n].options[s.pending]
+    const box=frame('reply',hero)
+    title(box,label(ui.choice,(n+1)+'/3'),answer.say)
+    quote(box,answer.answer)
+    primary(box,ui.leave,brief)
+  }
+  function objective(race,n){
+    return ui.aim.replace('{goal}',race.goal).replace('{limit}',race.limit)+' '+ui.twist[n]
+  }
+  function brief(){
+    const n=book().view().turns.length
+    const box=frame('brief',hero)
+    title(box,label(ui.out,(n+1)+'/3'),ui.goal[n],objective(audienceRace(n,hero),n))
+    quote(box,ui.aid[hero])
+    box.append(node('p','hv-sub',ui.action))
+    primary(box,ui.begin,launch)
+  }
+  function debrief(row){
+    const n=book().view().turns.length,box=frame('report',hero)
+    title(box,label(ui.out,n+'/3'),row.won?ui.win:ui.loss,'+'+row.users+' '+ui.user+'   ·   '+ui.rapport+' '+book().affinity())
+    quote(box,row.won?tale().victory:row.users?tale().defeat:ui.noUsers)
+    box.append(node('p','hv-sub',ui.camps+' '+row.posts+'  ·  '+ui.guard+' '+row.held+ui.sec+'  ·  '+ui.front+' '+row.crown+ui.sec))
+    primary(box,ui.next,conversation)
+  }
+  function cinema(turns,archive){
+    archiveView=archive
+    const t=tale(),piece=t.dates[3],variant=book().ending(turns)
+    const key=4+hero,box=frame('cinema',key)
+    title(box,label(name(),ui.final),piece.title,piece.scene)
+    quote(box,piece.line)
+    const row=node('div','hv-row')
+    primary(row,ui.watch,()=>postcard(turns,variant))
+    row.append(action(ui.image,()=>full(key,()=>cinema(turns,archive))))
+    box.append(row)
+    if(!archive&&!quiet?.matches)countdown=setTimeout(()=>{
+      if(screen==='cinema'&&room.open&&!document.hidden&&!room.querySelector('button:focus'))postcard(turns,variant)
+    },16000)
+  }
+  function postcard(turns,variant){
+    const t=tale(),key=8+hero*2+variant,choice=t.dates[3].options[variant]
+    const box=frame('ending',key)
+    const last=turns[2]
+    title(box,label(name(),ui.end+'  '+String(1+hero*2+variant).padStart(2,'0')),ui.dateNames[hero*2+variant])
+    box.append(node('p','hv-inscription',variant?t.friend:t.vow))
+    const report=node('div','hv-progress')
+    for(const title of [ui.status[3],ui.earned+' '+total(turns),ui.victories+' '+turns.filter(r=>r.won).length+'/3'])report.append(node('span','',title))
+    box.append(report)
+    detail(box,label(ui.score,ui.rapport+' '+book().affinity(turns)),
+      turns.map((v,i)=>ui.goal[i]+'  ·  '+(v.won?ui.win:ui.loss)+'  +'+v.users).join('\n')+'\n'+(last.won?t.victory:last.users?t.defeat:ui.noUsers))
+    detail(box,label(ui.memento,t.keepsake),choice.say+'\n'+choice.answer+'\n'+choice.echo)
+    const row=node('div','hv-row')
+    primary(row,ui.night,()=>afterglow(turns,variant,0))
+    row.append(action(ui.image,()=>full(key,()=>postcard(turns,variant))))
+    box.append(row)
+  }
+  function afterglow(turns,variant,i){
+    const t=tale(),box=frame('after',hero*2+8+variant)
+    title(box,label(name(),ui.status[3]),t.keepsake)
+    quote(box,(variant?t.ordinary:t.after)[i])
+    primary(box,i<2?ui.next:ui.home,()=>i<2?afterglow(turns,variant,i+1):showHome())
+  }
+  function gallery(){
+    const box=frame('gallery',hero)
+    const count=books.reduce((v,b)=>v+b.view().archive.filter(Boolean).length,0)
+    title(box,ui.gallery+'  '+count+'/8',ui.album,ui.hint)
+    const grid=node('div','hv-prints')
+    for(let j=0;j<8;j++){
+      const i=Math.floor(j/2),turns=books[i].view().archive[j%2]
+      const b=action('',()=>{hero=i;me=i;identity();cinema(turns,true)})
+      b.disabled=!turns
+      if(turns)b.append(photo(8+j,''))
+      else b.append(node('div','hv-cover','✧'))
+      b.append(node('strong','',teams[i].name),node('span','',turns?ui.dateNames[j]:ui.locked))
+      grid.append(b)
+    }
+    box.append(grid)
+  }
+  function launch(){
+    const state=book().view(),leg=state.turns.length
+    if(battle||state.pending===null||leg>2||go.disabled)return
+    close()
+    if(mode!=='pick')init()
+    me=hero;identity()
+    battle={race:audienceRace(leg,hero),leg,old:election.rule(),ward:hero===2}
+    election.useRule('conquest')
+    document.body.dataset.audience='yes'
+    go.click()
+    const city=teams[hero]
+    if(hero===0)for(let j=0;j<6;j++)spawn(city)
+    if(hero===1){city.hp+=8;city.max+=8}
+    if(hero===3){
+      const posts=camps.slice().sort((a,b)=>dist(a,city)-dist(b,city)).slice(0,2)
+      for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+20})
+    }
+    say(ui.effect[hero]);hud()
+  }
+  function abort(){
+    if(!battle)return
+    const {old}=battle
+    battle=null;delete document.body.dataset.audience
+    counter.hidden=true;election.useRule(old)
+  }
+  function tick(dt,live,decided){
+    if(!battle)return false
+    if(battle.ward){
+      const foes=units.filter(u=>u.team>=0&&u.team<4&&u.team!==me&&!parley.friends(me,u.team)&&dist(u,teams[me])<150)
+      if(foes.length){
+        for(const u of foes)u.lock=Math.max(u.lock||0,time+4)
+        battle.ward=false;say(ui.aid[2])
+      }
+    }
+    const result=battle.race.tick(dt,camps,owner,live)
+    if(!decided&&!result)return false
+    const won=decided?live[0]?.i===me:result.won
+    const saved=book().settle(battle.race.stats(),won,!battle.ward)
+    chronicle.capture();chronicle.finish();mode='end'
+    abort();clearFieldInput();hud();identity()
+    const rows=book().view().turns
+    if(!saved)showHome()
+    else if(rows.length===3)cinema(rows,false)
+    else debrief(rows[rows.length-1])
+    return true
+  }
+  function sync(){
+    entry.hidden=mode!=='pick'
+    counter.hidden=!battle
+    if(!battle)return
+    const race=battle.race,s=race.stats()
+    const score='+'+s.users[me]+'/'+race.goal+' · '+Math.ceil(s.seconds)+ui.sec
+    if(counter.textContent!==score){
+      counter.textContent=score
+      counter.setAttribute('aria-label',ui.ranks+' '+score)
+      counter.title=ui.ranks+' · '+teams.map(t=>t.name+' '+s.users[t.i]).join(' / ')
+    }
+    $('matchGoal').textContent=ui.goal[battle.leg]+' · '+ui.ranks+' '+s.users[me]+'/'+race.goal
+  }
+  const pause=$('pause').onclick,reset=$('reset').onclick
+  $('pause').onclick=()=>{
+    pause()
+    if(!battle||!panel.open)return
+    const box=node('div','hv-table'),s=battle.race.stats()
+    box.append(node('strong','',label(ui.goal[battle.leg],Math.ceil(s.seconds)+ui.sec)))
+    for(const t of teams.slice().sort((a,b)=>s.users[b.i]-s.users[a.i])){
+      const row=node('div','',t.name)
+      row.style.color=t.light;row.append(node('b','','+'+s.users[t.i]+' '+ui.user));box.append(row)
+    }
+    box.append(node('p','',objective(battle.race,battle.leg)),node('p','',ui.assist+' · '+ui.aid[hero]))
+    $('detail').prepend(box);panel.scrollTop=0
+  }
+  $('reset').onclick=()=>{
+    const pending=!!battle
+    reset()
+    if(pending){me=hero;identity();showHome()}
+  }
+  counter.onclick=()=>$('pause').click()
+  entry.textContent=ui.storyline
+  entry.onclick=()=>{if(mode==='pick'&&!go.disabled){hero=me;identity();showHome()}}
+  room.oncancel=e=>{e.preventDefault();if(screen==='picture'&&backTo)backTo();else route()}
+  return {isOpen:()=>room.open,active:()=>!!battle,abort,sync,tick,
+    boot(){if(modelWars.riverside)entry.click()},
+    paint(g,seen){if(battle)drawReachFlags(g,camps,owner,teams,seen,time,!!quiet?.matches,me,cam.k)}}
+
+})()

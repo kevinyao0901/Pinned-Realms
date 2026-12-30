@@ -1,0 +1,50 @@
+// One independent story per model. A date is not a cleared campaign.
+function harborBook(hero,storage){
+  const key='ModelWars.Riverside.v1.'+hero
+  const int=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max
+  const clean=()=>({turns:[],pending:null,archive:[null,null]})
+  const validRecord=r=>r&&int(r.answer,1)&&int(r.users,100000)&&typeof r.won==='boolean'&&
+    int(r.posts,100)&&int(r.held,1000)&&int(r.crown,1000)&&typeof r.aid==='boolean'
+  const validSave=s=>s&&Array.isArray(s.turns)&&s.turns.length<=3&&s.turns.every(validRecord)&&
+    (s.pending===null||s.turns.length<3&&int(s.pending,1))&&Array.isArray(s.archive)&&s.archive.length===2&&
+    s.archive.every(r=>r===null||Array.isArray(r)&&r.length===3&&r.every(validRecord))
+  let state=clean(),persistent=true,raw=null,stale=false
+  function read(){
+    try{
+      raw=storage().getItem(key)
+      const stored=JSON.parse(raw)
+      if(validSave(stored))state=stored
+    }catch{persistent=false}
+  }
+  read()
+  function save(next){
+    if(stale||!validSave(next))return false
+    if(persistent)try{
+      const disk=storage()
+      if(disk.getItem(key)!==raw){stale=true;return false}
+      const text=JSON.stringify(next)
+      disk.setItem(key,text);raw=text
+    }catch{persistent=false}
+    state=next
+    return true
+  }
+  function affinity(turns=state.turns){
+    return turns.reduce((n,r)=>n+12+(r.answer===0?7:3)+(r.posts>0?2:0)+(r.held>=15?2:0)+(r.crown>=8?2:0),22)
+  }
+  // Two affectionate epilogues. Shared commitments can outweigh bold words.
+  const ending=(turns=state.turns)=>affinity(turns)>=80?0:1
+  function answer(choice){
+    if(state.pending!==null||state.turns.length>=3||!int(choice,1))return false
+    return save({...state,pending:choice})
+  }
+  function settle(stats,won,aid){
+    if(state.pending===null||state.turns.length>=3)return false
+    const entry={answer:state.pending,users:stats.users[hero],won,posts:stats.posts,
+      held:Math.floor(stats.held),crown:Math.floor(stats.crown),aid}
+    const turns=state.turns.concat(entry),archive=state.archive.slice()
+    if(turns.length===3)archive[ending(turns)]=turns
+    return save({turns,pending:null,archive})
+  }
+  return {answer,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
+    replay:()=>state.turns.length===3&&save({...clean(),archive:state.archive})}
+}

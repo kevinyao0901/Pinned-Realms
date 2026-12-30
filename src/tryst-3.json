@@ -1,0 +1,182 @@
+{
+  "en": {
+    "place": "Starling Quay",
+    "role": "Astronomer & mapmaker",
+    "invitation": "I’ve drawn a night walk for new users. Try it with me before we ride out? Bring two coins and a good excuse for getting home late.",
+    "keepsake": "A brass star pin",
+    "dates": [
+      {
+        "title": "Seven Extra Turns",
+        "scene": "Gemini spreads a map on a spice barrel. A lock of violet hair falls across the route from the bell tower to the ferry.",
+        "line": "My new guide goes on the front page if we win. The route takes seven extra turns to get to the ferry. Can you guess why?",
+        "options": [
+          {
+            "say": "Seven more chances to walk beside me?",
+            "answer": "That was supposed to be a secret until at least the sixth turn. Fine. You can help me think of an eighth.",
+            "echo": "I found our eighth turn. It takes us right back to the start. Terribly convenient."
+          },
+          {
+            "say": "I smell grilled fish. Am I getting warmer?",
+            "answer": "Hot enough to burn your tongue. Hand over those two coins. The stall keeper gives us an extra skewer if I wiggle both ears.",
+            "echo": "I marked the fish stall with a little crown. Apparently it’s a great honor to be on our map."
+          }
+        ]
+      },
+      {
+        "title": "One Cat, Two Banks",
+        "scene": "You return from the field to find two pairs of cat ears above the river. One glows behind a paper screen across the water.",
+        "line": "Meet my double! She waves new visitors toward the bridge while I scout our next route. I built her a little too well. Everyone waves back at her.",
+        "options": [
+          {
+            "say": "I’d know you. Your left ear tips when you smile.",
+            "answer": "You noticed? Oh, don’t look. It’s doing it now, isn’t it? Here, hold the lantern while I get my ears under control.",
+            "echo": "I tried to give my double that little ear twitch. Then I thought I’d keep it just for you."
+          },
+          {
+            "say": "Could you make me one to sit through meetings?",
+            "answer": "Absolutely. A bamboo frame, a silk coat and a string to make it nod. You’ll have to promise me you won’t let it agree to any taxes.",
+            "echo": "I drew up plans for your double. It has a special lever to knock over the ink before a vote."
+          }
+        ]
+      },
+      {
+        "title": "A Star Uncounted",
+        "scene": "On a rug atop the watchtower, Gemini folds up the campaign map and hands you her brass spyglass. The city lights wink out below.",
+        "line": "Every night someone wants a forecast, a route, a count of new users. Tonight I want to miss one shooting star. Tell me what it looks like?",
+        "options": [
+          {
+            "say": "Close your eyes. You can lean on me.",
+            "answer": "Your heart’s very loud. Mine too. I can hear them both. All right, go on. I’m listening.",
+            "echo": "I remember your voice better than the color of that star. I think I like it that way."
+          },
+          {
+            "say": "It’s a silver fish escaping a very tall cat.",
+            "answer": "A silver fish! I’m putting that in the official sky chart. Hold on, I can tell you’re smiling. Is the cat wearing my boots?",
+            "echo": "The observatory accepted our silver fish. They’d like to know how the cat learned to fly."
+          }
+        ]
+      },
+      {
+        "title": "A Blank on the Map",
+        "scene": "Home from your third campaign, you tell Gemini you love her. Her left ear tips. She slips her fingers between yours and kisses you on the tower steps.",
+        "line": "I love you too. I meant to say it first. I even marked the spot on my map, and you went and beat me to it by three whole steps.",
+        "options": [
+          {
+            "say": "I can wait three steps for another kiss.",
+            "answer": "One, two… Oh, forget the third. Come here. My arithmetic gets a little unreliable around you.",
+            "echo": "I left that spot blank on the public map. Our first kiss is on the copy tucked next to my heart."
+          },
+          {
+            "say": "Let’s take the long way home tonight, love.",
+            "answer": "All seven turns? Good. Let me tuck our hands into my pocket. They fit rather nicely together.",
+            "echo": "We passed the bell tower three times on the way home. I know you noticed. Thank you for not saying anything."
+          }
+        ]
+      }
+    ],
+    "victory": "We made the front page! Look at all those new users following our little map. I can pick out your footsteps on the stairs even in that crowd.",
+    "defeat": "We missed the front page. I know. Take my hand on the steps, it’s slippery. We can work out a better route over breakfast.",
+    "vow": "I used to add turns so I could walk with you longer. Now I can just say it. Stay with me a little longer?",
+    "friend": "I know every shortcut in this city. With your hand in mine I keep taking the long way home.",
+    "after": [
+      "I made a constellation out of the freckles on your hand. I need another look. Very serious research.",
+      "There’s a new shortcut to the tower. I refuse to tell you where it is until you kiss me. Oh! You found it.",
+      "I left my scarf on your chair. Of course I meant to. How else was I going to see you twice in one morning?"
+    ],
+    "ordinary": [
+      "My double can wave us off at the bridge. The rest of the night is yours, whiskers and all.",
+      "I’ve packed two blankets for the tower. We’ll probably end up sharing one. We always do.",
+      "Our fish stall moved. Come on, love. I’m revising the map and I need someone to hold my hand."
+    ]
+  },
+  "zh": {
+    "place": "椋鸟码头",
+    "role": "观星师与绘图人",
+    "invitation": "给新用户画了条夜游路线。出征前陪我走一遍？带两枚铜钱，再想个晚归的好借口。",
+    "keepsake": "黄铜星针",
+    "dates": [
+      {
+        "title": "多拐七个弯",
+        "scene": "Gemini 在香料桶上铺开地图，一缕紫发落在钟楼通往渡口的路上。",
+        "line": "咱们打赢了，我这份夜游指南就能上首页。你猜，从钟楼到渡口这么近的路，我干吗多画了七个弯？",
+        "options": [
+          {
+            "say": "好跟我多走一段？",
+            "answer": "本来想瞒到第六个弯的。好吧，既然知道了，过来帮我想想第八个弯往哪儿拐。",
+            "echo": "第八个弯我找着了。拐过去刚好能从头再走一遍，多巧呀。"
+          },
+          {
+            "say": "我闻见烤鱼了。猜对一半没？",
+            "answer": "猜得还挺烫嘴。来，铜钱给我。只要我两只耳朵一起动，老板就肯多送一串。",
+            "echo": "我给烤鱼摊画了顶小王冠。老板说能上咱们的地图，可比挂金招牌还神气。"
+          }
+        ]
+      },
+      {
+        "title": "一猫看两岸",
+        "scene": "从前线回来，河面上竟冒出了两对猫耳朵。对岸那一对，隔着纸屏亮晶晶的。",
+        "line": "介绍一下，我的分身！我去探下次出征的路，她给新来的客人挥手指桥。好像做得太像了，大家都只跟她打招呼。",
+        "options": [
+          {
+            "say": "我认得你。你一笑，左耳就会歪。",
+            "answer": "你连这个都留意啦？啊，别看。是不是又歪了？快，灯笼替我拿一下，我得管管这对耳朵。",
+            "echo": "我试着给分身也添个歪耳朵的机关。后来一想，这个还是只给你看吧。"
+          },
+          {
+            "say": "能不能做个替我开会的？",
+            "answer": "能呀！竹骨，绸衣，再拴根线让它点头。不过说好了，商量加税的时候可别拉绳子。",
+            "echo": "你的分身图纸画好了。添了根小扳手，表决前能把墨水打翻。"
+          }
+        ]
+      },
+      {
+        "title": "漏数一颗星",
+        "scene": "两人并肩坐在望楼顶的波斯毯上。Gemini 卷起行军图，把黄铜望远镜递给你，脚下万家灯火渐熄。",
+        "line": "每晚都有人找我，问天色，问路，问又来了多少新用户。今晚我想故意漏看一颗流星。你替我看看，讲给我听？",
+        "options": [
+          {
+            "say": "闭上眼，靠我一会儿吧。",
+            "answer": "你的心跳好响啊。我的也是。两边我都听得清清楚楚。……好了，你讲吧，我听着呢。",
+            "echo": "那颗星是什么颜色，记得没你的声音清楚。我觉得这样也挺好。"
+          },
+          {
+            "say": "像条银鱼，正逃离一只好高好高的猫。",
+            "answer": "银鱼！我要把它画进正经星图里。等等，我听出来你在笑了，那只猫是不是穿着我的靴子？",
+            "echo": "观星台收下了咱们的银鱼。他们想知道猫是怎么学会飞的。"
+          }
+        ]
+      },
+      {
+        "title": "地图上空着的地方",
+        "scene": "第三次并肩出征归来，你说出了那句「我喜欢你」。Gemini 的左耳一歪，手指扣进你的指缝，在望楼台阶上亲了你。",
+        "line": "我也喜欢你。本来想抢先说的，连地点都用星针别在地图上了。结果还是让你抢先了，整整三级台阶呀。",
+        "options": [
+          {
+            "say": "再走三级，还能讨个吻吗？",
+            "answer": "一，二……算了，不数第三下了。过来。你在身边的时候，我算数总不太准。",
+            "echo": "发给大家的地图上，我把这儿留白了。咱们的初吻，画在贴着我心口的那份上。"
+          },
+          {
+            "say": "亲爱的，今晚咱们绕远路回家吧。",
+            "answer": "七个弯都走？好呀。把咱俩的手都揣进我口袋里吧。你瞧，大小刚刚好。",
+            "echo": "回家的路上，咱们经过了三次钟楼。我知道你发现了，谢谢你没拆穿。"
+          }
+        ]
+      }
+    ],
+    "victory": "咱们上首页了！看，好多新用户沿着地图找来了。楼梯上这么多人，我还是一下就听出了你的脚步声。",
+    "defeat": "这回没抢到首页，我知道。台阶滑，先牵住我。明早吃饭的时候，咱们一起想条更好的路。",
+    "vow": "以前想和你多走会儿，总得多画几个弯。现在可以直接问啦。再陪我走一段，好吗？",
+    "friend": "这座城的每条近道我都知道。可只要牵着你，我就总想绕远路回家。",
+    "after": [
+      "我拿你手背上的小痣连了个星座。手再给我看一眼嘛。正经观星呢。",
+      "去望楼有条新近路。除非你亲我一下，不然我才不告诉你……呀，你自己找着了。",
+      "围巾落在你椅背上了？对呀，故意的。不然一个早晨怎么能见你两次呢？"
+    ],
+    "ordinary": [
+      "分身会在桥头替咱们送行。今晚剩下的时间，连胡须带尾巴，都归你喵。",
+      "上望楼的毯子拿了两条。多半还是像以前那样，裹着同一条看星星。",
+      "咱们的烤鱼摊搬家啦。走吧，亲爱的。我要去重画地图，正缺一个牵手的人。"
+    ]
+  }
+}

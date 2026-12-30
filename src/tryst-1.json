@@ -1,0 +1,182 @@
+{
+  "en": {
+    "place": "White Tower Cloister",
+    "role": "Commander of the White Dragon Guard",
+    "invitation": "I need a partner for a maneuver in three beats. Soft shoes, please. Leave your sword at home.",
+    "keepsake": "Silver clasp with a white scale",
+    "dates": [
+      {
+        "title": "An unusual campaign",
+        "scene": "In the armory, a white claw traces a bewildering series of arrows between two saltcellars on a map.",
+        "line": "After our third sortie, I’m hosting a ball for our new users. The red arrows are my feet. The black ones are yours, assuming you’ll practice with me.",
+        "options": [
+          {
+            "say": "You could have just asked me to dance.",
+            "answer": "I did. Six times, alone in my quarters. Even the mirror gave me a kinder look than I expected. May I have this dance?",
+            "echo": "I asked the mirror once more this morning. It’s never smiled quite like that before."
+          },
+          {
+            "say": "Your left foot has just taken the western gate.",
+            "answer": "An excellent observation. In my defense, the western gate was a chair when we started. Help me move it?",
+            "echo": "The western gate is safely in the corridor. The sentries have taken to saluting it."
+          }
+        ]
+      },
+      {
+        "title": "Wingspan",
+        "scene": "Under the pointed arches, her white wing catches your cloak and a row of silk lanterns shivers overhead.",
+        "line": "Reset. From the top. I can land on a watchtower in a gale. Why is it so hard to stand this close to you?",
+        "options": [
+          {
+            "say": "May I show you where my hand fits under your wing?",
+            "answer": "Here, just below the joint. Gently. Oh. I owe the musicians an apology. That racing beat was my own heart.",
+            "echo": "My wing kept opening on the walk back. I think it was looking for your hand."
+          },
+          {
+            "say": "Let’s lose the cloaks. And take it one step at a time.",
+            "answer": "Sound advice. I’ll take off the sword belt too. That ought to improve our chances of surviving the second turn.",
+            "echo": "We managed a whole dance without disturbing a single lantern. A new user wants me to teach her. Imagine that."
+          }
+        ]
+      },
+      {
+        "title": "Off duty",
+        "scene": "On the snow-dusted parapet she hands the watch bell to her deputy, then stands there holding the empty cord.",
+        "line": "Every time I leave this wall, I listen for the alarm. For one song tomorrow I’d like to let someone else lead. Will you?",
+        "options": [
+          {
+            "say": "Gladly. Tonight, let me walk you home too.",
+            "answer": "I’d like that. The long stairs are icy. I’ll probably hold on to your arm well past the last step.",
+            "echo": "I remember where the ice ended. I remember exactly how much farther we walked arm in arm."
+          },
+          {
+            "say": "Yes. Let your deputy have the cord as well.",
+            "answer": "Ah. My hand was still wrapped around it. Thank you. I chose a fine deputy. I should give her a chance to prove it.",
+            "echo": "I slept through the change of watch. When I woke up, the city was still there. Imagine that."
+          }
+        ]
+      },
+      {
+        "title": "The last measure",
+        "scene": "When the fiddle and moon lute fall silent, you kiss under her sheltering white wings, the silver clasp of her cloak warm in your hand.",
+        "line": "You said you loved me on the third beat. I missed the fourth. Yes, I know it’s a waltz. I love you too. There, now I’ve lost count again.",
+        "options": [
+          {
+            "say": "Take my hand, love. Let the whole hall see us.",
+            "answer": "With pleasure. I’ve rehearsed the first turn a hundred times. This is the first time I get to lead my sweetheart out onto the floor.",
+            "echo": "Half the hall applauded. The other half, my entire guard included, owed the musicians money."
+          },
+          {
+            "say": "One last dance where only the moon can see us.",
+            "answer": "The parapet, then. Rest your cheek against mine. I’ll hum the tune and you can lead us all the way to dawn.",
+            "echo": "By the end of it we were barely moving, and neither of us let go."
+          }
+        ]
+      }
+    ],
+    "victory": "We took the front page. I’ve sent every new user an invitation to the ball, but there’s only one name on my dance card. You can guess whose.",
+    "defeat": "We lost the front page. I’ll ask the musicians to play in the square so people can find us by ear. Meanwhile, could you help me with these armor buckles?",
+    "vow": "On the wall, I’ll still argue with you over every gate. When the watch ends, save me the walk home. I want all the ordinary evenings we can get.",
+    "friend": "Once the last bell rings, my wings and the whole width of the night sky are yours. I want to fall asleep beside you and wake up to your voice.",
+    "after": [
+      "The smith thinks I’m having this pauldron rounded for battle. It keeps catching your hair when you lean on me.",
+      "I promised you a quiet flight. The clouds are low, the moon is out, and I’ve warmed your gloves inside my coat.",
+      "A request for the record. When you kiss me goodnight, please give me time to kiss you back."
+    ],
+    "ordinary": [
+      "I took my boots off at the door so I wouldn’t wake you. You still reached for me in your sleep.",
+      "I put two cups by the watch bell. Come warm your hands in mine while the tea steeps.",
+      "Three turns to the door, two to the bed. Or I could carry you. I’ve had a long day and I miss you."
+    ]
+  },
+  "zh": {
+    "place": "白塔回廊",
+    "role": "白玉龙庭守备统领",
+    "invitation": "有一套三拍的步法，缺个搭档。穿软底鞋来吧，兵器就留在屋里。",
+    "keepsake": "白鳞银披肩扣",
+    "dates": [
+      {
+        "title": "一张奇怪的布阵图",
+        "scene": "军械室里，白龙的爪尖沿着地图上密密麻麻的箭头，在两只盐罐之间绕了三圈。",
+        "line": "第三趟出征回来，我想办场舞会欢迎新用户。红箭头是我的脚，黑箭头是你的。当然，得看你愿不愿意陪我练。",
+        "options": [
+          {
+            "say": "想邀我跳舞，直接开口就好。",
+            "answer": "开过口了。在自己房里，六次。连镜子里那张脸都比我预想的和气。能请你跳支舞吗？",
+            "echo": "今早我又对着镜子邀了一次舞。头一回见里面的人笑成那样。"
+          },
+          {
+            "say": "你的左脚刚刚攻占了西城门。",
+            "answer": "观察得很准。容我申辩一句，刚开始画的时候，西城门还是把椅子。劳驾搭把手，咱们把它抬出去？",
+            "echo": "西城门已安置在走廊。卫兵路过时，都会向它敬礼。"
+          }
+        ]
+      },
+      {
+        "title": "一双翅膀的距离",
+        "scene": "尖拱下，她的白翼勾住了你的斗篷，头顶一排绢灯跟着颤了颤。",
+        "line": "Reset。从头来过。我顶着大风都能落上瞭望台，怎么挨你近一点，连站都站不稳了？",
+        "options": [
+          {
+            "say": "我的手放在你翼下，试试看？",
+            "answer": "这儿，翼根往下一点。轻些……我该给乐师道个歉。刚才一直抢拍的，原来是我的心跳。",
+            "echo": "昨晚回去的路上，我这边的翅膀总自己张开。大概在找你的手。"
+          },
+          {
+            "say": "先解了斗篷吧。我们一步一步来。",
+            "answer": "有道理。我再把剑带也卸了。这样转到第二圈时，咱们活下来的把握就大些。",
+            "echo": "一支舞跳完，绢灯纹丝未动。居然有位新用户来信，请我教她跳舞。"
+          }
+        ]
+      },
+      {
+        "title": "换岗以后",
+        "scene": "薄雪覆着城垛，她把值夜的铜铃交给副官，人却还站在原地，手里攥着那截铃绳。",
+        "line": "每次离开城墙，我都竖着耳朵听警铃。明天我想把步子交给别人带，哪怕只有一支舞。你愿意领舞吗？",
+        "options": [
+          {
+            "say": "我愿意。今晚也让我送你回去吧。",
+            "answer": "好啊。长阶上结了冰，我得挽着你。下完最后一级台阶，恐怕也要再挽一会儿。",
+            "echo": "我记得路上的冰到哪儿就化尽了。也记得后来，咱们又挽着手走了多远。"
+          },
+          {
+            "say": "愿意。先把铃绳也交给副官吧。",
+            "answer": "啊，我还攥着呢。多谢提醒。副官是我千挑万选出来的，也该让她露一手了。",
+            "echo": "昨夜换岗，我居然没醒。一觉睡到天亮，城还好端端的。真稀奇。"
+          }
+        ]
+      },
+      {
+        "title": "曲终以后",
+        "scene": "提琴和月琴的余音散尽，你们在拢起的白翼下接吻，掌心那枚白鳞银扣还留着她肩头的暖意。",
+        "line": "第三拍你说爱我，害我错过了第四拍。嗯，我知道这支舞只有三拍。我也爱你。瞧，又数乱了。",
+        "options": [
+          {
+            "say": "牵着我吧，爱人。让满厅的人都看见。",
+            "answer": "乐意之至。开场的转身我练过上百次。头一回，能光明正大牵着心上人的手走进舞池。",
+            "echo": "一半的人鼓掌，另一半，连同我的整支卫队，都得给乐师付赌金。"
+          },
+          {
+            "say": "最后一支，去只有月亮看得见的地方跳。",
+            "answer": "那就去城墙上。脸颊贴过来些，我来哼曲子，你带着我，一直跳到天亮。",
+            "echo": "到后来，我们几乎都没挪步子，谁也没松手。"
+          }
+        ]
+      }
+    ],
+    "victory": "首页拿下了。每位新用户都收到了舞会请柬，可我舞卡上只写了一个名字。猜猜看，是谁的？",
+    "defeat": "首页丢了。我请乐师去广场上演奏，让人们循着琴声找到咱们。眼下，能帮我解一下甲扣吗？我的手指有点不听使唤。",
+    "vow": "上了城墙，该跟你争的城防我照样争。换岗之后，回家的那段路留给我吧。这样寻常的傍晚，我总嫌少。",
+    "friend": "最后一声钟响过，我的翅膀和一整片夜空都归你。想靠着你睡着，再听着你的声音醒过来。",
+    "after": [
+      "铁匠以为我把肩甲磨圆是为了上阵。其实是你靠过来的时候，这儿总勾住你的头发。",
+      "答应过带你去安安静静飞一圈。今晚云低，月色好，你的手套也在我怀里捂热了。",
+      "正式提一条请求。下次吻我道晚安时，请稍等一下，给我一个吻回去的机会。"
+    ],
+    "ordinary": [
+      "怕吵醒你，我进门前就把靴子脱了。结果你睡得迷迷糊糊，还知道伸手来抱我。",
+      "铃边搁了两只杯子。茶还得泡一会儿，先把手伸过来，我给你捂热。",
+      "转三圈到门边，再转两圈到床边。要不我抱你过去吧。今天太长了，我想你。"
+    ]
+  }
+}

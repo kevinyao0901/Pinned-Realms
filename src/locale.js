@@ -4,6 +4,7 @@ const modelWars = (() => {
   const valid = locale => locale === 'en' || locale === 'zh'
   const params = new URLSearchParams(location.search)
   const override = params.get('lang')
+  const riverside=params.get('mode')==='story'||(!params.get('mode')&&!params.has('seed')&&!params.has('rule'))
   const campaign = params.get('mode') === 'campaign'
   const daily=params.get('mode')==='daily'
   const practice=params.get('mode')==='practice'
@@ -30,7 +31,7 @@ const modelWars = (() => {
   const layout = document.getElementById('layout-' + language)
   document.currentScript.before(layout.content.cloneNode(true))
   const editionLink = document.getElementById('switchEdition')
-  let currentSeed=seed,currentHero=hero,currentMode=campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':appeal?'appeal':league?'league':''
+  let currentSeed=seed,currentHero=hero,currentMode=params.get('mode')==='story'?'story':params.get('mode')==='war'?'war':campaign?'campaign':daily?'daily':practice?'practice':market?'market':backup?'backup':appeal?'appeal':league?'league':''
   let pinned=!!seed
   function preserveMap(url){
     if(rule==='standard')url.searchParams.delete('rule')
@@ -81,5 +82,5 @@ const modelWars = (() => {
     preserveMap(url)
     location.replace(url.href)
   }
-  return { language, switchLanguage, campaign, daily, practice, market, backup, appeal, league, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
+  return { language, riverside, switchLanguage, campaign, daily, practice, market, backup, appeal, league, hero, seed, rememberMap, setRoute, setRule, get rule(){return rule} }
 })()
