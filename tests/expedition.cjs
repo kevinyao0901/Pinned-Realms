@@ -29,7 +29,8 @@ const run=()=>{
       stage('talk');tap('hv-choice',leg%2);stage('reply');tap('hv-primary')
       stage('brief');tap('hv-primary')
       assert.equal(mode,'play');assert(!room.open);assert.equal(harbor.rivals().leg,leg)
-      assert.equal(mine().length,i===0?26:20);assert.equal(teams[i].hp,i===1?44:36)
+      assert.equal(mine().length,(i===0?26:20)+(leg===1?4:0));assert.equal(teams[i].hp,i===1?44:36)
+      if(leg===2)assert.equal(sights.filter(p=>p.team===i&&p.end===(i===3?28:8)).length,3)
       const ribbon=$('headerbar').siblings[0]
       const selection=selected.slice()
       tap('hv-plan',0,ribbon);stage('tandem')
@@ -45,11 +46,19 @@ const run=()=>{
       if(i===0&&leg!==1)assert.equal(get('hv-plan-badge',ribbon)[0].textContent,'✓ +12')
       harbor.tick(.01,leg===0?[teams[i]]:[teams[(i+1)%4]],true)
       assert(!harbor.active())
-      if(leg<2){stage('report');tap('hv-primary')}
+      if(leg<2){
+        stage('report');tap('hv-fire');stage('camp')
+        room.oncancel({preventDefault:noop});stage('report')
+        tap('hv-fire');tap('hv-camp-pick',leg);stage('camp')
+        assert.equal(get('hv-camp-pick').length,0)
+        room.oncancel({preventDefault:noop});stage('report')
+        tap('hv-fire');assert.equal(get('hv-camp-pick').length,0)
+        tap('hv-primary')
+      }
       else {stage('cinema');tap('hv-primary');stage('ending');room.oncancel({preventDefault:noop})}
     }
     const state=JSON.parse(data.get('ModelWars.Riverside.v1.'+i))
-    assert.equal(state.turns.length,3);assert(state.archive.some(Boolean))
+    assert.deepEqual(state.turns.slice(0,2).map(r=>r.camp),[0,1]);assert.equal(state.turns.length,3);assert(state.archive.some(Boolean))
     room.oncancel({preventDefault:noop})
   }
   console.log('Twelve story battles from conversation to gallery passed',mobile?'mobile':'desktop',en?'EN':'ZH')
