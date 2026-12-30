@@ -14,5 +14,5 @@ export function printFrames(inline) {
   }
   const cards=Array.from({length:8},(_,n)=>render('vote',n,'print'))
   const seats=Array.from({length:4},(_,n)=>render('citadel',n,'city'))
-  return '<template id="printSources">'+cards.concat(seats,render('hall',0,'hall'),render('cup',0,'cup'),render('gate',0,'gate'),Array.from({length:16},(_,i)=>render('tryst',i,'tryst'))).join('')+'</template>'
+  return '<template id="printSources">'+cards.concat(seats,render('hall',0,'hall'),render('cup',0,'cup'),render('gate',0,'gate'),Array.from({length:20},(_,i)=>render('tryst',i,'tryst'))).join('')+'</template>'
 }

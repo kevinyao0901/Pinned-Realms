@@ -1,5 +1,6 @@
 // The same dialog hosts the story, the two-person debrief and the gallery.
 const harbor=(()=>{
+  const light=/* RIVERLIGHT */
   const nights=/* CAMP STORIES */,fire=/* CAMP UI */
   const tactics=/* TANDEM */
   const ui=/* HARBOR UI */,tales=/* HARBOR TALES */
@@ -26,7 +27,7 @@ const harbor=(()=>{
   const label=(a,b)=>a+'  ·  '+b
   const total=rows=>rows.reduce((v,r)=>v+r.users,0)
   let hero=0,battle=null,screen='landing',archiveView=false,countdown=0,backTo=null
-  let artKey=-1,sceneImage=null,scrollBox=null,deck=null,top=null
+  let stopView=null,artKey=-1,sceneImage=null,scrollBox=null,deck=null,top=null
   const promises=/* PROMISES */
   const paceKey='ModelWars.Riverside.pace'
   let pace='calm'
@@ -56,6 +57,7 @@ const harbor=(()=>{
     showHome()
   }
   function frame(page,key,wide=false){
+    if(stopView){stopView();stopView=null}
     resetTimer();screen=page
     if(!room.open){
       clearFieldInput(page==='tandem')
@@ -65,7 +67,7 @@ const harbor=(()=>{
     }
     room.dataset.page=page
     room.dataset.art=String(key)
-    room.style.setProperty('--face',[67,79,73,70,51,54,55,45,53,51,52,57,53,73,51,44][key]+'%')
+    room.style.setProperty('--face',[67,79,73,70,51,54,55,45,53,51,52,57,53,73,51,44,74,76,80,75][key]+'%')
     room.dataset.hero=heroIdx[hero]
     room.style.setProperty('--glow',teams[hero].light)
     room.toggleAttribute('data-wide',wide)
@@ -85,23 +87,70 @@ const harbor=(()=>{
     }else{
       tools.append(action('‹  '+(page==='cinema'||page==='ending'?ui.home:ui.back),route))
     }
+    if(page==='camp'){
+      const again=backTo
+      tools.append(action(light.view,()=>full(key,()=>campfire(again)),'hv-see'))
+    }
     top.append(brand,tools)
     scrollBox=node('div','hv-scroll')
     const content=node('div','hv-content')
     deck=node('div','hv-deck')
     scrollBox.append(content,deck)
     room.replaceChildren(sceneImage,node('div','hv-shade'),top,scrollBox)
+    if((page==='cinema'||page==='ending'||page==='after')&&!quiet?.matches){
+      const atmosphere=node('div','hv-atmosphere hv-sky-'+hero)
+      atmosphere.setAttribute('aria-hidden','true')
+      for(let i=0;i<12;i++){
+        const glint=node('i','')
+        glint.style.setProperty('--x',((i*37+key*11)%99)+'%')
+        glint.style.setProperty('--y',((i*13+key*7)%85)+'%')
+        glint.style.setProperty('--delay',(-.87*i)+'s')
+        atmosphere.append(glint)
+      }
+      room.append(atmosphere)
+    }
     if(book().stale()||!book().persistent())content.append(node('p','hv-warning',book().stale()?ui.stale:ui.notSaved))
     room.scrollTop=0;scrollBox.scrollTop=0
     room.focus({preventScroll:true})
     return content
   }
+  function hasCamp(i){
+    return books[i].hasCamp()
+  }
+  function prints(){
+    const contents=[]
+    for(let i=0;i<4;i++){
+      const saves=books[i].view().archive
+      contents.push(i)
+      if(hasCamp(i))contents.push(16+i)
+      if(saves.some(Boolean))contents.push(4+i)
+      for(let j=0;j<2;j++)if(saves[j])contents.push(8+2*i+j)
+    }
+    return contents
+  }
   function full(n,previous){
+    const allowed=prints()
+    if(!allowed.includes(n))allowed.push(n)
+    const idx=allowed.indexOf(n)
+    function change(d){full(allowed[(idx+d+allowed.length)%allowed.length],previous)}
     const text=frame('picture',n,true)
-    room.setAttribute('data-wide','')
-    top.replaceChildren(action('‹  '+ui.back,previous,'hv-return'))
-    text.hidden=true
-    backTo=previous
+    const who=n>=8&&n<16?Math.floor((n-8)/2):n%4
+    const title=n<4?light.portraits[n]:n<8?light.chapter:n<16?ui.dateNames[n-8]:light.nights[n-16]
+    const caption=label(teams[who].name,title)
+    const strip=node('div','hv-filmstrip')
+    const zoom=action(light.zoom,()=>{},'hv-zoom')
+    const button=(value,tip,fn)=>{
+      const b=action(value,fn,'hv-turn');b.title=tip;b.setAttribute('aria-label',tip)
+      return b
+    }
+    sceneImage.alt=caption
+    top.replaceChildren(action('‹  '+ui.back,previous,'hv-return'),zoom)
+    const held=node('span','',caption+'   '+(idx+1)+'/'+allowed.length)
+    held.setAttribute('aria-live','polite')
+    strip.append(button('‹',light.prev,()=>change(-1)),held,button('›',light.next,()=>change(1)))
+    room.append(strip)
+    text.hidden=true;backTo=previous
+    stopView=artViewer(room,sceneImage,zoom,light,change)
   }
   function chipList(){
     const rail=node('div','hv-rail')
@@ -154,7 +203,7 @@ const harbor=(()=>{
   function help(){
     const box=frame('help',hero)
     title(box,ui.storyline,ui.how,ui.guide)
-    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help),node('p','hv-sub',fire.about))
+    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help),node('p','hv-sub',fire.about),node('p','hv-sub',light.help))
     primary(box,ui.back,showHome)
   }
   const campEffect=choice=>choice===1&&hero===3?fire.extend:fire.effect[choice]
@@ -179,7 +228,7 @@ const harbor=(()=>{
     if(i<0||i>=2||pending!==null)return showHome()
     const row=turns[i],story=nights[hero][i],choice=row.camp
     backTo=back
-    const box=frame('camp',hero),head=node('div','hv-camp-head'),copy=node('div','')
+    const box=frame('camp',16+hero),head=node('div','hv-camp-head'),copy=node('div','')
     title(copy,label(fire.label,fire.night[i]),story.title)
     head.append(campToken(i),copy);box.append(head)
     const sparks=node('div','hv-embers')
@@ -316,6 +365,7 @@ const harbor=(()=>{
     quote(box,promises[hero].ask[n])
     box.append(node('p','hv-oath','◇  '+label(ui.promise,ui.errand[n])))
     detail(box,ui.assist,ui.aid[hero]+'\n'+ui.cooperate+'\n'+tactics.help)
+    detail(box,light.watch,light.help)
     const previous=lastNight()
     if(previous)box.append(node('p','hv-camp-benefit',label(previous.story.title,campEffect(previous.choice))))
     tempoControls(box)
@@ -410,6 +460,19 @@ const harbor=(()=>{
       grid.append(b)
     }
     box.append(grid)
+    const countNight=books.filter((b,i)=>hasCamp(i)).length
+    const line=node('div','hv-album-head')
+    line.append(node('strong','',label(light.album,countNight+'/4')),action(light.view+'   ›',()=>full(hero,gallery),'hv-see'))
+    box.append(line,node('p','hv-explain',light.unlock))
+    const camps=node('div','hv-prints hv-nights')
+    for(let i=0;i<4;i++){
+      const unlocked=hasCamp(i),b=action('',()=>full(16+i,gallery))
+      b.disabled=!unlocked
+      b.append(unlocked?photo(16+i,'',teams[i].name):node('div','hv-cover','✧'))
+      b.append(node('strong','',teams[i].name),node('span','',unlocked?light.nights[i]:ui.locked))
+      camps.append(b)
+    }
+    box.append(camps)
   }
   // Keep the map interactive while the partner comments on actual events.
   const voices=/* FIELD MAIL */
@@ -458,7 +521,12 @@ const harbor=(()=>{
       })
       box.append(choices)
     }
-    box.append(action(tactics.back,close))
+    const map=node('details','hv-note')
+    map.append(node('summary','',label(light.watch,riverWatch.count()+'/4')),node('p','',light.help))
+    const sides=node('div','hv-row')
+    sides.append(action(light.north,()=>crossing(0)),action(light.south,()=>crossing(1)))
+    map.append(sides)
+    box.append(map,action(tactics.back,close))
   }
   function tandemStep(dt){
     if(!battle.plan||!battle.plan.advance(dt,camps,owner,units,teams[me],mid,()=>{
@@ -532,6 +600,7 @@ const harbor=(()=>{
     const face=photo(hero,'',name());face.style.objectPosition=['80%','97%','91%','86%'][hero]
     portrait.replaceChildren(face);ribbon.style.setProperty('--tone',teams[hero].light)
     election.useRule('conquest')
+    riverWatch.open(bridges,river,widthAt)
     document.body.dataset.audience='yes'
     const city=teams[hero]
     if(hero===0)for(let j=0;j<6;j++)spawn(city)
@@ -560,8 +629,26 @@ const harbor=(()=>{
   function abort(){
     if(!battle)return
     const {old}=battle
+    riverWatch.clear()
     battle=null;delete document.body.dataset.audience
     counter.hidden=finder.hidden=ribbon.hidden=true;election.useRule(old)
+  }
+  function crossing(index){
+    const inPlan=room.open&&screen==='tandem'
+    if(!battle||mode!=='play'||(!panel.open&&!inPlan))return
+    const post=riverWatch.bank(teams[me],index)
+    if(!post)return
+    if(inPlan)close();else panel.close()
+    battle.bridge=post;battle.bridgeUntil=time+10
+    focusField(post);hud();say(light.here)
+  }
+  function fireWatch(){
+    const first=riverWatch.scan(units,time,me)
+    if(!first||battle.notes.beacon)return
+    const line=light.awake[hero]
+    battle.notes.beacon=line;battle.queue.push(line)
+    fx.push({x:first.x,y:first.y,ring:true,life:.65})
+    say(light.watch+'  ·  '+line)
   }
   function tick(dt,live,decided){
     if(!battle)return false
@@ -572,6 +659,7 @@ const harbor=(()=>{
         battle.ward=false;say(ui.aid[2])
       }
     }
+    fireWatch()
     const result=battle.race.tick(dt,camps,owner,live,tandemStep(dt))
     if(!decided&&!result)return false
     const won=decided?live[0]?.i===me:result.won
@@ -611,6 +699,9 @@ const harbor=(()=>{
     box.append(node('strong','',promiseLabel(battle.leg,s)),node('p','',promises[hero].ask[battle.leg]))
     box.append(node('p','',objective(battle.race,battle.leg)),node('p','',ui.assist+' · '+ui.aid[hero]))
     box.append(node('p','',ui.focus+' · '+ui.focusTip),node('p','',planText()))
+    const lit=riverWatch.count(),locations=node('div','hv-locate')
+    locations.append(action(light.north,()=>crossing(0)),action(light.south,()=>crossing(1)))
+    box.append(node('strong','',label(light.watch,lit+'/4')),node('p','',light.help),locations)
     if(Object.keys(battle.notes).length)detail(box,ui.now+' · '+name(),Object.values(battle.notes).join('\n'))
     $('detail').prepend(box);panel.scrollTop=0
   }
@@ -625,6 +716,7 @@ const harbor=(()=>{
   room.oncancel=e=>{e.preventDefault();if(screen==='picture'&&backTo)backTo();else route()}
   return {isOpen:()=>room.open,active:()=>!!battle,abort,sync,tick,
     marker(g){
+      if(battle)riverWatch.badges(g,me,cam.k,time<battle.bridgeUntil?battle.bridge:null)
       if(!battle||!battle.lastFocus||time>=battle.markUntil||!selected.length||aim)return
       const p=battle.lastFocus
       const r=30+(!quiet?.matches?3*Math.sin(time*4):0)
@@ -635,9 +727,14 @@ const harbor=(()=>{
       g.beginPath();g.moveTo(p.x-9,p.y-r-14);g.lineTo(p.x,p.y-r-4)
       g.lineTo(p.x+9,p.y-r-14);g.closePath();g.fill();g.restore()
     },
-    rivals:()=>battle?{leg:battle.leg,goal:battle.race.goal,assist:battle.tempo.assist,...battle.race.stats()}:null,
+    rivals:()=>battle?{leg:battle.leg,goal:battle.race.goal,assist:battle.tempo.assist,crossings:riverWatch.positions(),...battle.race.stats()}:null,
     speed:()=>battle?.tempo.speed||1,
     boot(){if(modelWars.riverside)entry.click()},
-    paint(g,seen){if(battle)drawReachFlags(g,camps,owner,teams,seen,time,!!quiet?.matches,me,cam.k)}}
+    paint(g,seen){
+      if(!battle)return
+      const mark=time<battle.bridgeUntil?battle.bridge:null
+      riverWatch.draw(g,me,seen,teams,cam.k,quiet?.matches?0:time,mark)
+      drawReachFlags(g,camps,owner,teams,seen,time,!!quiet?.matches,me,cam.k)
+    }}
 
 })()

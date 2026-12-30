@@ -1,0 +1,70 @@
+{
+  "en": {
+    "watch": "Bridge beacons",
+    "help": "Leave two troops on Hold at the same end of the north or south bridge. After 2s they light a beacon and reveal the far bank. Fog shortens its range. Losing a guard cuts the signal.",
+    "north": "North bridge",
+    "south": "South bridge",
+    "here": "Hold with two troops inside the circle",
+    "awake": [
+      "There’s our light. I can count the boats on the far bank.",
+      "Beacon up. I’ll watch the other end. You cross first.",
+      "We have two witnesses on the bridge. I’ll accept their report.",
+      "I can see all the way across! My ears were right."
+    ],
+    "view": "Illustrations",
+    "zoom": "Zoom in",
+    "fit": "Fit",
+    "prev": "Previous",
+    "next": "Next",
+    "back": "Return",
+    "portraits": [
+      "Blue hour",
+      "Orchid terraces",
+      "The red library",
+      "Among the stars"
+    ],
+    "nights": [
+      "The fourth coin",
+      "A chestnut ambush",
+      "After the last edition",
+      "A scarf for two"
+    ],
+    "chapter": "Reunion",
+    "album": "Nights in camp",
+    "unlock": "Stay by the fire after a battle to keep the picture."
+  },
+  "zh": {
+    "watch": "桥头烽火",
+    "help": "在北桥或南桥的同一端，让至少两名士兵就地驻守。两秒后点亮烽火，看清对岸。大雾会缩短视距，守军不足两人时灯火熄灭。",
+    "north": "定位北桥",
+    "south": "定位南桥",
+    "here": "在圈内留下两人就地驻守",
+    "awake": [
+      "亮啦。对岸停了几条船，我都能数清。",
+      "烽火亮了。我替你盯着对岸，你先过桥。",
+      "桥头有两位目击证人。嗯，这份情报我采信了。",
+      "看见对岸啦！就说我的耳朵没听错吧。"
+    ],
+    "view": "赏画",
+    "zoom": "放大",
+    "fit": "全图",
+    "prev": "上一张",
+    "next": "下一张",
+    "back": "返回",
+    "portraits": [
+      "蓝调时分",
+      "紫藤庭阶",
+      "绯红书阁",
+      "群星之间"
+    ],
+    "nights": [
+      "第四枚铜钱",
+      "栗子伏击战",
+      "付印以后",
+      "一条围巾两只猫"
+    ],
+    "chapter": "重逢",
+    "album": "营地留影",
+    "unlock": "在战后留下参加一次夜话，就能收藏她的营地插画。"
+  }
+}

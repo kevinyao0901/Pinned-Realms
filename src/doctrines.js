@@ -161,6 +161,11 @@ const doctrines=(()=>{
     for(const p of held)if(threatened(p)&&army.length>reserve)assign(p,Math.min(army.length-reserve,3),true)
     // The final throne scores four per second. In the last stretch a
     // trailing side commits its reserves. Keep a column on the flanks early.
+    // Leave two scouts only if the column already passes a side bridge.
+    if(leg>0&&army.length>=16&&race.crossings){
+      const post=race.crossings.find(p=>army.filter(u=>dist(u,p)<=78).length>=2)
+      if(post)assign(post,2,true)
+    }
     const share=leg===2 ? (late ? .85 : assist ? .5 : .65) : leg===1&&late ? .5 : 0
     const center=Math.ceil(army.length*share)
     for(let j=0;j<(leg===0?1:2)&&options.length&&army.length-center>=6;j++){

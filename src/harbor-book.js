@@ -51,6 +51,10 @@ function harborBook(hero,storage,hasLetter=()=>false){
     turns[n-1]={...turns[n-1],camp:choice}
     return save({...state,turns})
   }
+  // Album slots can retain an older run with a private letter. A new
+  // camp illustration must survive even if that slot is never replaced.
+  const hasCamp=()=>state.campArt===true||[state.turns,...state.archive].some(rows=>rows?.some(r=>r.camp!==undefined))
+  const unlocked=()=>hasCamp()?{campArt:true}:{}
   function settle(stats,won,aid){
     if(state.pending===null||state.turns.length>=3)return false
     const entry={answer:state.pending,users:stats.users[hero],won,posts:stats.posts,
@@ -62,8 +66,8 @@ function harborBook(hero,storage,hasLetter=()=>false){
       // the extra letter must not overwrite an album entry that earned it.
       if(!archive[slot]||!hasLetter(archive[slot])||hasLetter(turns))archive[slot]=turns
     }
-    return save({turns,pending:null,archive})
+    return save({turns,pending:null,archive,...unlocked()})
   }
-  return {answer,camp,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
-    replay:()=>state.turns.length===3&&save({...clean(),archive:state.archive})}
+  return {answer,camp,hasCamp,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
+    replay:()=>state.turns.length===3&&save({...clean(),archive:state.archive,...unlocked()})}
 }

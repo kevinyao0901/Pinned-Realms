@@ -3,7 +3,7 @@
     [
       {
         "title": "汤钱还剩四枚",
-        "scene": "篝火边，DeepSeek 把四枚铜钱排在你膝盖上。",
+        "scene": "箱上摆着三枚铜钱。DeepSeek 从你膝上捡回了第四枚。",
         "win": "庆功宴吃得只剩汤了。我往里下了把面，居然又卖了四碗。",
         "loss": "撤回来的路上，我把空粮船租给鸭群过河了。别笑，鸭子也买票。",
         "question": "这笔钱够请四个人值早班，也够雇条快船。你来花？",
@@ -165,7 +165,7 @@
     [
       {
         "title": "Four coppers left",
-        "scene": "DeepSeek lines up four coppers on your knee by the fire.",
+        "scene": "Three coppers sit on the crate. DeepSeek picks the fourth off your knee.",
         "win": "All we had left of the victory feast was broth. I tossed in some noodles and sold four more bowls.",
         "loss": "On the retreat I rented our empty grain barge to a flock of ducks. Don’t laugh. They paid the fare.",
         "question": "This will hire four people for the dawn watch or one very fast boat. Care to spend it?",
