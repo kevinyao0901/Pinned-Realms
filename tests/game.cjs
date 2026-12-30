@@ -8,7 +8,22 @@ const saved=new Map([
 ])
 const localStorage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,String(value))}
 let next
-const noop=()=>{},els={},el=()=>({children:[],classList:{toggle:noop},style:{setProperty:noop},append(...nodes){this.children.push(...nodes)},replaceChildren(...items){this.children=items},prepend(n){this.children.unshift(n)},insertAdjacentHTML:noop,insertBefore:noop,querySelector:()=>({}),click(){if(!this.disabled)this.onclick()},showModal(){if(this.open)throw Error('already open');this.open=true},close(){this.open=false}})
+const noop=()=>{},els={},el=()=>({
+ children:[],classList:{toggle:noop},style:{setProperty:noop},
+ attributes:new Map(),
+ setAttribute(name,value){this.attributes.set(name,String(value))},
+ getAttribute(name){return this.attributes.get(name)??null},
+ removeAttribute(name){this.attributes.delete(name)},
+ set innerHTML(html){this.markup=String(html);this.children=[]},
+ get innerHTML(){return this.markup??''},
+ append(...nodes){this.children.push(...nodes)},
+ replaceChildren(...items){this.children=items},
+ prepend(n){this.children.unshift(n)},
+ insertAdjacentHTML:noop,insertBefore:noop,querySelector:()=>({}),
+ click(){if(!this.disabled)this.onclick()},
+ showModal(){if(this.open)throw Error('already open');this.open=true},
+ close(){this.open=false}
+})
 let canv=(w,h)=>Object.assign(createCanvas(w,h),{style:{},setPointerCapture:noop,setAttribute:noop,getBoundingClientRect(){return {left:0,top:0,width:w,height:h}}})
 global.document={getElementById:id=>els[id]??=el(),createElement:k=>k=='canvas'?canv(1,1):el()}
 global.Image=Image;global.window=global;global.requestAnimationFrame=f=>next=f
@@ -553,7 +568,10 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
   $('keepMap').click();assert.deepEqual(charts.read(),[])
   $('atlasClose').click();assert(!charts.isOpen())
   $('plot').checked=false;go.click();$('pause').click()
-  assert(panel.open);$('detail').children.at(-1).children[0].click()
+  assert(panel.open)
+  const atlasLinks=$('detail').children.filter(row=>row.className==='atlas-access')
+  assert.equal(atlasLinks.length,1)
+  atlasLinks[0].children[0].click()
   assert(charts.isOpen());assert($('atlasInput').hidden)
   assert(!charts.load(89));assert.equal(mapSeed,n);assert.equal(mode,'play')
   $('atlasClose').click();assert(panel.open);panel.close()
@@ -971,9 +989,30 @@ console.log('Letter Zero · 4 chancellors, 3 acts, both reward paths, fog-free e
 }
 }
 eval(code.split('go.disabled=true;')[0]+'const drawTerrain=paint;paint=()=>{};for(let t of teams)t.city=surface(40,40);('+checks+')();\n})()')
+// Romantic lines belong to the fourth harbor scene or its follow-up.
+// Confirm their exact placement and counts before checking every other line.
+const tales=[0,1,2,3].map(i=>require('../src/tryst-'+i+'.json').zh)
+const harborLines=[
+ tales[0].dates[3].line,tales[0].dates[3].options[0].say,
+ tales[3].dates[3].scene,tales[3].dates[3].options[1].say,
+ ...[0,2,3].map(i=>tales[i].ordinary[2])
+]
+const datingCopy=/恋爱|亲爱的|挚爱|心动手账|我喜欢你|[♥❤♡]\s*[+\d'"]/g
 for(const edition of ['desktop','mobile']){
- const page=fs.readFileSync(edition+'.html','utf8')
- const oldCopy=page.match(/恋爱|亲爱的|挚爱|心动手账|我喜欢你|[♥❤♡]\s*[+\d'"]/)
+ let page=fs.readFileSync(edition+'.html','utf8')
+ assert(page.includes('tales='+JSON.stringify(tales).replaceAll('<','\\u003c')))
+ const harborCopy=[
+  ['#harbor .hv-progress span:first-child:before{content:"♡"','♡"',1],
+  ["node('i','hv-dot',n===3?'♥':'◆')","♥'",2],
+  ...harborLines.map((line,i)=>[JSON.stringify(line),i<3?'我喜欢你':'亲爱的',1])
+ ]
+ for(const [context,token,count] of harborCopy){
+  assert.deepEqual(context.match(datingCopy),[token])
+  const parts=page.split(context)
+  assert.equal(parts.length-1,count,edition+' · '+context)
+  page=parts.join('')
+ }
+ const oldCopy=page.match(datingCopy)
  assert(!oldCopy,edition+' still contains dating UI or dialogue: '+oldCopy?.[0])
 }
 console.log('Passed 32 story branches, 8 chancellor dispatches, 8 group chat choices, 16 personal endings, group ending, legacy gallery, ties, battle, resets and interface copy')
