@@ -46,6 +46,11 @@ article{grid-area:map;min-height:0;min-width:0;display:grid;grid-template-rows:m
 #tools button[aria-pressed=true]{background:#155557;color:#b2fff5;border-color:#69d4c2}
 #tools #pan{flex:1.72;min-width:68px;min-height:var(--touch);background:#ffc765;color:#402712;border-color:#ffdf9b;letter-spacing:.02em;font-size:13px}
 #tools #pan[aria-pressed=true]{background:#195650;border-color:#76e7d8;color:#d0ffeb}
+#tools #reserve[hidden]{display:none}
+#tools #reserve{flex:1.42;min-width:42px;background:#153d44;border-color:#68cac3;color:#c7fff6;white-space:normal;font-variant-numeric:tabular-nums}
+#tools:has(#reserve:not([hidden])) #pan{flex:1.36;min-width:58px}
+#tools:has(#reserve:not([hidden])) button{padding-inline:1px}
+#tools:has(#reserve:not([hidden])) button:nth-child(-n+2){min-width:30px}
 body[data-box=on] article{border-color:#87f5d5;box-shadow:0 0 0 1px #87f5d5}
 body[data-box=on] #formation{color:#8af6d0}
 body[data-phase=pick] :is(#pan,#half){display:none}

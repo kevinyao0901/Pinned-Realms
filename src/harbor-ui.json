@@ -77,7 +77,7 @@
     "stale": "Your story changed in another tab. Reload to see the latest chapter.",
     "camps": "Communities",
     "guard": "Best defense",
-    "aim": "Reach {goal} users first or lead after {limit}s. Capture a post for 1 user/s. Hold the central throne for 2/s.",
+    "aim": "Reach {goal} users first or lead after {limit}s. Capture a post for 1 user/s. Hold the central throne for {rate}/s.",
     "goal": [
       "New faces",
       "A reason to stay",
@@ -86,7 +86,7 @@
     "twist": [
       "Each new post you capture brings 10 extra users.",
       "Every 15s you keep a post, 8 more people join.",
-      "The throne now brings 4 users/s. Watch the bridges."
+      "The throne is worth twice as much this time. Watch the bridges."
     ],
     "aid": [
       "I found room in the budget for six more troops. Save me a pear tart.",
@@ -214,7 +214,7 @@
     "stale": "另一页面已更新进度，请刷新后继续。",
     "camps": "夺取社区",
     "guard": "最长连守",
-    "aim": "先达到 {goal} 位用户，或在 {limit} 秒后领先。每座哨站社区每秒吸引 1 人，中央王座的首页推荐每秒吸引 2 人。",
+    "aim": "先达到 {goal} 位用户，或在 {limit} 秒后领先。每座哨站社区每秒吸引 1 人，中央王座的首页推荐每秒吸引 {rate} 人。",
     "goal": [
       "迎接新用户",
       "让他们留下",
@@ -223,7 +223,7 @@
     "twist": [
       "首次占领每座哨站，额外吸引 10 名新用户。",
       "每座哨站每连守 15 秒，额外吸引 8 人。",
-      "王座的推荐流量翻倍，每秒吸引 4 人。守好桥头。"
+      "这一战王座的推荐流量翻倍。守好桥头。"
     ],
     "aid": [
       "我把预算省出了六个援军的位置。回来给我留块蜜梨酥呀。",

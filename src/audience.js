@@ -3,7 +3,7 @@
 function audienceRace(leg,hero){
   const goal=[100,150,200][leg],limit=[90,110,130][leg],eps=1e-8
   const users=[0,0,0,0],rate=[0,0,0,0],alive=[false,false,false,false],sites=[]
-  let now=0,posts=0,crown=0,held=0,result=null
+  let now=0,posts=0,crown=0,held=0,result=null,paid=false
   const count=n=>Math.floor(n+eps)
   const seconds=n=>Math.round(n*1e8)/1e8
   function stats(){
@@ -20,7 +20,7 @@ function audienceRace(leg,hero){
     result=Object.freeze({won:leader===hero,leader})
     return result
   }
-  function tick(dt,camps,owner,live){
+  function tick(dt,camps,owner,live,completed=false){
     if(result)return result
     if(!(dt>0)||!Number.isFinite(dt))return null
     alive.fill(false);rate.fill(0)
@@ -65,10 +65,16 @@ function audienceRace(leg,hero){
           reward=Math.min(reward,site.due)
         }
       }
+      // A plan pays once, at the end of its qualifying field step.
+      // A rival who crossed earlier in this frame still wins.
+      if(completed&&!paid&&alive[hero]&&now+eps>=end){
+        paid=true;users[hero]+=bonus
+      }
       if(now+eps>=limit)return finish()
       for(let i=0;i<4;i++)if(alive[i]&&users[i]+eps>=goal)return finish()
       if(now>=end)return null
     }
   }
-  return {tick,stats,goal,limit}
+  const bonus=12
+  return {tick,stats,goal,limit,bonus}
 }

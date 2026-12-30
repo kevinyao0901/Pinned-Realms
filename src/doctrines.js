@@ -12,7 +12,7 @@ const doctrines=(()=>{
     bridgesOpen=bridges.slice(0,3).map(y=>({x:river(y),y}))
     reports=teams.map(()=>({
       ruins:new Set(),target:-1,until:0,last:null,partner:-1,patrols:[],
-      lostAt:null,rally:false,rotation:0
+      lostAt:null,rally:false,rotation:0,visited:new Set()
     }))
     horns=new Set();signalAt=0
   }
@@ -91,10 +91,10 @@ const doctrines=(()=>{
     const subset=group.slice().sort((a,b)=>dist(a,point)-dist(b,point)).slice(0,count)
     return [subset,group.filter(u=>!subset.includes(u))]
   }
-  function stand(group,p){
+  function stand(group,p,radius=62){
     const approach=[]
     for(const u of group){
-      if(dist(u,p)>62)approach.push(u)
+      if(dist(u,p)>radius)approach.push(u)
       else if(!u.hold)hold(u,true)
     }
     order(approach,road(p))
@@ -130,6 +130,51 @@ const doctrines=(()=>{
     }
     if(t.i===2&&army.length&&army.some(u=>dist(u,mid)<58))stand(army,mid)
     else send(t,army,mid)
+  }
+  // The public audience table and our own scouts are the only intelligence
+  // here. Hidden sites are still destinations, never known enemy positions.
+  function expedition(t,r,army,view,visible,race){
+    const {leg,assist,users,seconds,goal}=race,i=t.i
+    const ours=[],options=[]
+    for(const p of camps){
+      if(!sees(p,view))options.push(p)
+      else if(p.owner===i){ours.push(p);r.visited.add(p)}
+      else if(!parley.friends(i,p.owner))options.push(p)
+    }
+    // Preserve the opening patrol and the player's head start in calm mode.
+    if(time<[26,32,28][leg]+(assist?12:0))return false
+    const lead=Math.max(...users)
+    const late=users[i]<lead&&(seconds<=(assist?16:28)||lead>=goal*(assist ? .85 : .75))
+    const threatened=p=>visible.some(v=>dist(v,p)<142)
+    function assign(p,n,guard=false){
+      const [party,rest]=detach(army,p,n)
+      army=rest
+      if(guard)stand(party,p,p===mid?44:56)
+      else send(t,party,p,threatened(p))
+    }
+    // A retained post pays every 15 seconds in the second expedition.
+    // Leave its nearest defenders dug in, especially under a visible raid.
+    ours.sort((a,b)=>Number(threatened(b))-Number(threatened(a))||dist(a,t)-dist(b,t))
+    const held=ours.slice(0,leg===1?2:1),reserve=leg===1?5:10
+    for(const p of held)if(army.length>reserve)assign(p,Math.min(army.length-reserve,leg===1?6:3),true)
+    // Pick reinforcements only after the other post has kept its garrison.
+    for(const p of held)if(threatened(p)&&army.length>reserve)assign(p,Math.min(army.length-reserve,3),true)
+    // The final throne scores four per second. In the last stretch a
+    // trailing side commits its reserves. Keep a column on the flanks early.
+    const share=leg===2 ? (late ? .85 : assist ? .5 : .65) : leg===1&&late ? .5 : 0
+    const center=Math.ceil(army.length*share)
+    for(let j=0;j<(leg===0?1:2)&&options.length&&army.length-center>=6;j++){
+      const fresh=leg===0?options.filter(p=>!r.visited.has(p)):[]
+      const p=nearest(fresh.length?fresh:options,standardBearer(army))
+      options.splice(options.indexOf(p),1)
+      assign(p,Math.min(army.length-center,i===0?12:10))
+    }
+    if(army.length){
+      // Ease off in the first leg. Do not turn a large reserve into a rush.
+      if(leg===0&&army.length>8)assign(ours[0]||t,army.length-8,true)
+      assign(mid,army.length,true)
+    }
+    return true
   }
   function sweep(t,r,group){
     // Membership stays stable between decisions, even if new soldiers join.
@@ -253,6 +298,8 @@ const doctrines=(()=>{
       stand(defense,t);army=rest
     }
     if(!army.length)return
+    const race=harbor.rivals?.()
+    if(race&&expedition(t,r,army,view,visible,race))return
     army=ferry.escort(t,army)
     army=reserves(t,army)
     if(!army.length)return

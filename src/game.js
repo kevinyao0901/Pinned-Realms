@@ -293,6 +293,7 @@ zones.push({...mid,x:t.x,y:t.y,r:78,team:i,end:time+1})}
 if(i==2){let p=points[0];if(!p||!sees(p,eyes(i)))return false
 let trapped=units.filter(u=>u.team!=i&&!parley.friends(i,u.team)&&dist(u,p)<=76)
 if(!trapped.some(u=>sees(u,eyes(i))))return false
+if(harbor.active()&&i===me)t.netSize=Math.max(t.netSize,trapped.length)
 for(let u of trapped)u.lock=time+4
 zones.push({...p,team:i,r:76,end:time+4})}
 if(i==3){if(points.length!=2)return false
@@ -644,7 +645,7 @@ generate(readMapNumber(requested));seed=mapSeed;rand();rand();forecast=1+Math.fl
 ferry.reset();watch.reset();campaign.reset();daily.reset();engineers.reset();drillReset();parley.reset();doctrines.reset();academy.reset();decrees.reset();marchBook.close();chronicle.reset();election.reset();honors.reset();lookout.reset();citadels.reset();lamps.reset();homecoming.reset()
 
 mode='pick';units=[];time=0;selected=[];drag=null;owner=-1;fx=[];$('msg').textContent=''
-for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
+for(let t of teams){Object.assign(t,{max:36,hp:36,flash:0,blows:[],healAt:0,ready:0,netSize:0,n:0,timer:1.85/(t.i==0?1.1:1),think:1+Math.random()*2});for(let i=0;i<20;i++)spawn(t,true)}
 
 for(let p of camps)for(let j=0;j<4;j++){
 let a=j*1.57+.75,x=p.x+Math.cos(a)*37,y=p.y+Math.sin(a)*33

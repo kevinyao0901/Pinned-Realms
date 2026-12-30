@@ -195,6 +195,21 @@ body[data-audience] .hv-bust img{width:100%;height:100%;object-fit:cover;display
 body[data-audience] .hv-live span{color:var(--tone);font-weight:500}
 body[data-audience] #headerbar{flex:0 0 auto}
 body[data-audience] #headerbar .hv-finder{color:#a3ecdc;padding:6px 12px;min-height:36px;white-space:nowrap;border-color:#567c80;background:#132c34}
+body[data-audience] .hv-ribbon .hv-plan{
+  display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;width:auto;margin:0;
+  border:1px solid #8e8164;border-radius:30px 9px 9px 30px;padding:2px 8px 2px 2px;
+  background:linear-gradient(110deg,#1d3145,#171d2a);color:#ffe5a9;
+  font:600 13px/1.25 system-ui;cursor:pointer;white-space:nowrap;touch-action:manipulation
+}
+body[data-audience] .hv-ribbon .hv-plan.hv-paid{color:#aeffdb;border-color:#64af9b}
+body[data-audience] .hv-plan:is(:focus-visible,:hover){outline:2px solid var(--tone);outline-offset:1px}
+#harbor .hv-strategy small{display:block;line-height:1.4;font-size:.94em;color:#d9e4f2;margin-top:4px}
+#harbor .hv-strategy b{color:var(--gold);font-size:1.08em}
+#harbor .hv-plan-bar{width:100%;height:9px;accent-color:var(--glow)}
+#harbor[data-page=tandem] .hv-content{gap:clamp(8px,1.6vh,17px)}
+@media(max-width:790px){
+  body[data-audience] .hv-ribbon .hv-plan{font-size:12px;gap:4px;padding-right:5px}
+}
 .hv-table details{color:#e8daaf;font-size:14px;cursor:pointer}
 .hv-table details p{white-space:pre-line}
 @media(max-width:790px){

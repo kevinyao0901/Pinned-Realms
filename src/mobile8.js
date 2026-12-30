@@ -7,6 +7,28 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   const half=document.createElement('button'),selection=$('pan')
   half.id='half';half.textContent='半数';half.title='下一次下令派出一半兵力'
   $('tools').insertBefore(half,selection)
+  const useEnglish=typeof modelWars==='undefined'?half.textContent==='Half':modelWars.language==='en'
+  const reserve=document.createElement('button')
+  reserve.id='reserve';reserve.hidden=true
+  $('tools').insertBefore(reserve,selection)
+  let remainder=[]
+  function syncRemainder(){
+    // Keep references to the original detachment, never a saved headcount.
+    // Casualties, recruits and a new match must not substitute different units.
+    if(remainder.length){
+      if(mode!=='play'||selected.length||academy.active())remainder=[]
+      else{
+        const live=new Set(units)
+        remainder=remainder.filter(u=>u.hp>0&&u.team===me&&live.has(u))
+      }
+    }
+    reserve.hidden=!remainder.length||aim||pan
+    if(reserve.hidden)return
+    const n=remainder.length
+    reserve.textContent=(useEnglish?'Rest ':'\u4f59\u90e8 ')+n
+    reserve.title=useEnglish?'Select the '+n+' troops left behind':'\u9009\u4e2d\u4e0a\u6b21\u5206\u5175\u7559\u4e0b\u7684 '+n+' \u4eba'
+    reserve.setAttribute('aria-label',reserve.title)
+  }
   const tips='轻点下令 · 单指移图 · 长按拖框 · 双指缩放'
   let splitNext=false
   marchSplit=()=>splitNext
@@ -25,25 +47,28 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   let startTouch=null,pair=null,longPress=null
   $('bar').insertBefore($('squadBar'),go)
   drillTouchReset=(keepHalf=false)=>{
-    clearTouches();pan=false;if(!keepHalf)splitNext=false
+    pan=false;clearTouches()
+    if(!keepHalf){splitNext=false;remainder=[]}
     map.style.cursor='crosshair'
   }
   function blockInput(){return !!document.querySelector('dialog[open]')}
   function clearTouches(){
     clearTimeout(longPress);fingers.clear();startTouch=pair=drag=panning=null
+    document.body.dataset.box=pan?'on':'off'
   }
   function syncButtons(){
     selection.textContent=aim?'取消瞄准':pan?'取消框选':selected.length?'取消 · '+selected.length:'框选部队'
     document.body.dataset.box=pan||startTouch?.box?'on':'off'
     selection.setAttribute('aria-pressed',String(pan||aim||!!selected.length))
     half.setAttribute('aria-pressed',String(splitNext))
+    syncRemainder()
     mini.hidden=academy.active()||mode!=='play'||cam.k<=(touchMap.fit+.002)
   }
   function setPhase(){
     if(document.body.dataset.phase===mode)return
     document.body.dataset.phase=mode
     touchMap.dirty=true
-    pan=splitNext=false;clearTouches()
+    pan=splitNext=false;remainder=[];clearTouches()
   }
   $('skin').textContent='换装'
   $('help').textContent='玩法'
@@ -135,6 +160,18 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
   function boxMembers(a,p){
     const margin=Math.min(23,8/cam.k)
     return mine().filter(u=>u.x>=Math.min(a.x,p.x)-margin&&u.x<=Math.max(a.x,p.x)+margin&&u.y>=Math.min(a.y,p.y)-margin&&u.y<=Math.max(a.y,p.y)+margin)
+  }
+  function selectAt(first,p,moved){
+    const group=boxMembers(first.world,p)
+    // Only assist a stationary press that missed. A dragged rectangle must
+    // always match the preview, even at the farthest zoom.
+    if(group.length||moved)return group
+    let closest,radius=16/cam.k
+    for(const u of mine()){
+      const d=dist(u,p)
+      if(d<radius&&u.hp>0){closest=u;radius=d}
+    }
+    return closest?[closest]:[]
   }
   let mobileFrameTime=0
   function advanceBox(ms){
@@ -236,14 +273,30 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     mc.strokeRect(x,y,Math.min(W,touchMap.w/cam.k),Math.min(H,touchMap.h/cam.k))
   }
   consumeSplit=()=>{
-    const half=splitNext;splitNext=false;syncButtons()
+    const half=splitNext;splitNext=false;remainder=[];syncButtons()
     return half
   }
+  const marchPool=()=>selected.length?selected:mine().filter(u=>!u.hold)
   half.onclick=()=>{
+    if(!playActive()||fingers.size)return
     splitNext=!splitNext
-    say(splitNext?'下一次下令派出半数兵力':'已取消半数出击');syncButtons()
+    const count=splitNext&&!academy.active()?marchPool().length:0
+    if(count>1){
+      const n=Math.ceil(count/2)
+      say(useEnglish?'Send '+n+' \u00b7 Keep '+(count-n):'\u6d3e\u51fa '+n+' \u4eba \u00b7 \u7559\u4e0b '+(count-n)+' \u4eba')
+    }else say(splitNext?'下一次下令派出半数兵力':'已取消半数出击')
+    syncButtons()
+  }
+  reserve.onclick=()=>{
+    if(!playActive()||fingers.size)return
+    syncRemainder()
+    if(reserve.hidden)return
+    selected=remainder;remainder=[]
+    say(useEnglish?'Rear group selected. Tap a target or Guard.':'\u5df2\u9009\u4f59\u90e8 \u00b7 \u70b9\u51fb\u76ee\u6807\u6216\u5c31\u5730\u9a7b\u5b88')
+    hud()
   }
   selection.onclick=()=>{
+    if(!playActive()||fingers.size)return
     if(aim||pan||selected.length){pan=false;selected=[];cancel()}
     else{pan=true;say('单指拖框选兵，双指仍可移图')}
     hud()
@@ -259,6 +312,7 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     clearTimeout(longPress);drag=startTouch=null
     let p=getPair()
     pair={...p,k:cam.k,anchor:point({clientX:p.x,clientY:p.y})}
+    document.body.dataset.box=pan?'on':'off'
   }
   function movePinch(){
     if(!pair||fingers.size<2)return
@@ -285,7 +339,10 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     hover=world
     if(playActive()&&!aim&&e.button===0){
       if(pan||e.pointerType==='mouse')beginBox()
-      else longPress=setTimeout(beginBox,310)
+      else{
+        const touch=startTouch
+        longPress=setTimeout(()=>{if(startTouch===touch&&!touch.moved)beginBox()},310)
+      }
     }
   }
   map.onpointermove=e=>{
@@ -309,13 +366,16 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     clearTimeout(longPress);fingers.delete(e.pointerId)
     if(pair){if(fingers.size>=2)pinch();else if(!fingers.size)pair=null;return}
     let first=startTouch;startTouch=null;drag=null
+    document.body.dataset.box=pan?'on':'off'
     if(!first||e.button!==0||blockInput())return
+    // Some touch screens coalesce an entire swipe into down + up.
+    const moved=first.moved||dist(first,screenPos(e))>7
     let p=point(e)
-    if(first.box&&playActive()&&!aim&&(first.moved||pan||e.pointerType!=='mouse')){
-      selected=boxMembers(first.world,p)
+    if(first.box&&playActive()&&!aim&&(moved||pan||e.pointerType!=='mouse')){
+      selected=selectAt(first,p,moved)
       pan=false;say(selected.length?'已选 '+selected.length+' 人 · 点击目标':'没有选中部队');hud();return
     }
-    if((first.moved&&!aim)||!inWorld(p))return
+    if((moved&&!aim)||!inWorld(p))return
     if(mode==='pick'){
       let target=teams.find(t=>dist(t,p)<Math.max(86,16/cam.k))
       if(target){me=target.i;hud()}
@@ -323,24 +383,30 @@ if(document.body && document.body.dataset && map.parentElement && typeof documen
     }
     if(!playActive())return
     // Short taps should not accidentally become rectangular selections when zoomed out.
-    let wasAim=aim
+    const wasAim=aim,split=splitNext||e.shiftKey
+    // Match the engine's rounding and its guard rule for implicit orders.
+    const pool=split&&!wasAim&&!academy.active()?marchPool():[]
     drag={p,q:p}
-    const accepted=normalRelease({clientX:e.clientX,clientY:e.clientY,button:0,shiftKey:splitNext||e.shiftKey})
-    if(!wasAim&&accepted!==false)splitNext=false
+    const accepted=normalRelease({clientX:e.clientX,clientY:e.clientY,button:0,shiftKey:split})
+    if(!wasAim&&accepted!==false){
+      splitNext=false
+      remainder=pool.slice(Math.ceil(pool.length/2))
+    }
     syncButtons()
   }
-  map.onpointercancel=clearTouches
+  map.onpointercancel=e=>{if(e?.pointerId==null||fingers.has(e.pointerId))clearTouches()}
   map.onlostpointercapture=e=>{if(fingers.has(e.pointerId))clearTouches()}
   map.oncontextmenu=e=>{
     e.preventDefault()
     if(e.pointerType==='touch'||fingers.size)return
-    pan=splitNext=false;selected=[];cancel()
+    pan=splitNext=false;remainder=[];selected=[];cancel()
   }
   const defaultHelp=$('help').onclick
   $('help').onclick=()=>{
     defaultHelp()
     const note=document.createElement('p')
     note.innerHTML='<strong>触屏指挥</strong>　轻点目标下令，单指拖动地图，双指捏合缩放或平移。长按再拖框选兵，也可点「框选」后拖动。点「半数」让下一次指令只派一半兵力。点「取消」解除框选或瞄准。点小地图快速定位。手机横屏时，指挥区移到地图右边。'
+    note.innerHTML+=useEnglish?' After a half march, tap Rest to select the troops left behind. Give them another destination or tap Guard.':'\u534a\u6570\u51fa\u51fb\u540e\uff0c\u70b9\u300c\u4f59\u90e8\u300d\u9009\u4e2d\u5269\u4e0b\u7684\u90a3\u4e00\u961f\uff0c\u518d\u70b9\u53e6\u4e00\u4e2a\u76ee\u6807\u6216\u5c31\u5730\u9a7b\u5b88\u3002'
     $('detail').prepend(note)
   }
   setPhase();resizeMap(true)

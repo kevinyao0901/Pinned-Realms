@@ -1,10 +1,11 @@
 // The same dialog hosts the story, the two-person debrief and the gallery.
 const harbor=(()=>{
+  const tactics=/* TANDEM */
   const ui=/* HARBOR UI */,tales=/* HARBOR TALES */
   const room=$('harbor'),entry=$('harborEntry'),counter=$('harborCount')
   const quiet=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const empty={isOpen:()=>false,active:()=>false,marker(){},boot(){},abort(){},tick(){return false},sync(){},paint(){}}
-  if(!room?.showModal||!document.body?.dataset||!entry?.setAttribute)return empty
+  if(!counter?.before||!room?.showModal||!document.body?.dataset||!entry?.setAttribute)return empty
   const books=teams.map((_,i)=>harborBook(i,()=>localStorage,turns=>kept(turns)===3))
   const art=n=>$('printSources')?.content?.querySelector('[data-tryst="'+n+'"]')?.getAttribute('data-src')
   const source=n=>art(n)||$('ending'+n%4)?.src
@@ -35,7 +36,7 @@ const harbor=(()=>{
   function resetTimer(){clearTimeout(countdown);countdown=0}
   function close(){
     resetTimer();room.close();room.removeAttribute('data-wide')
-    delete document.body.dataset.harbor;clearFieldInput()
+    delete document.body.dataset.harbor;clearFieldInput(screen==='tandem')
   }
   function select(id){
     hero=id;me=id;hud();identity()
@@ -47,6 +48,7 @@ const harbor=(()=>{
     me=hero;hud();modelWars.setRoute('war')
   }
   function route(){
+    if(screen==='tandem')return close()
     if(screen==='keepsake')return backTo()
     if(screen==='ending'||screen==='cinema')return archiveView?gallery():showHome()
     if(screen==='landing')return warRoom()
@@ -55,7 +57,7 @@ const harbor=(()=>{
   function frame(page,key,wide=false){
     resetTimer();screen=page
     if(!room.open){
-      clearFieldInput()
+      clearFieldInput(page==='tandem')
       document.body.dataset.harbor='yes'
       room.setAttribute('aria-label',ui.together)
       room.showModal()
@@ -150,7 +152,7 @@ const harbor=(()=>{
   function help(){
     const box=frame('help',hero)
     title(box,ui.storyline,ui.how,ui.guide)
-    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate))
+    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help))
     primary(box,ui.back,showHome)
   }
   function conversation(){
@@ -175,7 +177,7 @@ const harbor=(()=>{
     primary(box,ui.leave,brief)
   }
   function objective(race,n){
-    return ui.aim.replace('{goal}',race.goal).replace('{limit}',race.limit)+' '+ui.twist[n]
+    return ui.aim.replace('{goal}',race.goal).replace('{limit}',race.limit).replace('{rate}',n===2?4:2)+' '+ui.twist[n]
   }
   function tempoControls(box){
     const group=node('div','hv-tempo')
@@ -241,7 +243,7 @@ const harbor=(()=>{
     title(box,label(ui.out,(n+1)+'/3'),ui.goal[n],objective(audienceRace(n,hero),n))
     quote(box,promises[hero].ask[n])
     box.append(node('p','hv-oath','◇  '+label(ui.promise,ui.errand[n])))
-    detail(box,ui.assist,ui.aid[hero]+'\n'+ui.cooperate)
+    detail(box,ui.assist,ui.aid[hero]+'\n'+ui.cooperate+'\n'+tactics.help)
     tempoControls(box)
     primary(box,ui.begin,launch)
   }
@@ -337,7 +339,64 @@ const harbor=(()=>{
   const ribbon=node('div','hv-ribbon'),words=node('span',''),portrait=node('div','hv-bust')
   const finder=action(ui.focus,find,'hv-finder')
   finder.title=ui.focusTip;finder.hidden=true
-  ribbon.append(portrait,words);ribbon.hidden=true
+  const planButton=action('',openPlan,'hv-plan'),badge=node('b','hv-plan-badge')
+  planButton.append(portrait,badge)
+  planButton.setAttribute('aria-haspopup','dialog')
+  ribbon.append(planButton,words);ribbon.hidden=true
+  function planStatus(){
+    const p=battle.plan?.progress()
+    if(!p)return tactics.label
+    return p.done?'✓ +'+battle.race.bonus:p.value+'/'+p.goal
+  }
+  function planText(){
+    const p=battle.plan?.progress()
+    if(!p)return tactics.help
+    const [title,condition,line]=tactics.plans[hero][p.choice]
+    return label(title,planStatus())+' · '+(p.done?line:condition)
+  }
+  function openPlan(){
+    if(!battle||mode!=='play'||panel.open||room.open||aim||drag||touchInUse())return
+    const box=frame('tandem',hero),p=battle.plan?.progress(),plans=tactics.plans[hero]
+    const reward='+'+battle.race.bonus+' '+ui.user
+    if(p){
+      const [word,rule,line]=plans[p.choice]
+      title(box,label(p.done?tactics.done:tactics.title,reward),word,rule)
+      const meter=node('progress','hv-plan-bar')
+      meter.max=p.goal;meter.value=p.value;meter.setAttribute('aria-label',word)
+      box.append(meter,node('b','hv-kicker',planStatus()))
+      quote(box,p.done?line:tactics.ask[hero])
+    }else{
+      title(box,label(name(),reward),tactics.title,tactics.hint)
+      quote(box,tactics.ask[hero])
+      const choices=node('div','hv-answers')
+      plans.forEach(([word,rule],choice)=>{
+        const b=action('',()=>{
+          if(!battle||battle.plan||screen!=='tandem'||!room.open)return
+          battle.plan=harborPlan(hero,choice)
+          close();hud();say(word+'  ·  '+rule)
+        },'hv-choice hv-strategy')
+        const copy=node('span','')
+        copy.append(node('b','',word),node('small','',rule))
+        b.append(copy);choices.append(b)
+      })
+      box.append(choices)
+    }
+    box.append(action(tactics.back,close))
+  }
+  function tandemStep(dt){
+    if(!battle.plan||!battle.plan.advance(dt,camps,owner,units,teams[me],mid,()=>{
+      const vision=eyes(me)
+      return p=>sees(p,vision)
+    }))return false
+    const p=battle.plan.progress(),plan=tactics.plans[hero][p.choice]
+    const tag='+'+battle.race.bonus+' '+ui.user
+    say(plan[0]+'  ·  '+tag)
+    const point=owner===me?mid:camps.find(p=>p.owner===me)||teams[me]
+    fx.push({x:point.x,y:point.y,tag,life:.85})
+    battle.queue.push(plan[2])
+    battle.notes.tandem=plan[2]
+    return true
+  }
   counter.before(finder)
   $('headerbar').before(ribbon)
   function find(){
@@ -357,10 +416,10 @@ const harbor=(()=>{
     const pending=stats.posts&&!log.first?'first':stats.crown>0&&!log.crown?'crown':
       stats.held>=15&&!log.guard?'guard':time>=30&&!stats.posts&&!stats.crown&&!log.quiet?'quiet':
       top>us&&top>=battle.race.goal*.8&&!log.near?'near':null
-    if(pending&&battle.messageUntil<=time){
+    if(pending){
       const line=voices[hero][pending]
       log[pending]=Array.isArray(line)?line[battle.leg]:line
-      battle.messageUntil=time+5.5;battle.lastLine=log[pending]
+      battle.queue.push(log[pending])
     }
     const rate=camps.filter(p=>p.owner===me).length+(owner===me?(battle.leg===2?4:2):0)
     const rank=1+teams.filter(t=>t.i!==me&&stats.users[t.i]>us&&(t.hp||units.some(u=>u.team===t.i))).length
@@ -368,8 +427,18 @@ const harbor=(()=>{
     const e=harborErrand(battle.leg,stats)
     const mission=promiseLabel(battle.leg,stats)
     if(e.met&&!battle.kept){
-      battle.kept=true;battle.lastLine='✓ '+ui.fulfilled+' · '+ui.errand[battle.leg]
-      battle.messageUntil=time+4
+      battle.kept=true;battle.queue.push('✓ '+ui.fulfilled+' · '+ui.errand[battle.leg])
+    }
+    if(battle.messageUntil<=time&&battle.queue.length){
+      battle.messageUntil=time+5;battle.lastLine=battle.queue.shift()
+    }
+    const status=planStatus()
+    if(badge.textContent!==status||battle.updateBadge){
+      badge.textContent=status
+      planButton.title=planText()
+      planButton.setAttribute('aria-label',tactics.title+' · '+planButton.title)
+      planButton.classList.toggle('hv-paid',!!battle.plan?.progress().done)
+      battle.updateBadge=false
     }
     const note=battle.messageUntil>time?battle.lastLine:time%10>7?mission:scoreboard
     if(words.textContent!==note)words.textContent=note
@@ -382,12 +451,11 @@ const harbor=(()=>{
     close()
     if(mode!=='pick')init()
     me=hero;identity()
-    battle={race:audienceRace(leg,hero),leg,tempo:harborTempo(pace),old:election.rule(),ward:hero===2,notes:{},messageUntil:0,lastFocus:null}
+    battle={race:audienceRace(leg,hero),leg,tempo:harborTempo(pace),old:election.rule(),ward:hero===2,plan:null,queue:[],updateBadge:true,notes:{},messageUntil:0,lastFocus:null}
     const face=photo(hero,'',name());face.style.objectPosition=['80%','97%','91%','86%'][hero]
     portrait.replaceChildren(face);ribbon.style.setProperty('--tone',teams[hero].light)
     election.useRule('conquest')
     document.body.dataset.audience='yes'
-    go.click()
     const city=teams[hero]
     if(hero===0)for(let j=0;j<6;j++)spawn(city)
     if(hero===1){city.hp+=8;city.max+=8}
@@ -395,6 +463,7 @@ const harbor=(()=>{
       const posts=camps.slice().sort((a,b)=>dist(a,city)-dist(b,city)).slice(0,2)
       for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+20})
     }
+    go.click()
     if(battle.tempo.assist){
       for(const t of teams)if(t.i!==hero)t.think+=battle.tempo.delay
       all();find()
@@ -418,7 +487,7 @@ const harbor=(()=>{
         battle.ward=false;say(ui.aid[2])
       }
     }
-    const result=battle.race.tick(dt,camps,owner,live)
+    const result=battle.race.tick(dt,camps,owner,live,tandemStep(dt))
     if(!decided&&!result)return false
     const won=decided?live[0]?.i===me:result.won
     const saved=book().settle(battle.race.stats(),won,!battle.ward)
@@ -456,7 +525,7 @@ const harbor=(()=>{
     }
     box.append(node('strong','',promiseLabel(battle.leg,s)),node('p','',promises[hero].ask[battle.leg]))
     box.append(node('p','',objective(battle.race,battle.leg)),node('p','',ui.assist+' · '+ui.aid[hero]))
-    box.append(node('p','',ui.focus+' · '+ui.focusTip))
+    box.append(node('p','',ui.focus+' · '+ui.focusTip),node('p','',planText()))
     if(Object.keys(battle.notes).length)detail(box,ui.now+' · '+name(),Object.values(battle.notes).join('\n'))
     $('detail').prepend(box);panel.scrollTop=0
   }
@@ -481,6 +550,7 @@ const harbor=(()=>{
       g.beginPath();g.moveTo(p.x-9,p.y-r-14);g.lineTo(p.x,p.y-r-4)
       g.lineTo(p.x+9,p.y-r-14);g.closePath();g.fill();g.restore()
     },
+    rivals:()=>battle?{leg:battle.leg,goal:battle.race.goal,assist:battle.tempo.assist,...battle.race.stats()}:null,
     speed:()=>battle?.tempo.speed||1,
     boot(){if(modelWars.riverside)entry.click()},
     paint(g,seen){if(battle)drawReachFlags(g,camps,owner,teams,seen,time,!!quiet?.matches,me,cam.k)}}

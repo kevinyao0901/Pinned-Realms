@@ -1,0 +1,130 @@
+{
+  "en": {
+    "label": "Plan",
+    "title": "Team tactics",
+    "help": "Tap her portrait in battle to pause and make a plan. Pick one per battle for 12 extra users on completion.",
+    "hint": "Pick one for this battle. Choosing resumes play. You can also come back later.",
+    "back": "Back to battle",
+    "done": "In sync",
+    "ask": [
+      "I ran the numbers. If we split up, we can take both posts and still afford supper.",
+      "I kept a backup. You, though… I need you back in one piece.",
+      "Your call, Your Majesty. Keep them at the door, or invite them in for a recess?",
+      "Two brilliant ideas. One ear says go exploring. The other wants the front page."
+    ],
+    "plans": [
+      [
+        [
+          "Split the rations",
+          "Own at least two posts at once for 4s.",
+          "Two posts for the price of one. Supper’s on me."
+        ],
+        [
+          "Whale song",
+          "Keep at least 10 of our troops near the throne for 3s.",
+          "Hear that? They followed us. You’re still beside me, right?"
+        ]
+      ],
+      [
+        [
+          "White firewall",
+          "Own a post and take no damage to the capital for 12s.",
+          "Walls intact. I’m keeping those twelve seconds."
+        ],
+        [
+          "After the Reset",
+          "Use Reset below 20 troops this battle and own a post.",
+          "Everyone’s back. Yes, you too."
+        ]
+      ],
+      [
+        [
+          "Do not disturb",
+          "Keep two or more dug-in guards beside the same friendly post for 6s.",
+          "Six quiet seconds. Tea’s still warm. Sit closer?"
+        ],
+        [
+          "Court adjourned",
+          "Trap at least 3 enemies in one active cast this battle.",
+          "Order in court. You alone have the floor."
+        ]
+      ],
+      [
+        [
+          "Curiosity tour",
+          "Spot 4 distinct posts after choosing this plan. Scouting counts.",
+          "Four stops later, your shoulder’s still the best seat."
+        ],
+        [
+          "Front-page cat",
+          "Hold the throne and at least one post together for 6s.",
+          "The front page is mine. I pinned you right at the top."
+        ]
+      ]
+    ]
+  },
+  "zh": {
+    "label": "战术",
+    "title": "默契战术",
+    "help": "战斗中点她的头像，暂停商量战术。每场可选一项，完成后额外吸引 12 名用户。",
+    "hint": "这一战只能选一项。选好就开打，也可以稍后再来。",
+    "back": "回到战场",
+    "done": "配合成功",
+    "ask": [
+      "两边都想要？我算过了，咱俩分头走，连路费都省得下。",
+      "我留了一份备份。至于你嘛……你得原样回来。",
+      "请陛下选个办法。把他们留在门外，还是请进来，一起休庭？",
+      "我有两个绝妙的主意。一只耳朵想去探路，另一只嘛，想上首页。"
+    ],
+    "plans": [
+      [
+        [
+          "一份军粮两路兵",
+          "同时占领至少两座哨站，保持 4 秒。",
+          "两座城只花一份钱。剩下的，够请你吃宵夜了。"
+        ],
+        [
+          "鲸群过境",
+          "让至少 10 名己方士兵在王座旁集结 3 秒。",
+          "听见没有？他们跟上来了。你还在我旁边吧？"
+        ]
+      ],
+      [
+        [
+          "白龙防火墙",
+          "拥有哨站且主城不受伤，持续 12 秒。",
+          "城墙完好。我把这十二秒存下来了。"
+        ],
+        [
+          "读档之后",
+          "本场兵力低于 20 时用过 Reset，并拥有一座哨站。",
+          "都回来了。嗯，你也是。"
+        ]
+      ],
+      [
+        [
+          "请勿打扰",
+          "让两名以上士兵在同一座己方哨站旁完成驻守，再守 6 秒。",
+          "这六秒没人打扰。茶还热着，坐近一点？"
+        ],
+        [
+          "集体休庭",
+          "本场用一次主动禁锢同时困住至少 3 名敌兵。",
+          "全场肃静。现在，只有你可以说话。"
+        ]
+      ],
+      [
+        [
+          "好奇心巡游",
+          "选定后，靠视野或侦察累计看见 4 座不同哨站。",
+          "四处都看过啦。还是你肩上最舒服。"
+        ],
+        [
+          "猫占首页",
+          "同时占领王座和至少一座哨站，保持 6 秒。",
+          "首页归我。置顶的那个位置，给你。"
+        ]
+      ]
+    ]
+  }
+}
