@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{createCanvas}=require('@napi-rs/canvas')
-const {bridgeWatch,artViewer,artBounds}=Function(['bridge-watch','art-viewer'].map(n=>fs.readFileSync(__dirname+'/../src/'+n+'.js','utf8')).join('\n')+'\nreturn {bridgeWatch,artViewer,artBounds}')()
+const {bridgeWatch,artViewer,artBounds,artPortrait}=Function(['bridge-watch','art-viewer'].map(n=>fs.readFileSync(__dirname+'/../src/'+n+'.js','utf8')).join('\n')+'\nreturn {bridgeWatch,artViewer,artBounds,artPortrait}')()
 const watch=bridgeWatch()
 const colors=['#ff8800','#e4ffff','#ffe086','#024ac6'].map(light=>({light}))
 const vision=(team,weather=1)=>{const sources=[];watch.vision(team,sources,weather);return sources}
@@ -43,6 +43,11 @@ for(const width of [23,31,41]){
 }
 global.window={addEventListener(){},removeEventListener(){}}
 for(const [w,h] of [[320,720],[390,844],[844,390],[1920,1080]]){
+  for(const [i,cx] of [65,75,74,69,49,55,54,44,50,50,54,74,52,73,48,44,74,74,80,76].entries()){
+    const {x,y,k}=artPortrait(i,w,h,16/9)
+    const screenX=w/2+x+(cx/100-.5)*k*Math.min(w,h*16/9)
+    assert(k>1&&screenX>w*.25&&screenX<w*.75&&Number.isFinite(y),'subject stays centered, image '+i)
+  }
   const room={clientWidth:w,clientHeight:h},img={style:{},setPointerCapture(){}},btn={setAttribute(){}}
   let step=0
   const close=artViewer(room,img,btn,{zoom:'zoom',fit:'fit'},n=>step+=n)
