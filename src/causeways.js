@@ -27,7 +27,12 @@ const causeways=(()=>{
     return false
   }
   function reset(){buckets.length=0;lanes.length=0}
-  function marchSpeed(u){return u.post?43:watch.sprint(u)?102:on(u)?decrees.road(u.team):68}
+  function groundSpeed(p,team,works=1){
+    if(on(p))return decrees.road(team)*works
+    const pace=wilds.pace(p)
+    return 68*(pace<1?Math.min(works,pace):works*pace)
+  }
+  function marchSpeed(u,works=1){return u.post?43:watch.sprint(u)?102*works:groundSpeed(u,u.team,works)}
   function add(a,b){
     const path=traceRoad(a,b,{snap,field,blocked,clearLine})
     if(path.length<2)return
@@ -86,5 +91,5 @@ const causeways=(()=>{
     g.ellipse(u.x+dx*(9+8*t),u.y+7-5*t,2+3*t,1+2*t,0,0,PI*2);g.fill()
     g.fillStyle='#ffecc38f';g.fillRect(u.x+dx*(11+9*t),u.y+9,2,1)
   }
-  return {build,reset,on,lanes,marchSpeed,paint,overlay,dust}
+  return {build,reset,on,lanes,marchSpeed,groundSpeed,paint,overlay,dust}
 })()

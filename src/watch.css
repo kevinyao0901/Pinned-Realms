@@ -30,8 +30,8 @@ body.mobile #muster small{font-size:10px}
  #panel:has(.war-table){width:min(86vw,670px);padding:11px 15px}
  #panel:has(.war-table) #detail>p:first-child{display:none}
  #panel:has(.war-table) h2{font-size:18px}
- #panel:has(.war-table) .river-banks>div{display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
- .river-banks strong{grid-column:span 3}
+ #panel:has(.war-table) .river-banks>div{display:grid;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .river-banks strong{grid-column:1 / -1}
  .river-banks{margin-top:3px}
  #panel .war-table button{padding:5px;font-size:12px;min-height:34px}
  .war-table{padding-top:3px;font-size:12px}

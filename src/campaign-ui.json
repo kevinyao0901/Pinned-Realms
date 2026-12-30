@@ -15,12 +15,12 @@
       "Front page"
     ],
     "task": [
-      "Clear the guards and take either mill. Then hold it alone with 3 troops for 12s.",
+      "Clear the guards and take any mill. Then hold it alone with 3 troops for 12s.",
       "Break the marked barricade. Keep 3 soldiers close to the mail cart to escort it across the river. It stops if enemies outnumber your escort.",
       "Repair the noticeboard. Keep 3 soldiers alone on the throne for 30 seconds in total."
     ],
     "guide": [
-      "Tap again for the other granary.",
+      "Tap again to locate the next granary.",
       "Tap Escort to clear the pass and guide the cart.",
       "Guard home. Throne progress is cumulative."
     ],
@@ -96,7 +96,7 @@
       "派至少 3 名士兵独占中央王座累计 30 秒，修好公告板。"
     ],
     "guide": [
-      "再点任务可定位另一座粮仓。",
+      "再点任务可定位下一座粮仓。",
       "点「护送」，护卫会先破障再跟车。",
       "分兵守城，王座进度可以累积。"
     ],

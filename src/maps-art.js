@@ -239,7 +239,7 @@ const {paintChart,drawMapSeal}=(()=>{
     if(typeof river==='function'){
       const linework=[]
       for(let j=0;j<=64;j++){
-        const y=(data.H||1248)*j/64
+        const y=(data.H||1560)*j/64
         linework.push(X(river(y)),Y(y))
       }
       for(let [w,col] of [[13,'#364737'],[11,'#82ab99'],[8,'#245873']])line(linework,col,w)
@@ -355,7 +355,7 @@ const {paintChart,drawMapSeal}=(()=>{
     g.restore()
   }
   function paintChart(ctx,data,clock=0){
-    const X=x=>84+392*x/(data.W||2600),Y=y=>5+188*y/(data.H||1248)
+    const X=x=>84+392*x/(data.W||3250),Y=y=>5+188*y/(data.H||1560)
     const point=q=>q&&Number.isFinite(q.x)&&Number.isFinite(q.y)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'

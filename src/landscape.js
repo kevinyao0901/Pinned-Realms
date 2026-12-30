@@ -1,7 +1,7 @@
 // Small-scale life on the banks. Paint once, after the water and before the
 // bridges. Only use fixed terrain and a private seed, never the battle clock,
 // owner, visibility, army positions or the simulation's random stream.
-function paintLandscape(g,t,capitals,posts,roads,ridges){
+function paintLandscape(g,t,capitals,posts,roads,ridges,biomes){
   const {W,H,seed,river,widthAt,bridges,creek,branch,fords,lakes,lakeEdge,coast,bay,blocked}=t
   let n=(seed^0x62bd390d)>>>0
   const rand=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)
@@ -34,7 +34,7 @@ function paintLandscape(g,t,capitals,posts,roads,ridges){
   const near=(x,y,r,sites)=>sites.some(([a,b,s])=>(a-x)**2+(b-y)**2<(s+r)**2)
   function open(x,y,r){
     if(x<r+30||x>W-r-30||y<r+34||y>H-r-22||near(x,y,r,keepClear)||near(x,y,r,villages))return false
-    if(blocked(x,y)||roads.on({x,y}))return false
+    if(blocked(x,y)||roads.on({x,y})||biomes&&biomes.kind({x,y})!=='grass')return false
     return !ridges.some(([a,b,w,h])=>((x-a)/(w+r))**2+((y-b)/(h+r+25))**2<1.1)
   }
 

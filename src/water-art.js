@@ -189,7 +189,7 @@ const {paintWaterfront,paintCrossings}=(()=>{
       }
     }
     function shore(x,y,nx,ny,kind){
-      if(Math.abs(x-1300)<180&&bridges.some(b=>Math.abs(y-b)<34))return
+      if(Math.abs(x-W/2)<180&&bridges.some(b=>Math.abs(y-b)<34))return
       if(branch&&Math.abs(y-creek(x))<55&&fords.some(f=>Math.abs(x-f)<27))return
       // Suppress details that would run across a river mouth.
       const a=x+nx*5,b=y+ny*5
@@ -234,7 +234,7 @@ const {paintWaterfront,paintCrossings}=(()=>{
       }
     }
     if(branch){
-      for(let x=branch===1?0:W;branch===1?x<1400:x>1200;x+=(branch===1?1:-1)*(5+rand()*8)){
+      for(let x=branch===1?0:W;branch===1?x<W/2+100:x>W/2-100;x+=(branch===1?1:-1)*(5+rand()*8)){
         if(branch===1?x>river(creek(x)):x<river(creek(x)))continue
         for(let s of [-1,1])shore(x,creek(x)+20*s,0,s,2)
       }

@@ -2,12 +2,17 @@
 const watch=(()=>{
   const ui=/* TEXT */, muster=$('muster'), types=['granary','beacon','forge']
   let scanAt=0, reports, relief
+  const bankPosts=side=>camps.filter(p=>(p.x<mid.x?0:1)===side).sort((a,b)=>a.y-b.y||a.x-b.x)
   function reset(){
     scanAt=0;reports=new Set();relief=false
     for(let side=0;side<2;side++){
-      const offset=Math.floor(mapSeed/(side?17:5))%3,step=mapSeed&(side?64:8)?2:1
-      const bank=camps.filter(p=>(p.x<W/2?0:1)===side).sort((a,b)=>a.y-b.y)
-      bank.forEach((p,j)=>{p.kind=types[(offset+step*j)%3];p.shield=0;p.timer=interval(p)})
+      const beacon=mapSeed&(side?64:8)?2:1
+      const bank=bankPosts(side)
+      // North and south each get a granary. Only the two middle posts swap roles.
+      bank.forEach((p,j)=>{
+        p.kind=j===0||j===bank.length-1?'granary':j===beacon?'beacon':'forge'
+        p.shield=0;p.timer=interval(p)
+      })
     }
     for(let t of teams)Object.assign(t,{alarmUntil:-1,alarmFrom:-1,recallAt:0,alert:null,quietSince:0})
   }
@@ -133,7 +138,7 @@ const watch=(()=>{
     sections.className='river-banks'
     for(let side=0;side<2;side++){
       let bank=document.createElement('div');bank.innerHTML='<strong>'+ui.bank[side]+'</strong>'
-      for(const p of camps.filter(p=>(p.x<W/2?0:1)===side).sort((a,b)=>a.y-b.y))add(bank,p,p.kind,p.owner)
+      for(const p of bankPosts(side))add(bank,p,p.kind,p.owner)
       sections.append(bank)
     }
     box.append(sections);add(box,mid,'crown',owner)

@@ -20,7 +20,7 @@
       "forge": "Absorbs 6 hits at home. Recharges after 20s at peace.",
       "crown": "Hold alone to recruit twice as fast at home."
     },
-    "summary": "Each bank has a granary, beacon and forge. Defeat the four guards and hold the flag alone for 2s. Pause to locate any site or check who controls the land in sight.",
+    "summary": "Each bank has granaries to the north and south, with a beacon and a forge in between. Defeat the four guards and hold the flag alone for 2s. Pause to locate any site or check who controls the land in sight.",
     "defense": "When 4 enemies approach within sight of your capital, or the gate takes damage, the watch lights a beacon. Press R or tap Recall to send up to 8 of the nearest mobile soldiers home. They hurry at 1.5× speed for up to 8s. New orders end the sprint. Hold orders stay in force. Cooldown 24s.",
     "siren": "Enemy column approaching",
     "call": "Recall",
@@ -92,7 +92,7 @@
       "forge": "抵挡主城受到的 6 次攻击，脱战 20 秒后充能。",
       "crown": "独占时主城增援提速一倍。"
     },
-    "summary": "两岸各有一处粮仓、烽火台和铁工坊。击退四名守卫后，独占 2 秒即可升旗。暂停可查阅军情舆图、定位建筑并查看视野内的归属。",
+    "summary": "每岸南北各有一座粮仓，中间是一座烽火台和一座铁工坊。击退四名守卫后，独占 2 秒即可升旗。暂停可查阅军情舆图、定位建筑并查看视野内的归属。",
     "defense": "主城附近发现至少 4 名敌军或城门受击时，烽火示警。按 R 或点「回防」，最近的 8 名机动兵将以 1.5 倍速度回援，最长 8 秒。下达新命令可打断急行，已驻守者不受影响。冷却 24 秒。",
     "siren": "发现敌军逼近主城",
     "call": "回防",

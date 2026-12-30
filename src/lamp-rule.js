@@ -1,7 +1,7 @@
 // One instance per map. Weather codes match game.js (0 clear, 1 rain, 2 fog).
 // Pass parley.friends for a live truce check. Allied troops neither help nor veto.
-function makeSeasonLamps(seed,friends=()=>false){
-  const key=seed>>>0,phase=[key%3,Math.floor(key/3)%3]
+function makeSeasonLamps(seed,friends=()=>false,center=1625){
+  const key=seed>>>0
   const faction=i=>Number.isInteger(i)&&i>=0&&i<4
   let winners=0,activeWeather=-1
 
@@ -9,13 +9,14 @@ function makeSeasonLamps(seed,friends=()=>false){
   // Never cache these references: a rematch can replace camps on the same map.
   function pair(camps,round){
     const banks=[[],[]],turn=Number.isSafeInteger(round)&&round>=0?round:0
-    for(const p of camps)banks[p.x<1300?0:1].push(p)
+    for(const p of camps)banks[p.x<center?0:1].push(p)
     const targets=[]
     for(let i=0;i<2;i++){
       const bank=banks[i]
       if(!bank.length)continue
       bank.sort((a,b)=>a.y-b.y||a.x-b.x)
-      targets.push(bank[(phase[i]+turn%bank.length)%bank.length])
+      const phase=i===0?key:Math.floor(key/Math.max(1,banks[0].length))
+      targets.push(bank[(phase%bank.length+turn%bank.length)%bank.length])
     }
     return targets
   }

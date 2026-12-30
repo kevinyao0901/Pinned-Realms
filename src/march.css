@@ -22,6 +22,11 @@
 #marchBook #marchFit{margin-left:auto}
 #marchTimeline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:9px}
 #marchTimeline span{padding:4px 8px;border-radius:5px;background:#28415b;font-size:13px;font-variant-numeric:tabular-nums}
+#marchTimeline .terrain{background:#294540;color:#c3ffc6;border-left:3px solid currentColor}
+#marchTimeline .snow{background:#264463;color:#cdefff}
+#marchTimeline .desert,#marchTimeline .road{background:#564032;color:#ffdf9b}
+#marchTimeline .marsh{background:#164450;color:#b6fff6}
+#marchTimeline .rock{background:#354052;color:#eff4fb}
 #marchTimeline .eta{background:#604831;color:#ffdf87;font-weight:bold}
 #marchTimeline .water{background:#1a464e;color:#b5f7ef}
 #marchTips{font-size:13px;color:#c0cedf;min-height:28px;margin:6px 0}

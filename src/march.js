@@ -22,7 +22,7 @@ const marchBook=(()=>{
     function speed(p,elapsed){
       // Use only public roads and the next forecast. Hidden palisades
       // and enemy contacts never influence the route estimate.
-      const move=causeways.on(p)?decrees.road(me):68
+      const move=causeways.groundSpeed(p,me)
       const weather=time+elapsed<changeAt?sky():climates[forecast]
       return move*weather.speed
     }
@@ -42,6 +42,8 @@ const marchBook=(()=>{
     if(path?.ok){
       add(targetLabel()+' '+fmt(path.seconds),'eta')
       add(flags.length+'/4 '+ui.flags,'count')
+      const ground=wilds.details(terminal())
+      add(ground.label,'terrain '+ground.k)
       for(const mark of path.marks.slice(0,4))add(ui[mark.type]+' '+fmt(mark.seconds),'water')
       if(path.marks.length>4)add('+'+(path.marks.length-4),'water')
     }else add(path?ui.unreachable:ui.ready,'empty')

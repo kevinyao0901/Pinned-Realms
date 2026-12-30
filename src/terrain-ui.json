@@ -1,0 +1,26 @@
+{
+  "en": {
+    "snow": "Snow  ·  Move −12%  /  Sight +15%",
+    "desert": "Desert  ·  Move +8%  /  Sight −15%",
+    "grass": "Grass  ·  Normal pace",
+    "grove": "Forest  ·  Move −10%  /  Damage taken −20%",
+    "marsh": "Marsh  ·  Move −22%",
+    "road": "Road  ·  Move +",
+    "rock": "Pass  ·  Demolish to cross",
+    "water": "Water  ·  Find a crossing",
+    "peak": "Snow peak  ·  Impassable",
+    "ridge": "Cliff  ·  Impassable"
+  },
+  "zh": {
+    "snow": "雪原  ·  移速 −12%  /  视野 +15%",
+    "desert": "沙漠  ·  移速 +8%  /  视野 −15%",
+    "grass": "草地  ·  正常行军",
+    "grove": "森林  ·  移速 −10%  /  受伤 −20%",
+    "marsh": "湿地  ·  移速 −22%",
+    "road": "驿道  ·  移速 +",
+    "rock": "山口  ·  破障后通行",
+    "water": "水域  ·  寻找桥梁或浅滩",
+    "peak": "雪峰  ·  无法通行",
+    "ridge": "岩壁  ·  无法通行"
+  }
+}

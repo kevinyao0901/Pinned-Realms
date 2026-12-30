@@ -108,7 +108,7 @@ const {drawWatchCity,drawReturnTrail}=(()=>{
       const n=s===1?Math.floor(total/2):Math.ceil(total/2)
       if(n)layer(n,50,-66,60,82,()=>flank(n))
       if(alarm){
-        if((t.x<1300?-1:1)===s)alarmPillar()
+        if((t.x<mid.x?-1:1)===s)alarmPillar()
         c.translate(112+Math.sin(time*2)*1.5,-5)
         poly([10,-10,-2,0,10,10,7,0],'#ff4934','#6f1725',1.8)
         stroke([9,-9,-1,0,9,9],'#fff0a3',1.4)

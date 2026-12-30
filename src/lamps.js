@@ -12,7 +12,7 @@ const lamps=(()=>{
   function active(){return enabled&&mode==='play'&&!academy.active()&&!campaign.active()&&!daily.active()}
   function reset(){
     round=0;sent=false;spoke=[];last=null
-    rule=makeSeasonLamps(mapSeed,parley.friends)
+    rule=makeSeasonLamps(mapSeed,parley.friends,mid.x)
     sites=rule.pair(camps,round)
   }
   const count=p=>rule.status(p,units,time,me)

@@ -1,7 +1,8 @@
 (function(){
 
 'use strict'
-const $=id=>document.getElementById(id),map=$('map'),ctx=map.getContext('2d'),panel=$('panel'),go=$('go'),PI=Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),mid={x:1300,y:624}
+const W=3250,H=1560,sz=13,cols=W/sz,rows=H/sz,fit=1000/W
+const $=id=>document.getElementById(id),map=$('map'),ctx=map.getContext('2d'),panel=$('panel'),go=$('go'),PI=Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),mid={x:W/2,y:H/2}
 function surface(w,h){let s=document.createElement('canvas');s.width=w;s.height=h;return s}
 let c=ctx
 function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -26,7 +27,7 @@ for(const t of teams){
 t.icon=surface(80,80);let el=t.el=document.createElement('button');el.style.setProperty('--c',t.light);t.face=surface(240,240);el.append(t.face);el.insertAdjacentHTML('beforeend','<span><b>'+t.name+'</b>'+t.role+'<i>'+skills[t.i]+'</i></span><em></em>');$('bar').insertBefore(el,go)
 el.onclick=()=>{if(go.disabled&&mode==='pick')return;if(mode=='pick'){me=t.i;hud()}else if(mode=='play'){if(me==t.i)all();else parley.open(t.i)}}}
 
-const land=surface(3250,1560),fog=surface(1300,624)
+const land=surface(Math.ceil(W*1.25),Math.ceil(H*1.25)),fog=surface(W/2,H/2)
 let river,bridges,cliffs,widthAt
 function tinted(img,i,city){
 let s=surface(480,480),g=s.getContext('2d'),w=img.width/2,h=img.height/2
@@ -89,7 +90,7 @@ window.onblur=()=>{keys.clear();panning=drag=null}
 
 let lakes=[],coast=0,branch=0,fords=[],phase=0
 function bay(y){return 76+32*Math.sin(phase+y/95)+19*Math.cos(y/39)+9*Math.sin(y/16)+5*Math.cos(y/7)}
-function creek(x){return 561+38*Math.cos(x/91+phase)+10*Math.sin(x/33)}
+function creek(x){return mid.y-80+38*Math.cos(x/91+phase)+10*Math.sin(x/33)}
 function lakeEdge(q,a){return 1+.12*Math.sin(q.p+a*3)+.07*Math.cos(a*5)+.035*Math.cos(a*11)}
 function wet(x,y){
 if(coast&&(coast==1?x:W-x)<bay(y))return true
@@ -97,7 +98,6 @@ if(branch&&(branch==1?x<=river(y):x>=river(y))&&Math.abs(y-creek(x))<20&&!fords.
 for(let q of lakes){let dx=(x-q.x)/q.w,dy=(y-q.y)/q.h;if(Math.abs(dx)<1.3&&Math.abs(dy)<1.3&&Math.hypot(dx,dy)<lakeEdge(q,Math.atan2(dy,dx)))return true}
 return false}
 // Terrain is baked once. Removing a pass updates navigation, without moving the rivers.
-const W=2600,H=1248,sz=13,cols=W/sz,rows=H/sz,fit=1000/W
 const cells=Array.from({length:cols*rows},(_,i)=>({x:(i%cols+.5)*sz,y:(Math.floor(i/cols)+.5)*sz,i}))
 let index=(x,y)=>Math.floor(x/sz)+cols*Math.floor(y/sz),passes=[],everClear=0
 const directions=[-1,1,-cols,cols,cols-1,1-cols,cols+1,-cols-1]
@@ -137,49 +137,55 @@ for(let attempt=0;attempt<60;attempt++){
 // Retry impassable layouts deterministically. Only the accepted map number is shared.
 mapSeed=seed=requested?1+(requested-1+attempt*104729)%2147483645:1+Math.floor(Math.random()*2147483645)
 let amp=46+rand()*42,sign=rand()<.5?1:-1,rate=105+rand()*30
-river=y=>1300+sign*amp*Math.sin((y-624)/rate)+11*Math.sin((y-624)/47)
+river=y=>mid.x+sign*amp*Math.sin((y-mid.y)/rate)+11*Math.sin((y-mid.y)/47)
 widthAt=y=>31+6*Math.sin(phase+y/50)+2*Math.sin(y/9)
-let main=[150+rand()*100,624,1000+rand()*100]
-passes=[main[0]+(624-main[0])*.48,main[2]-(main[2]-624)*.49].map(y=>({x:river(y),y,hp:24,max:24,rock:true}))
+let main=[185+rand()*125,mid.y,H-185-rand()*125]
+passes=[main[0]+(mid.y-main[0])*.48,main[2]-(main[2]-mid.y)*.49].map(y=>({x:river(y),y,hp:24,max:24,rock:true}))
 bridges=main.concat(passes.map(q=>q.y))
 phase=rand()*6.28
 coast=rand()<.2?0:rand()<.5?1:2
 branch=rand()<.22?0:coast||(rand()<.5?1:2)
-fords=branch?[325+rand()*122,788+rand()*112,1060+rand()*42].map(x=>branch==1?x:W-x):[]
+fords=branch?[406+rand()*152,985+rand()*140,1325+rand()*53].map(x=>branch==1?x:W-x):[]
 let sites=[]
 for(let trial=0;trial<90;trial++){
 sites=[]
 let flip=rand()<.5
 for(let side of [0,1])for(let j=0;j<2;j++){
-let x=(((side+j)%2==0)==flip?260+rand()*171:823+rand()*200)
-sites.push({x:Math.round(side?W-x:x),y:Math.round(j?925+rand()*188:151+rand()*170)})}
-if(sites.every((a,i)=>sites.slice(i+1).every(b=>dist(a,b)>=960)))break
+let x=(((side+j)%2==0)==flip?325+rand()*214:1029+rand()*250)
+sites.push({x:Math.round(side?W-x:x),y:Math.round(j?1156+rand()*235:189+rand()*212)})}
+if(sites.every((a,i)=>sites.slice(i+1).every(b=>dist(a,b)>=1200)))break
 sites=[]
 }
 if(sites.length<4)continue
 for(let t of teams)Object.assign(t,sites.splice(Math.floor(rand()*sites.length),1)[0])
 camps=[]
-for(let side of [0,1])for(let j=0;j<3;j++){
-let pos=null
-for(let retry=0;retry<110;retry++){
-let d=235+rand()*845
-let p={x:Math.round(side?W-d:d),y:Math.round(106+rand()*1036),timer:14,progress:0,owner:-1}
-if(branch&&Math.abs(p.y-creek(p.x))<108||teams.some(t=>dist(t,p)<310)||camps.some(q=>dist(q,p)<325))continue
-pos=p;break}
-if(pos)camps.push(pos)}
-if(camps.length!=6)continue
+// Give each capital a nearby granary and both banks two contested posts.
+for(let side of [0,1]){
+  const bank=teams.filter(t=>Number(t.x>mid.x)===side).sort((a,b)=>a.y-b.y)
+  for(let j=0;j<4;j++){
+    for(let retry=0;retry<140;retry++){
+      const d=238+rand()*(mid.x-505)
+      let p={x:Math.round(side?W-d:d),y:Math.round(j<2?145+rand()*302:495+rand()*(H-990)),timer:14,progress:0,owner:-1}
+      if(j===1)p.y=H-p.y
+      if(j<2&&dist(bank[j],p)>460)continue
+      if(branch&&Math.abs(p.y-creek(p.x))<98||teams.some(t=>dist(t,p)<325)||camps.some(q=>dist(q,p)<325))continue
+      camps.push(p);break
+    }
+  }
+}
+if(camps.length!==8)continue
 lakes=[]
-let count=4+Math.floor(rand()*4)
+let count=6+Math.floor(rand()*4)
 for(let j=0;j<280&&lakes.length<count;j++){
-let q={x:225+rand()*2150,y:104+rand()*1040,w:64+rand()*104,h:42+rand()*52,p:rand()*6}
-if(Math.abs(q.x-1300)<q.w*1.25+176||branch&&Math.abs(q.y-creek(q.x))<q.h*1.25+85||teams.concat(camps).some(t=>dist(t,q)<q.w*1.3+(t.i!=null?225:90))||lakes.some(t=>dist(t,q)<q.w+t.w+55))continue
+let q={x:225+rand()*(W-450),y:104+rand()*(H-208),w:64+rand()*104,h:42+rand()*52,p:rand()*6}
+if(Math.abs(q.x-mid.x)<q.w*1.25+176||branch&&Math.abs(q.y-creek(q.x))<q.h*1.25+85||teams.concat(camps).some(t=>dist(t,q)<q.w*1.3+(t.i!=null?225:90))||lakes.some(t=>dist(t,q)<q.w+t.w+55))continue
 lakes.push(q)}
 cliffs=[]
-for(let j=0;j<210&&cliffs.length<24;j++){
-let x=215+rand()*2170,y=50+rand()*1148,w=45+rand()*75,h=30+rand()*36
-if(lakes.some(q=>dist(q,{x,y})<q.w+w)||branch&&Math.abs(y-creek(x))<h+72||Math.abs(x-1300)<280||teams.some(t=>dist(t,{x,y})<w+210)||camps.some(t=>dist(t,{x,y})<w+72)||cliffs.some(([a,b,r])=>Math.hypot(x-a,y-b)<r+w+52))continue
+for(let j=0;j<360&&cliffs.length<36;j++){
+let x=215+rand()*(W-430),y=56+rand()*(H-112),w=45+rand()*75,h=30+rand()*36
+if(lakes.some(q=>dist(q,{x,y})<q.w+w)||branch&&Math.abs(y-creek(x))<h+72||Math.abs(x-mid.x)<280||teams.some(t=>dist(t,{x,y})<w+210)||camps.some(t=>dist(t,{x,y})<w+72)||cliffs.some(([a,b,r])=>Math.hypot(x-a,y-b)<r+w+52))continue
 cliffs.push([x,y,w,h])}
-if(rebuild()){paint();chartRequest=requested;return}
+if(rebuild()){wilds.build(mapSeed);paint();chartRequest=requested;return}
 }
 throw Error('地图不连通，请重绘。')
 }
@@ -259,10 +265,12 @@ c.drawImage(ground,0,0,W,H);c.restore()
 c.lineJoin='round';c.lineCap='round'
 const terrain={W,H,river,widthAt,coast,bay,lakes,lakeEdge,creek,branch,fords,bridges,passes,wet,blocked,seed:mapSeed}
 causeways.build()
+paintClimates(c,wilds,mapSeed)
 causeways.paint(c)
-paintHighlands(c,cliffs,mapSeed)
+paintGroundPatches(c,wilds.patches,causeways,blocked)
+paintHighlands(c,cliffs,mapSeed,wilds.climateAt)
 paintWaterfront(c,terrain)
-paintLandscape(c,terrain,teams,camps,causeways,cliffs)
+paintLandscape(c,terrain,teams,camps,causeways,cliffs,wilds)
 paintCrossings(c,terrain)
 for(let [w,h,col] of [[36,21,'#34354b'],[33,18,'#ac865a'],[30,16,'#ffeb98'],[27,14,'#475364'],[22,12,'#243043']])oval(mid.x,mid.y,w,h,col)
 c=ctx;c.imageSmoothingEnabled=true
@@ -278,7 +286,7 @@ function eyes(i){
 let other=parley.partner(i)
 return other<0?ownEyes(i):ownEyes(i).concat(ownEyes(other))}
 function ownEyes(i){
-let t=teams[i],range=decrees.range(i),sources=mine(i).map(u=>({x:u.x,y:u.y,r:range}))
+let t=teams[i],range=decrees.range(i),sources=mine(i).map(u=>({x:u.x,y:u.y,r:range*wilds.sight(u)}))
 if(t.hp)sources.push({x:t.x,y:t.y,r:watch.vision(i)})
 for(let p of sources)p.r*=sky().sight
 const bonus=lamps.sight(i)
@@ -759,6 +767,7 @@ if(flank(u,goal,nearby)){
 amount=1.5;goal.cross=time+.65
 if(u.team==me&&time-flankAt>3){flankAt=time;chronicle.event('flank',me,'',8);bond(2,12,'成功夹击','flank');radioPush('flank');fx.push({x:goal.x,y:goal.y,life:.85,tag:'夹击 +50%'})}
 }else if(dug(goal))amount=2/3
+else if(!goal.post&&wilds.cover(goal))amount=.8
 }
 goal.hp=Math.max(0,goal.hp-amount)
 if(goal.hp<.00001)goal.hp=0
@@ -910,7 +919,7 @@ else if(!near&&base)strike(u,base,nearby)
 else if(!near&&rock&&Math.abs(u.x-rock.x)<=53&&Math.abs(u.y-rock.y)<=31)strike(u,rock,nearby)
 else if(!u.hold&&d>3&&!(u.lock>time)){
 let q=near?target:via?route(u,via):pathTo(u,target)
-let f=Math.min(1,dt*sky().speed*lamps.speed(u.team)*causeways.marchSpeed(u)*engineers.pace(u)/(dist(u,q)||1))
+let f=Math.min(1,dt*sky().speed*lamps.speed(u.team)*causeways.marchSpeed(u,engineers.pace(u))/(dist(u,q)||1))
 u.x+=(q.x-u.x)*f;u.y+=(q.y-u.y)*f}
 if(u.hold||u.lock>time){u.x=ox;u.y=oy}
 if(blocked(u.x,u.y)){
@@ -1150,7 +1159,7 @@ let veil=surface(256,256),brush=veil.getContext('2d'),shade=brush.createRadialGr
 shade.addColorStop(0,'#000');shade.addColorStop(1,'#0000');brush.fillStyle=shade;brush.fillRect(0,0,256,256)
 function mist(view){
 let g=fog.getContext('2d')
-g.globalCompositeOperation='source-over';g.clearRect(0,0,1300,624);g.fillStyle='#09172bbd';g.fillRect(0,0,1300,624)
+g.globalCompositeOperation='source-over';g.clearRect(0,0,fog.width,fog.height);g.fillStyle='#09172bbd';g.fillRect(0,0,fog.width,fog.height)
 g.globalCompositeOperation='destination-out'
 for(let p of view){let d=p.r+10;g.drawImage(veil,(p.x-d)/2,(p.y-d)/2,d,d)}
 c.drawImage(fog,0,0,W,H)}
@@ -1177,6 +1186,7 @@ c.save();c.scale(cam.k,cam.k);c.translate(-cam.x,-cam.y)
 let z=ms/500;c.drawImage(land,0,0,W,H)
 let view=eyes(me),seen=p=>mode!='play'||sees(p,view)
 riverLife.draw(width,height,view,ms)
+wilds.wind(c,ms,width,height)
 if(grid){hexes();causeways.overlay(c)}
 // River details stay beneath the ferry, structures and fog.
 
@@ -1202,7 +1212,7 @@ const inFrame=visibleTroops.filter(u=>u.x>cam.x-66&&u.x<xmax&&u.y>cam.y-66&&u.y<
 for(let u of inFrame)if(u.walk&&watch.sprint(u))drawReturnTrail(u)
 for(let u of inFrame.sort((a,b)=>a.y-b.y)){
 let x=Math.round(u.x),y=Math.round(u.y)
-causeways.dust(c,u)
+causeways.dust(c,u);wilds.trail(c,u)
 oval(x,y+10,14,5,'#17212b77')
 if(selected.includes(u))circle(x,y,18,white)
 let t=teams[u.team],move=u.walk&&mode=='play'
@@ -1218,10 +1228,10 @@ if(u.hp<(u.post?2:4)){r(x-9,y-26,18,3,ink);r(x-8,y-25,Math.ceil(16*u.hp/(u.post?
 lookout.draw(ms);harbor.marker(c);drawSquads();engineers.mark();academy.draw();marchBook.overlay()
 for(let f of fx)if(f.ring||seen(f))if(f.tag){c.fillStyle='#fff1af';c.strokeStyle='#451818';c.lineWidth=3;c.font='bold 16px Microsoft Yahei';c.textAlign='center';let y=f.y-20-50*(.85-f.life);c.strokeText(f.tag,f.x,y);c.fillText(f.tag,f.x,y)}else if(f.ring)circle(f.x,f.y,32-f.life*50,white);else for(let i=0;i<6;i++)r(f.x+Math.cos(i*5)*(1-f.life*4)*19,f.y+Math.sin(i*5)*(1-f.life*4)*19,5,5,i%2?white:'#ffb337')
 if(aim){for(let p of targets.concat(drag?drag.q:hover)){let a=me==2?76:157;oval(p.x,p.y,a,a,'#fff4b522');circle(p.x,p.y,a,teams[me].light,true)}}
-else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
+else if(drag){let {p,q}=drag;r(p.x,p.y,q.x-p.x,q.y-p.y,'#e8ffff44');c.strokeStyle=white;c.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y)}c.restore();drawWeather();if(grid)wilds.survey(c,width,height);if(!mini.hidden&&!academy.active())radar(seen,visibleTroops)
 }
 function show(title,html,id=-1){applyEnd(id);drag=null;$('title').textContent=title;$('detail').innerHTML=html;$('reset').hidden=mode=='pick';$('reset').style.display=mode=='pick'?'none':'flex';$('back').textContent=mode=='end'?'再战一局':mode=='pick'?'知道了':'继续战斗';panel.showModal();panel.scrollTop=0}
-$('help').onclick=()=>show('指挥手册','<p>你是一城之君。选择一位相国，也就选定了她所在的城邦与技能。另三人代表各自的城邦，在战场上是对手，在驿路上可以互助。夺取哨站，守住主城，消灭其他军团，争得全服首页。前两次对话提供战场支援。剧情可关闭或跳过，对话时交战暂停。</p><p><strong>四城通信</strong>　群聊里有四幕小剧场，天气、技能和战况也会触发新消息。点「信任」可查阅往来记录。战后，最信任你的人会送来公函或手书。来信不会改变相国的任命。隐藏邀请的线索在结局相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。六座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人，粮仓只需 10 秒。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城脱战 8 秒开始修复，第 10 秒恢复 1 点，此后每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p><strong>驿道</strong>　打开网格查看金色驿道，普通行军时速度提高 15%，敌我均可使用。回援冲刺不叠加。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
+$('help').onclick=()=>show('指挥手册','<p>你是一城之君。选择一位相国，也就选定了她所在的城邦与技能。另三人代表各自的城邦，在战场上是对手，在驿路上可以互助。夺取哨站，守住主城，消灭其他军团，争得全服首页。前两次对话提供战场支援。剧情可关闭或跳过，对话时交战暂停。</p><p><strong>四城通信</strong>　群聊里有四幕小剧场，天气、技能和战况也会触发新消息。点「信任」可查阅往来记录。战后，最信任你的人会送来公函或手书。来信不会改变相国的任命。隐藏邀请的线索在结局相册里。</p><p><strong>驻守 H</strong>　框选后驻守，未选时作用于全军。驻守不追击，2 秒后所受普通伤害减少 ⅓。再次按 H 可解除。普通点击只调动机动部队，框选或全选后下达新移动命令也可解除驻守。</p><p><strong>夹击</strong>　同阵营两名士兵在同一敌兵 32 距离以内，夹角至少 120°，触发红色双箭头，伤害提高 50% 并忽略驻守减伤。对城墙和石障无效。</p><p><strong>山口与天气</strong>　点选带金色镐标的石障可拆出新桥路，24 点耐久，破坏永久生效。每 30 秒转换天气。雨天移速降低 20%，浓雾使常规视野缩小 30%，技能侦察不受影响。小地图可点按或拖动。</p><p>滚轮缩放，WASD 或中键移图。触屏可切换「拖动地图」。八座中立哨站各有四名守卫，击败后独占两秒获得视野，主城存活时每 14 秒在哨站增援一人，粮仓只需 10 秒。中立守卫不影响胜负。</p><p>点击地面，机动部队出发。拖出矩形框选部分小兵，再点目标。按住 Shift 点击可派出一半，右键取消选择。</p><p>接近敌军会自动交战。普通士兵有 4 点生命，主城每秒至多承受 4 点伤害。点击敌方城堡发动围攻，主城脱战 8 秒开始修复，第 10 秒恢复 1 点，此后每 2 秒恢复 1 点，受击重新计时。城堡被摧毁后停止产兵，不能自愈。</p><p><strong>驿道</strong>　打开网格查看金色驿道，普通行军时速度提高 15%，敌我均可使用。回援冲刺不叠加。</p><p>山脊与河水无法通行，部队会自动寻找已通行的桥梁。独占中央王座，增援速度翻倍。每方最多 50 名小兵。</p><p>迷雾隐藏敌军，敌方卡片只统计可见人数。主城与部队提供视野。Q 键或技能按钮施放，右键取消。<br>鲸鱼娘「物美价廉(」 · 常驻 1.1 倍产兵。<br>白龙娘「Reset」 · 主城存活时补足 20 人，冷却 75 秒。<br>大小姐「your account is unhold」 · 点选可见敌群，半径 76 内禁锢 4 秒，仍可近战，冷却 22 秒。<br>猫娘「一猫看两岸」 · 连点两处，侦察 12 秒，冷却 24 秒。<br>消灭所有敌方城堡和残兵即可获胜。</p><small style="display:block;letter-spacing:0">四款默认小人为本作新绘，按 CC0 1.0 开放。四张对话头像为本作另绘，导入自定义图集时会改用对应小人。可通过「换小人」导入本地图集。</small>')
 $('pause').onclick=()=>show('战斗暂停','<p>战斗用时 '+$('clock').textContent+'</p>')
 $('reset').onclick=()=>{panel.close();init()}
 $('back').onclick=()=>{panel.close();if(mode=='end'){init();go.click()}}

@@ -138,10 +138,10 @@ function drawReachFlags(g,camps,owner,teams,seen,time,still,me,zoom){
     g.restore()
   }
   g.save();g.lineCap=g.lineJoin='round'
-  const ruler=seen({x:1300,y:624})?owner:-1
+  const ruler=seen(mid)?owner:-1
   for(const city of teams){
     if(!visible(city,80,100,0)||!(city.hp>0))continue
-    const side=city.x<1300?-1:1
+    const side=city.x<mid.x?-1:1
     if(seen({x:city.x+side*61,y:city.y-76}))standard(city,side,ruler===city.i)
   }
   if(zoom>=.34)for(const p of camps){

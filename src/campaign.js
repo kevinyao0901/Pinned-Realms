@@ -200,7 +200,7 @@ const campaign=(()=>{
     if(!run||mode!=='play'||panel.open||story.open)return
     const p=target()
     focusField(p)
-    if(run.stage===0&&!run.searching)run.focus=1-run.focus
+    if(run.stage===0&&!run.searching)run.focus=(run.focus+1)%run.spots.length
     say(ui.guide[run.stage])
   }
   $('mission').onclick=locate

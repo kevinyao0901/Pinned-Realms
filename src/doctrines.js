@@ -101,7 +101,7 @@ const doctrines=(()=>{
   }
   function reserves(t,army){
     if(t.i!==0||time>=150||!t.hp)return army
-    const bin=camps.find(p=>p.kind==='granary'&&p.owner===0&&(p.x<mid.x)===(t.x<mid.x))
+    const bin=nearest(camps.filter(p=>p.kind==='granary'&&p.owner===0&&(p.x<mid.x)===(t.x<mid.x)),t)
     if(!bin)return army
     if(army.length>=10){
       const [guard,rest]=detach(army,bin,3)
@@ -121,7 +121,7 @@ const doctrines=(()=>{
     const posts=camps.filter(p=>!sees(p,view)||p.owner!==t.i&&!parley.friends(t.i,p.owner))
     const bank=posts.filter(p=>(p.x<mid.x)===(t.x<mid.x))
     const pref=['granary','forge','beacon','beacon'][t.i]
-    const prime=bank.find(p=>p.kind===pref),near=nearest(bank,t)
+    const prime=nearest(bank.filter(p=>p.kind===pref),t),near=nearest(bank,t)
     const p=prime&&(t.i===0||dist(t,prime)<800)?prime:near
     if(p&&(time<32||army.length>=14)){
       const [column,rest]=detach(army,p,Math.min(t.i===0?12:10,army.length))

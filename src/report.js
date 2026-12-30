@@ -61,30 +61,31 @@ const chronicle=(()=>{
   }
   function paintMap(frame){
     if(!all)return
-    const g=field.getContext('2d')
+    const g=field.getContext('2d'),sx=field.width/W,sy=field.height/H
     g.drawImage(base,0,0)
     function dot(x,y,r,color,stroke='#07142c'){
       g.fillStyle=color;g.strokeStyle=stroke;g.lineWidth=3;g.beginPath()
-      g.arc(x*.5,y*.5,r,0,Math.PI*2);g.fill();g.stroke()
+      g.arc(x*sx,y*sy,r,0,Math.PI*2);g.fill();g.stroke()
     }
     function tint(i){return teams[i]?.light||'#c0c7c8'}
     for(const t of teams){
       if(!frame.hp[t.i]){dot(t.x,t.y,11,'#562f36','#dea890');continue}
-      g.drawImage(citadels.image(t),t.x*.5-42,t.y*.5-62,84,78)
-      g.fillStyle='#0e1627';g.fillRect(t.x*.5-46,t.y*.5+11,92,11)
-      g.fillStyle=t.light;g.fillRect(t.x*.5-44,t.y*.5+13,88*frame.hp[t.i]/t.max,7)
+      const x=t.x*sx,y=t.y*sy
+      g.drawImage(citadels.image(t),x-42,y-62,84,78)
+      g.fillStyle='#0e1627';g.fillRect(x-46,y+11,92,11)
+      g.fillStyle=t.light;g.fillRect(x-44,y+13,88*frame.hp[t.i]/t.max,7)
     }
     passes.forEach((p,i)=>{if(frame.gates[i])dot(p.x,p.y,11,'#372e30','#f8ca74')})
     camps.forEach((p,i)=>dot(p.x,p.y,13,tint(frame.sites[i])))
     dot(mid.x,mid.y,20,tint(frame.crown),'#ffc356')
-    g.fillStyle='#5f3723';g.textAlign='center';g.font='bold 30px Georgia';g.fillText('★',mid.x*.5,mid.y*.5+10)
+    g.fillStyle='#5f3723';g.textAlign='center';g.font='bold 30px Georgia';g.fillText('★',mid.x*sx,mid.y*sy+10)
     for(let j=0;j<frame.army.length;j+=3){
       const tag=frame.army[j+2],team=tag&3
       dot(frame.army[j],frame.army[j+1],tag&4?7:6,tint(team),tag&4?'#fff7ac':'#041121')
     }
-    g.textAlign='right';g.fillStyle='#0d172dd9';g.fillRect(1110,10,177,46)
+    g.textAlign='right';g.fillStyle='#0d172dd9';g.fillRect(field.width-190,10,177,46)
     g.fillStyle='#ffebbb';g.font='600 26px system-ui'
-    g.fillText(climates[frame.weather].icon+' '+fmt(frame.t),1270,43)
+    g.fillText(climates[frame.weather].icon+' '+fmt(frame.t),field.width-30,43)
   }
   function paint(){
     const data=record.read(),frame=data.frames[at]
