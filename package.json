@@ -1,10 +1,12 @@
 {
   "name": "pinned-realms",
-  "version": "4.3.0",
+  "version": "5.0.0",
   "private": true,
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
+    "test:harbor": "node tests/harbor.cjs",
+    "test:audience": "node tests/audience.cjs",
     "test:council": "node tests/council.cjs",
     "test:orders": "node tests/orders.cjs",
     "test:poster": "node tests/souvenir.cjs",

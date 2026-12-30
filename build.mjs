@@ -101,6 +101,9 @@ function buildLanguage(english, mobile, offline) {
     .replace('/* SELECTION LENS */', () => mobile ? ['glass-plan.js','glass-draw.js','glass.js'].map(read).join('\n')
       .replace('/* GLASS TEXT */', () => localizedData('glass-ui',lang)) : '')
     .replace('/* RIVER SCENE */', () => ['river-scene.js','river-life.js'].map(read).join('\n'))
+    .replace('/* HARBOR */', () => ['harbor-book.js','audience.js','reach-art.js','harbor.js'].map(read).join('\n')
+      .replace('/* HARBOR UI */', () => localizedData('harbor-ui',lang))
+      .replace('/* HARBOR TALES */', () => '['+[0,1,2,3].map(i=>localizedData('tryst-'+i,lang)).join(',')+']'))
     .replace('/* HOMECOMING */', () => ['restore-rule.js','restore-art.js','restore.js'].map(read).join('\n')
       .replace('/* HOME TEXT */', () => localizedData('restore-ui',lang)))
     .replace('/* LEAGUE */', () => ['league-rule.js','cup-art.js','league.js'].map(read).join('\n')
@@ -162,6 +165,8 @@ function buildLanguage(english, mobile, offline) {
     checkEnglish(js, mobile ? 'mobile' : 'desktop')
     markup = '<style>\n' + read('en.css') + '\n</style>\n' + markup
   }
+  markup += '<dialog id="harbor" tabindex="-1"></dialog>'
+  markup = markup.replace('<span id="clock">','<button id="harborEntry" hidden></button><button id="harborCount" hidden></button><span id="clock">')
   markup = markup.replace('<button id="bonds">', button + '<button id="bonds">')
   if (!markup.includes('id="language"')) throw Error('Missing language switch')
   return {
@@ -171,7 +176,7 @@ function buildLanguage(english, mobile, offline) {
 }
 for (const edition of ['Desktop','Mobile']) {
   const mobile = edition === 'Mobile'
-  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css'),read('lamps.css'),read('hearing.css'),read('league.css'),read('restore.css'),read('muster.css'),read('poster.css'),read('council.css'),mobile ? read('glass.css') : ''].join('\n')
+  const css = [read('game.css'), read('bonds.css'), mobile ? read('mobile8.css') : '', read('language.css'), read('ferry.css'), read('watch.css'),read('campaign.css'),read('drill.css'),read('parley.css'),read('charts.css'),read('daily.css'),read('works.css'),read('doctrines.css'),read('training.css'),read('night.css'),read('guide.css'),read('court.css'),read('edicts.css'),read('march.css'),read('report.css'),read('embers.css'),read('election.css'),read('honors.css'),read('prints.css'),read('lookout.css'),read('citadel.css'),read('lamps.css'),read('hearing.css'),read('league.css'),read('restore.css'),read('muster.css'),read('poster.css'),read('council.css'),mobile ? read('glass.css') : '',read('harbor.css')].join('\n')
   for (const offline of [true,false]) {
     const target = offline ? 'dist/Pinned-'+edition+'.html' : edition.toLowerCase()+'.html'
     const en = buildLanguage(true, mobile, offline)

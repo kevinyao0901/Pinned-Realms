@@ -1,12 +1,34 @@
 # Model Wars
 
-[**Play now**](https://kevinyao0901.github.io/Pinned-Realms/) · [Mobile](https://kevinyao0901.github.io/Pinned-Realms/mobile.html) · [Desktop](https://kevinyao0901.github.io/Pinned-Realms/desktop.html) · [中文游玩](https://kevinyao0901.github.io/Pinned-Realms/?lang=zh) · [Downloads](https://github.com/kevinyao0901/Pinned-Realms/releases)
+[**Play now**](https://kevinyao0901.github.io/Pinned-Realms/) · [中文游玩](https://kevinyao0901.github.io/Pinned-Realms/?mode=story&lang=zh) · [War room](https://kevinyao0901.github.io/Pinned-Realms/?mode=war) · [Mobile](https://kevinyao0901.github.io/Pinned-Realms/mobile.html) · [Desktop](https://kevinyao0901.github.io/Pinned-Realms/desktop.html) · [Downloads](https://github.com/kevinyao0901/Pinned-Realms/releases)
 
 ![Model Wars](Cover.png)
 
-Four AI cities compete for new users and one spot at the top of the front page. Appoint a chancellor, hear her advice and lead your army across a new map every match. An envoy may send medicine even as her soldiers advance on your capital.
+## 5.0.0 · [Along the river](https://kevinyao0901.github.io/Pinned-Realms/?mode=story&lang=en) · [河畔之约](https://kevinyao0901.github.io/Pinned-Realms/?mode=story&lang=zh)
+
+Share a pear tart with DeepSeek on the quay, learn a dance with GPT, read Claude’s notes in the margin or follow Gemini’s star chart. In **Along the river**, the new opening story, you start as partners. Between quiet meetings, you lead three expeditions to help her win new users.
+
+**河畔之约**是新的默认主线。去码头和 DeepSeek 分一块蜜梨酥，陪 GPT 在白塔下练舞，读 Claude 写在舞谱页边的悄悄话，或跟着 Gemini 的星图去望楼。选她的头像，点「赴约」。你们从搭档开始，在三次并肩争取新用户的出征之间慢慢靠近。[中文玩法](#模型争霸) · [直接去战术大厅](https://kevinyao0901.github.io/Pinned-Realms/?mode=war&lang=zh)
+
+Choose a portrait, press **Meet her** and pick a reply. **Sail together** opens the briefing. Press **Lead the expedition**, select troops and send them to a post. Each occupied community attracts one user per second. The central throne puts you on the front page for two users per second, rising to four in the final expedition. Reach the target first or lead when time runs out.
+
+| Expedition | Users | Time limit | What to try |
+| --- | ---: | ---: | --- |
+| New faces | 100 | 90 s | Spread out. Your first capture of each post brings 10 extra users. |
+| A reason to stay | 150 | 110 s | Hold your ground. Each post earns 8 extra users every 15 uninterrupted seconds. |
+| Front page fever | 200 | 130 s | Guard the bridge approaches. The throne now earns as much as four posts. |
+
+Your partner’s support comes **in addition to her usual skill**. DeepSeek sends six reinforcements, GPT adds eight points to the walls, Claude freezes attackers at the gate for four seconds and Gemini reveals the throne and two nearby posts for twenty seconds.
+
+Your replies shape what she remembers. Capturing a post, holding one for 15 seconds straight and spending a total of 8 seconds on the front page each add to your bond. **Even a loss advances the story.** After the third expedition, the two of you fall in love. A bond of 80 or more leads to a different illustrated epilogue. Choose **Stay a little longer** for a quiet moment afterwards.
+
+Each partner has her own save in this browser. After finishing a story, **Start over** lets you follow another path while keeping unlocked artwork in **Keepsakes**. The new story features 16 AI-generated illustrations, with four everyday scenes, four scenes of falling in love and eight endings.
 
 The game opens in English. Use **中文** or **EN** in the header to switch languages. The browser remembers your choice when storage is available. Changing languages during battle asks for confirmation and returns you to the title screen. Gallery progress is shared across languages in the same browser on the same site.
+
+## [War room](https://kevinyao0901.github.io/Pinned-Realms/?mode=war&lang=en) · [战术大厅](https://kevinyao0901.github.io/Pinned-Realms/?mode=war&lang=zh)
+
+Open **War room** from the river for the original strategy modes and battle rules. Appoint a chancellor, hear her advice and lead your army across a new map every match. An envoy may send medicine even as her soldiers advance on your capital. The match trust and letters below belong to these modes. Your bond and keepsakes from the river are tracked separately.
 
 ### 4.3 · [The Muster Yard](https://kevinyao0901.github.io/Pinned-Realms/muster.html)
 
@@ -309,7 +331,7 @@ After the battle, the character who trusts you most sends a letter. At 60 trust 
 
 ### Offline and development
 
-From the releases page, download the Mobile or Desktop HTML for v1.2.0 or later. Each file includes both languages and all default artwork. A network connection is only needed if you choose to import a community sprite from the web.
+From the releases page, download the Mobile or Desktop HTML for v5.0.0 or later to play Along the river. Each file includes both languages and all default artwork. A network connection is only needed if you choose to import a community sprite from the web.
 
 Run `node build.mjs` with Node.js 20 or later to build both web pages and both offline files. Run `npm install` and `npm test` for the game, localization and touch tests. English UI and story translations are kept under `src/en-*`. Use the same source wording as the corresponding Chinese script. The build reports untranslated lines. GitHub Pages serves the root folder. The existing site URL and collection keys remain compatible with earlier releases.
 
@@ -321,15 +343,33 @@ Run `node build.mjs` with Node.js 20 or later to build both web pages and both o
 
 # 模型争霸
 
-[**中文游玩**](https://kevinyao0901.github.io/Pinned-Realms/?lang=zh) · [English](https://kevinyao0901.github.io/Pinned-Realms/?lang=en)
+[**河畔之约**](https://kevinyao0901.github.io/Pinned-Realms/?mode=story&lang=zh) · [战术大厅](https://kevinyao0901.github.io/Pinned-Realms/?mode=war&lang=zh) · [English](https://kevinyao0901.github.io/Pinned-Realms/?lang=en)
 
 首次打开默认英文。点顶部的「中文」或「EN」切换，浏览器会在允许本地存储时记住选择。战斗中切换需确认结束当前对局，已解锁的相册进度保留。
 
-你是一城之君。四座 AI 城邦争夺新用户，胜者能在全服首页置顶一道政令。开局选一位相国，与她议军政、守城池，在战争迷雾中夺取哨站和中央王座。她会为你掌灯，也可能当着满朝文武驳回你的命令。
+## 5.0.0 河畔之约
+
+首次进入游戏会来到河畔。选中一位搭档，点「赴约」并回应她的邀约。她会记住你的回答。点「一起出征」查看本次目标，再点「率队出征」。选中部队，点哨站进军。每占住一座哨站社区，每秒吸引 1 名用户。守住中央王座就能登上首页，通常每秒吸引 2 人。先达到目标，或在倒计时结束时领先，即可获胜。
+
+| 出征 | 用户目标 | 时限 | 争取用户的办法 |
+| --- | ---: | ---: | --- |
+| 相遇新用户 | 100 人 | 90 秒 | 分兵开路。首次拿下每座哨站，额外吸引 10 人。 |
+| 让他们留下 | 150 人 | 110 秒 | 站稳脚跟。每座哨站连续守住 15 秒就再添 8 人，可重复。 |
+| 首页之争 | 200 人 | 130 秒 | 把住桥头。王座每秒吸引 4 人，一处抵四座哨站。 |
+
+**出征支援与原有技能可以同时生效。** DeepSeek 派来 6 名援军，GPT 加固 8 点城防，Claude 将城门前的来敌禁锢 4 秒，Gemini 为你点亮王座和附近两座哨站，持续 20 秒。
+
+私下的回答会影响好感度。每次出征，夺取社区、单站连续守住 15 秒、累计登上首页 8 秒也各有加成。**落败也能赴下一次约。** 第三战结束后自动进入相恋画面，好感度达到 80 时会看到另一段后日谈。两条路都会相恋。点「再陪她一会儿」，还能听她谈谈两个人的日常。
+
+四段故事在当前浏览器分别存档。通关后点「重新开始」可走另一条路线，「回忆册」会保留已经解锁的插画。新版新增 16 幅 AI 生成插画，包括 4 幅日常、4 幅相恋 CG 和 8 幅结局图。
 
 ## 离线游玩
 
-从 [Releases](https://github.com/kevinyao0901/Pinned-Realms/releases) 选择 v1.2.0 或更新的 Mobile 或 Desktop，下载单个 HTML 文件后用浏览器打开。手机系统若只显示文件预览，请使用上方在线入口。默认资源内嵌，只有主动选择联网加载社区图集时才需要外部连接。
+从 [Releases](https://github.com/kevinyao0901/Pinned-Realms/releases) 选择 v5.0.0 或更新的 Mobile 或 Desktop，即可离线游玩河畔之约。下载单个 HTML 文件后用浏览器打开。手机系统若只显示文件预览，请使用上方在线入口。默认资源内嵌，只有主动选择联网加载社区图集时才需要外部连接。
+
+## 战术大厅
+
+从河畔点「战术大厅」，就能找到原有的自由战、战役、练习和战局规则。你是一城之君。四座 AI 城邦争夺新用户，胜者能在全服首页置顶一道政令。开局选一位相国，与她议军政、守城池，在战争迷雾中夺取哨站和中央王座。她会为你掌灯，也可能当着满朝文武驳回你的命令。下文的战局信任、来信与河畔主线的好感度、回忆册分别记录。
 
 ## 1.5 第零号来信
 
