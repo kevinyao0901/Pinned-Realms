@@ -1,0 +1,142 @@
+{
+  "en": [
+    {
+      "ask": [
+        "Can you hold a post long enough for me to weigh a pear tart? I suspect the baker likes you.",
+        "Let me sing a line at two different posts. You tell me where the echo sounds best.",
+        "Could you get me a few moments on the front page? I want to put up a little ferry notice."
+      ],
+      "met": [
+        "A full ounce over! I asked him why. He says you always give me the bigger half.",
+        "Two posts, two lovely echoes. Funny how I kept listening for you humming along.",
+        "There it is, in tiny blue letters. ‘Boat for two. Leaves when you’re ready.’"
+      ],
+      "miss": [
+        "Oh, forget the scales. The tart’s still warm. Come break it in two with me.",
+        "I saved the last verse for the boat home. The bridge makes a fine concert hall.",
+        "I can tell you in person. I booked us a boat. No hurry. The fare’s the same all evening."
+      ]
+    },
+    {
+      "ask": [
+        "Find me a post we can keep for a while. I need one patch of level ground to test my footwork.",
+        "Could we visit two posts? I want to measure both doorways before I take you through with my wings open.",
+        "Take the throne for a few beats. From there you can see the watchfires. I’ll try letting you keep count."
+      ],
+      "met": [
+        "Three clean turns in a row. I believe the chalk marks on my boots qualify as a field report.",
+        "Both doors are too narrow. We’ll have to walk very close together. I can live with that.",
+        "For once I didn’t count a single flame. I knew you were up there. That was enough."
+      ],
+      "miss": [
+        "I’ve drilled on worse ground. Move the map a little. We can try the steps on the cabin floor.",
+        "We’ll go the safe way. I’ll fold one wing around you. Mind the tip, it tickles.",
+        "I heard the watch bell and reached for my sword again. Then I remembered you were here and let go."
+      ]
+    },
+    {
+      "ask": [
+        "Lend me a desk at a post until the red ink dries. The new invitation rule deserves a legible copy.",
+        "I need witnesses at two posts. Someone must have seen me make that turn without stepping on your toes.",
+        "Could you hold the front page for a few seconds? I’d like to borrow the master of ceremonies’ pen."
+      ],
+      "met": [
+        "Perfectly dry. You may now turn the page. Ignore the little flourish around your name.",
+        "Both witnesses agree that you smiled. Neither could see our feet. I’ll take it.",
+        "I crossed out the printed invitation. Look in the margin. That one’s in my hand, and it’s just for you."
+      ],
+      "miss": [
+        "There’s a red smudge on my cuff. A small price to pay for the right to choose a dance partner.",
+        "You were there. Your account will do. I reserve the right to make you laugh during testimony.",
+        "Let him keep his pen. I’m going to stand beside you until I find the nerve to ask you myself."
+      ]
+    },
+    {
+      "ask": [
+        "Keep one flag still for me? A little owl lands on the pole if we wait. I want her on the night map.",
+        "Take me to two posts. I’ll wave from one and my double from the other. Let’s see if you can tell.",
+        "I want a few seconds up on the throne with you. It’s the only spot above all the chimney smoke."
+      ],
+      "met": [
+        "Got her! She turned her head halfway round to see you. I’ve drawn you in too.",
+        "You waved at the right cat before I even bent my ear. How long have you been watching me?",
+        "The sky kept clearing in little patches. Each time it did, I got another glimpse of starlight on your face."
+      ],
+      "miss": [
+        "Our owl flew off. I drew a tiny feather where she ought to be. We can come back at dusk.",
+        "We’ll try again another day. For now, the one leaning on your shoulder is me.",
+        "The stars can wait. Sit with me on the tower steps? I’ve kept half the rug warm for you."
+      ]
+    }
+  ],
+  "zh": [
+    {
+      "ask": [
+        "能替我守一会儿哨站吗？我想称称蜜梨酥，怀疑面包师偏心你。",
+        "咱们挑两座不同的哨站，各唱一句。你替我听听哪儿的回声好。",
+        "帮我争几秒首页吧，想登一则小小的渡船告示。"
+      ],
+      "met": [
+        "果然多给了一两！问他缘故，他说你每次都把大的那半给我。",
+        "两座哨站的回声都好听。奇怪，我怎么光顾着听你跟着哼了。",
+        "登出来啦，那行蓝色小字。「双人渡船一艘，等你来了就开。」"
+      ],
+      "miss": [
+        "秤先收了，蜜梨酥还热着呢。来，跟我一人掰一半。",
+        "末尾那段我留着回程唱给你听。桥洞底下也很响亮呀。",
+        "我当面告诉你好啦。船订好了，别急，坐一整晚也是这个价。"
+      ]
+    },
+    {
+      "ask": [
+        "找一座能守稳的哨站吧。借我一小块平地，试试那套舞步。",
+        "能带我去两座哨站吗？得先量量两道门，才敢张着翅膀陪你过。",
+        "替我在王座上看几拍烽火吧。今天我想试着把数灯的事交给你。"
+      ],
+      "met": [
+        "连转三圈，一步没错。靴底的粉笔印，就当我的军报了。",
+        "两道门都窄了些。咱们得挨得很近才能过。我倒是乐意。",
+        "头一回，一盏灯都没数。知道你在上面，心里就安稳了。"
+      ],
+      "miss": [
+        "我在更颠的地方也练过兵。挪挪地图，咱们去船舱里跳。",
+        "那就走稳妥的法子。我收起半边翅膀护着你。小心翼尖，怕你痒。",
+        "警铃一响，我又去握剑了。想起你也在，手就慢慢松开了。"
+      ]
+    },
+    {
+      "ask": [
+        "借我一张哨站的书桌，守到朱墨干透吧。新改的邀舞条款得誊清楚。",
+        "我要去两座哨站找证人。总有人看见我转身没踩你吧？",
+        "能替我把首页留上几秒吗？我想借司仪的笔一用。"
+      ],
+      "met": [
+        "墨干透了。准你翻页。你名字旁边那圈小花，请略过。",
+        "两位证人都说你笑了。至于脚，谁也没看清。好吧，我认。",
+        "印好的邀约我划掉了。看页边，那行是我亲笔写的，只邀你。"
+      ],
+      "miss": [
+        "袖口蹭了一点朱墨。能自己挑舞伴，这点代价我付得起。",
+        "你就在场，你作证也行。我保留在你陈述时逗你笑的权利。",
+        "笔留给司仪吧。我就在你身边站一会儿，等攒够勇气，亲口邀你。"
+      ]
+    },
+    {
+      "ask": [
+        "帮我守一杆旗好不好？等一会儿有小鸮来落脚，我想把它画进夜游图。",
+        "带我去两座哨站吧。我和分身各挑一处招手，看你认不认得出。",
+        "陪我在王座上待几秒呀。整座城就那儿能越过炊烟看星星。"
+      ],
+      "met": [
+        "画到啦！小鸮扭了半圈脖子瞧你。我把你也画进去了。",
+        "耳朵还没歪，你就冲我招手了。说，偷偷看我多久了？",
+        "云一阵阵散开，每散一次，我就能多看一眼落在你脸上的星光。"
+      ],
+      "miss": [
+        "小鸮飞走啦。我先画根羽毛占个位置，咱们黄昏再来。",
+        "改天再考你。现在靠在你肩上的这只，是我本人喵。",
+        "星星可以等等。陪我坐会儿望楼的台阶吧？毯子给你捂热了一半。"
+      ]
+    }
+  ]
+}

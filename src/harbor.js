@@ -3,9 +3,9 @@ const harbor=(()=>{
   const ui=/* HARBOR UI */,tales=/* HARBOR TALES */
   const room=$('harbor'),entry=$('harborEntry'),counter=$('harborCount')
   const quiet=window.matchMedia?.('(prefers-reduced-motion: reduce)')
-  const empty={isOpen:()=>false,active:()=>false,boot(){},abort(){},tick(){return false},sync(){},paint(){}}
+  const empty={isOpen:()=>false,active:()=>false,marker(){},boot(){},abort(){},tick(){return false},sync(){},paint(){}}
   if(!room?.showModal||!document.body?.dataset||!entry?.setAttribute)return empty
-  const books=teams.map((_,i)=>harborBook(i,()=>localStorage))
+  const books=teams.map((_,i)=>harborBook(i,()=>localStorage,turns=>kept(turns)===3))
   const art=n=>$('printSources')?.content?.querySelector('[data-tryst="'+n+'"]')?.getAttribute('data-src')
   const source=n=>art(n)||$('ending'+n%4)?.src
   const node=(tag,cls,label)=>{
@@ -25,6 +25,10 @@ const harbor=(()=>{
   const total=rows=>rows.reduce((v,r)=>v+r.users,0)
   let hero=0,battle=null,screen='landing',archiveView=false,countdown=0,backTo=null
   let artKey=-1,sceneImage=null,scrollBox=null,deck=null,top=null
+  const promises=/* PROMISES */
+  const paceKey='ModelWars.Riverside.pace'
+  let pace='calm'
+  try{if(localStorage.getItem(paceKey)==='standard')pace='standard'}catch{}
   const tale=()=>tales[hero],book=()=>books[hero],name=()=>teams[hero].name
   const heroIdx=['deepseek','gpt','claude','gemini']
   const identity=()=>{modelWars.rememberMap(mapSeed,hero);modelWars.setRoute('story')}
@@ -43,7 +47,7 @@ const harbor=(()=>{
     me=hero;hud();modelWars.setRoute('war')
   }
   function route(){
-    if(screen==='memory')return gallery()
+    if(screen==='keepsake')return backTo()
     if(screen==='ending'||screen==='cinema')return archiveView?gallery():showHome()
     if(screen==='landing')return warRoom()
     showHome()
@@ -146,7 +150,7 @@ const harbor=(()=>{
   function help(){
     const box=frame('help',hero)
     title(box,ui.storyline,ui.how,ui.guide)
-    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint))
+    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate))
     primary(box,ui.back,showHome)
   }
   function conversation(){
@@ -173,12 +177,72 @@ const harbor=(()=>{
   function objective(race,n){
     return ui.aim.replace('{goal}',race.goal).replace('{limit}',race.limit)+' '+ui.twist[n]
   }
+  function tempoControls(box){
+    const group=node('div','hv-tempo')
+    group.setAttribute('role','group');group.setAttribute('aria-label',ui.tempo)
+    const note=node('p','hv-explain')
+    const options=['calm','standard']
+    function refresh(){
+      for(const button of group.children)button.setAttribute('aria-pressed',String(button.dataset.pace===pace))
+      note.textContent=pace==='calm'?ui.relax:ui.regular
+    }
+    for(const type of options){
+      const b=action(ui[type],()=>{
+        pace=type;try{localStorage.setItem(paceKey,type)}catch{}
+        refresh()
+      })
+      b.dataset.pace=type;group.append(b)
+    }
+    refresh();box.append(group,note)
+  }
+  function jewel(i,size=112){
+    const art=node('canvas','hv-jewel')
+    art.width=art.height=2*size
+    art.setAttribute('role','img');art.setAttribute('aria-label',tales[i].keepsake)
+    const g=art.getContext('2d')
+    g.scale(size/120,size/120);drawHarborKeepsake(g,i)
+    return art
+  }
+  function promiseLabel(n,stats){
+    const state=harborErrand(n,stats)
+    return (state.met?'✓  ':'◇  ')+ui.errand[n]+'   '+state.value+'/'+state.goal
+  }
+  function resultLine(n,row){
+    return promises[hero][harborErrand(n,row).met?'met':'miss'][n]
+  }
+  const kept=turns=>turns.filter((row,i)=>harborErrand(i,row).met).length
+  function keepsake(turns,variant){
+    const box=frame('keepsake',hero*2+8+variant),amount=kept(turns)
+    const piece=tale().dates[3].options[variant]
+    const back=()=>postcard(turns,variant)
+    top.querySelector('button').onclick=back;backTo=back
+    const head=node('div','hv-locket'),copy=node('div','hv-title')
+    title(copy,label(ui.promise,amount+'/3'),tale().keepsake)
+    head.append(jewel(hero,164),copy);box.append(head)
+    for(const [i,row] of turns.entries()){
+      const el=node('div','hv-souvenir')
+      el.append(node('strong','',promiseLabel(i,row)),node('p','',resultLine(i,row)))
+      box.append(el)
+    }
+    if(amount===3){
+      const letter=action(ui.readNote+'  ✉',()=>{
+        letter.remove()
+        quote(box,ui.reward[hero],ui.letter)
+        box.lastElementChild.scrollIntoView({block:'nearest'})
+      },'hv-primary')
+      box.append(letter)
+    }else box.append(node('p','hv-explain',ui.cooperate))
+    detail(box,ui.vignette,piece.say+'\n'+piece.answer+'\n'+piece.echo)
+    box.append(action(ui.back,back))
+  }
   function brief(){
     const n=book().view().turns.length
     const box=frame('brief',hero)
     title(box,label(ui.out,(n+1)+'/3'),ui.goal[n],objective(audienceRace(n,hero),n))
-    quote(box,ui.aid[hero])
-    box.append(node('p','hv-sub',ui.action))
+    quote(box,promises[hero].ask[n])
+    box.append(node('p','hv-oath','◇  '+label(ui.promise,ui.errand[n])))
+    detail(box,ui.assist,ui.aid[hero]+'\n'+ui.cooperate)
+    tempoControls(box)
     primary(box,ui.begin,launch)
   }
   function debrief(row){
@@ -188,6 +252,10 @@ const harbor=(()=>{
     const first=row.won?tale().victory:row.users?tale().defeat:ui.noUsers
     const second=row.won?note.stay:row.users?note.returned:note.empty
     quote(box,n===1?first:second)
+    const letter=node('div','hv-response')
+    const copy=node('div','')
+    copy.append(node('strong','',promiseLabel(n-1,row)),node('p','',resultLine(n-1,row)))
+    letter.append(jewel(hero),copy);box.append(letter)
     box.append(node('p','hv-sub',ui.camps+' '+row.posts+'  ·  '+ui.guard+' '+row.held+ui.sec+'  ·  '+ui.front+' '+row.crown+ui.sec))
     primary(box,ui.next,conversation)
   }
@@ -220,7 +288,7 @@ const harbor=(()=>{
     }
   }
   function postcard(turns,variant){
-    const t=tale(),key=8+hero*2+variant,choice=t.dates[3].options[variant]
+    const t=tale(),key=8+hero*2+variant
     const box=frame('ending',key)
     const last=turns[2]
     title(box,label(name(),ui.end+'  '+String(1+hero*2+variant).padStart(2,'0')),ui.dateNames[hero*2+variant])
@@ -230,7 +298,10 @@ const harbor=(()=>{
     box.append(report)
     detail(box,label(ui.score,ui.rapport+' '+book().affinity(turns)),
       turns.map((v,i)=>ui.goal[i]+'  ·  '+(v.won?ui.win:ui.loss)+'  +'+v.users).join('\n')+'\n'+(last.won?voices[hero].finalWin:voices[hero].finalLoss))
-    detail(box,label(ui.memento,t.keepsake),choice.say+'\n'+choice.answer+'\n'+choice.echo)
+    const link=action('',()=>keepsake(turns,variant),'hv-trinket')
+    const copy=node('div','')
+    copy.append(node('b','',t.keepsake),node('span','',kept(turns)===3?ui.readNote+'  ✉':ui.promise+' · '+kept(turns)+'/3'))
+    link.append(jewel(hero),copy,node('span','','›'));box.append(link)
     const row=node('div','hv-row')
     primary(row,ui.night,()=>afterglow(turns,variant,0))
     row.append(action(ui.image,()=>full(key,()=>postcard(turns,variant))))
@@ -251,7 +322,10 @@ const harbor=(()=>{
       const i=Math.floor(j/2),turns=books[i].view().archive[j%2]
       const b=action('',()=>{hero=i;me=i;identity();cinema(turns,true)})
       b.disabled=!turns
-      if(turns)b.append(photo(8+j,''))
+      if(turns){
+        b.append(photo(8+j,''))
+        if(kept(turns)===3)b.append(node('i','hv-mail','✉'))
+      }
       else b.append(node('div','hv-cover','✧'))
       b.append(node('strong','',teams[i].name),node('span','',turns?ui.dateNames[j]:ui.locked))
       grid.append(b)
@@ -271,7 +345,7 @@ const harbor=(()=>{
     const route=harborFocus(camps,teams[me],me,cam,eyes(me),sees,mid)
     const i=route.findIndex(v=>v.p===battle.lastFocus)
     const {p,kind}=route[(i+1)%route.length]
-    battle.lastFocus=p
+    battle.lastFocus=p;battle.markUntil=time+6
     focusField(p);fx.push({x:p.x,y:p.y,life:.55,ring:true})
     say(ui.location[kind]+'  ·  '+(kind==='crown'?(battle.leg===2?4:2):1)+' '+ui.gain)
     hud()
@@ -291,10 +365,16 @@ const harbor=(()=>{
     const rate=camps.filter(p=>p.owner===me).length+(owner===me?(battle.leg===2?4:2):0)
     const rank=1+teams.filter(t=>t.i!==me&&stats.users[t.i]>us&&(t.hp||units.some(u=>u.team===t.i))).length
     const scoreboard=ui.rank+' '+rank+'   ·   +'+rate+' '+ui.gain+(rival?'   ·   '+rival.name+' '+top:'')
-    const note=battle.messageUntil>time?battle.lastLine:scoreboard
+    const e=harborErrand(battle.leg,stats)
+    const mission=promiseLabel(battle.leg,stats)
+    if(e.met&&!battle.kept){
+      battle.kept=true;battle.lastLine='✓ '+ui.fulfilled+' · '+ui.errand[battle.leg]
+      battle.messageUntil=time+4
+    }
+    const note=battle.messageUntil>time?battle.lastLine:time%10>7?mission:scoreboard
     if(words.textContent!==note)words.textContent=note
     ribbon.classList.toggle('hv-live',battle.messageUntil>time)
-    ribbon.title=scoreboard
+    ribbon.title=scoreboard+' · '+mission
   }
   function launch(){
     const state=book().view(),leg=state.turns.length
@@ -302,7 +382,7 @@ const harbor=(()=>{
     close()
     if(mode!=='pick')init()
     me=hero;identity()
-    battle={race:audienceRace(leg,hero),leg,old:election.rule(),ward:hero===2,notes:{},messageUntil:0,lastFocus:null}
+    battle={race:audienceRace(leg,hero),leg,tempo:harborTempo(pace),old:election.rule(),ward:hero===2,notes:{},messageUntil:0,lastFocus:null}
     const face=photo(hero,'',name());face.style.objectPosition=['80%','97%','91%','86%'][hero]
     portrait.replaceChildren(face);ribbon.style.setProperty('--tone',teams[hero].light)
     election.useRule('conquest')
@@ -315,7 +395,13 @@ const harbor=(()=>{
       const posts=camps.slice().sort((a,b)=>dist(a,city)-dist(b,city)).slice(0,2)
       for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+20})
     }
-    say(ui.effect[hero]);hud()
+    if(battle.tempo.assist){
+      for(const t of teams)if(t.i!==hero)t.think+=battle.tempo.delay
+      all();find()
+      battle.messageUntil=time+5;battle.lastLine=ui.effect[hero]
+      say(ui.goFirst)
+    }else say(ui.effect[hero])
+    hud()
   }
   function abort(){
     if(!battle)return
@@ -368,6 +454,7 @@ const harbor=(()=>{
       const row=node('div','',t.name)
       row.style.color=t.light;row.append(node('b','','+'+s.users[t.i]+' '+ui.user));box.append(row)
     }
+    box.append(node('strong','',promiseLabel(battle.leg,s)),node('p','',promises[hero].ask[battle.leg]))
     box.append(node('p','',objective(battle.race,battle.leg)),node('p','',ui.assist+' · '+ui.aid[hero]))
     box.append(node('p','',ui.focus+' · '+ui.focusTip))
     if(Object.keys(battle.notes).length)detail(box,ui.now+' · '+name(),Object.values(battle.notes).join('\n'))
@@ -383,6 +470,18 @@ const harbor=(()=>{
   entry.onclick=()=>{if(mode==='pick'&&!go.disabled){hero=me;identity();showHome()}}
   room.oncancel=e=>{e.preventDefault();if(screen==='picture'&&backTo)backTo();else route()}
   return {isOpen:()=>room.open,active:()=>!!battle,abort,sync,tick,
+    marker(g){
+      if(!battle||!battle.lastFocus||time>=battle.markUntil||!selected.length||aim)return
+      const p=battle.lastFocus
+      const r=30+(!quiet?.matches?3*Math.sin(time*4):0)
+      g.save()
+      g.lineWidth=2.5/cam.k;g.strokeStyle='#fff09b'
+      g.beginPath();g.arc(p.x,p.y,r,0,2*Math.PI);g.stroke()
+      g.fillStyle='#fff09b'
+      g.beginPath();g.moveTo(p.x-9,p.y-r-14);g.lineTo(p.x,p.y-r-4)
+      g.lineTo(p.x+9,p.y-r-14);g.closePath();g.fill();g.restore()
+    },
+    speed:()=>battle?.tempo.speed||1,
     boot(){if(modelWars.riverside)entry.click()},
     paint(g,seen){if(battle)drawReachFlags(g,camps,owner,teams,seen,time,!!quiet?.matches,me,cam.k)}}
 

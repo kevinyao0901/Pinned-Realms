@@ -1,5 +1,5 @@
 // One independent story per model. A date is not a cleared campaign.
-function harborBook(hero,storage){
+function harborBook(hero,storage,hasLetter=()=>false){
   const key='ModelWars.Riverside.v1.'+hero
   const int=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max
   const clean=()=>({turns:[],pending:null,archive:[null,null]})
@@ -42,7 +42,12 @@ function harborBook(hero,storage){
     const entry={answer:state.pending,users:stats.users[hero],won,posts:stats.posts,
       held:Math.floor(stats.held),crown:Math.floor(stats.crown),aid}
     const turns=state.turns.concat(entry),archive=state.archive.slice()
-    if(turns.length===3)archive[ending(turns)]=turns
+    if(turns.length===3){
+      const slot=ending(turns)
+      // The current run keeps its own results. Replaying a branch without
+      // the extra letter must not overwrite an album entry that earned it.
+      if(!archive[slot]||!hasLetter(archive[slot])||hasLetter(turns))archive[slot]=turns
+    }
     return save({turns,pending:null,archive})
   }
   return {answer,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
