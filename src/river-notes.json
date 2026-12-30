@@ -1,0 +1,134 @@
+{
+  "en": [
+    {
+      "first": [
+        "Ten new users! Pick another post. I’ll pick up the pear tarts.",
+        "Hold this one for fifteen seconds. I’ll sing you through the nerves.",
+        "Save a squad for the throne. I’m saving those seven minutes for you."
+      ],
+      "guard": "Fifteen seconds! Look at us getting people to stay.",
+      "crown": "We made the front page! I’ve read your name next to mine three times.",
+      "near": "They’re nearly there. Taking one of their posts swings both ledgers.",
+      "quiet": "I’ve done the sums. One nearby post beats a long march for two.",
+      "stay": "The quay is full of renewals. May I renew our deal too? Half a day with you for half a tart.",
+      "returned": "A few users bookmarked our page. My bookmark is the note you left me this morning.",
+      "empty": "Only expenses today. Funny how it feels like a profit when I remember you wrapping me in your coat.",
+      "finalWin": "The ledger is balanced. May I have the first good morning of every day from now on?",
+      "finalLoss": "The last round got away from us. The books can wait. I saved you the window seat on the boat."
+    },
+    {
+      "first": [
+        "First post secured. My arrows actually work better on a battle map.",
+        "Stay put for fifteen seconds. I’ll count the beats with you.",
+        "I’ll watch the gate. You lead us to the throne. I trust your step."
+      ],
+      "guard": "Fifteen seconds without a break. I can finally fold my wings.",
+      "crown": "Front page secured. Keep a reserve by the bridge, just in case.",
+      "near": "They’re one step from winning. Strike a post they’ve left exposed.",
+      "quiet": "Let’s try a shorter step. Select a squad and tap the nearest post.",
+      "stay": "The whole city is calling our names. All I hear is you counting the steps. Three, two, one… hold on to me.",
+      "returned": "A new user wants dancing lessons. I drew two left feet in my reply and rubbed one out. No laughing.",
+      "empty": "Everyone went next door. I’ll put your sword away. Can you pick the confetti out of my wings?",
+      "finalWin": "There’s a row of medals on our page. I still wear the ribbon you tied for me.",
+      "finalLoss": "A reset would mean finding the nerve to take your hand all over again. Let’s keep this round."
+    },
+    {
+      "first": [
+        "Ten new readers. Shall we invite the next community too?",
+        "Hold for fifteen seconds. I can almost finish a turn in that time.",
+        "On to the throne. I have a rather personal invitation to deliver."
+      ],
+      "guard": "Fifteen seconds. I move that we keep you in charge of this post.",
+      "crown": "Our names together on the front page. I’ll let it stand this time.",
+      "near": "They’re about to win. I vote we appeal by taking their busiest post.",
+      "quiet": "My brief was twelve pages. The gist? Take the closest post first.",
+      "stay": "First place gets to choose a tune. I picked the one that made me dizzy last time. Be there, won’t you?",
+      "returned": "I checked the results. A more pressing case concerns the hand you lent me to practice. May I borrow it again tonight?",
+      "empty": "Nobody stayed. I filed no appeal. Did you see me finally get that half turn right?",
+      "finalWin": "Our score made the front page. Someone asked who wrote the notes. I put down “my accomplice.”",
+      "finalLoss": "I folded the final appeal into a paper crane. Open it. I put two tickets to the ball inside."
+    },
+    {
+      "first": [
+        "Ten new faces! Let’s skip the seven scenic turns to the next post.",
+        "My double can wave hello. You and I get fifteen seconds right here.",
+        "One pin for this post, one for the throne. I saved a star for you."
+      ],
+      "guard": "Fifteen seconds already? I could sit on this roof with you all night.",
+      "crown": "We’re on the front page! Watch both banks. I’ll lend you my eyes.",
+      "near": "They’re almost home! A side bridge might get us behind them.",
+      "quiet": "I may have drawn too many detours. See that little flag? Aim there.",
+      "stay": "The queue goes all the way to the bridge. Psst. I kept a shortcut off the public map for us.",
+      "returned": "Someone followed my map twice and asked where the eighth turn leads. I said I’d have to ask you first.",
+      "empty": "Still waiting for our first reader. Come closer. Let’s turn the wrong fork into a cat’s tail.",
+      "finalWin": "All these new friends! I counted the stars twice. I still like the one next to you best.",
+      "finalLoss": "We missed the front page, but I got us the best seat on the bell tower. Here come the stars."
+    }
+  ],
+  "zh": [
+    {
+      "first": [
+        "多了十位新用户！你挑下个哨站，我挑蜜梨酥。",
+        "这里守满十五秒。我唱给你听，咱俩都壮壮胆。",
+        "给王座留一队兵。那七分钟，我给你留着呢。"
+      ],
+      "guard": "连守十五秒啦！咱俩还挺会留人的。",
+      "crown": "上首页了！咱俩的名字排在一起，我读了三遍。",
+      "near": "对面快赢了。抢他们一座哨站，一进一出，划算。",
+      "quiet": "我算过啦。跑远路抢两座，不如先拿近处那座。",
+      "stay": "码头挤满了来续约的人。我也想续个约。上次说好分你的半块梨酥，这回能不能分我半天？",
+      "returned": "有几位用户把咱们的页面夹进了书签。我也夹了一张，写的是你今早留给我的便条。",
+      "empty": "这笔账上只有支出。奇怪，算到你给我披上外套那儿，我就觉得赚了。",
+      "finalWin": "我刚把首页那栏结清。往后每天早晨的第一声问好，可得留给我。",
+      "finalLoss": "咱们没拿下最后一轮。账明天再算，船上还有个靠窗的位子，一直给你留着。"
+    },
+    {
+      "first": [
+        "首站拿下。我的箭头果然画在战图上更管用。",
+        "先站稳十五秒。这回我陪你数拍子。",
+        "城门我守。去王座的路你领，我跟得上你的步子。"
+      ],
+      "guard": "整整十五秒没失守。我总算敢把翅膀收起来了。",
+      "crown": "首页拿下。桥头留一队后备，好让我安心。",
+      "near": "他们离赢只差一步。找座守军少的敌站下手。",
+      "quiet": "先迈小步。选一队兵，点最近的哨站。",
+      "stay": "全城在喊我们的名字，我却只听得见你数拍子。三、二、一……别松手。",
+      "returned": "有位新用户说要跟咱们学舞。我在回信上画了两个左脚，涂掉了，你可别笑。",
+      "empty": "人群都去了隔壁。我帮你把剑收好，你帮我把翅膀上的彩纸摘下来，好吗？",
+      "finalWin": "首页挂了一整排勋章。你给我系的那条缎带，我却舍不得换。",
+      "finalLoss": "要是连今晚都重置，我就又得鼓一次勇气牵你了。这一局，留着吧。"
+    },
+    {
+      "first": [
+        "新添十位读者。要不要也去隔壁社区发张请柬？",
+        "守住十五秒。够我勉强转完半圈了。",
+        "去王座吧。我有一封很私人的请柬要亲手交给你。"
+      ],
+      "guard": "连守十五秒。提议由你留任本站指挥。",
+      "crown": "首页又把咱俩的名字排在一起。这次我不改了。",
+      "near": "他们快赢了。我提议夺下对面最热闹的站，算上诉。",
+      "quiet": "十二页陈词，归成一句话。先拿最近的哨站。",
+      "stay": "第一名。司仪说赢的人能点曲。我点了上次害我转晕的那支。你可得在场。",
+      "returned": "名次我查过了。现在我有个更急的案子，证物是你借我练舞那只手。能再借一晚吗？",
+      "empty": "今天没人留下。我没写申诉。那半圈终于转对了，你看见了吗？",
+      "finalWin": "今晚的舞谱排在首页。有人问批注出自哪位先生。我写的是「我的共犯」。",
+      "finalLoss": "最后一轮的申诉状被我折成了纸鹤。打开吧，里面换成了两张舞票。"
+    },
+    {
+      "first": [
+        "十张新面孔！去下个哨站就不绕那七个弯啦。",
+        "让分身去招呼客人。咱俩在这儿待满十五秒吧。",
+        "哨站一枚针，王座一枚针。还有颗星星留给你。"
+      ],
+      "guard": "十五秒啦？和你蹲在这屋顶上，我能待一整晚。",
+      "crown": "上首页了喵！两岸都得盯着，我把眼睛借给你。",
+      "near": "他们快到终点了！试试走边桥，绕到他们身后。",
+      "quiet": "好像是我弯画多了。看见小旗子了吗？往那儿走。",
+      "stay": "塔下的队伍排到了桥头。悄悄告诉你，我在图上留了一条只有咱俩认识的路。",
+      "returned": "有人照着地图走了两遍，还问第八个拐弯通向哪儿。我说要先问过你。",
+      "empty": "这张地图的第一位读者还没来。喵，你凑近一点，我们把走错的岔路画成猫尾巴。",
+      "finalWin": "好多新朋友！我数了两遍星星，还是觉得，挨着你那颗最好看。",
+      "finalLoss": "没抢到首页，倒是抢到了钟楼上最好的位置。星星快出来了。"
+    }
+  ]
+}

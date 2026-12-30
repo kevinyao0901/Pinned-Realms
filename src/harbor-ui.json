@@ -41,6 +41,13 @@
     "hint": "The more intimate path opens at 80 bond. Both paths end in love.",
     "route": "View her story",
     "ranks": "New users",
+    "focus": "Find post",
+    "focusTip": "Cycle posts and the throne. Select troops, then tap the marked site to march.",
+    "location": {"post":"Community","home":"Friendly post","crown":"Front page"},
+    "now": "Field notes",
+    "gain": "users/s",
+    "rival": "Rival",
+    "rank": "Rank",
     "front": "Front page",
     "win": "On the front page",
     "loss": "The road back",
@@ -65,7 +72,7 @@
     "aid": [
       "I found room in the budget for six more troops. Save me a pear tart.",
       "I’ll raise our walls by eight. You lead the way.",
-      "I’ve posted a four-second injunction at our gates. Nobody gets past you.",
+      "The first attackers to reach our gates will be frozen for four seconds.",
       "I’ll scout the throne and the nearest two posts for 20s. Follow the stars."
     ],
     "effect": [
@@ -152,6 +159,13 @@
     "hint": "好感度达到 80 解锁另一段后日谈。两条路都会相恋。",
     "route": "走进她的故事",
     "ranks": "新增用户",
+    "focus": "找哨站",
+    "focusTip": "依次查看哨站和王座。选兵后，点标记位置进军。",
+    "location": {"post":"哨站社区","home":"友方社区","crown":"首页王座"},
+    "now": "战地来信",
+    "gain": "人/秒",
+    "rival": "对手",
+    "rank": "排名",
     "front": "首页推荐",
     "win": "登上首页",
     "loss": "归途",
@@ -164,7 +178,7 @@
     "guard": "最长连守",
     "aim": "先达到 {goal} 位用户，或在 {limit} 秒后领先。每座哨站社区每秒吸引 1 人，中央王座的首页推荐每秒吸引 2 人。",
     "goal": [
-      "相遇新用户",
+      "迎接新用户",
       "让他们留下",
       "首页之争"
     ],
@@ -176,7 +190,7 @@
     "aid": [
       "我把预算省出了六个援军的位置。回来给我留块蜜梨酥呀。",
       "我来把城防加固八点。前方交给你，后方交给我。",
-      "我在城门贴了禁令。敌人靠近时，先罚他们原地站四秒。",
+      "我在城门贴了禁令。第一批靠近的敌人，罚他们原地站四秒。",
       "我替你点亮王座和最近两座哨站，持续二十秒。跟着星光走喵。"
     ],
     "effect": [

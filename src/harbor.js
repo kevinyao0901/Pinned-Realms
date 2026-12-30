@@ -23,7 +23,7 @@ const harbor=(()=>{
   }
   const label=(a,b)=>a+'  ·  '+b
   const total=rows=>rows.reduce((v,r)=>v+r.users,0)
-  let hero=0,battle=null,screen='landing',archiveView=false,countdown=0,card=null,backTo=null
+  let hero=0,battle=null,screen='landing',archiveView=false,countdown=0,backTo=null
   let artKey=-1,sceneImage=null,scrollBox=null,deck=null,top=null
   const tale=()=>tales[hero],book=()=>books[hero],name=()=>teams[hero].name
   const heroIdx=['deepseek','gpt','claude','gemini']
@@ -184,7 +184,10 @@ const harbor=(()=>{
   function debrief(row){
     const n=book().view().turns.length,box=frame('report',hero)
     title(box,label(ui.out,n+'/3'),row.won?ui.win:ui.loss,'+'+row.users+' '+ui.user+'   ·   '+ui.rapport+' '+book().affinity())
-    quote(box,row.won?tale().victory:row.users?tale().defeat:ui.noUsers)
+    const note=voices[hero]
+    const first=row.won?tale().victory:row.users?tale().defeat:ui.noUsers
+    const second=row.won?note.stay:row.users?note.returned:note.empty
+    quote(box,n===1?first:second)
     box.append(node('p','hv-sub',ui.camps+' '+row.posts+'  ·  '+ui.guard+' '+row.held+ui.sec+'  ·  '+ui.front+' '+row.crown+ui.sec))
     primary(box,ui.next,conversation)
   }
@@ -198,9 +201,23 @@ const harbor=(()=>{
     primary(row,ui.watch,()=>postcard(turns,variant))
     row.append(action(ui.image,()=>full(key,()=>cinema(turns,archive))))
     box.append(row)
-    if(!archive&&!quiet?.matches)countdown=setTimeout(()=>{
-      if(screen==='cinema'&&room.open&&!document.hidden&&!room.querySelector('button:focus'))postcard(turns,variant)
-    },16000)
+    if(!archive){
+      const next=photo(8+hero*2+variant,'')
+      const timer=node('progress','hv-elapsed')
+      timer.max=16;timer.value=0;timer.setAttribute('aria-label',ui.watch)
+      box.append(timer)
+      // Count reading time only in the foreground. A hidden tab, slow art,
+      // or keyboard focus can defer the cut, but never cancel it for good.
+      function advance(){
+        if(screen!=='cinema'||!room.open)return
+        if(!document.hidden&&sceneImage.complete&&!room.querySelector('button:focus')){
+          timer.value+=.25
+          if(timer.value>=16&&next.complete)return postcard(turns,variant)
+        }
+        countdown=setTimeout(advance,250)
+      }
+      countdown=setTimeout(advance,250)
+    }
   }
   function postcard(turns,variant){
     const t=tale(),key=8+hero*2+variant,choice=t.dates[3].options[variant]
@@ -212,7 +229,7 @@ const harbor=(()=>{
     for(const title of [ui.status[3],ui.earned+' '+total(turns),ui.victories+' '+turns.filter(r=>r.won).length+'/3'])report.append(node('span','',title))
     box.append(report)
     detail(box,label(ui.score,ui.rapport+' '+book().affinity(turns)),
-      turns.map((v,i)=>ui.goal[i]+'  ·  '+(v.won?ui.win:ui.loss)+'  +'+v.users).join('\n')+'\n'+(last.won?t.victory:last.users?t.defeat:ui.noUsers))
+      turns.map((v,i)=>ui.goal[i]+'  ·  '+(v.won?ui.win:ui.loss)+'  +'+v.users).join('\n')+'\n'+(last.won?voices[hero].finalWin:voices[hero].finalLoss))
     detail(box,label(ui.memento,t.keepsake),choice.say+'\n'+choice.answer+'\n'+choice.echo)
     const row=node('div','hv-row')
     primary(row,ui.night,()=>afterglow(turns,variant,0))
@@ -241,13 +258,53 @@ const harbor=(()=>{
     }
     box.append(grid)
   }
+  // Keep the map interactive while the partner comments on actual events.
+  const voices=/* FIELD MAIL */
+  const ribbon=node('div','hv-ribbon'),words=node('span',''),portrait=node('div','hv-bust')
+  const finder=action(ui.focus,find,'hv-finder')
+  finder.title=ui.focusTip;finder.hidden=true
+  ribbon.append(portrait,words);ribbon.hidden=true
+  counter.before(finder)
+  $('headerbar').before(ribbon)
+  function find(){
+    if(!battle||mode!=='play'||panel.open||aim||drag||touchInUse())return
+    const route=harborFocus(camps,teams[me],me,cam,eyes(me),sees,mid)
+    const i=route.findIndex(v=>v.p===battle.lastFocus)
+    const {p,kind}=route[(i+1)%route.length]
+    battle.lastFocus=p
+    focusField(p);fx.push({x:p.x,y:p.y,life:.55,ring:true})
+    say(ui.location[kind]+'  ·  '+(kind==='crown'?(battle.leg===2?4:2):1)+' '+ui.gain)
+    hud()
+  }
+  function fieldNote(stats){
+    const log=battle.notes,rival=teams.filter(t=>t.i!==me&&(t.hp||units.some(u=>u.team===t.i)))
+      .sort((a,b)=>stats.users[b.i]-stats.users[a.i])[0]
+    const top=rival?stats.users[rival.i]:0,us=stats.users[me]
+    const pending=stats.posts&&!log.first?'first':stats.crown>0&&!log.crown?'crown':
+      stats.held>=15&&!log.guard?'guard':time>=30&&!stats.posts&&!stats.crown&&!log.quiet?'quiet':
+      top>us&&top>=battle.race.goal*.8&&!log.near?'near':null
+    if(pending&&battle.messageUntil<=time){
+      const line=voices[hero][pending]
+      log[pending]=Array.isArray(line)?line[battle.leg]:line
+      battle.messageUntil=time+5.5;battle.lastLine=log[pending]
+    }
+    const rate=camps.filter(p=>p.owner===me).length+(owner===me?(battle.leg===2?4:2):0)
+    const rank=1+teams.filter(t=>t.i!==me&&stats.users[t.i]>us&&(t.hp||units.some(u=>u.team===t.i))).length
+    const scoreboard=ui.rank+' '+rank+'   ·   +'+rate+' '+ui.gain+(rival?'   ·   '+rival.name+' '+top:'')
+    const note=battle.messageUntil>time?battle.lastLine:scoreboard
+    if(words.textContent!==note)words.textContent=note
+    ribbon.classList.toggle('hv-live',battle.messageUntil>time)
+    ribbon.title=scoreboard
+  }
   function launch(){
     const state=book().view(),leg=state.turns.length
     if(battle||state.pending===null||leg>2||go.disabled)return
     close()
     if(mode!=='pick')init()
     me=hero;identity()
-    battle={race:audienceRace(leg,hero),leg,old:election.rule(),ward:hero===2}
+    battle={race:audienceRace(leg,hero),leg,old:election.rule(),ward:hero===2,notes:{},messageUntil:0,lastFocus:null}
+    const face=photo(hero,'',name());face.style.objectPosition=['80%','97%','91%','86%'][hero]
+    portrait.replaceChildren(face);ribbon.style.setProperty('--tone',teams[hero].light)
     election.useRule('conquest')
     document.body.dataset.audience='yes'
     go.click()
@@ -264,7 +321,7 @@ const harbor=(()=>{
     if(!battle)return
     const {old}=battle
     battle=null;delete document.body.dataset.audience
-    counter.hidden=true;election.useRule(old)
+    counter.hidden=finder.hidden=ribbon.hidden=true;election.useRule(old)
   }
   function tick(dt,live,decided){
     if(!battle)return false
@@ -289,9 +346,10 @@ const harbor=(()=>{
   }
   function sync(){
     entry.hidden=mode!=='pick'
-    counter.hidden=!battle
+    counter.hidden=finder.hidden=ribbon.hidden=!battle
     if(!battle)return
     const race=battle.race,s=race.stats()
+    fieldNote(s)
     const score='+'+s.users[me]+'/'+race.goal+' · '+Math.ceil(s.seconds)+ui.sec
     if(counter.textContent!==score){
       counter.textContent=score
@@ -311,6 +369,8 @@ const harbor=(()=>{
       row.style.color=t.light;row.append(node('b','','+'+s.users[t.i]+' '+ui.user));box.append(row)
     }
     box.append(node('p','',objective(battle.race,battle.leg)),node('p','',ui.assist+' · '+ui.aid[hero]))
+    box.append(node('p','',ui.focus+' · '+ui.focusTip))
+    if(Object.keys(battle.notes).length)detail(box,ui.now+' · '+name(),Object.values(battle.notes).join('\n'))
     $('detail').prepend(box);panel.scrollTop=0
   }
   $('reset').onclick=()=>{

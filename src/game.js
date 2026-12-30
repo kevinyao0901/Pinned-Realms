@@ -653,7 +653,7 @@ go.textContent='拜相出征';hud()}
 function mine(i=me){return units.filter(u=>u.team==i)}
 const castProfiles=['「陛下，军费可以省，百姓的口粮省不得。」','「陛下，军令我来拟，取舍请您定。」','「若陛下有错，臣会当面说。」','「两岸的灯火，臣都替您看着呢。」']
 function hud(){
-council.sync();harbor.sync()
+council.sync()
 academy.sync();decrees.sync();election.sync();honors.sync()
 if(academy.active()){
   $('hud').hidden=false
@@ -1115,7 +1115,7 @@ $('hold').textContent=group.length&&group.every(u=>u.hold)?'H · 解除驻守':'
 drillHud()
 $('weather').textContent=sky().icon+' '+sky().label+' · '+sky().effect
 $('forecast').textContent=Math.max(1,Math.ceil(changeAt-time))+' 秒后 '+climates[forecast].label
-lamps.sync()
+lamps.sync();harbor.sync()
 $('home').classList.toggle('danger',time-underFire<5&&!!teams[me].hp)
 $('home').textContent=time-underFire<5&&teams[me].hp?'主城受袭':'主城'
 $('hud').hidden=mode!='play'
