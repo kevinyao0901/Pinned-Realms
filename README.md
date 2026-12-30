@@ -4,6 +4,16 @@
 
 ![Model Wars](Cover.png)
 
+## 5.1.0 · A promise on the field / 战场之约
+
+Choose **Relaxed** for a 0.7× clock and a 12-second head start. Your troops start selected and the camera points to the first post. **Standard** keeps the original pace. In either mode, press **Find post** to cycle targets without losing your selection. Tap the user counter to pause, compare scores and read her field notes.
+
+Hold a post for 15 seconds in the first expedition, take two different posts in the second and spend a total of 8 seconds on the throne in the third. Keep all three promises in one story to open a private note tucked inside her keepsake. Optional goals never lock the ending. Completed 5.0 stories count too.
+
+出征前可选「舒缓」或「标准」。舒缓模式以 0.7 倍速进行，对手晚 12 秒行动，开局自动选兵并定位最近的哨站。点「找哨站」循环查看目标，不会丢失框选。点新增用户计数可暂停，查看排名和战地来信。
+
+三战的约定依次为同站连守 15 秒、先后占领两座不同哨站、累计占据王座 8 秒。同一段故事中三项全部达成，即可在结局的专属信物中拆开私信。未完成也能正常相恋。5.0 的战绩同样有效。
+
 ## 5.0.0 · [Along the river](https://kevinyao0901.github.io/Pinned-Realms/?mode=story&lang=en) · [河畔之约](https://kevinyao0901.github.io/Pinned-Realms/?mode=story&lang=zh)
 
 Share a pear tart with DeepSeek on the quay, learn a dance with GPT, read Claude’s notes in the margin or follow Gemini’s star chart. In **Along the river**, the new opening story, you start as partners. Between quiet meetings, you lead three expeditions to help her win new users.
