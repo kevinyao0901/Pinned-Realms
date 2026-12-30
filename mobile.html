@@ -26560,7 +26560,8 @@ const wilds=(()=>{
     }
     const px=(x-cam.x)*cam.k,py=(y-cam.y)*cam.k
     const yMax=Math.min(h,(H-cam.y)*cam.k),yMin=Math.max(0,-cam.y*cam.k)
-    const bottom=py>yMax-64?yMin+25:yMax-26
+    // The mobile radar overlaps the canvas on the lower left. Keep the
+    // survey readable at full zoom and when zoomed in, including landscape.
     g.save()
     g.beginPath();g.arc(px,py,9,0,2*PI)
     for(let k=0;k<4;k++){
@@ -26570,12 +26571,18 @@ const wilds=(()=>{
     g.lineWidth=3;g.strokeStyle='#152637';g.stroke()
     g.lineWidth=1.5;g.strokeStyle='#fff7cf';g.stroke()
     g.font='600 '+(w<550?12:15)+'px system-ui, sans-serif'
-    const bw=Math.min(w-20,Math.ceil(g.measureText(info.label).width)+32)
+    const natural=Math.ceil(g.measureText(info.label).width)+32
+    const radar=!mini.hidden&&w<700?Math.min(w*.34,150)+12:0
+    const lift=radar&&natural>w-radar-16&&yMax-yMin>218
+    const left=lift?0:radar
+    const bw=Math.min(w-left-16,natural)
+    const cx=Math.max(w/2,left+8+bw/2)
+    const bottom=lift?yMax-106:py>yMax-64&&w>=700?yMin+25:yMax-26
     g.beginPath()
-    if(g.roundRect)g.roundRect((w-bw)/2,bottom-15,bw,30,7)
-    else g.rect((w-bw)/2,bottom-15,bw,30)
+    if(g.roundRect)g.roundRect(cx-bw/2,bottom-15,bw,30,7)
+    else g.rect(cx-bw/2,bottom-15,bw,30)
     g.fillStyle='#0b1b2bec';g.fill();g.strokeStyle=info.color;g.lineWidth=1;g.stroke()
-    g.fillStyle=info.color;g.textAlign='center';g.textBaseline='middle';g.fillText(info.label,w/2,bottom,bw-18)
+    g.fillStyle=info.color;g.textAlign='center';g.textBaseline='middle';g.fillText(info.label,cx,bottom,bw-18)
     g.restore()
   }
   function wind(g,ms,w,h){
@@ -51273,7 +51280,8 @@ const wilds=(()=>{
     }
     const px=(x-cam.x)*cam.k,py=(y-cam.y)*cam.k
     const yMax=Math.min(h,(H-cam.y)*cam.k),yMin=Math.max(0,-cam.y*cam.k)
-    const bottom=py>yMax-64?yMin+25:yMax-26
+    // The mobile radar overlaps the canvas on the lower left. Keep the
+    // survey readable at full zoom and when zoomed in, including landscape.
     g.save()
     g.beginPath();g.arc(px,py,9,0,2*PI)
     for(let k=0;k<4;k++){
@@ -51283,12 +51291,18 @@ const wilds=(()=>{
     g.lineWidth=3;g.strokeStyle='#152637';g.stroke()
     g.lineWidth=1.5;g.strokeStyle='#fff7cf';g.stroke()
     g.font='600 '+(w<550?12:15)+'px system-ui, sans-serif'
-    const bw=Math.min(w-20,Math.ceil(g.measureText(info.label).width)+32)
+    const natural=Math.ceil(g.measureText(info.label).width)+32
+    const radar=!mini.hidden&&w<700?Math.min(w*.34,150)+12:0
+    const lift=radar&&natural>w-radar-16&&yMax-yMin>218
+    const left=lift?0:radar
+    const bw=Math.min(w-left-16,natural)
+    const cx=Math.max(w/2,left+8+bw/2)
+    const bottom=lift?yMax-106:py>yMax-64&&w>=700?yMin+25:yMax-26
     g.beginPath()
-    if(g.roundRect)g.roundRect((w-bw)/2,bottom-15,bw,30,7)
-    else g.rect((w-bw)/2,bottom-15,bw,30)
+    if(g.roundRect)g.roundRect(cx-bw/2,bottom-15,bw,30,7)
+    else g.rect(cx-bw/2,bottom-15,bw,30)
     g.fillStyle='#0b1b2bec';g.fill();g.strokeStyle=info.color;g.lineWidth=1;g.stroke()
-    g.fillStyle=info.color;g.textAlign='center';g.textBaseline='middle';g.fillText(info.label,w/2,bottom,bw-18)
+    g.fillStyle=info.color;g.textAlign='center';g.textBaseline='middle';g.fillText(info.label,cx,bottom,bw-18)
     g.restore()
   }
   function wind(g,ms,w,h){
