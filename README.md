@@ -6,6 +6,16 @@
 
 [**60-second trailer**](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Wide.mp4) · [Portrait](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Tall.mp4) · [中文横版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Wide.mp4) · [中文竖版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Tall.mp4) · [HTML5 ZIP](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-HTML5.zip) · [Covers / 封面](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v5.1.0)
 
+## 5.2.0 · In sync / 默契战术
+
+Tap her portrait during an expedition to pause and choose a plan. Rally ten troops at the throne with DeepSeek, defend the capital with GPT, call a recess with Claude or scout four posts with Gemini. Each partner has two plans. Complete one for **12 extra users**. Rivals now adapt to each round’s scoring rules and the public standings.
+
+On mobile, **Half** previews the split. After giving an order, tap **Rest** to select the survivors who stayed behind. Send them around the flank or leave them on guard.
+
+出征时点她的头像，暂停商量战术。跟 DeepSeek 集结十人抢王座，陪 GPT 守城，和 Claude 一起「休庭」，或让 Gemini 去探四座哨站。每人有两套方案，每场至多选一套，完成后额外吸引 **12 名用户**。对手会根据每一战的计分方式和公开排名调整攻防。
+
+手机上点「半数」可预览分兵人数。下令后点「余部」，就能选回刚才留下的士兵，绕后夹击或就地驻守。
+
 ## 5.1.0 · A promise on the field / 战场之约
 
 Choose **Relaxed** for a 0.7× clock and a 12-second head start. Your troops start selected and the camera points to the first post. **Standard** keeps the original pace. In either mode, press **Find post** to cycle targets without losing your selection. Tap the user counter to pause, compare scores and read her field notes.
