@@ -68,6 +68,7 @@ for(let hero=0;hero<4;hero++){
     assert(book.replay())
     book=open(hero)
     assert.deepEqual(picks(book.view().archive[slot]),[...choices,undefined])
+    assert(book.hasCamp(),'replay retains the unlocked artwork')
     assert(!book.camp(0),'a replay starts without supplies')
   }
   // Missing an errand in a later high-rapport run keeps the letter and its own nights.

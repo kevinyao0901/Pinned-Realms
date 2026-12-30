@@ -22,17 +22,30 @@ const run=()=>{
   const room=$('harbor'),tree=e=>[e,...(e.children||[]).flatMap(tree)],get=(cls,root=room)=>tree(root).filter(e=>e.className?.split(' ').includes(cls))
   const tap=(cls,i=0,root=room)=>{const b=get(cls,root)[i];assert(b,'missing '+cls+' on '+room.dataset.page);b.click()}
   const stage=key=>{assert(room.open);assert.equal(room.dataset.page,key)}
+  room.clientWidth=mobile?390:1280;room.clientHeight=mobile?844:720
   for(let i=0;i<4;i++){
     init(208+i);me=i
-    $('harborEntry').click();stage('landing');tap('hv-primary')
+    $('harborEntry').click();stage('landing')
+    if(i===0){
+      get('hv-nav')[0].children[0].click();stage('gallery')
+      assert(get('hv-nights')[0].children.every(b=>b.disabled))
+      tap('hv-see');stage('picture')
+      for(let k=0;k<5;k++){assert(Number(room.dataset.art)<4);tap('hv-turn',1)}
+      tap('hv-return');stage('gallery');room.oncancel({preventDefault:noop})
+    }
+    tap('hv-primary')
     for(let leg=0;leg<3;leg++){
       stage('talk');tap('hv-choice',leg%2);stage('reply');tap('hv-primary')
       stage('brief');tap('hv-primary')
       assert.equal(mode,'play');assert(!room.open);assert.equal(harbor.rivals().leg,leg)
       assert.equal(mine().length,(i===0?26:20)+(leg===1?4:0));assert.equal(teams[i].hp,i===1?44:36)
       if(leg===2)assert.equal(sights.filter(p=>p.team===i&&p.end===(i===3?28:8)).length,3)
+      assert.equal(riverWatch.positions().length,4)
       const ribbon=$('headerbar').siblings[0]
       const selection=selected.slice()
+      tap('hv-plan',0,ribbon);stage('tandem')
+      get('hv-row')[0].children[leg%2].click()
+      assert(!room.open);assert.deepEqual(selected,selection)
       tap('hv-plan',0,ribbon);stage('tandem')
       room.oncancel({preventDefault:noop});assert(!room.open)
       tap('hv-plan',0,ribbon);stage('tandem');tap('hv-strategy',leg%2)
@@ -45,11 +58,14 @@ const run=()=>{
       harbor.tick(4,teams,false);hud()
       if(i===0&&leg!==1)assert.equal(get('hv-plan-badge',ribbon)[0].textContent,'✓ +12')
       harbor.tick(.01,leg===0?[teams[i]]:[teams[(i+1)%4]],true)
-      assert(!harbor.active())
+      assert(!harbor.active());assert.equal(riverWatch.positions().length,0)
       if(leg<2){
         stage('report');tap('hv-fire');stage('camp')
         room.oncancel({preventDefault:noop});stage('report')
         tap('hv-fire');tap('hv-camp-pick',leg);stage('camp')
+        assert.equal(room.dataset.art,String(16+i))
+        tap('hv-see');stage('picture');tap('hv-zoom');tap('hv-turn',1)
+        tap('hv-return');stage('camp')
         assert.equal(get('hv-camp-pick').length,0)
         room.oncancel({preventDefault:noop});stage('report')
         tap('hv-fire');assert.equal(get('hv-camp-pick').length,0)
@@ -57,6 +73,11 @@ const run=()=>{
       }
       else {stage('cinema');tap('hv-primary');stage('ending');room.oncancel({preventDefault:noop})}
     }
+    get('hv-nav')[0].children[0].click();stage('gallery')
+    const savedNights=get('hv-nights')[0].children
+    assert.equal(savedNights.filter(b=>!b.disabled).length,i+1)
+    savedNights[i].click();stage('picture');assert.equal(room.dataset.art,String(16+i))
+    tap('hv-return');room.oncancel({preventDefault:noop})
     const state=JSON.parse(data.get('ModelWars.Riverside.v1.'+i))
     assert.deepEqual(state.turns.slice(0,2).map(r=>r.camp),[0,1]);assert.equal(state.turns.length,3);assert(state.archive.some(Boolean))
     room.oncancel({preventDefault:noop})
