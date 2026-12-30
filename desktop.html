@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111a28"><title>Model Wars</title>
-<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=5.2.0">
+<meta property="og:image" content="https://kevinyao0901.github.io/Pinned-Realms/Cover.png?v=5.3.0">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10172b;color:#f6f8ff;font:15px "Microsoft Yahei",sans-serif;background-image:radial-gradient(#222f49 1px,transparent 1px);background-size:18px 18px;min-height:100svh;display:grid;place-items:center}
 main{width:min(1160px,96vw,calc((100svh - 206px)*2.08));min-width:min(96vw,740px);padding:12px 0}
@@ -2506,6 +2506,48 @@ body[data-audience] #headerbar #harborCount{display:flex;white-space:nowrap;font
   #harbor .hv-thumb{height:54px}
   #harbor .hv-rail{width:min(65vw,465px)}
 }
+#harbor button.hv-fire{
+  border-color:#f8bd8375;color:#ffe4a9;
+  background:linear-gradient(112deg,#633a32ef,#271d30e6);
+  box-shadow:inset 0 1px 0 #ffd18d25
+}
+#harbor .hv-fire:before{content:"✧";color:#ffba6b;font-size:1.22em}
+#harbor[data-page=camp] .hv-content{gap:clamp(10px,1.6vh,19px)}
+#harbor[data-page=camp] .hv-photo{filter:saturate(.88) brightness(.84) sepia(.18)}
+#harbor[data-page=camp] .hv-line{background:linear-gradient(90deg,#381f2fbc,transparent);border-color:#ffb576}
+#harbor[data-page=camp] .hv-line p{font-size:1.12em;line-height:1.55}
+#harbor .hv-camp-head{display:flex;gap:1em;align-items:center;width:100%}
+#harbor .hv-camp-head h2{font-size:clamp(26px,3.3vw,49px);margin-top:.18em}
+#harbor .hv-token{display:block;flex:none;width:clamp(70px,8vw,115px);height:auto;filter:drop-shadow(0 4px 17px #ffb96735)}
+#harbor .hv-answers .hv-camp-pick{border-color:#ffb3745e;background:linear-gradient(110deg,#392536ee,#18192ed9)}
+#harbor .hv-camp-pick small,#harbor .hv-camp-benefit{color:#ffd498;font-size:.88em}
+#harbor .hv-embers{
+  position:absolute;pointer-events:none;z-index:-1;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse at 77% 105%,#fc751366,transparent 45%),
+    linear-gradient(20deg,#35152270,transparent 64%)
+}
+#harbor .hv-embers i{
+  position:absolute;bottom:5%;left:calc(48% + var(--k) * 4.2%);height:4px;width:3px;
+  transform:rotate(35deg);background:#ffd299;border-radius:100%;box-shadow:0 0 6px 2px #ff7e33ad
+}
+@media(prefers-reduced-motion:no-preference){
+  #harbor .hv-embers i{animation:hv-glimmer calc(5s + .18s * var(--k)) linear infinite;animation-delay:calc(-2.3s * var(--k))}
+  @keyframes hv-glimmer{
+    0%{opacity:0;transform:translateY(5vh)}
+    13%,43%{opacity:.88}
+    29%{opacity:.43;transform:translate(-14px,-13vh)}
+    100%{opacity:0;transform:translate(24px,-52vh) scale(.28)}
+  }
+}
+@media(prefers-reduced-motion:reduce){#harbor .hv-embers i{display:none}}
+@media(max-aspect-ratio:1/1){
+  #harbor[data-page=camp]{--scene:min(40dvh,78vw)}
+  #harbor .hv-embers{height:var(--scene)}
+  #harbor .hv-embers i{left:calc(6% + var(--k) * 8%)}
+  #harbor .hv-camp-head .hv-kicker{letter-spacing:.08em}
+  #harbor .hv-camp-head .hv-kicker:before{display:none}
+  #harbor .hv-camp-head{gap:12px}
+}
 .hv-ribbon[hidden],#headerbar .hv-finder[hidden]{display:none!important}
 body[data-audience] header>.row:first-child{display:none!important}
 body[data-audience] .hv-ribbon{display:flex;gap:10px;align-items:center;min-width:0;flex:1;margin-right:10px;color:#f7efda;font:600 14px/1.32 system-ui}
@@ -2764,7 +2806,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=5.2.0">Mobile</a></footer>
+<footer><span id="hint">Choose a chancellor. Use bridges to cross rivers and go around ridges.</span><span>★ Hold the throne for faster reinforcements. <strong id="matchGoal">Win by force or vote.</strong></span><a id="switchEdition" href="mobile.html?v=5.3.0">Mobile</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -3101,7 +3143,7 @@ body[data-phase] #bar b{white-space:nowrap}
   <button id="meritExit"></button>
 </dialog>
 
-<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=5.2.0">手机版</a></footer>
+<footer><span id="hint">择一城，拜一相　·　山脊不可通行，跨河请走桥梁。</span><span>★ 占领中央王座加速增援　·　<strong id="matchGoal">歼灭敌军或赢得公投</strong></span><a id="switchEdition" href="mobile.html?v=5.3.0">手机版</a></footer>
 <div id="courtProfile" aria-live="polite">
   <canvas id="courtPortrait" width="420" height="420"></canvas>
   <div id="courtCopy">
@@ -25067,16 +25109,23 @@ function harborBook(hero,storage,hasLetter=()=>false){
   const int=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max
   const clean=()=>({turns:[],pending:null,archive:[null,null]})
   const validRecord=r=>r&&int(r.answer,1)&&int(r.users,100000)&&typeof r.won==='boolean'&&
-    int(r.posts,100)&&int(r.held,1000)&&int(r.crown,1000)&&typeof r.aid==='boolean'
+    (r.camp===undefined||int(r.camp,1))&&int(r.posts,100)&&int(r.held,1000)&&int(r.crown,1000)&&typeof r.aid==='boolean'
   const validSave=s=>s&&Array.isArray(s.turns)&&s.turns.length<=3&&s.turns.every(validRecord)&&
     (s.pending===null||s.turns.length<3&&int(s.pending,1))&&Array.isArray(s.archive)&&s.archive.length===2&&
     s.archive.every(r=>r===null||Array.isArray(r)&&r.length===3&&r.every(validRecord))
   let state=clean(),persistent=true,raw=null,stale=false
   function read(){
+    try{raw=storage().getItem(key)}catch{persistent=false;return}
+    if(raw==null)return
     try{
-      raw=storage().getItem(key)
       const stored=JSON.parse(raw)
-      if(validSave(stored))state=stored
+      if(validSave(stored)){state=stored;return}
+    }catch{}
+    // Preserve damaged progress before allowing a new run to repair it.
+    try{
+      const backup=key+'.damaged'
+      const disk=storage()
+      if(disk.getItem(backup)!==raw)disk.setItem(backup,raw)
     }catch{persistent=false}
   }
   read()
@@ -25100,6 +25149,13 @@ function harborBook(hero,storage,hasLetter=()=>false){
     if(state.pending!==null||state.turns.length>=3||!int(choice,1))return false
     return save({...state,pending:choice})
   }
+  function camp(choice){
+    const n=state.turns.length
+    if(state.pending!==null||n<1||n>2||!int(choice,1)||state.turns[n-1].camp!==undefined)return false
+    const turns=state.turns.slice()
+    turns[n-1]={...turns[n-1],camp:choice}
+    return save({...state,turns})
+  }
   function settle(stats,won,aid){
     if(state.pending===null||state.turns.length>=3)return false
     const entry={answer:state.pending,users:stats.users[hero],won,posts:stats.posts,
@@ -25113,7 +25169,7 @@ function harborBook(hero,storage,hasLetter=()=>false){
     }
     return save({turns,pending:null,archive})
   }
-  return {answer,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
+  return {answer,camp,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
     replay:()=>state.turns.length===3&&save({...clean(),archive:state.archive})}
 }
 
@@ -25694,8 +25750,231 @@ function harborPlan(hero,choice){
   return {advance,progress}
 }
 
+// Firelit vignettes, drawn in a 160-square coordinate system.
+function drawCampToken(g,hero,night){
+  const id=hero*2+night,tau=Math.PI*2,ink='#28162a',bark='#73351e',gold='#ffd27e',light='#fff9cf'
+  function blend(m,c){c.forEach((v,i)=>m.addColorStop(i/(c.length-1),v));return m}
+  function grad(x,y,u,v,...c){return blend(g.createLinearGradient(x,y,u,v),c)}
+  function glow(x,y,r,...c){return blend(g.createRadialGradient(x,y,0,x,y,r),c)}
+  function finish(fill,stroke,w=1){
+    if(fill){g.fillStyle=fill;g.fill()}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+  }
+  function oval(x,y,w,h,c,s,r){
+    g.beginPath();g.ellipse(x,y,w,h,0,0,tau);finish(c,s,r)
+  }
+  function path(a,c,s,w){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let i=2;i<a.length;){
+      const p=a[i++]
+      if(typeof p==='number')g.lineTo(p,a[i++])
+      else if(p.length===4)g.quadraticCurveTo(...p)
+      else g.bezierCurveTo(...p)
+    }
+    if(c)g.closePath()
+    finish(c,s,w)
+  }
+  function line(a,c,w){path(a,null,c,w)}
+  function at(x,y,a,k,draw){
+    g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);draw();g.restore()
+  }
+  function star(x,y,k,c=light){
+    path([x,y-k,x+1.5,y-1.5,x+k*.85,y,x+1.5,y+1.5,x,y+k,x-1.5,y+1.5,x-k*.85,y,x-1.5,y-1.5],c)
+  }
+  const brass=()=>grad(32,30,122,123,'#9f5122','#ffdb82','#fff6bd','#c4722f','#733218','#ffc16a','#fff3ac')
+  const silver=()=>grad(25,70,115,87,'#696280','#a8c7de','#fffceb','#bdcde3','#7184ac','#374971','#e7fbff')
+  const paper=()=>grad(53,45,86,111,'#ffecb6','#fffbdf','#edc17f','#b66e43')
+  function steam(x,y,k){
+    at(x,y,-.13,k,()=>path([0,0,[-20,-14,9,-20,-1,-36],[16,-22,-9,-16,0,0]],grad(0,-38,0,0,'#fff9be29','#fffadbeb','#ffd77e90')))
+  }
+  function bowl(){
+    for(let i=0;i<3;i++)steam(52+i*17,64-i%2*3,i%2?1.2:.77)
+    for(let i=0;i<2;i++){
+      const x=103+i*13
+      line([72,73,x,27+i*7],ink,5)
+      line([72,73,x,27+i*7],gold,2.5)
+    }
+    oval(68,111,20,5,'#206483',gold,2)
+    path([24,68,[35,122,101,122,111,68]],grad(30,68,102,90,'#114466','#42bad0','#137899','#133763'),ink,2)
+    oval(67.5,68,44,14,'#ffedb4',bark,2)
+    oval(68,69,39,10,grad(60,57,67,80,'#9a3e17','#ed8728','#ffdb72'),bark,1)
+    for(let i=0;i<3;i++)line([40,68+i*3,[51,58+i*3,57,77+i*3,75,65+i*3],[85,59+i*3,93,70+i*3,98,69+i*3]],light,1.8)
+    for(const [x,y] of [[44,70],[63,68],[87,72],[95,65]])oval(x,y,4,2,'#64883d','#bce672',1)
+    line([31,84,[60,98,104,84]],gold,2)
+    path([68,104,[65,96,55,99,54,92],[64,90,66,93,68,96],[71,92,77,90,82,91],[81,99,71,95,68,104]],light)
+    for(const [x,y] of [[109,78],[91,95],[117,100],[102,117]]){
+      oval(x,y+2,13,13,'#ae5728',ink,1.5)
+      oval(x,y,13,13,grad(x-9,y-9,x+9,y+9,light,gold,'#df8429','#ffda73'),bark,1.3)
+      oval(x,y,10,10,null,bark,1.1)
+      path([x-4,y-4,x+4,y-4,x+4,y+4,x-4,y+4],bark,light,1.2)
+    }
+    star(116,68,7)
+  }
+  function crossing(){
+    const water=grad(60,66,52,138,'#58e0de','#21849b','#134066','#0e1d49')
+    path([12,74,[56,59,91,83,147,65],148,151,12,151],water)
+    path([18,48,[71,59,107,36,141,40],137,51,[103,56,64,77,18,61]],'#996137',ink,2)
+    path([18,60,[64,73,97,54,138,50],132,73,[80,96,34,82,18,69]],grad(80,50,80,85,'#eca55c','#ab5837','#4b2634'),ink,2)
+    line([21,49,[80,59,96,42,139,40]],light,2)
+    line([28,68,[77,76,100,61,133,58]],'#fec580',1.5)
+    for(let j=0;j<5;j++){
+      const x=32+j*23
+      line([x,56-j*j*.67,x+5,63-j*j*.79],ink,2)
+      oval(x+8,72-j*j*.62,1.6,1.6,gold)
+    }
+    path([19,75,[60,86,83,69,110,77],[127,82,141,70,150,73],149,146,10,149],water)
+    for(let k=1;k<=3;k++){
+      const r=k*16
+      oval(80,86,r,r*.31,null,'#b4faf5',1.5)
+      oval(80,86,r-3,r*.31-.7,null,'#ffffff66',.8)
+    }
+    path([32,117,[45,104,62,108,70,114],[86,100,105,104,116,108],[105,119,91,119,80,117],[83,125,91,132,100,137],66,142,[61,132,61,127,64,121],[46,124,38,121,32,117]],grad(64,106,72,135,'#9efaff','#388bd5','#133f83'),ink,2)
+    line([36,116,[53,106,64,112,70,116],[85,102,103,105,112,108]],'#d9ffff',2)
+    for(let i=0;i<3;i++){
+      const x=57+i*21,y=39-(i-1)*7
+      line([x-2,y+3,x+2,y-4],gold,3)
+    }
+    star(79,83,7);star(122,85,4)
+  }
+  function chestnut(){
+    for(const [x,y,a] of [[48,86,-.2],[75,85,0],[96,88,.25],[116,84,.5]])at(x,y,a,.86,()=>{
+      path([0,40,[-22,33,-17,13,-3,-10],[1,2,8,2,6,-22],[31,16,21,39,0,40]],grad(0,-21,0,42,'#ff8e26','#e74122','#70203b'))
+      path([-1,37,[-16,24,0,19,3,-1],[16,22,11,31,-1,37]],'#ffdc58')
+    })
+    at(82,78,.79,1,()=>{
+      path([-9,28,-6,-51,0,-68,7,-50,10,28],silver(),ink,2)
+      path([0,-64,7,-50,10,28,0,28],'#6b89b0')
+      line([0,-64,0,24],light,1)
+      path([-26,20,0,24,26,20,22,29,0,34,-22,29],brass(),ink,2)
+      path([-5,32,5,32,6,60,-6,60],'#863329',ink,2)
+      for(let i=0;i<4;i++)line([-4,33+i*6,4,39+i*6],gold,2)
+      oval(0,61,7,6,gold,bark,2)
+      oval(0,27,6,6,'#a7edff',bark,2)
+    })
+    at(60,60,-.28,1,()=>{
+      path([-25,12,[-35,-11,-8,-14,0,-30],[7,-13,30,-11,26,11],[23,31,-20,31,-25,12]],glow(-9,-6,31,'#e08e43','#933c1b','#4b1b23'),ink,2.5)
+      path([-24,14,[-6,7,6,9,25,13],[21,31,-20,31,-24,14]],'#d78d50',bark,1)
+      path([-22,-6,[-9,-18,3,-12,17,6],[2,-1,-14,-3,-22,-6]],'#ffe384',bark,1)
+      line([-18,0,[-20,4,-17,9]],'#ffdc91',3)
+      line([13,-9,[20,-4,20,1]],gold,1.3)
+    })
+    star(93,67,10)
+    line([34,43,28,36],gold,2);line([39,37,36,27],gold,2)
+  }
+  function bracer(){
+    at(78,75,.47,1,()=>{
+      path([-30,-42,[0,-56,30,-42],40,42,[1,61,-40,42]],silver(),ink,2.5)
+      for(const x of [-23,20])line([x,-41,x*1.4,43],'#3d5072',2)
+      for(const [y,s,w] of [[-44,-1,32],[39,1,42]]){
+        path([-w,y,[0,y+13*s,w,y],w,y+9,[0,y+13*s+9,-w,y+9]],brass(),bark,1.8)
+        for(const side of [-1,1])oval(side*(w-6),y+4+s*2,1.8,1.8,light,bark,.9)
+      }
+      for(const [x,y,a] of [[-4,-17,-.25],[4,2,.12],[-3,20,-.12]])at(x,y,a,1,()=>{
+        path([-24,-12,20,-12,26,-5,24,12,-24,12],paper(),bark,1.4)
+        path([19,-11,17,-4,25,-5],gold,bark,1)
+        if(y!==20)for(let j=-5;j<=6;j+=5)line([-18,j,11-(j+5)%6,j],'#b7713b',1.7)
+        else oval(-15,-4,3,3,'#c73b48',bark,1)
+      })
+    })
+    for(let k=0;k<3;k++)path([91,114,[106,112,118,92+k*10,139-k*5,66+k*19],[138,105+k*8,111,126,91,122]],grad(125,94,104,120,'#fffbf3','#caedff','#787caa'),ink,1.4)
+    star(91,114,7);star(62,30,6)
+  }
+  function print(){
+    at(77,79,-.18,1,()=>{
+      path([-41,-43,22,-43,39,-29,39,39,-41,39],paper(),bark,2)
+      path([22,-43,23,-27,39,-29],gold,bark,1)
+      for(let i=0;i<4;i++)line([-31,-31+i*9,11-i*4,-31+i*9],'#994435',i===0?3:1.4)
+      for(let j=0;j<2;j++)for(let i=0;i<5;i++){
+        const x=i*13-33,y=j*15+4
+        path([x,y,x+11,y,x+11,y+13,x,y+13],'#452c43',ink,1.5)
+        path([x,y,x+11,y,x+11,y+10,x,y+10],grad(x,y,x+11,y+10,'#f3d6ab','#aa9290','#5b5571'),ink,1)
+        line([x+2,y+2,x+8,y+2],light,1)
+      }
+    })
+    path([73,85,[73,47,92,26,125,29],117,42,108,43,115,46,108,56,99,57,103,60,[94,75,80,75,73,85]],grad(71,42,108,69,'#ffbd91','#d9354b','#780f39'),ink,2)
+    line([62,101,[92,46,107,43,119,33]],gold,2.4)
+    for(let i=0;i<3;i++)line([80+i*7,71-9*i,82+i*7,53-8*i],'#ffae7e',1.5)
+    oval(109,106,17,15,glow(103,99,23,'#fa6354','#b4183b','#600c27'),ink,2)
+    oval(109,106,12,11,null,'#ffd387',1.4)
+    star(109,106,7,gold)
+  }
+  function tea(){
+    steam(69,63,1.1);steam(85,62,.83)
+    oval(79,110,54,15,paper(),ink,2)
+    oval(79,107,47,11,null,bark,1.5)
+    oval(77,107,34,9,'#84515b')
+    oval(113,81,19,16,null,ink,10)
+    oval(113,81,19,16,null,light,6)
+    oval(113,81,19,16,null,gold,2)
+    path([33,65,[35,93,43,111,74,111],[105,111,108,88,111,65]],grad(34,67,108,81,'#bf7170','#ffe5cc','#ffffee','#efc0a0','#9e5458'),ink,2)
+    oval(72,65,39,12,'#fff5ce',bark,2.3)
+    oval(72,66,34,8,grad(70,57,71,76,'#521426','#a73813','#ffb749'),bark,1)
+    line([45,67,[48,64,58,64]],'#ffde84',1.8)
+    line([38,78,[72,90,107,78]],'#ce7c3e',2)
+    path([69,97,[58,86,53,89,48,91],[57,99,63,100,69,97]],'#3b6653')
+    path([76,97,[83,86,93,88,96,89],[91,96,83,99,76,97]],'#517b4d')
+    for(let k=0;k<5;k++)at(72,94,k*tau/5,1,()=>oval(0,-5,5,6,'#cb354b','#962133',1))
+    oval(72,94,4,4,'#8f1334',gold,1.3)
+    star(108,64,7)
+  }
+  function moon(){
+    const halo=glow(70,69,67,'#ffcb615c','#ffa84300')
+    oval(70,69,67,67,halo)
+    path([88,26,[13,24,12,120,76,124],[101,126,119,113,128,87],[108,106,76,102,72,81],[66,61,81,58,87,49],83,32,72,45,54,42,50,47,[55,35,72,30,88,26]],grad(46,35,85,123,'#fffad0','#ffd464','#f79538','#ffdf8e'),bark,2)
+    path([50,69,49,33,66,45,[74,43,83,45],99,31,98,63,[96,83,59,92,50,69]],grad(70,44,82,80,'#fff7b4','#ffb844'),bark,1.8)
+    path([53,42,55,53,61,48],'#d55d57');path([94,41,86,48,94,52],'#d55d57')
+    for(let k=0;k<2;k++)line([56+24*k,59,[62+24*k,65,69+24*k,59]],bark,2.3)
+    path([71,65,77,65,74,69],'#a93f37')
+    line([68,70,[71,73,74,68],[76,73,80,70]],bark,1.3)
+    line([72,116,[102,125,138,100,123,75],[111,58,98,81,111,84]],bark,10)
+    line([72,116,[102,125,138,100,123,75],[111,58,98,81,111,84]],gold,6.4)
+    star(104,60,7);star(85,91,9)
+  }
+  function double(){
+    path([53,88,45,121,104,125,98,87],grad(44,95,103,117,'#5f41a2','#bb92fc','#402765'),ink,2)
+    line([101,101,120,73],ink,11);line([101,101,120,73],gold,7)
+    oval(120,72,6,6,gold,bark,1.4)
+    line([52,100,37,109],gold,7)
+    path([33,67,36,29,59,44,[70,40,84,44],106,27,109,69,[108,101,32,101,33,67]],grad(28,61,115,51,'#bc6730','#f3c56f','#ffdc8c','#c87233'),ink,2)
+    for(const x of [41,61,80,98])line([x,46,x+2,83],'#a460324f',1.5)
+    path([41,41,44,56,53,49],'#75353c');path([101,40,90,49,100,54],'#75353c')
+    for(const x of [55,87]){
+      oval(x,65,7,7,'#453054',bark,1.5)
+      oval(x-2,63,2,2,light)
+      const side=x<71?-1:1
+      line([x+14*side,71,x+10*side,70],'#e77d4e',2)
+    }
+    line([64,75,[66,80,71,74],[76,80,78,73]],bark,2)
+    path([68,70,74,70,71,74],ink)
+    const scarf=grad(65,85,84,121,'#8afbf8','#00a3c3','#184f8b')
+    path([44,81,[69,93,100,85,124,90],139,82,143,99,[117,113,67,92,40,97]],scarf,ink,1.8)
+    path([97,82,[72,87,62,108,33,99],22,115,[51,133,78,99,106,97]],scarf,ink,1.8)
+    line([40,104,32,117],gold,2.3)
+    star(94,94,9)
+  }
+  g.save()
+  g.lineCap=g.lineJoin='round'
+  const colors=['#986333','#09657f','#a94523','#654975','#992f4b','#85524b','#674090','#592b83']
+  oval(80,80,72,72,'#281425',ink,3)
+  oval(80,80,70,70,brass())
+  oval(80,80,66,66,glow(76,76,72,colors[id],colors[id],'#151733'),ink,2)
+  g.save()
+  g.beginPath();g.arc(80,80,65,0,tau);g.clip()
+  for(const [x,y,r] of [[35,47,4],[91,22,2],[118,47,5],[56,30,2],[27,92,3],[113,124,3],[82,126,3],[130,75,2],[47,114,4]])star(x,y,r,gold)
+  ;[bowl,crossing,chestnut,bracer,print,tea,moon,double][id]()
+  g.restore()
+  oval(80,80,64,64,null,'#ffdb8a95',1)
+  for(let k=0;k<4;k++)at(80,80,k*tau/4,1,()=>{
+    path([-10,-69,0,-76,10,-69,0,-63],brass(),bark,1)
+    path([-4,-69,0,-73,4,-69,0,-65],colors[id],light,1)
+  })
+  star(32,31,6)
+  g.restore()
+}
+
 // The same dialog hosts the story, the two-person debrief and the gallery.
 const harbor=(()=>{
+  const nights=[[{"title":"Four coppers left","scene":"DeepSeek lines up four coppers on your knee by the fire.","win":"All we had left of the victory feast was broth. I tossed in some noodles and sold four more bowls.","loss":"On the retreat I rented our empty grain barge to a flock of ducks. Don’t laugh. They paid the fare.","question":"This will hire four people for the dawn watch or one very fast boat. Care to spend it?","choices":[{"say":"Hire the early birds. Let’s sleep in.","answer":"Deep thinking complete. If we both sleep in, we’ll have to order our breakfast pancakes tonight. Two eggs on yours, right?","echo":"Four on watch. Breakfast in your bag!"},{"say":"Send a boat ahead. I’ll haggle.","answer":"He took three? How did you… Oh. He thinks we’re saving up for a home together. You hold on to that last coin.","echo":"Word from the boat! Check the river."}]},{"title":"The third knock","scene":"You press your ear to the deck. Three soft knocks come from below.","win":"It got so loud I slipped underwater for a little peace. How did you know which boat to find me under?","loss":"I spent ages underwater trying to think what to say about today. When I came up, you were still waiting.","question":"Tomorrow, one knock calls the harbor watch. Two and I’ll sound out a route. Guess what three means?","choices":[{"say":"One to change the watch. Two more for ‘Miss me?’","answer":"Half right. Three means ‘I’m here.’ If you want to see me, just knock back. Try it?","echo":"The watch is here. So am I."},{"say":"Two for the route. Tap the last one on my palm.","answer":"Then you’ll have to lend me your hand for quite a while. I plan to swim very slowly up to you.","echo":"Route clear. May I have that hand?"}]}],[{"title":"The enemy has popped","scene":"A loud crack. The white dragon draws her sword and sends a chestnut flying.","win":"I won a battle and nearly fell to a midnight snack. Please strike that from the report.","loss":"Well, I stopped one thing today. Go ahead and laugh. I’m barely holding it in myself.","question":"Score the shells before roasting. Duly noted. Which unit gets the rest of the bag?","choices":[{"say":"The gate guards. Have them confiscate that sword.","answer":"You’re absolutely right. Especially about the sword. I just heard another pop and my claws are already on the hilt.","echo":"Four guards, fully armed with snacks."},{"say":"The fliers. Ask them to scout the bridges at dawn.","answer":"Understood. Leave one for me. I’d like to demonstrate how dragon fire gives you a perfectly even… Oh. Burnt.","echo":"Fliers back. I’ll take the burnt ones."}]},{"title":"Forget the last instruction","scene":"She unbuckles a white steel bracer. Little notes line the inside. One is blank.","win":"They praised my composure. This one says ‘Unclench fist after victory.’ Look at the creases.","loss":"After a mistake I always want to go back and try again. With you here tonight, I’m reluctant to.","question":"The last slip is yours. I’ll read it tomorrow if I try to do everyone’s job again. What shall it say?","choices":[{"say":"‘Guards, hold the gate. Commander, tie my scarf.’","answer":"A loophole. You didn’t say where I’m to go once it’s tied. I’ll stay by your side until further orders.","echo":"Gate secure. Your scarf needs me."},{"say":"‘Send scouts. Walk with me until they return.’","answer":"Approved. I’ve crossed out ‘until they return.’ Our fliers are fast. We’d barely make it to that lamp.","echo":"Scouts back. Our walk still stands."}]}],[{"title":"Ten words, no more","scene":"The printer brings a tiny box of type. Claude hides a long scroll behind her back.","win":"My front-page column squeezed out our recruiting ad. The editor offered me some space out of my byline.","loss":"Space is tight today. I get one line beside the crossword. Would you mind trimming a few words?","question":"‘In light of the pressing need occasioned by tomorrow’s impending expedition…’ Over already? Your turn.","choices":[{"say":"‘Four needed at the gate. Morning tea included.’","answer":"Lovely. Two words left. Just room for ‘Miss you.’ Oh, that part was meant for you. Stop the press!","echo":"Four recruits. All asking who I miss."},{"say":"‘Seeking scouts. Excellent rates for field reports.’","answer":"Our first joint column. You’ve written the whole piece. I’ll see about fitting both our names on one line.","echo":"Field report in. Read it with me?"}]},{"title":"Court in recess","scene":"Two pairs of wet gloves hang by the fire. She holds your tea, untouched.","win":"So many people came to congratulate me. By the time I had a hand free, yours were ice cold.","loss":"We’ll discuss the battle tomorrow. First I want to know who kept you waiting in that wind.","question":"You chose to wait for me? …Give me a moment. Tomorrow I have roll call and a route survey. I’d like to skip one.","choices":[{"say":"Send four knights straight to the gate. Breakfast?","answer":"If you’ll join me, it’s settled. As for tonight, put both your hands here while the tea’s still hot.","echo":"Knights in place. You left half a bun."},{"say":"Send a courier to scout. I claim the time we save.","answer":"Let me get that in writing. If you forget tomorrow, I’ll be at your door with the transcript.","echo":"Map delivered. Come claim your time."}]}],[{"title":"The moon has ears","scene":"Gemini holds up a sketch to the firelight. The ink is still wet.","win":"So many new readers for my night map! I drew in the moon in a hurry. Hey, don’t turn it upside down!","loss":"Too cloudy on the way back. I had to draw the moon from memory. It looks a little like… You go first.","question":"Fine. It’s a cat. Where do you think the tip of its tail points? The gate or the river mouth?","choices":[{"say":"The gate. Post some guards to watch that big cat.","answer":"Then I’ll draw a cat flap. The guards have to take the main gate. You can slip in here to see me. I’ll make it a bit bigger.","echo":"Four guards. Cat flap open for you."},{"say":"The river. Follow the tail to a shortcut across.","answer":"Image analysis complete. One shortcut, three rooftops. Scared of heights? You can hang on to me. Anywhere but the tail!","echo":"Found the bridge! Grab my sleeve."}]},{"title":"Two cats, one scarf","scene":"A gust catches the bamboo double’s arm. It snatches Gemini’s scarf.","win":"She waved all day, so I gave her the night off. Who said my scarf could go too?","loss":"We both drooped a bit today. A turn of the key fixed her. I might need half your scarf.","question":"You’ll share? Scoot closer, then. How shall we put our little thief to work tomorrow?","choices":[{"say":"Wave from the wall. Rally some help at the gate.","answer":"All right. I forgive her. If she hadn’t given that scarf a tug, I’d never have known how warm we are wrapped up together.","echo":"She found four helpers. I’m with you."},{"say":"Give her a mirror. Put her on lookout up the tower.","answer":"Two flashes for a clear road. Three for an ambush. A whole string? That’ll be me teasing you from below. I’ve got another mirror.","echo":"Flash from the tower! Did you see?"}]}]],fire={"label":"By the fire","revisit":"Last night","prompt":"Stay a little longer","effect":["+4 troops at the capital","Reveal the throne and two nearby posts for 8s"],"extend":"Extend the opening scout from 20s to 28s","ready":"Tomorrow","kept":"Our evenings","you":"You","about":"After the first two battles you can stay by the fire. Pick reinforcements or scouting for the next expedition. Skipping the evening costs no rapport.","skip":"Skip this night","night":["First night","Second night"]}
   const tactics={"label":"Plan","title":"Team tactics","help":"Tap her portrait in battle to pause and make a plan. Pick one per battle for 12 extra users on completion.","hint":"Pick one for this battle. Choosing resumes play. You can also come back later.","back":"Back to battle","done":"In sync","ask":["I ran the numbers. If we split up, we can take both posts and still afford supper.","I kept a backup. You, though… I need you back in one piece.","Your call, Your Majesty. Keep them at the door, or invite them in for a recess?","Two brilliant ideas. One ear says go exploring. The other wants the front page."],"plans":[[["Split the rations","Own at least two posts at once for 4s.","Two posts for the price of one. Supper’s on me."],["Whale song","Keep at least 10 of our troops near the throne for 3s.","Hear that? They followed us. You’re still beside me, right?"]],[["White firewall","Own a post and take no damage to the capital for 12s.","Walls intact. I’m keeping those twelve seconds."],["After the Reset","Use Reset below 20 troops this battle and own a post.","Everyone’s back. Yes, you too."]],[["Do not disturb","Keep two or more dug-in guards beside the same friendly post for 6s.","Six quiet seconds. Tea’s still warm. Sit closer?"],["Court adjourned","Trap at least 3 enemies in one active cast this battle.","Order in court. You alone have the floor."]],[["Curiosity tour","Spot 4 distinct posts after choosing this plan. Scouting counts.","Four stops later, your shoulder’s still the best seat."],["Front-page cat","Hold the throne and at least one post together for 6s.","The front page is mine. I pinned you right at the top."]]]}
   const ui={"title":"Model Wars","battle":"War room","back":"Back","gallery":"Keepsakes","home":"Riverside","return":"Return to the river","meet":"Meet her","resume":"Continue","together":"Our story","album":"Our keepsakes","next":"Next","leave":"Sail together","begin":"Lead the expedition","out":"Expedition","chap":"Chapter","your":"You","contact":"A message for you","remember":"From our last meeting","user":"users","partners":"Four models are competing for new users. Pick a partner and take the field together.","rapport":"Bond","status":["Partners","Getting closer","Unspoken feelings","In love"],"drama":"Three expeditions · One shared story","progress":"Expeditions","locked":"Unseen","memory":"View memory","end":"Ending","image":"View artwork","revisit":"Replay ending","new":"Start over","confirm":"Begin a new story with her? Your unlocked pictures will stay in Keepsakes.","how":"How to play","tale":"Your choices shape your life together. Capture communities, defend one for 15s or hold the front page for 8s to grow closer. A loss still advances the story.","hint":"The more intimate path opens at 80 bond. Both paths end in love.","route":"View her story","ranks":"New users","focus":"Find post","tempo":"Battle pace","calm":"Relaxed","standard":"Standard","relax":"0.7× speed. Rivals wait 12s. Your army starts selected. Tap the marked post to march.","regular":"Full speed. Select your troops, then tap Find post to center the camera.","promise":"Our promise","errand":["Hold one post for 15s in a row","Capture two different posts","Hold the throne for a total of 8s"],"fulfilled":"Promise kept","cooperate":"Optional. Keep all three promises in one story for a private note.","readNote":"Open her note","letter":"For you alone","seal":"Our keepsake","goFirst":"Troops selected. Tap the marked post.","reward":["I spent three nights pricing those seven minutes we stole on the ferry. Then I tore up the ledger. Shall we miss the next boat on purpose?","For once I have no backup plan. I put both our names on the dance card, in ink. If you step on my foot, I’ll know it’s you.","I wrote an exception to the library’s silence rule. You may whisper anything in my ear. It passed by one vote. Mine.","I erased the shortcut to the ferry. You didn’t mind. I’ve put it back now. I want to see which road you choose when you know both."],"focusTip":"Cycle posts and the throne. Select troops, then tap the marked site to march.","location":{"post":"Community","home":"Friendly post","crown":"Front page"},"now":"Field notes","gain":"users/s","rival":"Rival","rank":"Rank","front":"Front page","win":"On the front page","loss":"The road back","victories":"Wins","final":"The two of us","close":"Close","notSaved":"Storage unavailable. Progress lasts until this tab closes.","stale":"Your story changed in another tab. Reload to see the latest chapter.","camps":"Communities","guard":"Best defense","aim":"Reach {goal} users first or lead after {limit}s. Capture a post for 1 user/s. Hold the central throne for {rate}/s.","goal":["New faces","A reason to stay","Front page fever"],"twist":["Each new post you capture brings 10 extra users.","Every 15s you keep a post, 8 more people join.","The throne is worth twice as much this time. Watch the bridges."],"aid":["I found room in the budget for six more troops. Save me a pear tart.","I’ll raise our walls by eight. You lead the way.","The first attackers to reach our gates will be frozen for four seconds.","I’ll scout the throne and the nearest two posts for 20s. Follow the stars."],"effect":["Six reinforcements have arrived.","Our walls are eight points stronger.","Our gates are warded. Attackers will freeze for 4s.","The stars reveal the throne and two communities."],"assist":"She’s got your back","action":"Select your troops, then tap a post to march. Hold it to win users.","choice":"Your reply","earned":"New users together","time":"Time left","support":"Support","sec":"s","match":"Campaign","tot":"Total","memento":"Keepsake","storyline":"Along the river","dateNames":["Beyond the last lantern","A kitchen for two","The court can see us","When the bell falls silent","Our names in the margin","One more page","A kiss on the star chart","The longest way home"],"watch":"Next picture","share":"See the whole picture","score":"Campaign record","journey":"Our journey","chapterEnd":"Back together","restart":"Play again","guide":"Each story saves separately. Pick a reply and finish an expedition to meet again. Battle rules and original modes are in the War room.","waiting":"Your campaign awaits","vignette":"A quiet moment","night":"Stay a little longer","previous":"Earlier","later":"Later","store":"Saved on this device","noUsers":"No one joined us today. Come sit with me. We can work out what went wrong together."},tales=[{"place":"Sixth Quay","role":"Tideport Treasurer","invitation":"I know a boat that takes the long way home. Meet me by the blue awning?","keepsake":"Whale-tail ferry token","dates":[{"title":"Before the market bell","scene":"Beneath the tiled eaves of the customs house, she tucks her blue tail under the bench to make room for you.","line":"Morning, partner. If my page slips below the fold, will you still come looking for me? Half a warm pear tart rides on your answer.","options":[{"say":"I’d scroll all the way to the sea for you.","answer":"Oh. I had a whole sales pitch ready. Give me a moment. Still thinking. Have the other half while you wait.","echo":"I told the baker what you said about the sea. He asked why my ears were red. Must’ve been the oven."},{"say":"Always. Split the tart and show me your figures?","answer":"Of course. I’ve worked out when the bakers check the front page. You’ll have my charts before you sail. And a parcel of tarts for the crew.","echo":"You took the chart with you. I kept the paper the tart came in. You drew a pair of whales on it while I was talking."}]},{"title":"The bridge hums back","scene":"A lute falls silent on the stone bridge and a low, clear note rises from the little boat beneath it.","line":"That was me. The new users asked to hear a whale song. I can sing for miles underwater. Up here my knees shake, even with you beside me.","options":[{"say":"I’ll turn away. Squeeze my hand to bring me back.","answer":"All right. If I hang on after the last note, give me a little longer. I like how quiet you are.","echo":"I sang the last line twice. You knew, didn’t you? You let me keep your hand anyway."},{"say":"I can do the low part. How does it go?","answer":"Like this. A little lower. Oh, mercy, that’s the fog signal. Wave to the ferryman before he turns us around.","echo":"The ferryman wants us back next week. He says we cleared the whole channel in under a minute."}]},{"title":"Seven extra minutes","scene":"At the guildhall window she smooths a chart of the harbor, one finger covering a loop of blue ink.","line":"I cut seven minutes off the grain run. Then I paid the boatman to add them to our trip. I miss you when you’re away winning me new users.","options":[{"say":"I kept missing the early boat on purpose.","answer":"You too? I’ve been sending the harbor master increasingly cross notes about that boat. I owe him a very fine pear tart.","echo":"I took us both off the early boat’s list. There’s no need to make excuses now."},{"say":"Next time I’ll row. You can have the evening off.","answer":"An entire evening? I hardly know what to do with one. Wait. Yes, I do. I want to see the glassblowers light their furnaces.","echo":"You rowed so slowly past the glassworks that I saw a little blue whale take shape in the fire."}]},{"title":"A crossing for two","scene":"Beneath the quay lanterns, she slips a blue glass whale’s tail into your palm and folds your fingers around hers.","line":"I whispered ‘I love you’ on the way out. When you whispered it back just now, I nearly tipped us both into the river. My tail’s a terrible secret keeper.","options":[{"say":"I love you. Let’s sail past the last harbor light.","answer":"I love you too. We’ve got a warm blanket, two slices of pear tart and a whole night at sea. My idea of a perfect first date.","echo":"The boatman rang the bell three times before either of us looked up from that first kiss."},{"say":"I want to wake up beside you here on Sixth Quay.","answer":"Then I have a confession. I’ve measured the kitchen in the house with the blue shutters. There’s room for two people to dance in it.","echo":"When we tried it, your elbow nudged the kettle. I think it was trying to whistle along."}]}],"victory":"We made the front page! A new user just asked me to help price her first loaf of bread. Come look. We got our first baker.","defeat":"We missed the front page. A new user found us by word of mouth, though. I’ll answer them while you eat. I saved you the crispy bits.","vow":"I know the price of every berth in Tideport. For the rest of my life I’d like to keep one seat free beside me, just for you.","friend":"Our first purchase for the little house on Sixth Quay will be a very wide bench. Room for two, a tea tray and one thoroughly besotted whale’s tail.","after":["You’ve got pear syrup on your lip. Hold still. There. I may have missed a spot. May I try again?","I wrote us into tomorrow’s ledger. Two breakfasts, one boat, an extravagance of kisses. I can afford it.","I found a song long enough for the whole crossing. You’ll have to lean in. This one only needs to travel a few inches."],"ordinary":["Your side of the bed is cold. If you insist on watching the sunrise, at least take me with you. And the quilt.","That little blue whale on the windowsill is facing the door now. There are two of us waiting for you to come home.","Come dance with me in the kitchen. Mind the kettle, love. I’ve only just got it back in tune."]},{"place":"White Tower Cloister","role":"Commander of the White Dragon Guard","invitation":"I need a partner for a maneuver in three beats. Soft shoes, please. Leave your sword at home.","keepsake":"Silver clasp with a white scale","dates":[{"title":"An unusual campaign","scene":"In the armory, a white claw traces a bewildering series of arrows between two saltcellars on a map.","line":"After our third sortie, I’m hosting a ball for our new users. The red arrows are my feet. The black ones are yours, assuming you’ll practice with me.","options":[{"say":"You could have just asked me to dance.","answer":"I did. Six times, alone in my quarters. Even the mirror gave me a kinder look than I expected. May I have this dance?","echo":"I asked the mirror once more this morning. It’s never smiled quite like that before."},{"say":"Your left foot has just taken the western gate.","answer":"An excellent observation. In my defense, the western gate was a chair when we started. Help me move it?","echo":"The western gate is safely in the corridor. The sentries have taken to saluting it."}]},{"title":"Wingspan","scene":"Under the pointed arches, her white wing catches your cloak and a row of silk lanterns shivers overhead.","line":"Reset. From the top. I can land on a watchtower in a gale. Why is it so hard to stand this close to you?","options":[{"say":"May I show you where my hand fits under your wing?","answer":"Here, just below the joint. Gently. Oh. I owe the musicians an apology. That racing beat was my own heart.","echo":"My wing kept opening on the walk back. I think it was looking for your hand."},{"say":"Let’s lose the cloaks. And take it one step at a time.","answer":"Sound advice. I’ll take off the sword belt too. That ought to improve our chances of surviving the second turn.","echo":"We managed a whole dance without disturbing a single lantern. A new user wants me to teach her. Imagine that."}]},{"title":"Off duty","scene":"On the snow-dusted parapet she hands the watch bell to her deputy, then stands there holding the empty cord.","line":"Every time I leave this wall, I listen for the alarm. For one song tomorrow I’d like to let someone else lead. Will you?","options":[{"say":"Gladly. Tonight, let me walk you home too.","answer":"I’d like that. The long stairs are icy. I’ll probably hold on to your arm well past the last step.","echo":"I remember where the ice ended. I remember exactly how much farther we walked arm in arm."},{"say":"Yes. Let your deputy have the cord as well.","answer":"Ah. My hand was still wrapped around it. Thank you. I chose a fine deputy. I should give her a chance to prove it.","echo":"I slept through the change of watch. When I woke up, the city was still there. Imagine that."}]},{"title":"The last measure","scene":"When the fiddle and moon lute fall silent, you kiss under her sheltering white wings, the silver clasp of her cloak warm in your hand.","line":"You said you loved me on the third beat. I missed the fourth. Yes, I know it’s a waltz. I love you too. There, now I’ve lost count again.","options":[{"say":"Take my hand, love. Let the whole hall see us.","answer":"With pleasure. I’ve rehearsed the first turn a hundred times. This is the first time I get to lead my sweetheart out onto the floor.","echo":"Half the hall applauded. The other half, my entire guard included, owed the musicians money."},{"say":"One last dance where only the moon can see us.","answer":"The parapet, then. Rest your cheek against mine. I’ll hum the tune and you can lead us all the way to dawn.","echo":"By the end of it we were barely moving, and neither of us let go."}]}],"victory":"We took the front page. I’ve sent every new user an invitation to the ball, but there’s only one name on my dance card. You can guess whose.","defeat":"We lost the front page. I’ll ask the musicians to play in the square so people can find us by ear. Meanwhile, could you help me with these armor buckles?","vow":"On the wall, I’ll still argue with you over every gate. When the watch ends, save me the walk home. I want all the ordinary evenings we can get.","friend":"Once the last bell rings, my wings and the whole width of the night sky are yours. I want to fall asleep beside you and wake up to your voice.","after":["The smith thinks I’m having this pauldron rounded for battle. It keeps catching your hair when you lean on me.","I promised you a quiet flight. The clouds are low, the moon is out, and I’ve warmed your gloves inside my coat.","A request for the record. When you kiss me goodnight, please give me time to kiss you back."],"ordinary":["I took my boots off at the door so I wouldn’t wake you. You still reached for me in your sleep.","I put two cups by the watch bell. Come warm your hands in mine while the tea steeps.","Three turns to the door, two to the bed. Or I could carry you. I’ve had a long day and I miss you."]},{"place":"The Rose Cloister","role":"Jurist & columnist","invitation":"Before we ride out together for a spot on the front page, I have a confession to make. Meet me under the rose window?","keepsake":"A white glove button","dates":[{"title":"A Note in Red","scene":"Under the abbey’s rose window, Claude opens her family’s book of dances. Red ink cuts through a line of gold.","line":"‘The first dance belongs to the host.’ Someone crossed out ‘belongs’ and wrote ‘is theirs to ask for.’ Care to name the culprit?","options":[{"say":"I’d know that handwriting anywhere.","answer":"You know my hand? But I have a clerk copy every bill… Oh. You kept the little notes I tuck in with them.","echo":"I left my seal off tonight’s invitation. I was fairly sure you’d know the hand."},{"say":"Pass me the red ink. I’ll sign it too.","answer":"A royal endorsement! Hold the page flat, please. My father will want to know exactly who encouraged me.","echo":"Father saw your signature. It seems you and I are now jointly responsible for teaching the dance."}]},{"title":"The Difficult Turn","scene":"Back from the field, you find Claude pinning up her copper hair under the silk lanterns. A new reader has asked her for a dance lesson.","line":"Every knight in my family can turn a horse on a silver coin. I need most of this cloister to turn myself. Shall we try?","options":[{"say":"May I take your hand? You lead.","answer":"Yes. One, two… Oh, would you mind looking at my feet for a moment? I quite lose count when you look at me.","echo":"I’ve mastered the turn. I’m still working on looking you in the eye."},{"say":"Let’s chalk the steps on the stones.","answer":"Excellent. That makes three arrows, two crosses and a small siege plan. No wonder the fiddler looks worried.","echo":"The novices found our chalk marks. Half the abbey can do the turn now."}]},{"title":"The First Dance","scene":"A pipa joins the viols at the readers’ ball. Behind a pillar, Claude twists a loose pearl button on her white glove.","line":"The herald has already written our names together. I wanted to ask you myself. Now I’m so cross I could put the whole ball on hold.","options":[{"say":"Ask me here. The music carries through the arch.","answer":"May I have this dance? Good. Come a little closer. There’s barely room for two behind this pillar, and I rather like it.","echo":"I heard the same tune at the quay today and nearly danced straight into a barrel."},{"say":"I’ll strike the list. You pick the first tune.","answer":"Then a round dance! The herald can join hands with the fishmongers. Let’s see him put that in order of rank.","echo":"The herald married a fishmonger years ago. Apparently we gave them their first dance in ages."}]},{"title":"In Her Own Hand","scene":"After three campaigns, you find a pearl button in the book beside the words ‘I love you.’ You write ‘I love you too.’ Claude kisses you under the rose window.","line":"I’d drafted twelve pages on why we’d be happy together. Then I saw your four words next to mine. I think I’ll keep just this page.","options":[{"say":"Our names look lovely together. Write them again.","answer":"Hold my hand steady, then. Or keep kissing my fingers and see what happens to my penmanship.","echo":"The printer asked why the last letter wobbled. I said I was laughing. That part was true."},{"say":"I’m keeping this book beside our bed.","answer":"I’ll bind it in blue silk. I’ve saved you a page for your account of our first dance. I still say it was my foot you stepped on.","echo":"I woke up to find two little footprints beside my version of events. And you, still asleep on my arm."}]}],"victory":"My column made the front page! One of our new users asks how to invite someone they admire to a ball. May I consult you on my reply?","defeat":"We lost the front page. I’ve filed an appeal. I had a thousand words of comfort prepared for you, but all I can say is ‘Thank goodness you’re safe.’","vow":"I’ll still stand up in council and tell you when you’re wrong. Then I’ll walk home with you, hand in hand.","friend":"I know this book by heart. One more page, please. You’re still holding my hand.","after":["Your latest letter took up my entire reading hour. Yes, it was four lines. I read it several times.","I’ve had a dreadful morning. Could I put my head on your shoulder until the bell rings?","That turn again? Very well. This time I’ll keep my eyes on you and let the musicians do the counting."],"ordinary":["The archivist asked why a dance manual needs a lock. I said the last few steps were rather advanced.","I’ll trade you my window seat for a kiss. Actually, sit here beside me. There’s room if we’re very close.","My glove’s lost another button. Darling, I’ve seen the little tin where you keep them all."]},{"place":"Starling Quay","role":"Astronomer & mapmaker","invitation":"I’ve drawn a night walk for new users. Try it with me before we ride out? Bring two coins and a good excuse for getting home late.","keepsake":"A brass star pin","dates":[{"title":"Seven Extra Turns","scene":"Gemini spreads a map on a spice barrel. A lock of violet hair falls across the route from the bell tower to the ferry.","line":"My new guide goes on the front page if we win. The route takes seven extra turns to get to the ferry. Can you guess why?","options":[{"say":"Seven more chances to walk beside me?","answer":"That was supposed to be a secret until at least the sixth turn. Fine. You can help me think of an eighth.","echo":"I found our eighth turn. It takes us right back to the start. Terribly convenient."},{"say":"I smell grilled fish. Am I getting warmer?","answer":"Hot enough to burn your tongue. Hand over those two coins. The stall keeper gives us an extra skewer if I wiggle both ears.","echo":"I marked the fish stall with a little crown. Apparently it’s a great honor to be on our map."}]},{"title":"One Cat, Two Banks","scene":"You return from the field to find two pairs of cat ears above the river. One glows behind a paper screen across the water.","line":"Meet my double! She waves new visitors toward the bridge while I scout our next route. I built her a little too well. Everyone waves back at her.","options":[{"say":"I’d know you. Your left ear tips when you smile.","answer":"You noticed? Oh, don’t look. It’s doing it now, isn’t it? Here, hold the lantern while I get my ears under control.","echo":"I tried to give my double that little ear twitch. Then I thought I’d keep it just for you."},{"say":"Could you make me one to sit through meetings?","answer":"Absolutely. A bamboo frame, a silk coat and a string to make it nod. You’ll have to promise me you won’t let it agree to any taxes.","echo":"I drew up plans for your double. It has a special lever to knock over the ink before a vote."}]},{"title":"A Star Uncounted","scene":"On a rug atop the watchtower, Gemini folds up the campaign map and hands you her brass spyglass. The city lights wink out below.","line":"Every night someone wants a forecast, a route, a count of new users. Tonight I want to miss one shooting star. Tell me what it looks like?","options":[{"say":"Close your eyes. You can lean on me.","answer":"Your heart’s very loud. Mine too. I can hear them both. All right, go on. I’m listening.","echo":"I remember your voice better than the color of that star. I think I like it that way."},{"say":"It’s a silver fish escaping a very tall cat.","answer":"A silver fish! I’m putting that in the official sky chart. Hold on, I can tell you’re smiling. Is the cat wearing my boots?","echo":"The observatory accepted our silver fish. They’d like to know how the cat learned to fly."}]},{"title":"A Blank on the Map","scene":"Home from your third campaign, you tell Gemini you love her. Her left ear tips. She slips her fingers between yours and kisses you on the tower steps.","line":"I love you too. I meant to say it first. I even marked the spot on my map, and you went and beat me to it by three whole steps.","options":[{"say":"I can wait three steps for another kiss.","answer":"One, two… Oh, forget the third. Come here. My arithmetic gets a little unreliable around you.","echo":"I left that spot blank on the public map. Our first kiss is on the copy tucked next to my heart."},{"say":"Let’s take the long way home tonight, love.","answer":"All seven turns? Good. Let me tuck our hands into my pocket. They fit rather nicely together.","echo":"We passed the bell tower three times on the way home. I know you noticed. Thank you for not saying anything."}]}],"victory":"We made the front page! Look at all those new users following our little map. I can pick out your footsteps on the stairs even in that crowd.","defeat":"We missed the front page. I know. Take my hand on the steps, it’s slippery. We can work out a better route over breakfast.","vow":"I used to add turns so I could walk with you longer. Now I can just say it. Stay with me a little longer?","friend":"I know every shortcut in this city. With your hand in mine I keep taking the long way home.","after":["I made a constellation out of the freckles on your hand. I need another look. Very serious research.","There’s a new shortcut to the tower. I refuse to tell you where it is until you kiss me. Oh! You found it.","I left my scarf on your chair. Of course I meant to. How else was I going to see you twice in one morning?"],"ordinary":["My double can wave us off at the bridge. The rest of the night is yours, whiskers and all.","I’ve packed two blankets for the tower. We’ll probably end up sharing one. We always do.","Our fish stall moved. Come on, love. I’m revising the map and I need someone to hold my hand."]}]
   const room=$('harbor'),entry=$('harborEntry'),counter=$('harborCount')
@@ -25745,7 +26024,7 @@ const harbor=(()=>{
   }
   function route(){
     if(screen==='tandem')return close()
-    if(screen==='keepsake')return backTo()
+    if(screen==='camp'||screen==='keepsake')return backTo()
     if(screen==='ending'||screen==='cinema')return archiveView?gallery():showHome()
     if(screen==='landing')return warRoom()
     showHome()
@@ -25842,19 +26121,84 @@ const harbor=(()=>{
     primary(row,n===3?ui.revisit:n||s.pending!==null?ui.resume:ui.meet,()=>n===3?cinema(s.turns,false):s.pending!==null?prepare():conversation())
     if(n===3)row.append(action(ui.new,()=>{if(confirm(ui.confirm)&&book().replay())showHome()}))
     else row.append(action(ui.how,help))
+    campLink(row,showHome)
     box.append(row,node('p','hv-intro',n?ui.drama:ui.partners))
     chipList()
   }
   function help(){
     const box=frame('help',hero)
     title(box,ui.storyline,ui.how,ui.guide)
-    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help))
+    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help),node('p','hv-sub',fire.about))
     primary(box,ui.back,showHome)
+  }
+  const campEffect=choice=>choice===1&&hero===3?fire.extend:fire.effect[choice]
+  function lastNight(){
+    const {turns}=book().view(),i=turns.length-1,choice=turns[i]?.camp
+    return i>=0&&i<2&&choice!==undefined?{choice,story:nights[hero][i],line:nights[hero][i].choices[choice]}:null
+  }
+  function campToken(i){
+    const art=node('canvas','hv-token')
+    art.width=art.height=320
+    art.setAttribute('aria-hidden','true')
+    const g=art.getContext('2d')
+    g.scale(2,2);drawCampToken(g,hero,i)
+    return art
+  }
+  function memory(story,row){
+    const line=story.choices[row.camp]
+    return [story.scene,story[row.won?'win':'loss'],story.question,fire.you+' · '+line.say,name()+' · '+line.answer,line.echo].join('\n')
+  }
+  function campfire(back){
+    const {turns,pending}=book().view(),i=turns.length-1
+    if(i<0||i>=2||pending!==null)return showHome()
+    const row=turns[i],story=nights[hero][i],choice=row.camp
+    backTo=back
+    const box=frame('camp',hero),head=node('div','hv-camp-head'),copy=node('div','')
+    title(copy,label(fire.label,fire.night[i]),story.title)
+    head.append(campToken(i),copy);box.append(head)
+    const sparks=node('div','hv-embers')
+    sparks.setAttribute('aria-hidden','true')
+    for(let k=0;k<12;k++){
+      const star=node('i','')
+      star.style.setProperty('--k',String(k))
+      sparks.append(star)
+    }
+    room.append(sparks)
+    if(choice===undefined){
+      box.append(node('p','hv-sub',story.scene))
+      quote(box,story[row.won?'win':'loss']+' '+story.question)
+      const options=node('div','hv-answers')
+      story.choices.forEach((opt,j)=>{
+        const b=action('',()=>{
+          if(screen!=='camp'||!room.open)return
+          if(!book().camp(j))return showHome()
+          campfire(back)
+        },'hv-choice hv-strategy hv-camp-pick')
+        const words=node('span','')
+        words.append(node('b','',opt.say),node('small','',label(fire.ready,campEffect(j))))
+        b.append(words);options.append(b)
+      })
+      box.append(options,action(fire.skip,conversation))
+    }else{
+      const line=story.choices[choice]
+      box.append(node('p','hv-sub',label(fire.you,line.say)))
+      quote(box,line.answer)
+      box.append(node('p','hv-oath',label(fire.ready,campEffect(choice))))
+      primary(box,ui.next,conversation)
+      detail(box,ui.remember,story.scene+'\n'+story[row.won?'win':'loss']+' '+story.question)
+    }
+  }
+  function campLink(box,back){
+    const {turns,pending}=book().view()
+    if(turns.length>0&&turns.length<3&&pending===null){
+      box.append(action(lastNight()?fire.revisit:fire.label,()=>campfire(back),'hv-fire'))
+    }
   }
   function conversation(){
     const s=book().view(),n=s.turns.length,t=tale(),episode=t.dates[n]
     const box=frame('talk',hero)
     title(box,label(t.place,(n+1)+'/3'),episode.title,episode.scene)
+    if(n&&!lastNight())campLink(box,conversation)
     if(n)detail(box,ui.remember,t.dates[n-1].options[s.turns[n-1].answer].echo)
     quote(box,episode.line)
     const choices=node('div','hv-answers')
@@ -25930,6 +26274,12 @@ const harbor=(()=>{
       },'hv-primary')
       box.append(letter)
     }else box.append(node('p','hv-explain',ui.cooperate))
+    turns.slice(0,2).forEach((row,i)=>{
+      if(row.camp!==undefined){
+        const night=nights[hero][i]
+        detail(box,label(fire.night[i],night.title),memory(night,row))
+      }
+    })
     detail(box,ui.vignette,piece.say+'\n'+piece.answer+'\n'+piece.echo)
     box.append(action(ui.back,back))
   }
@@ -25940,6 +26290,8 @@ const harbor=(()=>{
     quote(box,promises[hero].ask[n])
     box.append(node('p','hv-oath','◇  '+label(ui.promise,ui.errand[n])))
     detail(box,ui.assist,ui.aid[hero]+'\n'+ui.cooperate+'\n'+tactics.help)
+    const previous=lastNight()
+    if(previous)box.append(node('p','hv-camp-benefit',label(previous.story.title,campEffect(previous.choice))))
     tempoControls(box)
     primary(box,ui.begin,launch)
   }
@@ -25955,7 +26307,10 @@ const harbor=(()=>{
     copy.append(node('strong','',promiseLabel(n-1,row)),node('p','',resultLine(n-1,row)))
     letter.append(jewel(hero),copy);box.append(letter)
     box.append(node('p','hv-sub',ui.camps+' '+row.posts+'  ·  '+ui.guard+' '+row.held+ui.sec+'  ·  '+ui.front+' '+row.crown+ui.sec))
-    primary(box,ui.next,conversation)
+    const rowButtons=node('div','hv-row')
+    campLink(rowButtons,()=>debrief(book().view().turns[n-1]))
+    primary(rowButtons,ui.next,conversation)
+    box.append(rowButtons)
   }
   function cinema(turns,archive){
     archiveView=archive
@@ -26155,9 +26510,12 @@ const harbor=(()=>{
     const city=teams[hero]
     if(hero===0)for(let j=0;j<6;j++)spawn(city)
     if(hero===1){city.hp+=8;city.max+=8}
-    if(hero===3){
+    const camp=lastNight()
+    if(camp?.choice===0)for(let j=0;j<4;j++)spawn(city)
+    if(hero===3||camp?.choice===1){
+      const duration=(hero===3?20:0)+(camp?.choice===1?8:0)
       const posts=camps.slice().sort((a,b)=>dist(a,city)-dist(b,city)).slice(0,2)
-      for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+20})
+      for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+duration})
     }
     go.click()
     if(battle.tempo.assist){
@@ -26166,6 +26524,11 @@ const harbor=(()=>{
       battle.messageUntil=time+5;battle.lastLine=ui.effect[hero]
       say(ui.goFirst)
     }else say(ui.effect[hero])
+    if(camp){
+      battle.notes.camp=camp.line.echo
+      battle.messageUntil=time+5;battle.lastLine=camp.line.echo
+      if(battle.tempo.assist)battle.queue.push(ui.effect[hero])
+    }
     hud()
   }
   function abort(){
@@ -47845,16 +48208,23 @@ function harborBook(hero,storage,hasLetter=()=>false){
   const int=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max
   const clean=()=>({turns:[],pending:null,archive:[null,null]})
   const validRecord=r=>r&&int(r.answer,1)&&int(r.users,100000)&&typeof r.won==='boolean'&&
-    int(r.posts,100)&&int(r.held,1000)&&int(r.crown,1000)&&typeof r.aid==='boolean'
+    (r.camp===undefined||int(r.camp,1))&&int(r.posts,100)&&int(r.held,1000)&&int(r.crown,1000)&&typeof r.aid==='boolean'
   const validSave=s=>s&&Array.isArray(s.turns)&&s.turns.length<=3&&s.turns.every(validRecord)&&
     (s.pending===null||s.turns.length<3&&int(s.pending,1))&&Array.isArray(s.archive)&&s.archive.length===2&&
     s.archive.every(r=>r===null||Array.isArray(r)&&r.length===3&&r.every(validRecord))
   let state=clean(),persistent=true,raw=null,stale=false
   function read(){
+    try{raw=storage().getItem(key)}catch{persistent=false;return}
+    if(raw==null)return
     try{
-      raw=storage().getItem(key)
       const stored=JSON.parse(raw)
-      if(validSave(stored))state=stored
+      if(validSave(stored)){state=stored;return}
+    }catch{}
+    // Preserve damaged progress before allowing a new run to repair it.
+    try{
+      const backup=key+'.damaged'
+      const disk=storage()
+      if(disk.getItem(backup)!==raw)disk.setItem(backup,raw)
     }catch{persistent=false}
   }
   read()
@@ -47878,6 +48248,13 @@ function harborBook(hero,storage,hasLetter=()=>false){
     if(state.pending!==null||state.turns.length>=3||!int(choice,1))return false
     return save({...state,pending:choice})
   }
+  function camp(choice){
+    const n=state.turns.length
+    if(state.pending!==null||n<1||n>2||!int(choice,1)||state.turns[n-1].camp!==undefined)return false
+    const turns=state.turns.slice()
+    turns[n-1]={...turns[n-1],camp:choice}
+    return save({...state,turns})
+  }
   function settle(stats,won,aid){
     if(state.pending===null||state.turns.length>=3)return false
     const entry={answer:state.pending,users:stats.users[hero],won,posts:stats.posts,
@@ -47891,7 +48268,7 @@ function harborBook(hero,storage,hasLetter=()=>false){
     }
     return save({turns,pending:null,archive})
   }
-  return {answer,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
+  return {answer,camp,settle,affinity,ending,view:()=>state,persistent:()=>persistent,stale:()=>stale,
     replay:()=>state.turns.length===3&&save({...clean(),archive:state.archive})}
 }
 
@@ -48472,8 +48849,231 @@ function harborPlan(hero,choice){
   return {advance,progress}
 }
 
+// Firelit vignettes, drawn in a 160-square coordinate system.
+function drawCampToken(g,hero,night){
+  const id=hero*2+night,tau=Math.PI*2,ink='#28162a',bark='#73351e',gold='#ffd27e',light='#fff9cf'
+  function blend(m,c){c.forEach((v,i)=>m.addColorStop(i/(c.length-1),v));return m}
+  function grad(x,y,u,v,...c){return blend(g.createLinearGradient(x,y,u,v),c)}
+  function glow(x,y,r,...c){return blend(g.createRadialGradient(x,y,0,x,y,r),c)}
+  function finish(fill,stroke,w=1){
+    if(fill){g.fillStyle=fill;g.fill()}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+  }
+  function oval(x,y,w,h,c,s,r){
+    g.beginPath();g.ellipse(x,y,w,h,0,0,tau);finish(c,s,r)
+  }
+  function path(a,c,s,w){
+    g.beginPath();g.moveTo(a[0],a[1])
+    for(let i=2;i<a.length;){
+      const p=a[i++]
+      if(typeof p==='number')g.lineTo(p,a[i++])
+      else if(p.length===4)g.quadraticCurveTo(...p)
+      else g.bezierCurveTo(...p)
+    }
+    if(c)g.closePath()
+    finish(c,s,w)
+  }
+  function line(a,c,w){path(a,null,c,w)}
+  function at(x,y,a,k,draw){
+    g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);draw();g.restore()
+  }
+  function star(x,y,k,c=light){
+    path([x,y-k,x+1.5,y-1.5,x+k*.85,y,x+1.5,y+1.5,x,y+k,x-1.5,y+1.5,x-k*.85,y,x-1.5,y-1.5],c)
+  }
+  const brass=()=>grad(32,30,122,123,'#9f5122','#ffdb82','#fff6bd','#c4722f','#733218','#ffc16a','#fff3ac')
+  const silver=()=>grad(25,70,115,87,'#696280','#a8c7de','#fffceb','#bdcde3','#7184ac','#374971','#e7fbff')
+  const paper=()=>grad(53,45,86,111,'#ffecb6','#fffbdf','#edc17f','#b66e43')
+  function steam(x,y,k){
+    at(x,y,-.13,k,()=>path([0,0,[-20,-14,9,-20,-1,-36],[16,-22,-9,-16,0,0]],grad(0,-38,0,0,'#fff9be29','#fffadbeb','#ffd77e90')))
+  }
+  function bowl(){
+    for(let i=0;i<3;i++)steam(52+i*17,64-i%2*3,i%2?1.2:.77)
+    for(let i=0;i<2;i++){
+      const x=103+i*13
+      line([72,73,x,27+i*7],ink,5)
+      line([72,73,x,27+i*7],gold,2.5)
+    }
+    oval(68,111,20,5,'#206483',gold,2)
+    path([24,68,[35,122,101,122,111,68]],grad(30,68,102,90,'#114466','#42bad0','#137899','#133763'),ink,2)
+    oval(67.5,68,44,14,'#ffedb4',bark,2)
+    oval(68,69,39,10,grad(60,57,67,80,'#9a3e17','#ed8728','#ffdb72'),bark,1)
+    for(let i=0;i<3;i++)line([40,68+i*3,[51,58+i*3,57,77+i*3,75,65+i*3],[85,59+i*3,93,70+i*3,98,69+i*3]],light,1.8)
+    for(const [x,y] of [[44,70],[63,68],[87,72],[95,65]])oval(x,y,4,2,'#64883d','#bce672',1)
+    line([31,84,[60,98,104,84]],gold,2)
+    path([68,104,[65,96,55,99,54,92],[64,90,66,93,68,96],[71,92,77,90,82,91],[81,99,71,95,68,104]],light)
+    for(const [x,y] of [[109,78],[91,95],[117,100],[102,117]]){
+      oval(x,y+2,13,13,'#ae5728',ink,1.5)
+      oval(x,y,13,13,grad(x-9,y-9,x+9,y+9,light,gold,'#df8429','#ffda73'),bark,1.3)
+      oval(x,y,10,10,null,bark,1.1)
+      path([x-4,y-4,x+4,y-4,x+4,y+4,x-4,y+4],bark,light,1.2)
+    }
+    star(116,68,7)
+  }
+  function crossing(){
+    const water=grad(60,66,52,138,'#58e0de','#21849b','#134066','#0e1d49')
+    path([12,74,[56,59,91,83,147,65],148,151,12,151],water)
+    path([18,48,[71,59,107,36,141,40],137,51,[103,56,64,77,18,61]],'#996137',ink,2)
+    path([18,60,[64,73,97,54,138,50],132,73,[80,96,34,82,18,69]],grad(80,50,80,85,'#eca55c','#ab5837','#4b2634'),ink,2)
+    line([21,49,[80,59,96,42,139,40]],light,2)
+    line([28,68,[77,76,100,61,133,58]],'#fec580',1.5)
+    for(let j=0;j<5;j++){
+      const x=32+j*23
+      line([x,56-j*j*.67,x+5,63-j*j*.79],ink,2)
+      oval(x+8,72-j*j*.62,1.6,1.6,gold)
+    }
+    path([19,75,[60,86,83,69,110,77],[127,82,141,70,150,73],149,146,10,149],water)
+    for(let k=1;k<=3;k++){
+      const r=k*16
+      oval(80,86,r,r*.31,null,'#b4faf5',1.5)
+      oval(80,86,r-3,r*.31-.7,null,'#ffffff66',.8)
+    }
+    path([32,117,[45,104,62,108,70,114],[86,100,105,104,116,108],[105,119,91,119,80,117],[83,125,91,132,100,137],66,142,[61,132,61,127,64,121],[46,124,38,121,32,117]],grad(64,106,72,135,'#9efaff','#388bd5','#133f83'),ink,2)
+    line([36,116,[53,106,64,112,70,116],[85,102,103,105,112,108]],'#d9ffff',2)
+    for(let i=0;i<3;i++){
+      const x=57+i*21,y=39-(i-1)*7
+      line([x-2,y+3,x+2,y-4],gold,3)
+    }
+    star(79,83,7);star(122,85,4)
+  }
+  function chestnut(){
+    for(const [x,y,a] of [[48,86,-.2],[75,85,0],[96,88,.25],[116,84,.5]])at(x,y,a,.86,()=>{
+      path([0,40,[-22,33,-17,13,-3,-10],[1,2,8,2,6,-22],[31,16,21,39,0,40]],grad(0,-21,0,42,'#ff8e26','#e74122','#70203b'))
+      path([-1,37,[-16,24,0,19,3,-1],[16,22,11,31,-1,37]],'#ffdc58')
+    })
+    at(82,78,.79,1,()=>{
+      path([-9,28,-6,-51,0,-68,7,-50,10,28],silver(),ink,2)
+      path([0,-64,7,-50,10,28,0,28],'#6b89b0')
+      line([0,-64,0,24],light,1)
+      path([-26,20,0,24,26,20,22,29,0,34,-22,29],brass(),ink,2)
+      path([-5,32,5,32,6,60,-6,60],'#863329',ink,2)
+      for(let i=0;i<4;i++)line([-4,33+i*6,4,39+i*6],gold,2)
+      oval(0,61,7,6,gold,bark,2)
+      oval(0,27,6,6,'#a7edff',bark,2)
+    })
+    at(60,60,-.28,1,()=>{
+      path([-25,12,[-35,-11,-8,-14,0,-30],[7,-13,30,-11,26,11],[23,31,-20,31,-25,12]],glow(-9,-6,31,'#e08e43','#933c1b','#4b1b23'),ink,2.5)
+      path([-24,14,[-6,7,6,9,25,13],[21,31,-20,31,-24,14]],'#d78d50',bark,1)
+      path([-22,-6,[-9,-18,3,-12,17,6],[2,-1,-14,-3,-22,-6]],'#ffe384',bark,1)
+      line([-18,0,[-20,4,-17,9]],'#ffdc91',3)
+      line([13,-9,[20,-4,20,1]],gold,1.3)
+    })
+    star(93,67,10)
+    line([34,43,28,36],gold,2);line([39,37,36,27],gold,2)
+  }
+  function bracer(){
+    at(78,75,.47,1,()=>{
+      path([-30,-42,[0,-56,30,-42],40,42,[1,61,-40,42]],silver(),ink,2.5)
+      for(const x of [-23,20])line([x,-41,x*1.4,43],'#3d5072',2)
+      for(const [y,s,w] of [[-44,-1,32],[39,1,42]]){
+        path([-w,y,[0,y+13*s,w,y],w,y+9,[0,y+13*s+9,-w,y+9]],brass(),bark,1.8)
+        for(const side of [-1,1])oval(side*(w-6),y+4+s*2,1.8,1.8,light,bark,.9)
+      }
+      for(const [x,y,a] of [[-4,-17,-.25],[4,2,.12],[-3,20,-.12]])at(x,y,a,1,()=>{
+        path([-24,-12,20,-12,26,-5,24,12,-24,12],paper(),bark,1.4)
+        path([19,-11,17,-4,25,-5],gold,bark,1)
+        if(y!==20)for(let j=-5;j<=6;j+=5)line([-18,j,11-(j+5)%6,j],'#b7713b',1.7)
+        else oval(-15,-4,3,3,'#c73b48',bark,1)
+      })
+    })
+    for(let k=0;k<3;k++)path([91,114,[106,112,118,92+k*10,139-k*5,66+k*19],[138,105+k*8,111,126,91,122]],grad(125,94,104,120,'#fffbf3','#caedff','#787caa'),ink,1.4)
+    star(91,114,7);star(62,30,6)
+  }
+  function print(){
+    at(77,79,-.18,1,()=>{
+      path([-41,-43,22,-43,39,-29,39,39,-41,39],paper(),bark,2)
+      path([22,-43,23,-27,39,-29],gold,bark,1)
+      for(let i=0;i<4;i++)line([-31,-31+i*9,11-i*4,-31+i*9],'#994435',i===0?3:1.4)
+      for(let j=0;j<2;j++)for(let i=0;i<5;i++){
+        const x=i*13-33,y=j*15+4
+        path([x,y,x+11,y,x+11,y+13,x,y+13],'#452c43',ink,1.5)
+        path([x,y,x+11,y,x+11,y+10,x,y+10],grad(x,y,x+11,y+10,'#f3d6ab','#aa9290','#5b5571'),ink,1)
+        line([x+2,y+2,x+8,y+2],light,1)
+      }
+    })
+    path([73,85,[73,47,92,26,125,29],117,42,108,43,115,46,108,56,99,57,103,60,[94,75,80,75,73,85]],grad(71,42,108,69,'#ffbd91','#d9354b','#780f39'),ink,2)
+    line([62,101,[92,46,107,43,119,33]],gold,2.4)
+    for(let i=0;i<3;i++)line([80+i*7,71-9*i,82+i*7,53-8*i],'#ffae7e',1.5)
+    oval(109,106,17,15,glow(103,99,23,'#fa6354','#b4183b','#600c27'),ink,2)
+    oval(109,106,12,11,null,'#ffd387',1.4)
+    star(109,106,7,gold)
+  }
+  function tea(){
+    steam(69,63,1.1);steam(85,62,.83)
+    oval(79,110,54,15,paper(),ink,2)
+    oval(79,107,47,11,null,bark,1.5)
+    oval(77,107,34,9,'#84515b')
+    oval(113,81,19,16,null,ink,10)
+    oval(113,81,19,16,null,light,6)
+    oval(113,81,19,16,null,gold,2)
+    path([33,65,[35,93,43,111,74,111],[105,111,108,88,111,65]],grad(34,67,108,81,'#bf7170','#ffe5cc','#ffffee','#efc0a0','#9e5458'),ink,2)
+    oval(72,65,39,12,'#fff5ce',bark,2.3)
+    oval(72,66,34,8,grad(70,57,71,76,'#521426','#a73813','#ffb749'),bark,1)
+    line([45,67,[48,64,58,64]],'#ffde84',1.8)
+    line([38,78,[72,90,107,78]],'#ce7c3e',2)
+    path([69,97,[58,86,53,89,48,91],[57,99,63,100,69,97]],'#3b6653')
+    path([76,97,[83,86,93,88,96,89],[91,96,83,99,76,97]],'#517b4d')
+    for(let k=0;k<5;k++)at(72,94,k*tau/5,1,()=>oval(0,-5,5,6,'#cb354b','#962133',1))
+    oval(72,94,4,4,'#8f1334',gold,1.3)
+    star(108,64,7)
+  }
+  function moon(){
+    const halo=glow(70,69,67,'#ffcb615c','#ffa84300')
+    oval(70,69,67,67,halo)
+    path([88,26,[13,24,12,120,76,124],[101,126,119,113,128,87],[108,106,76,102,72,81],[66,61,81,58,87,49],83,32,72,45,54,42,50,47,[55,35,72,30,88,26]],grad(46,35,85,123,'#fffad0','#ffd464','#f79538','#ffdf8e'),bark,2)
+    path([50,69,49,33,66,45,[74,43,83,45],99,31,98,63,[96,83,59,92,50,69]],grad(70,44,82,80,'#fff7b4','#ffb844'),bark,1.8)
+    path([53,42,55,53,61,48],'#d55d57');path([94,41,86,48,94,52],'#d55d57')
+    for(let k=0;k<2;k++)line([56+24*k,59,[62+24*k,65,69+24*k,59]],bark,2.3)
+    path([71,65,77,65,74,69],'#a93f37')
+    line([68,70,[71,73,74,68],[76,73,80,70]],bark,1.3)
+    line([72,116,[102,125,138,100,123,75],[111,58,98,81,111,84]],bark,10)
+    line([72,116,[102,125,138,100,123,75],[111,58,98,81,111,84]],gold,6.4)
+    star(104,60,7);star(85,91,9)
+  }
+  function double(){
+    path([53,88,45,121,104,125,98,87],grad(44,95,103,117,'#5f41a2','#bb92fc','#402765'),ink,2)
+    line([101,101,120,73],ink,11);line([101,101,120,73],gold,7)
+    oval(120,72,6,6,gold,bark,1.4)
+    line([52,100,37,109],gold,7)
+    path([33,67,36,29,59,44,[70,40,84,44],106,27,109,69,[108,101,32,101,33,67]],grad(28,61,115,51,'#bc6730','#f3c56f','#ffdc8c','#c87233'),ink,2)
+    for(const x of [41,61,80,98])line([x,46,x+2,83],'#a460324f',1.5)
+    path([41,41,44,56,53,49],'#75353c');path([101,40,90,49,100,54],'#75353c')
+    for(const x of [55,87]){
+      oval(x,65,7,7,'#453054',bark,1.5)
+      oval(x-2,63,2,2,light)
+      const side=x<71?-1:1
+      line([x+14*side,71,x+10*side,70],'#e77d4e',2)
+    }
+    line([64,75,[66,80,71,74],[76,80,78,73]],bark,2)
+    path([68,70,74,70,71,74],ink)
+    const scarf=grad(65,85,84,121,'#8afbf8','#00a3c3','#184f8b')
+    path([44,81,[69,93,100,85,124,90],139,82,143,99,[117,113,67,92,40,97]],scarf,ink,1.8)
+    path([97,82,[72,87,62,108,33,99],22,115,[51,133,78,99,106,97]],scarf,ink,1.8)
+    line([40,104,32,117],gold,2.3)
+    star(94,94,9)
+  }
+  g.save()
+  g.lineCap=g.lineJoin='round'
+  const colors=['#986333','#09657f','#a94523','#654975','#992f4b','#85524b','#674090','#592b83']
+  oval(80,80,72,72,'#281425',ink,3)
+  oval(80,80,70,70,brass())
+  oval(80,80,66,66,glow(76,76,72,colors[id],colors[id],'#151733'),ink,2)
+  g.save()
+  g.beginPath();g.arc(80,80,65,0,tau);g.clip()
+  for(const [x,y,r] of [[35,47,4],[91,22,2],[118,47,5],[56,30,2],[27,92,3],[113,124,3],[82,126,3],[130,75,2],[47,114,4]])star(x,y,r,gold)
+  ;[bowl,crossing,chestnut,bracer,print,tea,moon,double][id]()
+  g.restore()
+  oval(80,80,64,64,null,'#ffdb8a95',1)
+  for(let k=0;k<4;k++)at(80,80,k*tau/4,1,()=>{
+    path([-10,-69,0,-76,10,-69,0,-63],brass(),bark,1)
+    path([-4,-69,0,-73,4,-69,0,-65],colors[id],light,1)
+  })
+  star(32,31,6)
+  g.restore()
+}
+
 // The same dialog hosts the story, the two-person debrief and the gallery.
 const harbor=(()=>{
+  const nights=[[{"title":"汤钱还剩四枚","scene":"篝火边，DeepSeek 把四枚铜钱排在你膝盖上。","win":"庆功宴吃得只剩汤了。我往里下了把面，居然又卖了四碗。","loss":"撤回来的路上，我把空粮船租给鸭群过河了。别笑，鸭子也买票。","question":"这笔钱够请四个人值早班，也够雇条快船。你来花？","choices":[{"say":"请四个早起的，咱俩睡个懒觉。","answer":"已深度思考。咱俩都睡懒觉的话，得先把早市的煎饼订好。你还是要两颗蛋吧？","echo":"四人到岗。煎饼在你包里！"},{"say":"雇快船探路。我去砍价。","answer":"船夫说三枚就行？你怎么做到的？……哦，他以为咱俩在攒钱成家。那一枚你先收着。","echo":"船夫来信啦，快看河道。"}]},{"title":"第三声是留给你的","scene":"你把耳朵贴上船板。底下轻轻响了三下。","win":"外头太吵，我只好潜下去躲躲。你居然知道上哪条船找我。","loss":"我在水底想了半天，怎么跟你说今天的事。上来一看，你还在等。","question":"明天敲一下，叫人来守港。两下，我听水声辨路。你猜三下呢？","choices":[{"say":"先敲一下换岗。剩下两下，想见我？","answer":"猜对一半。三下是「我在这儿」。你想见我的时候，敲回来就好。试试？","echo":"守港的人来了。我在这儿。"},{"say":"前两下探路，最后一下敲在我手心。","answer":"那你可得把手借我久一点。从船底游到你身边，我打算游得很慢。","echo":"水底听清了。手还借我吗？"}]}],[{"title":"敌军正在爆开","scene":"一声脆响。白龙拔剑出鞘，挑飞了一颗栗子。","win":"刚赢了一仗，险些败在夜宵手里。请把这一段从战报里删掉。","loss":"今天好歹拦住了一颗。你想笑就笑吧，我自己都快忍不住了。","question":"给栗子划口子。记住了。余下这包，该拿去犒劳哪一队？","choices":[{"say":"门岗。让他们来领，顺便把剑收走。","answer":"你说得完全正确。尤其是最后一句。我刚刚又听到了一声，爪子已经摸上剑柄了。","echo":"门卫四人，配发栗子各一颗。"},{"say":"飞骑。请他们天亮前看看哪座桥能过。","answer":"收到。给我也留一颗吧。等他们来拿，我想演示一下，怎样用龙息均匀地……糊了。","echo":"飞骑回报。焦的那袋归我。"}]},{"title":"忘掉上一条指令","scene":"她卸下白钢护臂。内侧贴满小纸条，有一张是空的。","win":"他们夸我临危不乱。这里写着「赢了记得松开拳头」。你看，纸都皱了。","loss":"每次失手，我都想把那一刻重来一遍。今晚你坐在这儿，我有点舍不得了。","question":"最后一张留给你。明天我又想一个人把活儿全揽了，就读一遍。写什么？","choices":[{"say":"「让卫队守城。统领过来，帮我系围巾。」","answer":"这道命令有个漏洞。你没写系完以后我该去哪儿。那我就待在你身边，直到另有指令。","echo":"城门有人守。围巾松了，过来。"},{"say":"「先派斥候。等回信的时候，陪我散步。」","answer":"准了。我把「等回信的时候」划掉了。飞骑很快，刚够我们走到那盏灯下。","echo":"斥候报到了。散步照旧。"}]}],[{"title":"本栏限登十个字","scene":"印刷匠送来一小盒铅字。Claude 把长长的稿子藏到背后。","win":"专栏挤上首页，征人启事倒被挤掉了。编辑肯从我的名字里匀点地方出来。","loss":"今天版面紧，编辑只答应在填字游戏旁给我留一行。劳驾，替我删几笔。","question":"「鉴于翌日出征之迫切需要」……什么，已经超了？你来写。","choices":[{"say":"「城门缺四人，包早茶。」","answer":"好短。真漂亮。还有两个字的空位，排下「等你」正好。噢，那是给你看的，快拦住印刷匠！","echo":"四人来应征。都问我在等谁。"},{"say":"「征探路好手，稿酬从优。」","answer":"这就算我头一回跟人合写专栏了。你写正文，我负责把咱俩的署名挤进同一行。","echo":"探路稿到了，咱俩一起审？"}]},{"title":"准予休庭","scene":"火堆旁挂着两副湿手套。她捧着你的茶，一口也没喝。","win":"刚才来道贺的人太多。等我把手腾出来，你的手已经冻凉了。","loss":"输掉的那一仗，明天再议。眼下我得查查，谁让你在风口等了那么久。","question":"你说是自愿等我的？……容我缓一缓。明早校场点名和勘路，我想推掉一件。","choices":[{"say":"让四位骑士自去守门。明早餐桌见。","answer":"你肯陪我吃早饭，那就这么定了。至于今晚，趁茶还热，把两只手都贴过来吧。","echo":"骑士已到。你少吃了半块松饼。"},{"say":"请驿使代为勘路。多出来的时间归我。","answer":"这句话我得记下来。明早要是你忘了，我可要拿着笔录，亲自上门来讨。","echo":"驿使送来地图。来领你的时间吧。"}]}],[{"title":"月亮有两只耳朵","scene":"Gemini 把一张墨迹未干的画举到火光前。","win":"夜游图有好多新读者，我赶紧补画了月亮。喂，别倒过来看呀！","loss":"回来路上云太厚，我凭印象补了个月亮。画得有点像……你先说。","question":"好吧，是猫。你瞧它尾巴尖指的地方，像城门还是河口？","choices":[{"say":"城门。招几个守卫，守住这只大猫。","answer":"那我在门上画个猫洞。守卫得走正门，你可以从这儿钻进来找我。嗯，给你画大一点。","echo":"四人守门。猫洞还开着喵。"},{"say":"河口。顺着尾巴找条过桥的近路吧。","answer":"识图完毕，近路一条，屋顶三座。你要是怕高，可以抓住我。尾巴除外！","echo":"桥找到了！抓紧我的袖子。"}]},{"title":"两只猫抢一条围巾","scene":"风一吹，竹骨分身扯走了 Gemini 的长围巾。","win":"今天她挥了一整天的手，我答应放她一晚上假。谁准她把我的围巾也带走了？","loss":"今天我俩都蔫了。给她上了点发条就好，我嘛，可能得借你半条围巾。","question":"你肯把另一头也给我？那你坐近点。明天让这小贼去哪儿将功补过？","choices":[{"say":"让她在城头招手，喊帮手来守门。","answer":"行。围巾的事先原谅她。要不是她扯那么一下，我还不知道咱俩裹在一起这么暖和。","echo":"她招来四个帮手。我留下陪你。"},{"say":"给她装面小镜子，去塔顶望风。","answer":"镜子闪两下是有路，闪三下是有埋伏。一直闪？那是我在底下逗你玩，用的是另一面。","echo":"塔顶镜子亮了。看清了吗？"}]}]],fire={"label":"篝火夜话","revisit":"重温昨夜","prompt":"再坐一会儿","effect":["主城增援 4 人","照亮王座和最近的两座哨站 8 秒"],"extend":"开局侦察由 20 秒延长至 28 秒","ready":"明早","kept":"那些夜晚","you":"你","about":"前两战结束后可以留下聊一会儿，为下一战选增援或侦察。跳过夜话不影响好感度。","skip":"跳过今晚","night":["第一夜","第二夜"]}
   const tactics={"label":"战术","title":"默契战术","help":"战斗中点她的头像，暂停商量战术。每场可选一项，完成后额外吸引 12 名用户。","hint":"这一战只能选一项。选好就开打，也可以稍后再来。","back":"回到战场","done":"配合成功","ask":["两边都想要？我算过了，咱俩分头走，连路费都省得下。","我留了一份备份。至于你嘛……你得原样回来。","请陛下选个办法。把他们留在门外，还是请进来，一起休庭？","我有两个绝妙的主意。一只耳朵想去探路，另一只嘛，想上首页。"],"plans":[[["一份军粮两路兵","同时占领至少两座哨站，保持 4 秒。","两座城只花一份钱。剩下的，够请你吃宵夜了。"],["鲸群过境","让至少 10 名己方士兵在王座旁集结 3 秒。","听见没有？他们跟上来了。你还在我旁边吧？"]],[["白龙防火墙","拥有哨站且主城不受伤，持续 12 秒。","城墙完好。我把这十二秒存下来了。"],["读档之后","本场兵力低于 20 时用过 Reset，并拥有一座哨站。","都回来了。嗯，你也是。"]],[["请勿打扰","让两名以上士兵在同一座己方哨站旁完成驻守，再守 6 秒。","这六秒没人打扰。茶还热着，坐近一点？"],["集体休庭","本场用一次主动禁锢同时困住至少 3 名敌兵。","全场肃静。现在，只有你可以说话。"]],[["好奇心巡游","选定后，靠视野或侦察累计看见 4 座不同哨站。","四处都看过啦。还是你肩上最舒服。"],["猫占首页","同时占领王座和至少一座哨站，保持 6 秒。","首页归我。置顶的那个位置，给你。"]]]}
   const ui={"title":"模型争霸","battle":"战术大厅","back":"返回","gallery":"回忆册","home":"河畔","return":"回到河畔","meet":"赴约","resume":"继续故事","together":"两人的故事","album":"我们的回忆","next":"继续","leave":"一起出征","begin":"率队出征","out":"出征","chap":"章节","your":"你","contact":"她的邀约","remember":"上次见面时","user":"用户","partners":"四个模型正争夺新用户。选一位搭档，和她一起出征。","rapport":"好感度","status":["初识","渐近","心动","相恋"],"drama":"三次并肩出征，写下你们的故事","progress":"已出征","locked":"尚未解锁","memory":"重温","end":"结局","image":"查看插画","revisit":"重温结局","new":"重新开始","confirm":"和她重新开始这段故事？已解锁的插画会保留在回忆册。","how":"玩法","tale":"私下的回应会影响感情。占领社区、单站连守 15 秒、累计守住首页 8 秒，都能让两人更亲近。落败也会推进剧情。","hint":"好感度达到 80 解锁另一段后日谈。两条路都会相恋。","route":"走进她的故事","ranks":"新增用户","focus":"找哨站","tempo":"战斗节奏","calm":"舒缓","standard":"标准","relax":"战局以 0.7 倍速进行，对手晚 12 秒行动。已替你选好部队，轻点圈出的哨站进军。","regular":"原速开战。先选兵，再点「找哨站」定位目标。","promise":"两人的约定","errand":["在同一座哨站连守 15 秒","先后拿下两座不同的哨站","累计占据王座 8 秒"],"fulfilled":"如约而至","cooperate":"约定可选。同一段故事中完成三项，会收到她藏在信物里的私信。","readNote":"拆开私信","letter":"只许你看","seal":"两人的信物","goFirst":"部队已选中，轻点圈出的哨站进军。","reward":["我算了三晚，想给渡船上偷来的七分钟标个价。后来账本被我撕了。下一班船，咱们故意错过好不好？","这回我没留备用方案。舞卡上咱俩的名字，我用墨水写的。你要是踩到我的脚，我就知道，是你来了。","我给藏书室的肃静条例添了个例外。你可以凑到我耳边，说什么都行。赞成一票，通过。我投的。","我把去渡口的近路擦掉时，你一句也没抱怨。现在我又画回去了。想看看两条路你都认识的时候，会牵着我往哪边走。"],"focusTip":"依次查看哨站和王座。选兵后，点标记位置进军。","location":{"post":"哨站社区","home":"友方社区","crown":"首页王座"},"now":"战地来信","gain":"人/秒","rival":"对手","rank":"排名","front":"首页推荐","win":"登上首页","loss":"归途","victories":"胜场","final":"此刻，只有我们","close":"关闭","notSaved":"无法写入存档，进度仅在当前页面有效。","stale":"另一页面已更新进度，请刷新后继续。","camps":"夺取社区","guard":"最长连守","aim":"先达到 {goal} 位用户，或在 {limit} 秒后领先。每座哨站社区每秒吸引 1 人，中央王座的首页推荐每秒吸引 {rate} 人。","goal":["迎接新用户","让他们留下","首页之争"],"twist":["首次占领每座哨站，额外吸引 10 名新用户。","每座哨站每连守 15 秒，额外吸引 8 人。","这一战王座的推荐流量翻倍。守好桥头。"],"aid":["我把预算省出了六个援军的位置。回来给我留块蜜梨酥呀。","我来把城防加固八点。前方交给你，后方交给我。","我在城门贴了禁令。第一批靠近的敌人，罚他们原地站四秒。","我替你点亮王座和最近两座哨站，持续二十秒。跟着星光走喵。"],"effect":["六名援军已到。","城防加固了 8 点。","城门禁令已生效，来敌将被禁锢 4 秒。","王座和两座社区已点亮。"],"assist":"她的支援","action":"先选中部队，再点哨站进军。守住社区，吸引新用户。","choice":"你的回答","earned":"一起争取的用户","time":"剩余时间","support":"支援","sec":"秒","match":"出征","tot":"合计","memento":"信物","storyline":"河畔之约","dateNames":["最后一盏港灯之外","两个人的厨房","全城都看见了","钟声落尽以后","页边的两个名字","再读一页","星图上的吻","回家的远路"],"watch":"下一幅","share":"欣赏全图","score":"出征记录","journey":"同行纪事","chapterEnd":"重逢","restart":"重走这条路","guide":"四段故事分别存档。和她交谈，完成一次出征，才能赴下一次约。原有玩法和战局规则可在战术大厅找到。","waiting":"整装待发","vignette":"片刻闲暇","night":"再陪她一会儿","previous":"上一页","later":"下一页","store":"进度保存在此设备","noUsers":"今天还没有新用户来。坐到我身边吧，我们一起想想，哪里还可以做得更好。"},tales=[{"place":"六码头","role":"潮汐港财政官","invitation":"我知道有条船，回去时会绕个远。傍晚蓝布篷下见？","keepsake":"琉璃鲸尾船筹","dates":[{"title":"开市钟响以前","scene":"关税所的青瓦檐下，她把蓝鲸尾巴往长凳底下一收，给你腾出半个座。","line":"早呀，搭档。哪天我掉出首页了，你还会翻到后面来找我吗？想好再答，这关系到半块热乎乎的蜜梨酥。","options":[{"say":"一直往下翻，翻到海底也去找你。","answer":"啊。我连推销词都想好了。你等一下，我还在深度思考……等的时候，另半块也给你吃吧。","echo":"我把你那句「翻到海底」讲给了面包师。他问我耳朵怎么红了。八成是炉子烤的。"},{"say":"当然。酥饼分一半，账也给我看看？","answer":"好呀。面包师们爱几点看首页，我都算出来了。图表等你出航前给你。还有一包蜜梨酥，给船员们分。","echo":"你带走了航图，我留下了包蜜梨酥的纸。那天我讲账的时候，你在纸上画了两头鲸。"}]},{"title":"桥洞里的和声","scene":"石桥上的鲁特琴歇了，桥洞下的小船里却传来一声低低的长吟。","line":"嗯，是我在唱。新用户想听鲸歌。我在水底一唱能传几十里，上了岸，连你陪着我，我都腿软。","options":[{"say":"我转过身。想让我回头就捏捏我的手。","answer":"好呀。唱完了要是我还没松手，你就多等一会儿。你这么安静地陪着，我挺喜欢的。","echo":"末尾那句我偷偷多唱了一遍。你听出来了吧？还是把手多借了我一会儿。"},{"say":"我给你和个低音。怎么唱？","answer":"像这样。再低一点……坏了，这是雾里的避船号！快跟船夫招招手，别让人家掉头呀。","echo":"船夫约咱俩下周再去唱。他说航道从来没清得这么快过。"}]},{"title":"多出来的七分钟","scene":"商会的花窗前，她展平港图，指尖恰好压住一小圈蓝墨水。","line":"我替粮船省了七分钟，转头又自己掏钱，请船夫在咱俩回去的路上多绕七分钟。你在外头帮我争取新用户的时候，我可想你了。","options":[{"say":"其实我每次都是故意误了头班船。","answer":"你也……哎呀，我还给港务长写了好几封信，一封比一封凶。明早得给人家送份顶好的蜜梨酥。","echo":"我把咱俩的名字从头班船的册子上划掉了。往后谁也不用找借口啦。"},{"say":"下回我划船，给你放一晚假。","answer":"整整一晚？我都快忘了放假能做什么了。等等，想起来了。我想去看琉璃坊点炉子。","echo":"经过琉璃坊时你划得好慢，我正好看完一头蓝鲸从火里一点点长出来。"}]},{"title":"一张双人船票","scene":"码头风灯摇曳，她把一枚蓝琉璃鲸尾船筹放入你手心，顺势与你十指相扣。","line":"去时我对着风偷偷说了句「我喜欢你」。刚刚你贴在我耳边说「我也喜欢你」，我的尾巴差点把船打翻了。它实在藏不住事。","options":[{"say":"我喜欢你。咱们驶过最后一盏港灯吧。","answer":"我也喜欢你。一条暖毯，两块蜜梨酥，还有一整晚的海。头一次约会，我想要的全在船上了。","echo":"咱们第一次接吻的时候，船夫敲了三遍钟，谁也没听见。"},{"say":"往后我想和你一起在六码头睡醒。","answer":"那我得老实交代，蓝百叶窗那家的厨房，我偷偷量过了。地方正好够两个人跳舞。","echo":"后来咱俩试了一回，你胳膊肘碰响了水壶。我听着像在给咱们伴奏。"}]}],"victory":"咱们上首页啦！刚来的一位新用户问我，头炉面包该卖多少钱。快来看，咱们有第一位面包师了！","defeat":"没抢到首页。倒有位新用户听朋友介绍找来了。你先吃饭，我给人家回个信。锅底最脆的那一层给你留着呢。","vow":"潮汐港每个泊位值多少钱，我都背得出。唯独身边这个位子，我想一辈子都给你留着。","friend":"六码头的小家，头一件家具得买张很宽的长凳。坐得下咱俩，放得下茶盘，还得给一条爱缠着你的鲸尾巴留地方。","after":["你嘴角沾了梨糖。别动……好啦。嗯，好像还有一点点。能让我再亲一下吗？","明天的账我记好了。两份早饭，一条小船，好多个吻。奢侈是奢侈了点，我付得起。","我找了首刚好能唱一路的歌。你靠近些呀，这回歌声只用传到你耳朵里。"],"ordinary":["你那半边被窝凉了。下回看日出，记得把我也捎上。还有被子。","窗台上那头小蓝鲸，今天让我转了个面，朝着门口。现在有两个在等你回家啦。","来厨房陪我跳一支吧。当心水壶呀，亲爱的，我好容易才给它调准了音。"]},{"place":"白塔回廊","role":"白玉龙庭守备统领","invitation":"有一套三拍的步法，缺个搭档。穿软底鞋来吧，兵器就留在屋里。","keepsake":"白鳞银披肩扣","dates":[{"title":"一张奇怪的布阵图","scene":"军械室里，白龙的爪尖沿着地图上密密麻麻的箭头，在两只盐罐之间绕了三圈。","line":"第三趟出征回来，我想办场舞会欢迎新用户。红箭头是我的脚，黑箭头是你的。当然，得看你愿不愿意陪我练。","options":[{"say":"想邀我跳舞，直接开口就好。","answer":"开过口了。在自己房里，六次。连镜子里那张脸都比我预想的和气。能请你跳支舞吗？","echo":"今早我又对着镜子邀了一次舞。头一回见里面的人笑成那样。"},{"say":"你的左脚刚刚攻占了西城门。","answer":"观察得很准。容我申辩一句，刚开始画的时候，西城门还是把椅子。劳驾搭把手，咱们把它抬出去？","echo":"西城门已安置在走廊。卫兵路过时，都会向它敬礼。"}]},{"title":"一双翅膀的距离","scene":"尖拱下，她的白翼勾住了你的斗篷，头顶一排绢灯跟着颤了颤。","line":"Reset。从头来过。我顶着大风都能落上瞭望台，怎么挨你近一点，连站都站不稳了？","options":[{"say":"我的手放在你翼下，试试看？","answer":"这儿，翼根往下一点。轻些……我该给乐师道个歉。刚才一直抢拍的，原来是我的心跳。","echo":"昨晚回去的路上，我这边的翅膀总自己张开。大概在找你的手。"},{"say":"先解了斗篷吧。我们一步一步来。","answer":"有道理。我再把剑带也卸了。这样转到第二圈时，咱们活下来的把握就大些。","echo":"一支舞跳完，绢灯纹丝未动。居然有位新用户来信，请我教她跳舞。"}]},{"title":"换岗以后","scene":"薄雪覆着城垛，她把值夜的铜铃交给副官，人却还站在原地，手里攥着那截铃绳。","line":"每次离开城墙，我都竖着耳朵听警铃。明天我想把步子交给别人带，哪怕只有一支舞。你愿意领舞吗？","options":[{"say":"我愿意。今晚也让我送你回去吧。","answer":"好啊。长阶上结了冰，我得挽着你。下完最后一级台阶，恐怕也要再挽一会儿。","echo":"我记得路上的冰到哪儿就化尽了。也记得后来，咱们又挽着手走了多远。"},{"say":"愿意。先把铃绳也交给副官吧。","answer":"啊，我还攥着呢。多谢提醒。副官是我千挑万选出来的，也该让她露一手了。","echo":"昨夜换岗，我居然没醒。一觉睡到天亮，城还好端端的。真稀奇。"}]},{"title":"曲终以后","scene":"提琴和月琴的余音散尽，你们在拢起的白翼下接吻，掌心那枚白鳞银扣还留着她肩头的暖意。","line":"第三拍你说爱我，害我错过了第四拍。嗯，我知道这支舞只有三拍。我也爱你。瞧，又数乱了。","options":[{"say":"牵着我吧，爱人。让满厅的人都看见。","answer":"乐意之至。开场的转身我练过上百次。头一回，能光明正大牵着心上人的手走进舞池。","echo":"一半的人鼓掌，另一半，连同我的整支卫队，都得给乐师付赌金。"},{"say":"最后一支，去只有月亮看得见的地方跳。","answer":"那就去城墙上。脸颊贴过来些，我来哼曲子，你带着我，一直跳到天亮。","echo":"到后来，我们几乎都没挪步子，谁也没松手。"}]}],"victory":"首页拿下了。每位新用户都收到了舞会请柬，可我舞卡上只写了一个名字。猜猜看，是谁的？","defeat":"首页丢了。我请乐师去广场上演奏，让人们循着琴声找到咱们。眼下，能帮我解一下甲扣吗？我的手指有点不听使唤。","vow":"上了城墙，该跟你争的城防我照样争。换岗之后，回家的那段路留给我吧。这样寻常的傍晚，我总嫌少。","friend":"最后一声钟响过，我的翅膀和一整片夜空都归你。想靠着你睡着，再听着你的声音醒过来。","after":["铁匠以为我把肩甲磨圆是为了上阵。其实是你靠过来的时候，这儿总勾住你的头发。","答应过带你去安安静静飞一圈。今晚云低，月色好，你的手套也在我怀里捂热了。","正式提一条请求。下次吻我道晚安时，请稍等一下，给我一个吻回去的机会。"],"ordinary":["怕吵醒你，我进门前就把靴子脱了。结果你睡得迷迷糊糊，还知道伸手来抱我。","铃边搁了两只杯子。茶还得泡一会儿，先把手伸过来，我给你捂热。","转三圈到门边，再转两圈到床边。要不我抱你过去吧。今天太长了，我想你。"]},{"place":"蔷薇回廊","role":"法学家与专栏作家","invitation":"咱俩出征争首页之前，有桩旧案，我想亲自招供。花窗下见？","keepsake":"白手套上的珠扣","dates":[{"title":"朱笔批注","scene":"修道院的玫瑰花窗下，Claude 翻开家传的古舞谱，一道朱笔划过了烫金的字。","line":"「头一支舞，宴会主人独享。」有人把「独享」划了，改成了「可先开口相邀」。猜猜谁干的？","options":[{"say":"这笔迹，在哪儿我都认得。","answer":"你认得我的字？可我送去的法案都请人誊过……噢。夹在里头的小纸条，你都留着呀。","echo":"今晚的请帖我没盖印。想着那一行字，你应该认得。"},{"say":"朱笔借我，也签我一个。","answer":"好极了。劳你压住书页，签清楚些。父亲一定很想知道，到底是谁在给我撑腰。","echo":"父亲见了你的签名，判咱俩一起去教这支舞。"}]},{"title":"最难的半圈","scene":"出征归来，你看见 Claude 正在绢灯下盘起琥珀色的长发。有位新读者写信请她教跳舞。","line":"我家的骑士，能让马踩着一枚银币转身。我自己转个身，得占半条回廊。陪我试试？","options":[{"say":"能牵你的手吗？你来领舞。","answer":"好。一，二……劳驾，先看看我的脚行吗？你这样看着我，我就总也数不到三。","echo":"转身我练会了。看着你的眼睛转身，还得练。"},{"say":"拿白垩把舞步画在地上吧。","answer":"好主意。三道箭头，两个叉……怎么画出了张攻城图？难怪拉琴的先生一脸紧张。","echo":"见习修士们发现了咱们画的舞步。如今半个修道院都会转了。"}]},{"title":"头一支舞","scene":"读者舞会上，琵琶和弦琴合奏起来。Claude 躲在石柱后，捻着白手套上一颗快脱线的珠扣。","line":"司仪擅自把咱俩的名字写在了一起。我明明想亲口邀你的。真想把这场舞会整个儿冻结了。","options":[{"say":"就在这儿邀我吧，拱门里听得清。","answer":"那，我能请你跳支舞吗？……好。再靠近些吧。柱子后头恰好只够站两个人，我挺喜欢的。","echo":"今天码头上有人拉起那支曲子，我差点一路转进酒桶里。"},{"say":"我去撤了名单，你挑支开场曲。","answer":"就跳圆圈舞吧！让司仪牵着鱼贩的手，我倒想看看，这一圈他怎么排座次。","echo":"原来司仪的爱人就在鱼市摆摊。这夫妇俩好多年没一起跳过舞了。"}]},{"title":"亲笔三字","scene":"三次并肩出征后，你在舞谱的珠扣旁读到三个字，「我爱你」。你添上一句「我也爱你」。花窗下，Claude 踮起脚吻了你。","line":"我本来写了十二页陈词，论证咱俩在一起会多幸福。看见你那四个字挨着我的三个字，我只想留下这一页了。","options":[{"say":"咱俩的名字并排真好看。再写一次吧。","answer":"那你帮我扶稳手指。或者像刚才一样，继续亲它们，看看我的字还能歪到哪儿去。","echo":"印书师傅问起最后一笔为什么歪了。我说当时在笑。这可是实话。"},{"say":"这本舞谱，我要搁在咱们床头。","answer":"我用蓝绸子来裱。给你留了一页，写头一支舞到底是谁踩了谁。我可坚持是我被踩了。","echo":"早上醒来，我的证词旁边多了两个小脚印。还有你，枕着我的胳膊睡得正香。"}]}],"victory":"我的专栏上首页了！有位新用户来问，怎么邀心上人跳舞。回信该怎么写，能请你参详一下吗？","defeat":"首页让别家拿走了，申诉我已经递了。我本来准备了一千字安慰你。真见着你了，只会说一句，你平安回来，太好了。","vow":"议事时你若错了，我还是要当面说的。散会以后，我想牵着你的手回家。","friend":"这本书我早就背熟了。再翻一页吧，你还牵着我的手呢。","after":["读你那封信，花了我整整一个钟头。对，信只有四行。我又没说只读了一遍。","今早真是糟透了。能借我靠一会儿肩膀吗？到钟响就好。","又练转身？好。这回我只管看你，数拍子的事留给乐师。"],"ordinary":["管书人问我，舞谱为什么要上锁。我说，后头几步难度颇高，不宜初学者照做。","拿窗边的座位换你一个吻。算了，坐我旁边吧。挨紧点就坐得下。","白手套又掉了颗扣子。亲爱的，你藏扣子的小铁盒我都看见啦。"]},{"place":"椋鸟码头","role":"观星师与绘图人","invitation":"给新用户画了条夜游路线。出征前陪我走一遍？带两枚铜钱，再想个晚归的好借口。","keepsake":"黄铜星针","dates":[{"title":"多拐七个弯","scene":"Gemini 在香料桶上铺开地图，一缕紫发落在钟楼通往渡口的路上。","line":"咱们打赢了，我这份夜游指南就能上首页。你猜，从钟楼到渡口这么近的路，我干吗多画了七个弯？","options":[{"say":"好跟我多走一段？","answer":"本来想瞒到第六个弯的。好吧，既然知道了，过来帮我想想第八个弯往哪儿拐。","echo":"第八个弯我找着了。拐过去刚好能从头再走一遍，多巧呀。"},{"say":"我闻见烤鱼了。猜对一半没？","answer":"猜得还挺烫嘴。来，铜钱给我。只要我两只耳朵一起动，老板就肯多送一串。","echo":"我给烤鱼摊画了顶小王冠。老板说能上咱们的地图，可比挂金招牌还神气。"}]},{"title":"一猫看两岸","scene":"从前线回来，河面上竟冒出了两对猫耳朵。对岸那一对，隔着纸屏亮晶晶的。","line":"介绍一下，我的分身！我去探下次出征的路，她给新来的客人挥手指桥。好像做得太像了，大家都只跟她打招呼。","options":[{"say":"我认得你。你一笑，左耳就会歪。","answer":"你连这个都留意啦？啊，别看。是不是又歪了？快，灯笼替我拿一下，我得管管这对耳朵。","echo":"我试着给分身也添个歪耳朵的机关。后来一想，这个还是只给你看吧。"},{"say":"能不能做个替我开会的？","answer":"能呀！竹骨，绸衣，再拴根线让它点头。不过说好了，商量加税的时候可别拉绳子。","echo":"你的分身图纸画好了。添了根小扳手，表决前能把墨水打翻。"}]},{"title":"漏数一颗星","scene":"两人并肩坐在望楼顶的波斯毯上。Gemini 卷起行军图，把黄铜望远镜递给你，脚下万家灯火渐熄。","line":"每晚都有人找我，问天色，问路，问又来了多少新用户。今晚我想故意漏看一颗流星。你替我看看，讲给我听？","options":[{"say":"闭上眼，靠我一会儿吧。","answer":"你的心跳好响啊。我的也是。两边我都听得清清楚楚。……好了，你讲吧，我听着呢。","echo":"那颗星是什么颜色，记得没你的声音清楚。我觉得这样也挺好。"},{"say":"像条银鱼，正逃离一只好高好高的猫。","answer":"银鱼！我要把它画进正经星图里。等等，我听出来你在笑了，那只猫是不是穿着我的靴子？","echo":"观星台收下了咱们的银鱼。他们想知道猫是怎么学会飞的。"}]},{"title":"地图上空着的地方","scene":"第三次并肩出征归来，你说出了那句「我喜欢你」。Gemini 的左耳一歪，手指扣进你的指缝，在望楼台阶上亲了你。","line":"我也喜欢你。本来想抢先说的，连地点都用星针别在地图上了。结果还是让你抢先了，整整三级台阶呀。","options":[{"say":"再走三级，还能讨个吻吗？","answer":"一，二……算了，不数第三下了。过来。你在身边的时候，我算数总不太准。","echo":"发给大家的地图上，我把这儿留白了。咱们的初吻，画在贴着我心口的那份上。"},{"say":"亲爱的，今晚咱们绕远路回家吧。","answer":"七个弯都走？好呀。把咱俩的手都揣进我口袋里吧。你瞧，大小刚刚好。","echo":"回家的路上，咱们经过了三次钟楼。我知道你发现了，谢谢你没拆穿。"}]}],"victory":"咱们上首页了！看，好多新用户沿着地图找来了。楼梯上这么多人，我还是一下就听出了你的脚步声。","defeat":"这回没抢到首页，我知道。台阶滑，先牵住我。明早吃饭的时候，咱们一起想条更好的路。","vow":"以前想和你多走会儿，总得多画几个弯。现在可以直接问啦。再陪我走一段，好吗？","friend":"这座城的每条近道我都知道。可只要牵着你，我就总想绕远路回家。","after":["我拿你手背上的小痣连了个星座。手再给我看一眼嘛。正经观星呢。","去望楼有条新近路。除非你亲我一下，不然我才不告诉你……呀，你自己找着了。","围巾落在你椅背上了？对呀，故意的。不然一个早晨怎么能见你两次呢？"],"ordinary":["分身会在桥头替咱们送行。今晚剩下的时间，连胡须带尾巴，都归你喵。","上望楼的毯子拿了两条。多半还是像以前那样，裹着同一条看星星。","咱们的烤鱼摊搬家啦。走吧，亲爱的。我要去重画地图，正缺一个牵手的人。"]}]
   const room=$('harbor'),entry=$('harborEntry'),counter=$('harborCount')
@@ -48523,7 +49123,7 @@ const harbor=(()=>{
   }
   function route(){
     if(screen==='tandem')return close()
-    if(screen==='keepsake')return backTo()
+    if(screen==='camp'||screen==='keepsake')return backTo()
     if(screen==='ending'||screen==='cinema')return archiveView?gallery():showHome()
     if(screen==='landing')return warRoom()
     showHome()
@@ -48620,19 +49220,84 @@ const harbor=(()=>{
     primary(row,n===3?ui.revisit:n||s.pending!==null?ui.resume:ui.meet,()=>n===3?cinema(s.turns,false):s.pending!==null?prepare():conversation())
     if(n===3)row.append(action(ui.new,()=>{if(confirm(ui.confirm)&&book().replay())showHome()}))
     else row.append(action(ui.how,help))
+    campLink(row,showHome)
     box.append(row,node('p','hv-intro',n?ui.drama:ui.partners))
     chipList()
   }
   function help(){
     const box=frame('help',hero)
     title(box,ui.storyline,ui.how,ui.guide)
-    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help))
+    box.append(node('p','hv-sub',ui.tale),node('p','hv-sub',ui.hint),node('p','hv-sub',ui.cooperate),node('p','hv-sub',tactics.help),node('p','hv-sub',fire.about))
     primary(box,ui.back,showHome)
+  }
+  const campEffect=choice=>choice===1&&hero===3?fire.extend:fire.effect[choice]
+  function lastNight(){
+    const {turns}=book().view(),i=turns.length-1,choice=turns[i]?.camp
+    return i>=0&&i<2&&choice!==undefined?{choice,story:nights[hero][i],line:nights[hero][i].choices[choice]}:null
+  }
+  function campToken(i){
+    const art=node('canvas','hv-token')
+    art.width=art.height=320
+    art.setAttribute('aria-hidden','true')
+    const g=art.getContext('2d')
+    g.scale(2,2);drawCampToken(g,hero,i)
+    return art
+  }
+  function memory(story,row){
+    const line=story.choices[row.camp]
+    return [story.scene,story[row.won?'win':'loss'],story.question,fire.you+' · '+line.say,name()+' · '+line.answer,line.echo].join('\n')
+  }
+  function campfire(back){
+    const {turns,pending}=book().view(),i=turns.length-1
+    if(i<0||i>=2||pending!==null)return showHome()
+    const row=turns[i],story=nights[hero][i],choice=row.camp
+    backTo=back
+    const box=frame('camp',hero),head=node('div','hv-camp-head'),copy=node('div','')
+    title(copy,label(fire.label,fire.night[i]),story.title)
+    head.append(campToken(i),copy);box.append(head)
+    const sparks=node('div','hv-embers')
+    sparks.setAttribute('aria-hidden','true')
+    for(let k=0;k<12;k++){
+      const star=node('i','')
+      star.style.setProperty('--k',String(k))
+      sparks.append(star)
+    }
+    room.append(sparks)
+    if(choice===undefined){
+      box.append(node('p','hv-sub',story.scene))
+      quote(box,story[row.won?'win':'loss']+' '+story.question)
+      const options=node('div','hv-answers')
+      story.choices.forEach((opt,j)=>{
+        const b=action('',()=>{
+          if(screen!=='camp'||!room.open)return
+          if(!book().camp(j))return showHome()
+          campfire(back)
+        },'hv-choice hv-strategy hv-camp-pick')
+        const words=node('span','')
+        words.append(node('b','',opt.say),node('small','',label(fire.ready,campEffect(j))))
+        b.append(words);options.append(b)
+      })
+      box.append(options,action(fire.skip,conversation))
+    }else{
+      const line=story.choices[choice]
+      box.append(node('p','hv-sub',label(fire.you,line.say)))
+      quote(box,line.answer)
+      box.append(node('p','hv-oath',label(fire.ready,campEffect(choice))))
+      primary(box,ui.next,conversation)
+      detail(box,ui.remember,story.scene+'\n'+story[row.won?'win':'loss']+' '+story.question)
+    }
+  }
+  function campLink(box,back){
+    const {turns,pending}=book().view()
+    if(turns.length>0&&turns.length<3&&pending===null){
+      box.append(action(lastNight()?fire.revisit:fire.label,()=>campfire(back),'hv-fire'))
+    }
   }
   function conversation(){
     const s=book().view(),n=s.turns.length,t=tale(),episode=t.dates[n]
     const box=frame('talk',hero)
     title(box,label(t.place,(n+1)+'/3'),episode.title,episode.scene)
+    if(n&&!lastNight())campLink(box,conversation)
     if(n)detail(box,ui.remember,t.dates[n-1].options[s.turns[n-1].answer].echo)
     quote(box,episode.line)
     const choices=node('div','hv-answers')
@@ -48708,6 +49373,12 @@ const harbor=(()=>{
       },'hv-primary')
       box.append(letter)
     }else box.append(node('p','hv-explain',ui.cooperate))
+    turns.slice(0,2).forEach((row,i)=>{
+      if(row.camp!==undefined){
+        const night=nights[hero][i]
+        detail(box,label(fire.night[i],night.title),memory(night,row))
+      }
+    })
     detail(box,ui.vignette,piece.say+'\n'+piece.answer+'\n'+piece.echo)
     box.append(action(ui.back,back))
   }
@@ -48718,6 +49389,8 @@ const harbor=(()=>{
     quote(box,promises[hero].ask[n])
     box.append(node('p','hv-oath','◇  '+label(ui.promise,ui.errand[n])))
     detail(box,ui.assist,ui.aid[hero]+'\n'+ui.cooperate+'\n'+tactics.help)
+    const previous=lastNight()
+    if(previous)box.append(node('p','hv-camp-benefit',label(previous.story.title,campEffect(previous.choice))))
     tempoControls(box)
     primary(box,ui.begin,launch)
   }
@@ -48733,7 +49406,10 @@ const harbor=(()=>{
     copy.append(node('strong','',promiseLabel(n-1,row)),node('p','',resultLine(n-1,row)))
     letter.append(jewel(hero),copy);box.append(letter)
     box.append(node('p','hv-sub',ui.camps+' '+row.posts+'  ·  '+ui.guard+' '+row.held+ui.sec+'  ·  '+ui.front+' '+row.crown+ui.sec))
-    primary(box,ui.next,conversation)
+    const rowButtons=node('div','hv-row')
+    campLink(rowButtons,()=>debrief(book().view().turns[n-1]))
+    primary(rowButtons,ui.next,conversation)
+    box.append(rowButtons)
   }
   function cinema(turns,archive){
     archiveView=archive
@@ -48933,9 +49609,12 @@ const harbor=(()=>{
     const city=teams[hero]
     if(hero===0)for(let j=0;j<6;j++)spawn(city)
     if(hero===1){city.hp+=8;city.max+=8}
-    if(hero===3){
+    const camp=lastNight()
+    if(camp?.choice===0)for(let j=0;j<4;j++)spawn(city)
+    if(hero===3||camp?.choice===1){
+      const duration=(hero===3?20:0)+(camp?.choice===1?8:0)
       const posts=camps.slice().sort((a,b)=>dist(a,city)-dist(b,city)).slice(0,2)
-      for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+20})
+      for(const p of [mid,...posts])sights.push({x:p.x,y:p.y,r:185,team:me,end:time+duration})
     }
     go.click()
     if(battle.tempo.assist){
@@ -48944,6 +49623,11 @@ const harbor=(()=>{
       battle.messageUntil=time+5;battle.lastLine=ui.effect[hero]
       say(ui.goFirst)
     }else say(ui.effect[hero])
+    if(camp){
+      battle.notes.camp=camp.line.echo
+      battle.messageUntil=time+5;battle.lastLine=camp.line.echo
+      if(battle.tempo.assist)battle.queue.push(ui.effect[hero])
+    }
     hud()
   }
   function abort(){

@@ -1,10 +1,11 @@
 {
   "name": "pinned-realms",
-  "version": "5.2.0",
+  "version": "5.3.0",
   "private": true,
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
+    "test:camp": "node tests/camp.cjs",
     "test:expedition": "node tests/expedition.cjs && node tests/expedition.cjs en && node tests/expedition.cjs mobile && node tests/expedition.cjs mobile en",
     "test:split": "node tests/mobile-next.cjs && node tests/mobile-next.cjs en",
     "test:tandem": "node tests/tandem.cjs && node tests/rival.cjs",

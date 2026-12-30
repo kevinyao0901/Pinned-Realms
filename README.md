@@ -6,6 +6,14 @@
 
 [**60-second trailer**](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Wide.mp4) · [Portrait](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Tall.mp4) · [中文横版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Wide.mp4) · [中文竖版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Tall.mp4) · [HTML5 ZIP](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-HTML5.zip) · [Covers / 封面](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v5.1.0)
 
+## 5.3.0 · By the fire / 篝火夜话
+
+After either of the first two battles, choose **By the fire** on the report. A victory and a defeat open different conversations. Your answer brings four extra troops or eight seconds of scouting the next morning. Gemini can stretch her scouting window from 20 to 28 seconds. All eight stories have their own illustrated tokens. Open her keepsake after the ending to revisit the choices you made.
+
+前两次出征后，点战报上的「篝火夜话」。DeepSeek 数着四枚汤钱，白龙在火堆边烤栗子，Claude 等你补完一则十字告示，Gemini 坚持月亮长了猫耳朵。输赢会改变她的开场白。你可以为明天多请四名援军，也可以让斥候提前点亮王座和两座哨站。Gemini 的侦察会延长到 28 秒。
+
+每人有两晚故事和两枚不同的徽章。跳过不扣好感，结局后可以在信物中重读你们的对话。
+
 ## 5.2.0 · In sync / 默契战术
 
 Tap her portrait during an expedition to pause and choose a plan. Rally ten troops at the throne with DeepSeek, defend the capital with GPT, call a recess with Claude or scout four posts with Gemini. Each partner has two plans. Complete one for **12 extra users**. Rivals now adapt to each round’s scoring rules and the public standings.
