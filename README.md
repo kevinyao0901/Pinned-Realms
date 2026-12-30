@@ -6,6 +6,25 @@
 
 [**60-second trailer**](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Wide.mp4) · [Portrait](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-EN-Tall.mp4) · [中文横版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Wide.mp4) · [中文竖版宣传片](https://github.com/kevinyao0901/Pinned-Realms/releases/download/v5.1.0/Model-Wars-ZH-Tall.mp4) · [HTML5 ZIP](https://github.com/kevinyao0901/Pinned-Realms/releases/latest/download/Model-Wars-HTML5.zip) · [Covers / 封面](https://github.com/kevinyao0901/Pinned-Realms/releases/tag/v5.1.0)
 
+## 5.5.0 · Snow and sand / 雪原与沙海
+
+The battlefield grows to 3250 × 1560, 56% more ground. Each of the four capitals now has a nearby granary. Eight outposts guard both banks. Turn on **Grid** and hover, or pan under the centre mark on your phone. Drop a flag in **March orders** to check the destination and travel time before committing.
+
+地图面积增加约 56%，两岸共八座哨站，每座主城附近都有一座粮仓。打开**网格**，电脑端悬停查看地形，手机上拖动地图让准星对准目标。也可在**行军令**中落旗，查看目的地效果与预计用时。
+
+| Terrain / 地形 | Movement / 行军 | Other effects / 其他效果 |
+| --- | --- | --- |
+| Grass / 草地 | 100% | Normal / 无额外修正 |
+| Snow / 雪原 | 88% | Troop sight +15% / 部队视野扩大 15% |
+| Desert / 沙漠 | 108% | Troop sight −15% / 部队视野缩小 15% |
+| Forest / 森林 | 90% | Normal damage taken −20% / 普通伤害降低 20% |
+| Marsh / 湿地 | 78% | Passable shallows / 可以涉水通过 |
+| Snow peaks and cliffs / 雪峰和岩壁 | Blocked / 不可通行 | Use a pass / 寻找山口 |
+
+Roads replace terrain modifiers. Hold replaces forest cover, and flanks pierce both. Weather still applies. Use the same game version for shared seeds.
+
+驿道覆盖地形修正。驻守生效后取更强的减伤，夹击可突破两种防御。天气照常生效。新版地图布局已更新，分享地图编号时请使用相同版本。
+
 ## 5.4.1 · Portrait framing / 赏画取景
 
 The zoom button frames the character in each of the 20 pictures. A double tap still zooms where you touch. Rotate a phone and the portrait stays in view.
@@ -340,7 +359,7 @@ Choose your chancellor and press **Campaign** to uncover the story. Use the regu
 
 | Act | Objective | Limit |
 | --- | --- | --- |
-| Four Stamps, No Address | Take either granary. Keep 3 troops there uncontested for 12 consecutive seconds. | 125s |
+| Four Stamps, No Address | Take any granary. Keep 3 troops there uncontested for 12 consecutive seconds. | 125s |
 | The Night Ledger | Clear the marked rocks. Keep 3 or more soldiers close to the mail cart across the river. More enemies than escorts will stop the cart. | 155s |
 | One Night Off | Repair the board by holding the throne with at least 3 soldiers for 30 seconds in total. | 195s |
 
@@ -350,7 +369,7 @@ Your first two decisions change the next battle. Your last picks one of two illu
 
 ### Beacons and reserves
 
-Pause to open the **War table**. Select a site to jump there. The banks each have a granary (recruit every 10 seconds), a beacon (extended sight at the tower and capital) and a forge (a six-hit gate shield that refills after 20 seconds without a hit). Standard recruitment at a beacon or forge takes 14 seconds. Losing a forge immediately removes its remaining shield.
+Pause to open the **War table**. Select a site to jump there. The banks each have two granaries (recruit every 10 seconds), a beacon (extended sight at the tower and capital) and a forge (a six-hit gate shield that refills after 20 seconds without a hit). Standard recruitment at a beacon or forge takes 14 seconds. Losing a forge immediately removes its remaining shield.
 
 Watch the signal above your capital. Four visible hostiles near the walls or a hit on the gate triggers an alarm. Press **R** or tap **Recall** for up to eight nearby mobile soldiers to hurry home at 1.5× speed for up to 8 seconds. New orders end the sprint. Troops on Hold stay in place. The horn has a 24-second cooldown.
 
@@ -437,7 +456,7 @@ Run `node build.mjs` with Node.js 20 or later to build both web pages and both o
 
 ## 烽火守城
 
-暂停可查阅**军情舆图**，点地标就能跳转。两岸各有一座风车粮仓、烽火台和铁工坊。粮仓每 10 秒增援一人，另两种每 14 秒增援一人。烽火台扩大驻地和主城的视野。每座铁工坊能替主城挡住 6 击，脱战 20 秒后充能，工坊失守时剩余护盾随之消失。
+暂停可查阅**军情舆图**，点地标就能跳转。两岸各有两座风车粮仓、一座烽火台和一座铁工坊。粮仓每 10 秒增援一人，另两种每 14 秒增援一人。烽火台扩大驻地和主城的视野。每座铁工坊能替主城挡住 6 击，脱战 20 秒后充能，工坊失守时剩余护盾随之消失。
 
 主城附近发现至少 4 名可见敌兵或城门受击时，烽火示警。按 **R** 或点「回防」，最近的至多 8 名机动兵将以 1.5 倍速度赶回城门，最长 8 秒，冷却 24 秒。新军令会结束急行，已驻守的兵留在原地。
 
